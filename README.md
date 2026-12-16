@@ -4,6 +4,17 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [Majority with unequal perception](output/pdf/majority.pdf)
+
+[Proofs](paper/majority.tex) · [Shared approvals](paper/shared_approval.tex) · [Finite optimality checks](results/majority.csv) · [Large-election calculations](results/majority-limits.csv) · [Rational certificates](checks/approval_certificate.py)
+
+Each voter has a true preferred side and reports a perceived one. The probability of favoring a given side is the same for that person's true preference and report. Propensities and nonnegative correlations can vary arbitrarily across people. Conditional on the types, voters are independent and have equal stakes.
+
+* **Every electorate size.** Majority with fair ties minimizes worst expected loss in the fraction of true interests served, compared with a method knowing each voter's law. This holds for every lower bound $r$ on the correlations. It also holds against a benchmark told only the list under uniform hidden assignment. A least favorable list consists of some certain votes and voters with one common propensity. The paper gives the exact value.
+* **Interaction terms.** Separate majorities on preferred parity features maximize this guarantee whenever every combination of feature signs is possible. Examples include pairwise interactions on a forest with one main effect per tree. A general reduction for any finite menu shows when the worst loss of each rule is realized at the lowest allowed perception rate.
+* **Close elections.** For odd $n$ majority attains the informed optimum on every allowed list exactly when $r\ge n/(n+1)$. For even $n$, ties can still cost welfare below perfect perception. We derive the joint limit as elections grow and perception improves.
+* **Scores and approvals.** Weighted Score is asymptotically minimax for independent bounded reports under the affine posterior model with no dominant voter. In a separate model allowing a common redraw of an entire correlated profile, a clipped linear lottery halves the best deterministic worst loss. With a single shared approval set, uniform choice among approved options is minimax for every menu size.
+
 ## [Optimal voting on overlapping agendas](output/pdf/agendas.pdf)
 
 [Proofs](paper/agendas.tex) · [Three-block classification](paper/three_blocks.tex) · [General solver](checks/agenda_tree.py) · [Grid calculations](results/agenda-tree.csv) · [Row samples](results/agendas.csv) · [Interval bounds](results/branch-bounds.csv)
@@ -169,7 +180,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The seventeen core checks need only the standard library. Run all seventeen with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The eighteen core checks need only the standard library. Run all eighteen with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -181,6 +192,7 @@ python3 -B checks/tensor.py
 python3 -B checks/links.py
 python3 -B checks/shared.py
 python3 -B checks/hidden_types.py
+python3 -B checks/approval_certificate.py
 python3 -B checks/flags.py
 python3 -B checks/flag_moments.py
 python3 -B checks/reopening.py
@@ -195,10 +207,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All twelve PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All thirteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Majority with unequal perception](output/pdf/majority.pdf) | `make majority` |
 | [Overlapping agendas](output/pdf/agendas.pdf) | `make agendas` |
 | [Informative reports](output/pdf/perception.pdf) | `make perception` |
 | [Unobserved types](output/pdf/completion.pdf) | `make completion` |
@@ -233,6 +246,7 @@ python -B checks/check_alignment.py
 python -B checks/package_limits.py
 python -B checks/stable.py
 python -B checks/completion.py
+python -B checks/majority.py
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py

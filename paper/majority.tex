@@ -1,0 +1,486 @@
+\def\ManuscriptTitle{Majority with unequal perception}
+\def\RunningTitle{Majority with unequal perception}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\reg}{\mathcal R}
+\newcommand{\pos}[1]{[#1]_+}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Majority with unequal perception\par}
+{\sffamily\large\color{slate}An exact minimax rule for every electorate size\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Each voter has a true interest and reports a perceived one. The two have the same marginal distribution for that person, with arbitrary nonnegative correlation. Both the correlation and the probability of favoring a given alternative may differ from voter to voter. For a binary decision with equal stakes, majority with fair ties minimizes worst expected welfare loss relative to an informed rule that knows every voter's law. This holds at every electorate size and every common lower bound on correlation. We give the exact value and a least favorable electorate consisting of some certain voters and a group with identical probabilities. A reduction behind the proof applies to general menus and score tables. We also solve the simultaneous limits of large electorates and improving perception, where the worst elections can be decided by exact ties.
+
+\section{Whose interests are at stake?}
+Consider two voters on opposite sides of a decision. One always favors the same side. For the other, the right decision depends on a personal circumstance that is difficult to perceive. The first vote is entirely predictable. The second can reveal new information about welfare. An informed rule can use both the propensities and the accuracy of the two voters. A rule seeing just the votes must choose without that knowledge.
+
+The comparison is over every possible list of propensities and levels of perception. The votes concern distinct individual interests. There is no single correct answer that all voters are trying to identify. The common objective is the expected fraction whose true interest the chosen outcome serves.
+
+\newpage
+\section{A two-alternative election}\label{sec:model}
+Voter $i$ has a true preferred alternative $X_i\in\{0,1\}$ and a ballot $Y_i\in\{0,1\}$. The pairs are independent conditional on the list of types. The two marginals of pair $i$ are Bernoulli with the same parameter $p_i$. Let $r_i$ be the correlation for a nondegenerate pair. Fix any $r\in[0,1]$ and allow
+\[
+                       0\le p_i\le1,\qquad r\le r_i\le1 .
+\]
+For a constant vote set the correlation parameter arbitrarily in the interval. These assumptions specify the whole binary joint law. Equivalently draw the ballot, then with probability $r_i$ set the interest equal to it and otherwise redraw the interest independently from the person's own marginal. Thus
+\begin{equation}\label{eq:posterior}
+                  \E[X_i\mid Y_i]=r_iY_i+(1-r_i)p_i .
+\end{equation}
+The probability of literal agreement is $1-2(1-r_i)p_i(1-p_i)$. The lower bound $r$ refers to correlation, so the same $r_i$ can imply very different agreement probabilities.
+
+For action $x$ welfare is $n^{-1}\sum_i\one_{\{X_i=x\}}$. Every procedure sees the ballots. The \emph{identified} benchmark also knows the assigned parameters. It chooses one if the sum of \eqref{eq:posterior} exceeds $n/2$, zero if it falls below, and either on equality. The \emph{list} benchmark knows the multiset of types under a hidden uniform assignment. A competing rule knows neither. Regret is the difference in expected welfare between the benchmark and the rule, each taking its own optimal or specified action on the realized observations. The parameters are fixed before the ballots and any independent randomization.
+
+\begin{theorem}[Majority]\label{thm:majority}
+For every $n\ge1$ and every $r\in[0,1]$, majority with a fair coin on ties minimizes worst regret over all randomized rules. The value $\reg_n(r)$ is the same against either benchmark. Against the identified benchmark the guarantee also holds with an arbitrary fixed assignment of the types. At every strict majority the action is forced for any minimax rule. With a positive value, a minimax rule must average to a fair coin over tied profiles.
+\end{theorem}
+
+\newpage
+\section{The exact value and the worst electorates}
+Set $m=n/2$, including half-integer values. For an integer $k$ let
+\[
+              c_k=\begin{cases}1 & k<m,\\1/2 & k=m,\\0 & k>m.\end{cases}
+\]
+For $0\le a\le\lfloor m\rfloor$ an integer and $0\le q\le1$, put
+\[
+         K=a+\operatorname{Bin}(n-a,q),\qquad
+         \delta=a+(n-a)q-m.
+\]
+Here $a$ people always vote for one, and the others do so with probability $q$. Use rate $r$ throughout.
+
+\begin{theorem}[A one-variable calculation]\label{thm:value}
+The exact value is
+\begin{equation}\label{eq:value}
+     \reg_n(r)=\frac2n
+           \max_{a,q:\ \delta\ge0}
+                \E\big[c_K\pos{(1-r)\delta+r(K-m)}\big].
+\end{equation}
+When this value is positive an extremum can be taken with $0<q<1$ and $\delta\ge1-q$. Mixing this list and its reflection equally, with uniform permutations, proves the lower bound for every competing rule.
+\end{theorem}
+
+For fixed $a$ the objective is piecewise polynomial in $q$ with breakpoints given by the linear signs inside the positive parts. Interval endpoints and roots of the derivative suffice. No search over the $2^n$ possible voting profiles is needed.
+
+\lab{Two voters.} In this case the only possible contribution comes from a tie or two votes for zero when one has the better prior. At $r=0$ the worst regret is $1/8$. At $r=1/2$, take one certain vote for one and another with probability $1/2$. Half the elections tie. At a tie the posterior expected advantage of one is $1/4$ in mean welfare, so fair ties cost $1/16$ in expectation. This attains the optimum worst regret. The informed decision on an individual tied profile can be strict even though the optimal rule without the parameters uses a lottery.
+
+\newpage
+\section{A general reduction for heterogeneous perception}\label{sec:general}
+Let a ballot be any element $y$ of a finite set. Associate to it a score vector $s(y)$ over any finite set of alternatives. It can be a whole utility table on interacting issues. Person $i$ draws a ballot with law $P_i$. The posterior mean of that person's true utility vector given the ballot is
+\begin{equation}\label{eq:general}
+                r_i s(y)+(1-r_i)\sum_z P_i(z)s(z).
+\end{equation}
+This covers redraws of the entire table in place of independent redraws of its entries. The law family may be restricted as long as a point mass on any possible report is allowed and each voter's law and rate may be chosen separately. Voters are independent for fixed types. The alternative set may have arbitrary feasibility constraints.
+
+\begin{theorem}[A common least informative rate]\label{thm:floor}
+For \emph{each} rule using the ballots, the supremum regret against the identified benchmark is unchanged by requiring every rate to be $r$. This holds both for fixed named assignments and for uniformly hidden assignments. In the latter case the supremum regret against the list benchmark is the same quantity as against the identified benchmark under hidden assignment. At the common rate both benchmarks maximize
+\[
+                   r\sum_i s(Y_i)+(1-r)\sum_i \E_{P_i}s(Y_i).
+\]
+\end{theorem}
+
+\begin{proof}
+At fixed ballot laws the identified optimal value is convex in the vector of rates, by taking the maximum of affine conditional scores and averaging. The gain of the chosen rule is affine. The same is true after averaging over assignments. Hence some vertex of $[r,1]^n$ gives at least as much regret as the given rates.
+
+At this vertex condition on the realized ballots of every voter with rate one. Replace those persons' laws by point masses on the realized ballots and set their rates to $r$. This preserves their conditional scores exactly. The other ballots still have the original independent laws. Under hidden assignment make the conditioning in type order, before uniformly permuting the resulting list. Thus the vertex's regret is an average of common-rate regrets. Conversely all common-rate lists are allowed. At a common rate the displayed sum uses only the multiset and ballots, proving equality with the list comparison.
+\end{proof}
+
+\newpage
+\subsection{What the reduction requires}
+The supremum can depend strongly on the rule. The theorem permits a different list of marginal laws after replacing the rates. Fixing the original propensities could reverse the comparison. Similarly, a lower bound on every rate still allows the adversary to choose a completely predictable vote. Excluding these votes with a uniform positive distance from their probabilities can change the answer. Taking a supremum over an open family containing arbitrarily close approximations to point masses gives the same reduction by continuity if the law family has the needed point masses in its closure.
+
+The same proof works for integrable score tables on a general report space provided the indicated conditional laws and measurable decisions are available and the point masses are permitted. In particular a bounded set of complete utility reports can be used with no fixed number of distinct utility levels.
+
+\lab{Plurality under a common propensity.} A related special case uses $s_j(y)=\one_{\{j=y\}}$ and a common unknown categorical distribution $P$ for all voters. With common rate $r$, Plurality with uniform ties minimizes worst regret over any permutation-invariant family of $P$. In fact it maximizes welfare averaged over every orbit of $P$. Conditional on counts, an option with more votes has no smaller expected propensity under the permutation prior. To see this, pair each permutation with the one exchanging the two propensities. For $u\ge v$ and counts $k\ge l$, the sign follows from $u^k v^l\ge u^l v^k$. Terms with zero probability are interpreted by continuity. Both parts of the posterior tally give the same order. The benchmark value is unchanged by permutation, so the orbit comparison proves minimax optimality. This argument uses common propensities and rates.
+
+\lab{Moving to different binary propensities.} In the binary model Theorem~\ref{thm:floor} applies with the two standard unit vectors as scores. At the common rate $r$, for every possible list write $\mu=\sum_i p_i$ and $K=\sum_iY_i$. The conditional welfare difference between one and zero is
+\begin{equation}\label{eq:advantage}
+             \frac2n\{(1-r)(\mu-m)+r(K-m)\}.
+\end{equation}
+If $\mu\ge m$ majority can lose only on $K\le m$, and its regret is exactly the expectation in \eqref{eq:value} with $\delta=\mu-m$ and this general count $K$. The other case follows by reflection.
+
+\newpage
+\section{Finding the worst election}\label{sec:worst}
+Suppose majority's maximum regret is positive. Compactness gives attainment. By reflection take $\delta=\mu-m\ge0$. Positivity forces $\delta>0$ and $r<1$. Omit the factor $2/n$ and write
+\[
+ F=\E f(K),\qquad f(k)=c_k\pos{(1-r)\delta+r(k-m)}.
+\]
+We first use the fixed-mean extremum argument of Hoeffding \cite{hoeffding}. Among maximizing profiles take one with as many boundary probabilities as possible. Hold the sum of two interior probabilities fixed. The function $f$ is unchanged. By conditioning on the other votes, the expectation is affine in the product of the two probabilities, since both ways of getting exactly one vote have the same effect. The product is maximized at equality and minimized at the endpoints. Unequal interior probabilities therefore permit a move to an endpoint without lowering $F$, contradicting the choice of maximizer.
+
+There are now $a$ certain ones, possibly some certain zeros, and $j$ voters with a common $0<q<1$. We have $j>0$, since deterministic ballots incur no loss. Write $\Prob_w$ for the law of $K$ weighted by $f(K)/F$. Put
+\[
+    D=\mu-K,\quad d=\E_w D,\quad
+    C=\frac{(1-r)\E[c_K\one_{\{f(K)>0\}}]}{F},
+    \qquad \sigma^2=j q(1-q).
+\]
+Under this law $D\ge\delta$ and $f(k)\le c_k(1-r)\delta$, so $d\ge\delta$ and $C\ge1/\delta$.
+
+When differentiating the maximum, terms exactly at a positive-part kink can be replaced by zero locally. The resulting smooth lower bound agrees at the maximum and has a maximum there too. Varying $q$ differentiates the active payoffs through $\delta$ and the binomial masses through their log derivative $(K-\mu)/(q(1-q))$. Thus $jC=d/(q(1-q))$, or
+\begin{equation}\label{eq:stationary}
+                  C=d/\sigma^2,\qquad
+                  \sigma^2\le\delta d .
+\end{equation}
+In particular $D\le jq$ gives $\delta\ge1-q$.
+
+\newpage
+\subsection{The unfavorable list has no certain opponents}
+Suppose there is a certain zero. Increase its probability from zero with other probabilities unchanged. The one-sided derivative of the smooth lower bound divided by $F$ must be nonpositive. Write $P_k=\Prob(K=k)$ before this change. Differentiating the masses adds $P_{k-1}-P_k$ at count $k$. Ignoring any nonnegative contributions from previously impossible counts gives
+\[
+              C\le\E_w\left(1-\frac{P_{K-1}}{P_K}\right)
+                =\E_w\frac{D+q}{q(j(1-q)+1+D)} .
+\]
+The ratio identity uses the mass of $a+\operatorname{Bin}(j,q)$ on its support. The last function of $D$ is concave there. Jensen's inequality and \eqref{eq:stationary} imply
+\[
+         \frac d{jq(1-q)}
+             \le \frac{d+q}{q(j(1-q)+1+d)},\qquad
+         d(1+d)\le\sigma^2.
+\]
+This contradicts $\sigma^2\le\delta d$ and $d\ge\delta>0$. There can be no certain zero. Since positive regret requires $a\le m$, we have proved \eqref{eq:value} for majority.
+
+\subsection{Reflection of the two lists}
+It remains to show that the same lists certify a lower bound for every rule. Here $j=n-a$. We claim $P_{n-k}>P_k$ for every $k<m$. This holds directly when $k<a$. Otherwise, multiplying successive binomial ratios gives
+\[
+ \frac{P_{n-k}}{P_k}
+    =\left(\frac q{1-q}\right)^{n-2k}
+       \prod_{l=k+1}^{n-k}\frac{l}{l-a}.
+\]
+The average $l$ is $m+1/2$ and $\log(l/(l-a))$ is convex on $l>a$. The geometric mean of these factors is at least $(m+1/2)/(m+1/2-a)$. Meanwhile $\delta\ge1-q$ implies $(j+1)q\ge m+1-a$, hence
+\[
+                  \frac{q}{1-q}\ge\frac{m+1-a}{m}
+                         >\frac{m+1/2-a}{m+1/2}.
+\]
+This proves the claim, also when $a=0$.
+
+\newpage
+\subsection{A lower bound against every method}
+Mix the extremal list and its reflection with equal probabilities. Within each list use a uniform random permutation of people. Under this prior every ballot profile of the same count has the same probability. By \eqref{eq:advantage} the posterior preference for one at count $l>m$ has the sign of
+\[
+       r(l-m)(P_l+P_{n-l})+(1-r)\delta(P_l-P_{n-l}).
+\]
+This is strictly positive by the reflection inequality. For $l<m$ it is negative. On a tie it vanishes. Every count has positive probability under the mixture. Hence majority is optimal for this prior and its regret is the same on the two lists. No procedure can have smaller worst regret, since the informed value is fixed independently of the procedure.
+
+Strictness forces every minimax procedure to take the majority action at every nontie. For even $n$ the extremal list gives positive probability to a tie and its welfare advantage for one there is strictly positive. Changing the average tie probability away from $1/2$ must increase regret on one of the two lists. Conversely under hidden assignment only that average matters. For named assignments the fair coin on every tie attains the bound.
+
+If the maximum regret of majority was zero to start with, a perfect-perception list with all $p_i=1/2$ forces every strict majority decision in any rule of zero regret. The value formula then follows from nonnegativity. This proves Theorems~\ref{thm:majority} and~\ref{thm:value}. \hfill$\square$
+
+\lab{A distinction between benchmarks.} Even the identified decision is only optimal in expectation conditional on the ballots and parameters. A rule observing all actual interests would have additional information. For example, with all $p_i=1/2$ and $r_i=0$ the informed gain over a fair choice is zero regardless of $n$. Knowledge of the actual interests would already give a strict gain at $n=1$.
+
+\lab{What is special about the worst list.} Equal propensities are sufficient in several familiar sampling problems. The present comparison admits heterogeneous probabilities and credits the informed procedure for learning individuals' own interests from their ballots. The maximizing list can include a positive number of certain votes. Its reflected likelihood ordering was needed to turn a bound for majority into an optimum among all methods.
+
+\newpage
+\section{When perception is nearly perfect}\label{sec:perfect}
+The smallest possible strict majority depends on parity. This difference affects the exact minimax value even at the same common lower bound on correlation.
+
+\begin{theorem}[Odd and even electorates]\label{thm:parity}
+For odd $n$,
+\[
+                 \reg_n(r)=0 \quad\Longleftrightarrow\quad
+                                   r\ge n/(n+1).
+\]
+For even $n=2m$ the value is positive for $r<1$. For $r\ge n/(n+2)$ it is exactly
+\begin{equation}\label{eq:even}
+               \reg_n(r)=\frac{1-r}{n}
+                              \left(\frac{m}{m+1}\right)^{m+1}.
+\end{equation}
+In the even case with $r<1$ in this range a worst list has $m$ certain ones and $m$ people with probability $1/(m+1)$ of voting for one.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:value} a strict minority for one costs nothing if $(1-r)m$ is no greater than $r$ times the smallest positive $m-k$. For odd $n$ this condition is also necessary. Otherwise take all probabilities close enough to one but below it and the smallest losing margin has positive probability and positive loss. For even $n$ a tie alone gives positive loss at any $r<1$ with common propensity strictly between $1/2$ and one.
+
+In the stated even range only ties contribute. Let the number of uncertain voters be $m+u$, so $0\le u\le m$. The expected number of votes for zero is $m-\delta$. The quantity to maximize after removing $(1-r)/n$ is
+\[
+   f(u,\delta)=
+      \delta\binom{m+u}{m}
+      \left(\frac{m-\delta}{m+u}\right)^m
+      \left(\frac{u+\delta}{m+u}\right)^u .
+\]
+We use the continuous extension of the binomial coefficient in $u$ by its product of $m$ factors. Adopt the value one for an exponent zero.
+
+
+\newpage
+\subsection{Which list makes ties most costly?}
+For each $u$ the unique maximizing $\delta\in(0,m)$ is determined by the vanishing log derivative
+\[
+           \frac1\delta-\frac{m}{m-\delta}+\frac u{u+\delta}=0,
+           \qquad \delta^2=\frac{(m-\delta)(u+\delta)}{m+u}.
+\]
+The first expression decreases strictly. At the optimum put $x=\delta/(u+\delta)$. Then $x^2=1/(u+\delta)-1/(m+u)$. The derivative in $u$ of the optimized log objective is
+\[
+          \sum_{i=1}^m\frac1{u+i}
+              -\log\frac{m+u}{u+\delta}-x .
+\]
+The sum is at most $\log((m+u+1/2)/(u+1/2))$ by integrating the convex reciprocal over centered unit intervals. Thus with $b=1/(2(m+u))$ the derivative is at most
+\[
+         \log\frac{1+b}{1-x+x^2/2+b}-x\le0 .
+\]
+The last step uses $e^{-x}\le1-x+x^2/2$. The maximum occurs at $u=0$, with $\delta=m/(m+1)$. Substitution proves \eqref{eq:even} and completes the proof. \end{proof}
+
+\lab{An interpretation.} The configuration with half the votes certain and the other propensities close to zero places substantial probability on an exact tie. The rare additional votes for one increase the expected preference for that side on a tie. If the uncertain group becomes too likely to vote for one, the tie itself becomes rare. The maximization above balances these two effects.
+
+\lab{Strict margins.} In the odd range of exact optimality even knowing all propensities and rates cannot improve on a strict majority. This also follows directly by comparing the least possible posterior sum from a majority of ones and the greatest possible sum from a majority of zeros in \eqref{eq:posterior}.
+
+\newpage
+\section{Large electorates}\label{sec:large}
+Write $\phi,\Phi$ for the standard normal density and distribution function. For $0\le r<1$ put
+\[
+       B(r)=\max_{z\ge0}\int_0^\infty
+                         \pos{(1-r)z-rt}\phi(z+t)\,dt .
+\]
+
+\begin{theorem}[A fixed degree of perception]\label{thm:large}
+If $r_n\to r<1$, then
+\[
+                       \sqrt n\,\reg_n(r_n)\ \longrightarrow\ B(r).
+\]
+Common probabilities $p_i=1/2+z/(2\sqrt n)$ at a maximizing $z$ attain the limit. The maximizing $z$ is the unique positive solution of
+\begin{equation}\label{eq:root}
+       \int_1^{1/r}\exp(-(x^2-1)z^2/2)\,dx=1-r ,
+\end{equation}
+where $1/r=\infty$ at $r=0$.
+\end{theorem}
+\begin{proof}
+Use the exact reduction. The imbalance is $\delta=\mu-m$ and the standard deviation of $K$ is $\sigma\le\sqrt n/2$. If $\delta/\sqrt n\to\infty$, the scaled regret tends to zero by $\Prob(K\le m)\le\exp(-2\delta^2/n)$. Along any remaining subsequence pass to limits of $\delta/\sqrt n$ and $\sigma/\sqrt n$. For zero limiting standard deviation the scaled regret tends to zero, by concentration if the scaled imbalance has a positive limit and directly from \eqref{eq:value} otherwise.
+
+For $\sigma/\sqrt n\to s>0$, let $z$ be the limit of $\delta/\sigma$. The centered standardized count has a standard normal limit. Ties have vanishing probability. Formula \eqref{eq:value} now gives $2s$ times the integral defining $B(r)$ at this $z$. It is at most $B(r)$. The stated homogeneous list realizes $s=1/2$ and any fixed $z$ in the limit. Finally differentiate the integral in $z$ after substituting $v=z+t$. The derivative is $\Phi(z/r)-\Phi(z)-(1-r)z\phi(z)$ with the limiting convention for $r=0$. Division by $z\phi(z)$ gives \eqref{eq:root}, whose left side decreases strictly from above $1-r$ to zero.
+\end{proof}
+
+\newpage
+\section{Simultaneous improvement in perception}\label{sec:joint}
+When $r_n\uparrow1$ the margins that matter may shrink to a few votes. At this scale a continuous density alone misses the distinction between a tie and the smallest strict majority. Write
+\[
+    \mathcal D_0=\{0,1,2,\ldots\},\quad
+    \mathcal D_1=\{1/2,3/2,\ldots\},\quad
+    w_0=1/2,\quad w_d=1\ \ (d>0).
+\]
+Use the subscript $e=0$ on even sizes and $e=1$ on odd sizes. For $\lambda>0$ define
+\[
+      B_e(\lambda)=\sup_{z\ge0}
+                2\phi(z)\sum_{d\in\mathcal D_e} w_d
+                                           \pos{z-2d/\lambda}.
+\]
+At $\lambda=0$ keep only the term at $d=0$ when present.
+
+\begin{theorem}[The scale of an individual vote]\label{thm:joint}
+Suppose $r_n<1$ tends to one and take a subsequence of fixed parity. If $\lambda_n=(1-r_n)\sqrt n\to\lambda<\infty$, then
+\begin{equation}\label{eq:lattice}
+          \frac{n\reg_n(r_n)}{1-r_n}
+                \longrightarrow
+                \max\{\one_{\{e=0\}}/ \mathrm e,\ B_e(\lambda)\},
+\end{equation}
+where $\mathrm e$ is the base of the natural logarithm. If $\lambda_n\to\infty$ then
+\begin{equation}\label{eq:diffuse}
+          \frac{\sqrt n\,\reg_n(r_n)}{(1-r_n)^2}
+                          \longrightarrow \phi(\sqrt2).
+\end{equation}
+\end{theorem}
+
+The two terms in \eqref{eq:lattice} come from very different populations. A nearly deterministic split produces the term $1/\mathrm e$ on even sizes. Electorates close to a common probability of $1/2$ produce the sum. For small $\lambda$ the second mechanism is much less costly on odd sizes, where there is no tie. In \eqref{eq:diffuse} the relevant margins contain many possible vote counts.
+
+\newpage
+\subsection{Controlling the extremal lists}
+For a list in \eqref{eq:value} write $j=n-a=m+u$, allowing half-integers $m,u$ but integer $j$. The count $N$ for zero has law
+\[
+          N\sim\operatorname{Bin}(m+u,(m-\delta)/(m+u)),\quad
+          \sigma^2=\frac{(m-\delta)(u+\delta)}{m+u}.
+\]
+Its contribution to $n\reg_n/(1-r_n)$ before maximizing is
+\begin{equation}\label{eq:localsum}
+       2\sum_{d\in\mathcal D_e} w_d
+                 \pos{\delta-\frac{r_n d}{1-r_n}}\Prob(N=m+d).
+\end{equation}
+We record a bound valid uniformly for all large $n$,
+\begin{equation}\label{eq:tailbounds}
+       \eqref{eq:localsum}\ \le\
+       \frac{C\delta(1+(1-r_n)\delta)}{\sqrt{1+u}}\,
+                        \exp\{-c\delta^2/(u+\delta)\}.
+\end{equation}
+Interpret zero imbalance as giving zero. For a proof, the number of nonzero summands is at most $1+2(1-r_n)\delta$. For $d\le u/2$, compare the point mass with that for a binomial of the same size having mean exactly $m+d$. The latter mass is at most $C/\sqrt{1+u}$ by the factorial bounds of Stirling, since $m\ge u$ and $u-d\ge u/2$. The likelihood ratio is at most the exponential Chernoff bound for the upper tail. Writing the success probability as $p$ and $v=(m+d)/(m+u)$, the exponent is
+\[
+       -(m+u)\int_p^v \frac{v-t}{t(1-t)}\,dt
+              \le -\frac{(\delta+d)^2}{2(u+\delta)}
+\]
+since $1-t\le1-p$. The formula follows by differentiating the logarithm of the ratio, with endpoint cases by limits. For $d>u/2$, use just the ratio bound. Here $(\delta+d)^2/(u+\delta)\ge (u+\delta)/4$, absorbing the extra square root after decreasing the constant $c$. This proves \eqref{eq:tailbounds}.
+
+\newpage
+\subsection{From individual masses to the limit}
+If $\delta/\sqrt{1+u}$ diverges, \eqref{eq:tailbounds} divided by $1+\lambda_n$ tends to zero. Indeed with $v=\delta/\sqrt{1+u}$ the prefactor after division is at most $C(v+v^2)$ and the exponent is at most $-c v^2/(1+v)$. If $u$ stays bounded and $\delta$ is bounded, eventually only a tie can contribute. The tie bound proved in Section~\ref{sec:perfect} gives a limiting upper bound $1/\mathrm e$ for even $n$, attained by the list in that theorem. This term disappears on division by a divergent $\lambda_n$.
+
+It remains to treat $u\to\infty$ and $\delta=O(\sqrt u)$. Then $\sigma$ is of order $\sqrt u$. Pass to a subsequence with $\delta/\sigma\to z$ and $\sigma/\sqrt n\to s\le1/2$. On every contributing count $d/\sigma=O(1-r_n)\to0$. The local binomial estimate gives
+\[
+                       \sigma\Prob(N=m+d)=\phi(z)+o(1)
+\]
+uniformly there. For completeness both expected counts diverge and the deviation from the mean is $O(\sigma)$. Applying Stirling to the mass at its own mean gives prefactor $(1+o(1))/(\sqrt{2\pi}\sigma)$. In the integral for the log ratio, $t(1-t)/(p(1-p))\to1$ uniformly because the deviation divided by either expected count tends to zero. This gives the exponent $-z^2/2+o(1)$.
+
+For bounded $\lambda_n$ the number of terms stays bounded. Substitution in \eqref{eq:localsum} gives the sum in $B_e$ with $2d/\lambda$ replaced by $d/(s\lambda)$ and the same zero convention. It is largest at $s=1/2$. For divergent $\lambda_n$ divide \eqref{eq:localsum} by $\lambda_n$. At $s=0$ the result tends to zero by the bound on the number of terms. Otherwise the sum divided by $\lambda_n$ tends to
+\[
+           2\phi(z)\int_0^\infty(z-t/s)_+\,dt
+                   =s z^2\phi(z)\le\phi(\sqrt2).
+\]
+Homogeneous lists as in Theorem~\ref{thm:large} attain $s=1/2$ for every fixed $z$, giving both lower bounds. This proves Theorem~\ref{thm:joint}. \hfill$\square$
+
+\newpage
+\section{Combinations of issues}\label{sec:products}
+A ballot may specify the preferred values of several features of a package $x$. Write these binary features as $f_1(x),\ldots,f_d(x)$, and let $X_{ij}$ be voter $i$'s true interest in feature $j$. Take utility
+\[
+                       \sum_{j=1}^d w_j\one_{\{X_{ij}=f_j(x)\}},
+                        \qquad w_j>0 .
+\]
+Assume every binary feature vector is attainable. A person's ballot contains all reported bits $Y_{ij}$. Given the person's type and entire ballot the posterior probability that $X_{ij}=1$ must equal
+\[
+                        p_{ij}+r_{ij}(Y_{ij}-p_{ij}),\qquad
+              p_{ij}=\Prob(Y_{ij}=1),\quad r_{ij}\in[r_j,1].
+\]
+Voters are independent conditional on their types. The reported bits within a ballot can be dependent. The posterior assumption means the other reports give no further information about the mean of the true bit given the person's type and that report. Allow all such types.
+
+\begin{theorem}[Majority on interacting features]\label{thm:product}
+Take majority with fair ties separately on the features and implement any package giving those values. Its worst expected regret is the minimum among all randomized rules using the complete ballots, against either informed benchmark. The value is
+\[
+                             \sum_{j=1}^d w_j\reg_n(r_j).
+\]
+\end{theorem}
+\begin{proof}
+The identified oracle separates across features and each feature's regret is bounded by its individual guarantee. For the lower bound take independent reflected least favorable lists from Theorem~\ref{thm:value} for each feature, independently permuted across people. Each feature uses its own common rate $r_j$, so the whole multiset of joint types suffices for the identified optimum. The optional further common permutation leaves the joint experiment unchanged. Under this prior the other features' ballots give no information about any one comparison. Thus every rule incurs at least the sum of the individual Bayes regrets.
+\end{proof}
+
+\newpage
+\subsection{An interaction tensor}
+With binary issue signs $x_l$ take
+\[
+                2f_j(x)-1=\prod_{l\in S_j}x_l .
+\]
+Writing the signs as bits shows that every feature vector is attainable exactly when the incidence rows of the $S_j$ are independent over the field of two elements. The utility above is a Walsh tensor with coefficient magnitudes $w_j/2$ and random signs. For example take the pair products on the edges of a forest. Choose a root sign in each tree and then set successive signs to realize the voted edge products. One singleton per tree can be included to determine each root. This model allows interactions of different orders and features sharing issues. A cycle of pair products introduces a constraint, so the conclusion does not automatically extend to it.
+
+\section{Cardinal differences and independent voters}\label{sec:cardinal}
+Voter $i$ reports $Y_i\in[-1,1]$. Its law is arbitrary with mean $\mu_i$. Suppose the posterior mean true utility difference between one and zero is $\mu_i+r_i(Y_i-\mu_i)$. Scores can now express intensity. Let fixed weights $w_i\ge0$ sum to one, and let $s_n=(\sum_i w_i^2)^{1/2}$. The objective is the corresponding weighted mean. With unequal weights take the identified benchmark.
+
+\begin{theorem}[Score with no dominant voter]\label{thm:score}
+Suppose $\max_i w_i/s_n\to0$ and $r_i\in[r,1]$ for fixed $r<1$. For arbitrary independent score laws, weighted Score, choosing one at a positive weighted sum, is asymptotically minimax over all procedures. The worst regret and the optimal value are both
+\[
+                             s_n B(r)+o(s_n).
+\]
+For equal weights the same holds against the list benchmark.
+\end{theorem}
+\begin{proof}
+The reduction of Section~\ref{sec:general} applies with known weights included in the contributions. Take every rate equal to $r$. Write $Y=\sum_i w_iY_i$, $\mu=\E Y$, and $\sigma^2=\Var Y\le s_n^2$. By reflection take $\mu\ge0$. Score's regret is at most
+\[
+               \E[\one_{\{Y\le0\}}\pos{(1-r)\mu+rY}].
+\]
+
+
+\newpage
+\subsection{A lower bound using small common changes of opinion}
+If $\mu/s_n\to\infty$, Chebyshev's inequality bounds the preceding expectation by $s_n^2/\mu=o(s_n)$. If $\sigma/s_n\to0$, the same conclusion follows by concentration or a vanishing scaled mean as in Theorem~\ref{thm:large}. Otherwise pass to subsequences with $\sigma/s_n\to s>0$ and $\mu/\sigma\to z$. The largest centered term divided by $\sigma$ tends uniformly to zero. The central limit theorem gives the integral for $B(r)$ multiplied by $s\le1$ as an upper bound on the limiting scaled risk.
+
+For the lower bound choose a common hidden sign, equally likely to be positive or negative. Conditional on that sign take independent $\pm1$ ballots with
+\[
+        \Prob_\pm(Y_i=y)
+                   =\frac{\exp(\pm z w_i y/s_n)}
+                           {2\cosh(z w_i/s_n)},\qquad y=\pm1 .
+\]
+The weighted means are $\pm\mu$ with $\mu/s_n\to z$ by the expansion of the hyperbolic tangent, and the variance divided by $s_n^2$ tends to one. The log likelihood ratio is exactly $2zY/s_n$. Under the mixture the posterior mean contrast is
+\[
+                       rY+(1-r)\mu\tanh(zY/s_n).
+\]
+Its sign agrees with Score. Thus Score is Bayes optimal on this two-point experiment, with symmetric risks for fair ties. The same limit calculation at a maximizing $z$ gives the matching lower bound. Under equal weights each list is homogeneous and both benchmarks coincide. This proves Theorem~\ref{thm:score}. \end{proof}
+
+\lab{Relation to binary ballots.} With $w_i=1/n$ this extends the fixed-rate limit to every distribution of a bounded intensity score under the affine posterior assumption. Finite optimality in Theorem~\ref{thm:majority} uses the two-point alphabet. A different finite problem arises when the electorate shares information and the effective number of independent ballots can be small.
+
+\newpage
+\section{Shared uncertainty in cardinal reports}\label{sec:shared}
+Drop independence. The rule sees any finite profile of scores in $[-1,1]$, and $Y$ is their weighted mean with fixed nonnegative weights summing to one. Allow every joint law and put $\mu=\E Y$. Assume the conditional mean of the aggregate true welfare difference given the entire profile and environment is
+\[
+                    A=\rho Y+(1-\rho)\mu,\qquad \rho\in[r,1].
+\]
+For example, redraw the entire profile independently with probability $1-\rho$ when forming true scores. The benchmark knows $\rho,\mu$ and the profile. The rule sees just the profile. This includes the case of one voter making a cardinal report.
+
+\begin{theorem}[An exact lottery for dependent scores]\label{thm:dependent}
+For $0\le r<1$, the minimax regret is $(1-r)/8$. An optimal probability of choosing one is
+\[
+       P(y)=\min\left\{1,\max\left\{0,
+                   \frac12+\frac{1+r}{2(1-r)}\,y\right\}\right\}.
+\]
+Among deterministic procedures the value is $(1-r)/4$, attained by the sign of the mean with either deterministic tie choice. For $r=1$ Score is exact.
+\end{theorem}
+
+\begin{proof}
+Use identical scores for all voters. Mix two laws. In the first, all scores are zero with probability half and one with probability half. In the second, replace one by minus one. At zero the optimal choices are opposite and have conditional advantage $(1-r)/2$ when $\rho=r$. The indistinguishable event has probability half. An adversary can make an arbitrary rule wrong there with probability at least half, and a deterministic rule with certainty.
+
+For the deterministic upper bound suppose $\mu\ge0$. A sign decision loses at most $(1-\rho)\mu$ on $Y\le0$ and nothing elsewhere. The probability of this event is at most $1-\mu$ since $Y\le1$. Reflect for negative means. This proves the deterministic assertion.
+
+
+\newpage
+\subsection{Why a linear lottery is sufficient}
+For the randomized upper bound regret is convex in $\rho$, so check the endpoints. At one, with $c=(1+r)/(1-r)$, pointwise regret is at most
+\[
+                     |y|(1-c|y|)_+/2\le1/(8c)\le(1-r)/8 .
+\]
+At $\rho=r$ take $0\le\mu<1$ by reflection, since $\mu=1$ forces constant scores. Put $k=r/(1-r)$ so $c=1+2k$. We show the conditional regret divided by $1-r$ is at most
+\begin{equation}\label{eq:unitcost}
+                          \frac{1-y}{8(1-\mu)} .
+\end{equation}
+Its expectation is $1/8$.
+
+For $1+ky>0$ on $[-1,1]$,
+\[
+                  1-P(y)\le\frac{1-y}{2(1+ky)^2}.
+\]
+The right side is nonnegative and convex there. Its tangent at zero is $(1-cy)/2$, so the inequality follows also after clipping to $[0,1]$. If $\mu+ky>0$, multiply the inequality by $\mu+ky$ and use $(1-\mu)(\mu+ky)\le(1+ky)^2/4$. This gives \eqref{eq:unitcost}. If $\mu+ky<0$, write $t=-y>0$. By reflection the normalized cost is at most
+\[
+          P(-t)kt\le \frac{(1-t)kt}{2(1+kt)^2}
+                      \le\frac{1-t}8\le\frac{1-y}{8(1-\mu)} .
+\]
+At equality of the posterior scores the cost vanishes. This completes Theorem~\ref{thm:dependent}. \end{proof}
+
+\lab{Why dependence changes the scale.} The two laws proving the lower bound use the same draw for every voter. Consequently increasing the size of the electorate does not remove this uncertainty. Under independence the remaining uncertainty about the mean is of order $s_n$ and the continuous report model of Theorem~\ref{thm:score} has a smaller asymptotic loss.
+
+\input{paper/shared_approval}
+\newpage
+\section{Finite and limiting checks}
+The \href{\repo/blob/main/checks/majority.py}{majority calculation} inspects the derivative roots and endpoints of each polynomial piece of \eqref{eq:value} numerically. A second calculation uses one unrestricted choice probability at each labeled binary ballot profile and minimizes a bound on regret by linear programming. It uses every named list with propensities in $\{0,1/4,1/2,3/4,1\}$ and rates at the floor or one, ignoring irrelevant duplicate rates at deterministic votes. It also includes every assignment of the optimizing list and its reflection. The program computes the identified benchmark from the conditional correct fractions on the two sides. It imposes no anonymity or monotonicity constraints on the competing rule.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $r$ & Certain ones & Other $q$ & Formula & LP\\
+\midrule
+2 & .50 & 1 & .50000 & .062500 & .062500\\
+3 & .00 & 0 & .68301 & .087019 & .087019\\
+4 & .10 & 0 & .69456 & .073229 & .073229\\
+4 & .25 & 2 & .33333 & .055556 & .055556\\
+5 & .50 & 0 & .72361 & .013666 & .013666\\
+5 & .75 & 0 & .85465 & .000613 & .000613\\
+\bottomrule
+\end{tabular}
+\end{center}
+All forty finite LPs through five voters agreed to within $10^{-8}$. Together they contained 299,730 list constraints, including repeated constraints. The \href{\repo/blob/main/results/majority.csv}{full calculation} includes the formula through twelve voters.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & Maximizing $z$ & $B(r)$ & $\sqrt{100001}$ times test loss\\
+\midrule
+0    & .75179 & .169971 & .16997\\
+.25  & .91444 & .099173 & .09917\\
+.50  & 1.11582 & .042765 & .04276\\
+.75  & 1.28250 & .009958 & .00996\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{\repo/blob/main/results/majority-limits.csv}{limiting check} compares the fixed-rate prediction to direct binomial summation on the particular homogeneous lists of Theorem~\ref{thm:large}. These test losses need not be the finite maxima.
+
+\newpage
+\section{Scope and related comparisons}
+Classical binary treatment choice compares uncertain payoffs using sample data. Stoye \cite{stoye} studies minimax regret with finite samples and Tetenov \cite{tetenov} gives exact comparisons including Bernoulli observations. At $r=0$ and common propensity the binary election includes the problem of comparing a Bernoulli mean with $1/2$. For positive rates the observations also enter the welfare benchmark directly. The extreme-list argument uses Hoeffding's fixed-mean concentration of the parameters at endpoints and one common interior probability \cite{hoeffding}. We additionally optimize over the mean, rule out deterministic votes on the losing prior side and use a reflected pair of lists to compare all methods.
+
+The companion \href{\repo/blob/main/output/pdf/perception.pdf}{paper on informative reports} gives a general asymptotic comparison for heterogeneous types and arbitrary finite ballots. In the binary problem the tied prior mean is $1/2$. The scalar limit of Theorem~\ref{thm:large} evaluates this comparison explicitly and Theorems~\ref{thm:majority}--\ref{thm:value} also give a finite solution.
+
+The hypotheses connect a voter's probability of reporting a preference to the probability of the underlying interest. Systematic shifts in those probabilities, common beliefs about a single factual state and strategic voting require different statistical models. Independent ballots, a common set observation and unrestricted dependence of cardinal reports are separate experiments. In particular the shared-set result does not identify the minimax tally on an arbitrary list of independent approval sets.
+
+\begin{thebibliography}{9}\small
+\bibitem{hoeffding} W. Hoeffding. \href{https://doi.org/10.1214/aoms/1177728178}{On the distribution of the number of successes in independent trials}. \emph{Annals of Mathematical Statistics} 27, 1956.
+\bibitem{stoye} J. Stoye. \href{https://www.sciencedirect.com/science/article/abs/pii/S0304407609000724}{Minimax regret treatment choice with finite samples}. \emph{Journal of Econometrics} 151, 2009.
+\bibitem{tetenov} A. Tetenov. \href{https://www.sciencedirect.com/science/article/pii/S0304407611001266}{Statistical treatment choice based on asymmetric minimax regret criteria}. \emph{Journal of Econometrics} 166, 2012.
+\end{thebibliography}
+\end{document}

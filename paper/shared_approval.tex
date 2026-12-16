@@ -1,0 +1,103 @@
+% Included from majority.tex
+\newpage
+\section{A shared approval ballot}\label{sec:set}
+Now consider $M\ge2$ alternatives. A common observation is a set $S$ of approved alternatives with an arbitrary law. Write $p_i=\Prob(i\in S)$, indexing alternatives here. The posterior mean welfare vector has the form
+\[
+                        \rho\one_S+(1-\rho)p,\qquad r\le\rho\le1.
+\]
+This is a single common signal, as can arise with any number of voters sharing the same perceived and true sets. The informed rule knows the law and $\rho$. Empty sets may be recoded as the full set since this adds the same amount to all observed coordinates and the same constant to all prior means. The lower bound uses only nonempty sets.
+
+For a law $Q$ on sets containing a designated alternative $t$, put
+\[
+        p_i(Q)=\Prob_Q(i\in S),\quad q_i(Q)=\E_Q\frac{\one_{\{i\in S\}}}{|S|},
+                  \qquad F_M=\min_Q \sum_i p_i(Q)q_i(Q) .
+\]
+The minimum is over a finite-dimensional simplex and independent of the designation.
+
+\begin{theorem}[One common set]\label{thm:sets}
+Choose uniformly in the approved set, or among all options if it is empty. This minimizes worst regret over every randomized rule. The value is $(1-r)(1-F_M)$. With $s=\sqrt M$,
+\[
+     \frac2{s+1}\le F_M\le V_M=\min_{k=1,\ldots,M}
+      \left\{\frac1k+\frac{(k-1)^2}{k(M-1)}\right\}
+       \le\frac2{s+1}+\frac1{4(s-1/2)(M-1)} .
+\]
+In particular the value is $(1-r)(s-1)/(s+1)$ for square $M$.
+\end{theorem}
+
+The same value $1-F_M$ holds at $\rho=0$ when the common observed vector can be any element of $[0,1]^M$ with unknown law and welfare given the observation has constant mean equal to its marginal mean. Threshold the vector at one independent uniform draw on $[0,1]$ and apply the set rule. This preserves every marginal mean. The set experiments remain available for the lower bound.
+
+\newpage
+\subsection{The overlap of two independent sets}
+Write $K=|S|$, $b_k=(k-1)/\sqrt k$, and use $F=p\cdot q$ for a law on sets containing $t$. It equals the expected fraction of an independently drawn set also approved in the first draw. Cauchy--Schwarz first on each option, then over $i\ne t$, gives
+\begin{equation}\label{eq:overlap}
+           F\ge \E(1/K)+\frac{(\E b_K)^2}{M-1}.
+\end{equation}
+Indeed $\sqrt{p_iq_i}\ge\E[\one_{\{i\in S\}}/\sqrt K]$. Taking a uniform $k$-set containing $t$ gives $V_M$ after optimizing $k$. The expression for a given $k$ exceeds $2/(s+1)$ by $(k-s)^2/(k(M-1))$, so taking the nearest integer proves the final upper bound.
+
+For the lower bound use the tangent to the square at $b_s$. With $v=\sqrt{K/s}$ this gives the useful refinement
+\begin{equation}\label{eq:concentrate}
+ s(F-2/(s+1))\ge
+           \E\left[(1-1/v)^2(1+2s v/(s+1))\right].
+\end{equation}
+This follows by substituting $b_K$ and expanding. In particular $F_M\ge2/(s+1)$.
+
+\lab{Allowing the best prior option to be absent.} For an arbitrary law on nonempty sets choose $t$ maximizing $p_t$ and put $u=p_t$. The set rule's regret is at most $(1-\rho)(u-p\cdot q)$ since it always takes a currently approved option. For $M=2$ the score difference is in $\{-1,0,1\}$. The rule is exactly the lottery in Theorem~\ref{thm:dependent} on these values. Taking $Q$ with the nondesignated option present with probability $x$ gives overlap $1-x/2+x^2/2$, minimized at $1/2$. Thus $F_2=7/8$. The two reflected laws with that inclusion probability attain the lower bound there as well.
+
+\newpage
+\subsection{Reduction to a set containing the best option}
+Suppose $M\ge3$. Fix $t$ and maximize $u-p\cdot q$ over all laws. If every supported set contains $t$, this is at most $1-F_M$ by definition. Otherwise at an optimum take a supported set $S$ of size $k$ omitting $t$. Write $A_S=p(S)/k$ where $p(S)=\sum_{i\in S} p_i$. Moving a little probability from $S$ to $S\cup\{t\}$ cannot increase the objective. Its derivative is
+\[
+               1-q_t-\frac{u-A_S}{k+1}\le0 .
+\]
+Consequently $q_t\ge1-u/2$. Put $w=u-q_t$, so $0\le w\le3u/2-1$ and $2/3\le u\le1$. As in \eqref{eq:overlap},
+\[
+       \sum_{i\ne t}\sqrt{p_i q_i}\ge
+       \E\left[\frac{K-\one_{\{t\in S\}}}{\sqrt K}\right]
+                            \ge\sqrt2\,w+1-u .
+\]
+For sets containing $t$, use $b_k\ge\sqrt2(1-1/k)$, with equality at sizes one and two. Hence
+\[
+       u-p\cdot q\le u(1-u+w)-\frac{(\sqrt2 w+1-u)^2}{M-1}.
+\]
+The right side increases in $w$ up to $3u/2-1$. Its derivative there is at least $(2-\sqrt2)(1-u)$, using $M\ge3$. At that endpoint it equals
+\[
+        \frac{u^2}{2}-\frac{((3/\sqrt2-1)u+1-\sqrt2)^2}{M-1}.
+\]
+This increases up to $u=1$, since the quantity squared is between zero and $u/\sqrt2$ and its slope is less than $\sqrt2$. Thus the objective is at most $1/2-1/(2(M-1))$, the value already obtained by a uniform pair containing $t$. This proves the upper bound.
+\newpage
+\subsection{The least favorable set experiment}
+Take a minimizing law $Q$ on sets containing $t$. Uniformly relabel its options and use rate $r$. The informed rule can always choose the designated option, since it is both currently approved and of prior probability one. Under this prior on environments, after observing a particular set, its members are interchangeable and so are its nonmembers. It suffices to show that for every set $S$ in the support the average prior probability of its members is at least the overall average
+\[
+                  A_S=\frac{p(S)}{|S|}\ \ge\ H=\frac{\E K}{M},
+             \qquad p(S)=\sum_{i\in S}p_i .
+\]
+Here $p,q$ come from $Q$ alone. This comparison suffices after averaging over all original sets of the observed size. It makes the uniform set rule Bayes optimal, proving the matching lower bound.
+
+At a minimum the directional derivative toward any other law is nonnegative. As the objective is quadratic, the derivative score $q(S)+A_S$ equals $2F_M$ for every supported set and is at least this for any set containing $t$. Suppose $k=|S|\ge2$ and consider deleting $j\ne t$ from $S$. Then
+\[
+         q_j\le (A_S-p_j)/(k-1).
+\]
+Summing gives
+\begin{equation}\label{eq:deletion}
+          2F_M-q_t\le A_S+\frac{1-A_S}{k-1}\le 2 A_S ,
+\end{equation}
+since $A_S\ge1/k$. Singletons need no check.
+
+For $M=3,4,8,9$ a uniform set of size two for the first two sizes and three for the last two, always containing $t$, attains $F_M=V_M$ by the certificates below. These laws satisfy $A_S\ge H$ by substitution. For $M\ge10$ except $12$ we show $2F_M-q_t\ge 2H$. We give an analytic estimate for large menus and elementary finite inequalities for the remaining sizes.
+
+\newpage
+\subsection{The size inequalities}
+For $s\ge8$, let $U=s/(4(s-1/2)(s^2-1))$. By \eqref{eq:concentrate} and the nearest integer bound,
+\[
+             s q_t=\E v^{-2}\le (1+\sqrt U)^2<1.15.
+\]
+Also $v\le\sqrt s$ and $v^2/(1+2s v/(s+1))\le s/6$, so $s H=\E v^2\le(1+\sqrt{Us/6})^2<1.17$. Both use the triangle inequality in mean square. Since $2sF_M\ge4s/(s+1)\ge32/9$, this proves $2F_M-q_t>2H$.
+
+For $10\le M<64$ except $12$ the inequality to check is $2F_M-q_t-2H\ge0$. For $M=5,6,7$ put $j=2$ and for $M=12$ put $j=3$. Check $1/j-H\ge0$ and $2jF_M-jq_t-(j-1)H-1\ge0$. These suffice since $k\le j$ uses $A_S\ge1/k$, and for $k>j$ the first inequality of \eqref{eq:deletion} gives $2F_M-q_t\le(1+(j-1)A_S)/j$.
+
+Here are details of the finite certificates. To prove $a+cF_M-dq_t-gH\ge0$ it is sufficient to exhibit $l,B\ge0$ such that for every integer $k=1,\ldots,M$,
+\[
+ a+(c+l)\left(\frac1k+\frac{2B b_k-B^2}{M-1}\right)
+              -\frac d k-\frac{gk}M-l V_M \ge0 .
+\]
+Average over $K$, use \eqref{eq:overlap} and $F_M\le V_M$. The \href{\repo/blob/main/results/approval-certificate.csv}{65 certificates} give $l$ and either a rational $B$ or an index $j$ for $B=b_j$. The \href{\repo/blob/main/checks/approval_certificate.py}{verification script} rounds each nonrational product $B b_k$ down by integer square root at precision $10^{-12}$, retaining the exact square when $j=k$. All inequalities hold in rational arithmetic. This completes Theorem~\ref{thm:sets}. \hfill$\square$

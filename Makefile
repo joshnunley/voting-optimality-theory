@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
@@ -11,6 +11,7 @@ check:
 	$(PYTHON) -B checks/links.py
 	$(PYTHON) -B checks/shared.py
 	$(PYTHON) -B checks/hidden_types.py
+	$(PYTHON) -B checks/approval_certificate.py
 	$(PYTHON) -B checks/flags.py
 	$(PYTHON) -B checks/flag_moments.py
 	$(PYTHON) -B checks/reopening.py
@@ -20,7 +21,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -84,3 +85,8 @@ agendas: paper/agendas.tex paper/three_blocks.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/agendas.tex
 	cp tmp/pdfs/agendas.pdf output/pdf/agendas.pdf
+
+majority: paper/majority.tex paper/shared_approval.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/majority.tex
+	cp tmp/pdfs/majority.pdf output/pdf/majority.pdf
