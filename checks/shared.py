@@ -78,7 +78,30 @@ def repeated_types():
     print("Distinct means matched the population contrast for 6561 multiplicity patterns.")
 
 
+def finite_calibration():
+    # H uniform [-1,1], A uniform [-2,2]. Integrate for each |A| range.
+    def distribution_value(p):
+        # First portion integrates (1+p^2 a^2)/2 against density 1/2.
+        cut = min(Q(2), 1/p) if p else Q(2)
+        return cut/4 + p*p*cut**3/12 + p*(4-cut**2)/4
+
+    def slope(p):
+        cut = min(Q(2), 1/p) if p else Q(2)
+        return p*cut**3/6 + (4-cut**2)/4
+
+    opt = Q(7,16)
+    secant = distribution_value(Q(1))-distribution_value(Q(0))
+    assert slope(opt)==secant==Q(7,12)
+    def regret(p,r):
+        return distribution_value(r)-distribution_value(p)-(r-p)*slope(p)
+    assert regret(opt,Q(0))==regret(opt,Q(1))
+    grid = [Q(i,64) for i in range(65)]
+    values = [max(regret(p,r) for r in grid) for p in grid]
+    assert [p for p,v in zip(grid,values) if v==min(values)]==[opt]
+    print("Verified the 7/16 minimax coefficient and its endpoint certificate.")
+
 if __name__=='__main__':
     compare_moments()
     binary_messages()
     repeated_types()
+    finite_calibration()

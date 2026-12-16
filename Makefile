@@ -46,12 +46,12 @@ memory: paper/memory.tex paper/reopening.tex paper/style.tex
 	$(LATEX) paper/memory.tex
 	cp tmp/pdfs/memory.pdf output/pdf/memory.pdf
 
-learning: paper/learning.tex paper/experiments.tex paper/style.tex
+learning: paper/learning.tex paper/stable.tex paper/experiments.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/learning.tex
 	cp tmp/pdfs/learning.pdf output/pdf/learning.pdf
 
-tensor: results/package-limits.csv paper/package_figure.py paper/tensor.tex paper/packages.tex paper/package_limit.tex paper/trait_order.tex paper/tensor_checks.tex paper/style.tex
+tensor: results/package-limits.csv paper/package_figure.py paper/tensor.tex paper/classes.tex paper/packages.tex paper/package_limit.tex paper/trait_order.tex paper/tensor_checks.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(PYTHON) -B paper/package_figure.py
 	$(LATEX) paper/tensor.tex

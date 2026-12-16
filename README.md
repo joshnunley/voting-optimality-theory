@@ -17,12 +17,13 @@ A voter forecasts utility using imperfect information about their own traits. Ea
 
 ## [Optimal voting with interacting issues and unequal perception](output/pdf/tensor.pdf)
 
-[Theory](paper/tensor.tex) · [Package tallies](paper/packages.tex) · [Many-issue limit](paper/package_limit.tex) · [Shared landscapes](paper/trait_order.tex) · [Exact examples](results/package-exact.csv) · [Simulation](results/package-limits.csv)
+[Theory](paper/tensor.tex) · [Tests across procedures](paper/classes.tex) · [Package tallies](paper/packages.tex) · [Many-issue limit](paper/package_limit.tex) · [Shared landscapes](paper/trait_order.tex) · [Exact examples](results/package-exact.csv) · [Simulation](results/package-limits.csv)
 
 The paper connects the interaction tensor to the choice of a voting method. If a voter reads each binary issue correctly with probability $(1+r_i)/2$, independent errors multiply an effect of order $s$ by $r_i^s$. With a hidden assignment of abilities and an invariant law of reports, the optimal rule weights that effect by $m_s=n^{-1}\sum_i r_i^s$. A more general formula handles simultaneous errors about issues and personal circumstances. It gives the value of every fixed procedure, including procedures with memory.
 
 | Question | Result |
 |---|---|
+| Which electorates determine a guarantee? | If every list is allowed, the worst regret against a benchmark told the list with hidden assignments occurs on a homogeneous electorate. For a fraction of the gain with identified voters, testing one informed voter at a time suffices when an entirely uninformative type is possible. Both reductions allow procedures with memory. |
 | Which continuous point systems attain the unrestricted optimum? | With full support on the stated coefficients and at least three voters, all optimal additive tallies give a common positive scale to each connected component of interacting effects, up to irrelevant offsets. With two voters the only extra freedom is on isolated issues. |
 | What is the value of knowing individual abilities? | For independent Gaussian coefficients the optimal gains use the moment vectors $(m_s)$ when identities are hidden and $(\sqrt{m_{2s}})$ when known. At a single order $k$ their ratio is exactly $m_k/\sqrt{m_{2k}}$ for every electorate size. |
 | What if the distribution of accuracy is unknown? | The optimum against all randomized procedures reduces to a convex optimization in the active orders. For two standard Gaussian main effects and an interaction the best guaranteed fraction of informed gain is about $0.95411/\sqrt n$ when any voter might be the only informed person. |
@@ -34,11 +35,13 @@ The models differ in the information available to the rule. A shared landscape w
 
 ## [Learning a welfare landscape from repeated votes](output/pdf/learning.pdf)
 
-[Theory](paper/learning.tex) · [Experiments](paper/experiments.tex) · [Exact decoder](checks/learning.py) · [Designed agenda](results/learning-nk.csv) · [Random pairs](results/prefix-nk.csv) · [Certification times](results/random-memory-nk.csv)
+[Theory](paper/learning.tex) · [Imprecise comparisons](paper/stable.tex) · [Experiments](paper/experiments.tex) · [Exact decoder](checks/learning.py) · [Designed agenda](results/learning-nk.csv) · [Random pairs](results/prefix-nk.csv) · [Certification times](results/random-memory-nk.csv)
 
 A rule can use changes in reported utility differences to learn which issues interact. For the continuous split NK model with 25 shared issues and $K=1$, a fixed sequence of 91 votes on pairs suffices to attain the **global maximum** almost surely. The procedure needs only the mean score differences on each offered ballot. It succeeded in all 5,000 tests with the original generator. If shared issues can interact, every fixed finite number of private states incurs strictly positive expected loss on this agenda, even with the incumbent available for signaling.
 
 For fixed $K$ on typical split dependency graphs, order $d\log d$ independent random pair votes suffice with high probability for $d$ issues. This is also the order needed to offer every issue. The paper gives sharp worst-case orders for designed agendas across all allowed dependency graphs and all table values.
+
+With bounded errors of size $\varepsilon$ on the mean half-differences, a separate designed agenda uses order $d\log(2d)$ votes and achieves terminal loss of order $d\varepsilon$ on the sparse interaction supports described in the paper. An explicit linear program fits the coefficients. A [numerical check](checks/stable.py) tests the bounds on 216 weighted optimization problems. The proof gives a finite record bound with unrestricted computation.
 
 With **99 random votes** a rule that waits for evidence of interactions and then learns a partial graph reduced the mean shortfall at $\alpha=.5$ from 0.437 for Score to 0.341 in 1,000 paired runs. It did worse on 206 of those runs. This exploratory comparison uses a fixed horizon and accurate local reports. The proof of exact recovery at vote 91 uses the designed agenda. None of the 5,000 random agendas completed the more conservative certification and implementation procedure by vote 99.
 
@@ -189,6 +192,7 @@ python -B checks/check_voting.py
 python -B checks/check_nk.py
 python -B checks/check_alignment.py
 python -B checks/package_limits.py
+python -B checks/stable.py
 python -B checks/compare_voting.py
 python -B checks/electorate.py
 ~~~

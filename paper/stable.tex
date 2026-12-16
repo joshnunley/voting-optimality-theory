@@ -1,0 +1,51 @@
+\newpage
+\section{Learning from imprecise comparisons}\label{sec:stable}
+A voter can give a slightly different answer when the same comparison returns. Here we allow arbitrary errors in measured mean gradients. Let the target, up to an additive constant, be
+\[
+       W(x)=\sum_{1\le |S|\le r} c_S\chi_S(x),
+       \qquad \chi_S(x)=\prod_{i\in S}x_i .
+\]
+Suppose its nonzero support $T$ has at most $D|V|$ terms contained in each subset $V$ of issues, with $D\ge1$ an integer. This is the property proved in Theorem~\ref{thm:typical}, with $r=K+1$. A quadratic pseudoforest has $D=2$, counting the singleton terms. The procedure sees neither $T$ nor the coefficients.
+
+\begin{theorem}[Stability under bounded errors]\label{thm:stable}
+For fixed $r,D$ and block size, a designed sequence of $O_{r,D}(d\log(2d))$ votes suffices to attain terminal loss at most $16Dd\varepsilon$ whenever each measured mean half-difference is accurate to $\varepsilon$. Errors may be adaptive. The order $d\varepsilon$ cannot be improved uniformly even for additive landscapes. For $|c_S|\le H$ and $0<\varepsilon\le H$, a procedure with $O_{r,D}(d\log(2dH/\varepsilon))$ bits of private memory achieves the same order.
+\end{theorem}
+
+\begin{proof}
+Use $p$ common sign assignments for stationary measurement sweeps, traveling between them and installing the chosen state at the end. For each issue $i$, let $X_i$ have columns indexed by $S$ containing $i$ with $|S|\le r$. Column $S$ evaluates $\chi_{S\setminus\{i\}}$ on the $p$ assignments. Here $X_i b$ uses just the coordinates of $b$ indexing these columns. Require distinct columns within each matrix to have absolute normalized inner product at most $\eta=1/(4Dr)$. Independent uniform assignments work with positive probability for $p=O_{r,D}(\log(2d))$. Each such inner product is a mean of independent fair signs, with tail at most $2\exp(-p\eta^2/2)$, and there are only polynomially many pairs for fixed $r$. Fix a successful design.
+
+\newpage
+With $y_i$ the measured gradient vector at $i$, define
+\[
+ e_i(b)=p^{-1}\|X_i^\top(y_i-X_i b)\|_\infty,\qquad
+ \widehat c\in\arg\min_b
+             \left(\|b\|_1+2D\sum_i e_i(b)\right).
+\]
+This is a linear program after introducing bounds for the absolute values and maxima. It does not require an error level. Write $\Delta=\widehat c-c$. The diagonal of each normalized Gram matrix is one. Its off-diagonal bound implies for each $i\in S$
+\[
+ |\Delta_S|\le e_i(c)+e_i(\widehat c)
+                        +\eta\sum_{R\ni i}|\Delta_R|.
+\]
+Assign each true term $S\in T$ to one member $i$, with at most $D$ terms per issue. Hall's marriage theorem applies after taking $D$ copies of each issue, since any collection of terms lies in the union of its members and the support bound holds there. Sum the inequality using these assignments, then use that each $R$ has at most $r$ members. This gives
+\[
+  \|\Delta_T\|_1\le D\sum_i(e_i(c)+e_i(\widehat c))
+                              +\eta Dr\|\Delta\|_1.
+\]
+Optimality of the fit and the triangle inequality give
+\[
+  \|\Delta\|_1\le 2\|\Delta_T\|_1+
+                              2D\sum_i(e_i(c)-e_i(\widehat c)).
+\]
+Combining yields $\|\Delta\|_1\le8D\sum_i e_i(c)$. Every $e_i(c)$ is at most $\varepsilon$. The uniform utility error is at most $\|\Delta\|_1$ and selecting an estimated maximizer costs at most twice this much.
+
+For the lower bound use the two opposite functions $\pm\varepsilon\sum_i x_i$. On every ballot the gradient answers can be identically zero under either function. Averaging the terminal losses on these two inputs gives $d\varepsilon$ for any randomized procedure. This argument uses the stated error model on half-differences. If all within-block contrasts must also have error at most $\varepsilon$, reduce the coefficients by a factor twice the block size.
+
+\newpage
+\lab{Finite record.} Round measurements to multiples of $\varepsilon$, increasing the error by at most $\varepsilon/2$. We bound the number of possible rounded histories without requiring storage of a real number. There are at most $Dd$ true coefficients. Choose their support from the $O_r(d^r)$ possible terms and round the nonzero coefficients to a grid of mesh $\varepsilon/(Dd)$. Each possible gridded model uses $O_{r,D}(d\log(2dH/\varepsilon))$ bits and changes each true gradient by at most $\varepsilon$. Thus for a fixed gridded model each rounded measurement has only a bounded number of possibilities, since it lies within $5\varepsilon/2$ of the gridded prediction. There are $dp=O_{r,D}(d\log(2d))$ retained measurements.
+
+Enumerate the resulting finite set of strings and their prefixes, keeping only a prefix index at each date. The next transition uses the old index and current rounded measurements. At the end recover the observations, compute the fitted optimum, and keep its $d$ signs for installation. Equivalently, precompute a table mapping the final index to these signs. Rounding changes the loss bound to $24Dd\varepsilon$. The bound counts the private record, allowing unrestricted computation and a fixed common description of the rule.
+\end{proof}
+
+\lab{Interpretation with heterogeneous perception.} The measured objective determines what can be recovered. For example, suppose the mean perceived score has layers $W_s$ indexed by interaction order and the posterior utility on every package is $\sum_s m_s W_s$ with multipliers $m_s\in[0,1]$ known to the rule. When $s=|S|$ in the issue expansion, apply the theorem to the perceived objective and multiply each fitted coefficient by $m_{|S|}$ before selecting a package. The posterior coefficient error is bounded by the same $\ell^1$ error. Thus the same terminal comparison holds in posterior mean utility under the moment assumptions of \cite{tensor}. This assertion assumes measurement noise conveys no additional information about the errors of perception given the perceived inputs.
+
+When several trait orders contribute to the same issue coefficient, the raw gradient need not separate them. The \href{\repo/blob/main/output/pdf/shared.pdf}{shared landscape analysis} gives another construction for $K=1$ from individual differences. It relies on distinguishing repeated exact reports. Stability here concerns the gradients of the specified objective and by itself does not ensure that distinct voter types remain identifiable.

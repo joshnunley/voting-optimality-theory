@@ -15,7 +15,7 @@
 {\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Optimal voting with interacting issues\\and unequal perception\par}
 \vspace{6pt}
 \textbf{Abstract.}
-We study elections in which voters can misjudge their own circumstances or the effects of an issue. A tensor expansion identifies the mixed moments of accuracy determining every rule's welfare, at every electorate size. It yields a complete classification of continuous additive tallies under rich cardinal reports. Interactions force a common scale on exactly the linked groups of effects. In a Gaussian model we calculate the value of identifying individual abilities and construct a rule maximizing the worst fraction of the gain available with this information. For rankings and approvals over packages, the optimal rule spreads points according to a matrix of perception probabilities. We derive an exact cost of ignoring package structure and an efficiency formula for many issues uniform in the number of voters.
+We study elections in which voters can misjudge their own circumstances or the effects of an issue. A tensor expansion identifies the mixed moments of accuracy determining every rule's welfare, at every electorate size. We reduce guarantees over unrestricted electorates to tests with identical abilities or at most one informed voter, depending on the benchmark. The expansion yields a complete classification of continuous additive tallies under rich cardinal reports. Interactions force a common scale on exactly the linked groups of effects. In a Gaussian model we calculate the value of identifying individual abilities and construct a rule maximizing the worst fraction of the gain available with this information. For rankings and approvals over packages, the optimal rule spreads points according to a matrix of perception probabilities. We derive an exact cost of ignoring package structure and an efficiency formula for many issues uniform in the number of voters.
 
 \section{Which part of a ballot should be discounted?}
 A ballot on two binary issues reports scores on four packages. After removing its average, every such table has the form $ax+by+cxy$, with $x,y\in\signs$. Suppose that each voter independently reads each issue's orientation correctly with probability $(1+r_i)/2$. A reversal changes the sign of that issue's effect. It reverses the interaction only if exactly one issue is reversed.
@@ -87,6 +87,7 @@ Policy interactions of any order are allowed. With higher trait orders, letting 
 
 \lab{One simultaneous decision and a sequence of decisions.} Formula \eqref{eq:posterior} is a welfare function conditional on information. With all its inputs known in advance and a fixed future agenda of complete edits, maximize it over reachable states and write the chosen signs at their last opportunities. This is optimal for terminal welfare. When later reports can supply additional information, the value formula still holds for every procedure. Selecting a maximizer of the current score on every date need not maximize terminal welfare.
 
+\input{paper/classes}
 \newpage
 \section{All optimal continuous point systems}\label{sec:rigid}
 Suppose the inputs to the tally are vectors $v_i\in\mathbb R^{\modes}$ on a set $\modes$ of nonempty issue subsets. The posterior objective, apart from constants and an overall scale, is

@@ -142,8 +142,60 @@ def robust():
     print("Robust two-issue weight %.7f and ratio %.7f / sqrt(n)." % (t,f(t)))
 
 
+def class_guarantees():
+    # Arbitrary contribution arrays for five procedures and three voters.
+    # The benchmark is told each assigned rate or only their multiset.
+    # Scaling by 1/3 in q and 1/3 for electorate size cancels in ratios.
+    types = ((0,0), (3,1), (6,4), (9,9))
+    rules = (((4,-1),(-2,4),(3,2)),
+             ((0,3),(2,1),(-1,4)),
+             ((2,0),(2,0),(2,0)),
+             ((0,3),(0,3),(0,3)),
+             ((5,-1),(0,3),(0,0)))
+    tests = list(product(types,repeat=3))
+    def gain(rule, z):
+        return sum(a*x+b*y for (a,b),(x,y) in zip(rule,z))
+    def hidden(rule, z):
+        return Q(sum(gain(rule,p) for p in permutations(z)),6)
+    full = [Q(sum(max(gain(r,p) for r in rules) for p in permutations(z)),6)
+            for z in tests]
+    blind = [max(hidden(r,z) for r in rules) for z in tests]
+    single = [i for i,z in enumerate(tests) if sum(t!=types[0] for t in z)==1]
+    common = [i for i,z in enumerate(tests) if len(set(z))==1]
+    for rule in rules:
+        values = [hidden(rule,z) for z in tests]
+        assert min(values)>=0
+        reg = [x-y for x,y in zip(blind,values)]
+        assert max(reg)==max(reg[i] for i in common)
+        for bench,indices in ((full,single),(blind,common)):
+            def fraction(which):
+                return min(values[i]/bench[i] for i in which if bench[i])
+            assert fraction(range(len(tests)))==fraction(indices)
+    # Majority over the full grid of competence lists, with and without
+    # names. Compute expected gains by enumerating ballot profiles.
+    for n in range(1,7):
+        signs = list(product((-1,1),repeat=n))
+        expected = Q(comb(n-1,(n-1)//2),2**(n-1))
+        assert Q(sum(abs(sum(x)) for x in signs),n*2**n)==expected
+        worst = 1
+        for rates in product((0,1,2),repeat=n):
+            if not any(rates):
+                continue
+            informed = 0
+            majority = 0
+            for x in signs:
+                margin = sum(r*b for r,b in zip(rates,x))
+                votes = sum(x)
+                informed += abs(margin)
+                majority += margin*((votes>0)-(votes<0))
+            worst = min(worst,Q(majority,informed))
+        assert worst==expected
+    print("Checked 64 two-order lists and both information benchmarks.")
+    print("Enumerated the sharp Majority fraction through six voters.")
+
 if __name__ == '__main__':
     test_layers()
     sign_counts()
     robust()
     finite()
+    class_guarantees()

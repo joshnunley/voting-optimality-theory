@@ -1,0 +1,74 @@
+\newpage
+\section{Which electorates determine a guarantee?}\label{sec:classes}
+An ability type $u$ specifies one voter's error rates. Let $q(u)$ collect the $k$ distinct active products of rates in Theorem~\ref{thm:mixed}, including any constant coordinate needed for gain. The list $u_1,\ldots,u_n$ is assigned uniformly at random. We retain the invariance and information assumptions of Theorem~\ref{thm:mixed} for every allowed list. Write $Q=n^{-1}\sum_j q(u_j)$. The possible types form a compact set and the products are continuous. In this section every list of these types is allowed unless indicated otherwise.
+
+Consider any fixed class of procedures that does not know the list. It might use only rankings, or only approvals, or a sequence of local ballots with a specified number of memory states. Separately specify a benchmark class, possibly with richer ballots. Its rules satisfy the same assumptions about perceived inputs. Let $H(Q)$ be its optimal expected gain when told the list but not the assignment. It is convex as the supremum of linear functions. Let $A(u_1,\ldots,u_n)$ be its optimal expected gain when also told the assignment. Here it may choose a separate admissible procedure for each assignment. Write $J_\pi(Q)=d_\pi\cdot Q$ for a competing rule.
+
+\begin{theorem}[Two tests for entire classes of methods]\label{thm:tests}
+For every $n$ and every fixed procedure $\pi$ the following reductions hold.
+\begin{enumerate}[label=(\roman*)]
+\item Against $H$, worst additive regret is attained on a homogeneous list. For every $\lambda\ge0$ the guarantee $J_\pi\ge\lambda H$ also holds on all lists if it holds on homogeneous lists.
+\item Suppose there is a type $o$ with $q(o)=0$. Against $A$, the guarantee $J_\pi\ge\lambda A$ for $\lambda\ge0$ holds on all lists if it holds whenever at most one voter differs from $o$.
+\end{enumerate}
+The benchmark may use memory even when the competing class cannot.
+\end{theorem}
+\begin{proof}
+For (i) apply convexity to $H$ and linearity to $J_\pi$. The regret at the mean of the type vectors is at most the mean of the regrets. The same calculation works for $\lambda H-J_\pi$.
+
+\newpage
+For (ii), at fixed assignment let $D_{i,\sigma}$ be the vector of expected contributions of voter $i$ to rule $\sigma$ before applying accuracy multipliers and the factor $1/n$. The law of perceived inputs is unchanged under each assignment. Thus $D_{i,\sigma}$ is independent of the list. Define
+\[
+           B(u)=\frac1n\sum_i\sup_{\sigma} D_{i,\sigma}\cdot q(u).
+\]
+Each supremum is over the benchmark class with all its observations. Maximizing the sum for an assignment and then averaging gives
+\[
+ A(u_1,\ldots,u_n)
+ \le\frac1n\sum_j B(u_j),\qquad
+ A(u,o,\ldots,o)=B(u)/n .
+\]
+The equality follows because only one term can contribute and the benchmark knows its position. The assumed tests give $d_\pi\cdot q(u)\ge\lambda B(u)$. Average them over the list.
+\end{proof}
+
+The distinction matters even with a single active order. In (i) the competing rule can often match the optimum simultaneously on every list. In (ii) the benchmark can single out a voter whose identity the rule does not see. An accuracy floor, a known average or a restriction on the number of experts can exclude the testing lists. The reductions use their feasibility.
+
+\lab{Further reductions.} If the active moments have just two positive orders $s<t$ in one rate $r\in[0,1]$, then $q(r)=r^s(1,r^{t-s})$. For the fractional guarantees it suffices to test the directions $(1,0)$ and $(1,1)$, using the limiting direction at zero. Indeed $H$ and $B$ extend to convex positively homogeneous functions of that direction, and each intermediate direction is a convex combination. If each coordinate accuracy varies freely in a box and products are separately affine, every $q(u)$ is a convex combination of the corner vectors by multilinear interpolation. The corner tests suffice also for additive regret in (i).
+
+\lab{One active product.} Suppose the competing and benchmark classes coincide before disclosure, with an attainable optimum $H(1)>0$. In (ii) let $B(1)$ denote the same function evaluated at unit multiplier. With a positive product possible, the best guaranteed fraction is precisely $H(1)/B(1)$. Choose any optimizer for multiplier one. All choices of the positive multiplier give the same ordering of rules.
+
+\newpage
+\subsection{An example with votes on one issue}
+Let the perceived utility of voter $i$ for sign $x$ be $Y_i x$ up to an offset, where the $Y_i$ are independent fair signs. Issue perception errors have arbitrary correlations $r_i$ with the true orientation in $[0,1]$, independently across voters conditional on the assigned list. Each voter reports a preferred sign. Majority maximizes expected gain for every hidden list since its objective is proportional to $\bar r x\sum_i Y_i$. Against a benchmark told the assignments, its sharp guaranteed fraction among all randomized rules is
+\[
+        \frac{1}{n2^n}\sum_{j=0}^n \binom{n}{j}|2j-n|
+        =\frac{1}{2^{n-1}}\binom{n-1}{\lfloor(n-1)/2\rfloor}.
+\]
+Indeed $B(1)=1$, and the first expression is $H(1)$ by counting profiles. The sum telescopes using $(2j-n)\binom{n}{j}=n(\binom{n-1}{j-1}-\binom{n-1}{j})$ on the positive half. Majority attains the full optimum against a benchmark told only the list. At $n=5$ the fraction against identified rates is $3/8$.
+
+\subsection{Constructing an optimal procedure}
+We apply the general relation between regret and the value of information \cite{dawid}. For an arbitrary compact set $\Theta$ of allowed moment vectors, retain the hidden-assignment benchmark $H$. Let $\mathcal C$ be the compact convex set of attainable coefficient vectors $d_\pi$ for the competing class. Put $F(z)=\max_{d\in\mathcal C} d\cdot z$. For finite histories with finite alphabets and actions, take the convex hull of deterministic procedures, allowing an initial public lottery over procedures. Each selected procedure uses its specified record size. A persistent choice of procedure must be accounted for separately if the model charges for storing that choice.
+
+\begin{theorem}[A finite certificate for minimax regret]\label{thm:certificate}
+The minimum worst regret among the competing procedures is
+\[
+ \max_{\substack{z_j\in\Theta,\ w_j\ge0,\ \sum_jw_j=1\\1\le j\le k+1}}
+        \left\{\sum_j w_jH(z_j)-F\left(\sum_jw_jz_j\right)\right\}.
+\]
+For unrestricted lists the $z_j$ can all be homogeneous. Every optimal procedure maximizes expected gain at the mean of any maximizing mixture. When the optimal coefficient vector there is unique, solving that one weighted election suffices.
+\end{theorem}
+
+\newpage
+\begin{proof}
+The benchmark is continuous since integrable coefficients give uniformly bounded vectors. Convexify the graph $(z,H(z))$ over $\Theta$. For fixed $d$ this leaves the maximum of $h-d\cdot z$ over pairs $(z,h)$ unchanged. By finite-dimensional minimax the minimum of that maximum is the maximum of $h-F(z)$. At a maximizing pair the second coordinate is uppermost for the first, so the pair lies on a supporting face of dimension at most $k$, or the entire hull has dimension at most $k$. Carath\'eodory's theorem gives the support bound. The saddle inequalities give the assertion about optimizers. For unrestricted lists first apply Theorem~\ref{thm:tests}(i).
+\end{proof}
+
+With ties, a mixture of at most $k+1$ deterministic best replies suffices when their convex hull is $\mathcal C$. Express an optimal vector by Carath\'eodory's theorem. Each component of positive mass must also be a best reply at the maximizing mean. For finite sets one obtains the required mixture by imposing all regret inequalities on these replies. Arbitrarily breaking ties at the mean need not give the guarantee.
+
+For example, let the benchmark be a full-record rule and let competitors have only $M$ states on a finite agenda. The two functions $H,F$ can be evaluated by solving the respective known-moment problems. At a mean vector this uses the same posterior objective even if the mean cannot be realized by a literal list. The expression in Theorem~\ref{thm:certificate} splits as
+\[
+  \underbrace{\sum_j w_j H(z_j)-H(\bar z)}_{\text{value of knowing the list}}
+  +\underbrace{H(\bar z)-F(\bar z)}_{\text{value of the larger record}},
+  \qquad \bar z=\sum_j w_jz_j .
+\]
+Both terms refer to the same mixture. Optimizing them independently could give different mixtures.
+
+\lab{Fractional guarantees.} When the benchmark gain is positive on the testing set, divide each test vector by its benchmark gain, using $H(q(u))$ in (i) or $B(u)$ in (ii). If the resulting vectors have compact closure $\mathcal Z$, the best worst ratio on those tests is $\min_{z\in\operatorname{conv}\mathcal Z} F(z)$ by the same minimax argument. This gives the guarantee for all lists whenever the value is nonnegative and the zero-benchmark tests also hold. The Gaussian calculation below evaluates this construction using only a single random table.
