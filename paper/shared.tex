@@ -1,0 +1,531 @@
+\def\ManuscriptTitle{Optimal voting on a shared utility landscape}
+\def\RunningTitle{Voting on a shared landscape}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\prob}{\mathbb P}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Optimal voting on a shared utility landscape\par}
+{\sffamily\large\color{slate}Close elections, imperfect forecasts and the value of voter information\par}
+\vspace{6pt}
+\textbf{Abstract.}
+In the split NK model voters share a random utility function but have different personal traits. Forecasts use imperfect proxies for these traits. For a fixed menu we show that the expected loss of ordinary Score relative to a rule told the landscape, proxy traits and distribution of accuracy is $O(1/n)$ for $n$ voters. Its leading coefficient is a weighted sum of squared errors in the accuracy moments. The weights depend only on pairwise ties for first place in the population-average landscape. At every electorate size we characterize lossless measurements of the electorate and derive an exact minimax tally for a rule given the landscape and proxies. The leading formula also gives an optimal one-bit report. When accuracy is wholly unknown, a simple rule attains the sharp leading minimax regret over all randomized procedures. Average the ordinary mean score and the mean counting each distinct report once. We give a version using local votes and a record of earlier comparisons.
+
+\section{Two different averages of the same reports}
+An election offers a fixed menu. Every voter reports the utilities they anticipate for all its options. Use a common scale and subtract each person's score for the same reference option. Suppose the resulting tables are $A,A,A,B,C$. The ordinary mean is $(3A+B+C)/5$ and the mean over distinct tables is $(A+B+C)/3$. They answer different questions. The former gives more weight to types frequent in this particular electorate. The latter estimates a population average when the underlying types are equally probable.
+
+The rule studied here chooses a maximizer of
+\begin{equation}\label{eq:half}
+                   \frac12\left(\frac1n\sum_{i=1}^n P_i+
+                      \frac1{|\mathcal D|}\sum_{P\in\mathcal D}P\right),
+\end{equation}
+where $\mathcal D$ is the set of distinct centered tables. Its guarantee concerns uncertainty ranging from perfect perception to completely uninformative proxies. Exact equality of tables and a fixed population of possible types are consequential assumptions.
+
+\newpage
+\section{The common landscape}\label{sec:model}
+Fix $d$ shared issues and $p$ personal traits, each coded by signs. The allowed menu $\mathcal X\subseteq\signs^d$ is finite, contains at least two options and is fixed independently of the utility draws and the electorate. It can be a single block of editable issues with the others fixed, or the whole cube. Write $\chi_B(t)=\prod_{j\in B}t_j$. A common utility table has expansion
+\begin{equation}\label{eq:land}
+       F(x,t)=h_x+\sum_{B\in\calB} f_{xB}\chi_B(t),\qquad
+       h_x=\E_t F(x,t)
+\end{equation}
+for a fresh uniform trait vector $t$. Here $\calB$ includes all nonempty trait sets that can enter a comparison. Terms independent of $x$ may always be dropped. True traits $t_i$ are independent uniform draws, independent of $F$.
+
+\lab{Split NK.} In the generator of Nunley \cite{nunley} each shared or personal position owns a table on itself and $K$ other positions. The other inputs may belong to either group. Entries are independent uniforms on $[-1,1]$ and $F$ is the sum of the tables. The dependencies are fixed or independently sampled before the tables. Every policy-dependent term has $|B|\le K$. In each formula take dependencies as fixed, or average the conditional results. If the experiment and traits are jointly independent of the graph, the weights below can simply be averaged before use. In particular the proofs allow each pattern in the support of the original generator.
+
+\lab{Information.} A rule that knows the realized landscape and observes an experiment $S$ about the electorate has posterior score vector
+\[
+       U_x(Z)=h_x+\sum_{B\in\calB} f_{xB}Z_B,\quad
+       Z_B=\E[T_B\mid S],\quad T_B=n^{-1}\sum_i\chi_B(t_i).
+\]
+Here the pair consisting of the traits and $S$ is independent of the table entries. Thus a maximizer of $U(Z)$ is optimal among all randomized procedures with this information. The experiment can concern the whole electorate jointly. Later sections construct procedures that use only reported utility differences and compare them with this richer benchmark.
+
+For deterministic $s$ write $\Phi(s)=\E_F\max_x U_x(s)$. Let $V(S)=\E\Phi(Z)$ and $V_{\rm pop}=\Phi(0)$. All expectations average over the landscape. At a single fixed landscape with a strict best option, close-election probabilities can behave quite differently.
+
+\newpage
+\section{A quadratic formula from ties for first place}\label{sec:ties}
+Consider one unordered pair $x,y$. The population margin $d_{xy}=h_x-h_y$ is linear in the independent uniform entries of the tables. Pick one entry $u$ having positive coefficient $a$ in $d_{xy}$, interchanging the names of the two options if necessary. Hold all other entries fixed and solve $d_{xy}=0$ at $u=u_0$. Use a superscript zero for evaluation there. For each nonempty trait set define
+\begin{equation}\label{eq:weight}
+ L_B=\sum_{x<y}\E\left[
+    \frac{\one_{\{|u_0|<1,\ h_x^0=h_y^0=\max_z h_z^0\}}}{2a}
+                         (f_{xB}^0-f_{yB}^0)^2\right].
+\end{equation}
+The expectation in each summand integrates all the other entries. The factor $1/(2a)$ is the conditional density of the margin at zero when the root is interior. This is a direct way of evaluating an integral over ties for first. It does not require observing exact ties in simulated elections.
+
+\begin{theorem}[Local loss formula]\label{thm:local}
+For $s,t\in[-1,1]^{\calB}$ let $X_t$ maximize $U(t)$, using any fixed tie convention. In the split model
+\begin{align}
+ \E_F\big[\max_x U_x(s)-U_{X_t}(s)\big]
+       &=\tfrac12\sum_B L_B(s_B-t_B)^2
+                  +O((\norm{s}+\norm{t})^3),\label{eq:loss}\\
+ \Phi(s)&=\Phi(0)+\tfrac12\sum_B L_Bs_B^2+O(\norm s^3).
+ \label{eq:phi}
+\end{align}
+The constants depend on the fixed landscape dimensions and menu. They can be taken uniform over the finitely many dependency patterns. The weights are independent of which suitable entry was chosen in each summand.
+\end{theorem}
+
+The formula also holds for linear functions of independent uniform table entries under the regularity and sign-invariance conditions used below. The nonlinear maximization over packages enters through the event that the two options are tied at the \emph{top}. An interaction that often changes comparisons far below first place may carry little weight.
+
+\newpage
+\subsection{Proof of the loss formula}
+\begin{proof}
+Use Euclidean norms. Put $\epsilon=\norm s+\norm t$. It suffices to consider small $\epsilon$ since the scores are bounded on the stated domain. For distinct packages $x,y$, an issue on which they differ has an owner table that reads this issue. Averaging over traits, some entry contributes to one score and not the other, with coefficient at least $2^{-K}$. The margin has at least two nonzero entry coefficients since a constant table cancels.
+
+For distinct $x,y,z$ the two margins $h_x-h_y,h_x-h_z$ are linearly independent functions of the entries. Indeed one may vary any singleton term by changing its issue's owner table by a multiple of that sign. The resulting two vectors of differences on the singleton terms are $x-y,x-z$. They are linearly independent since no three distinct vertices of a cube are collinear.
+
+For the pair $x,y$, keep all but $u$ fixed as in \eqref{eq:weight}. On this line, the perturbed margin for $s$ has slope $a_s=a+O(\epsilon)$, positive for small $\epsilon$. Its zero is
+\[
+         u_s=u_0-\frac{(f_x^0-f_y^0)\cdot s}{a_s}.
+\]
+The formula for $u_t$ is identical with $t$ in place of $s$. The unperturbed root is uniformly bounded, even if outside the support. Hence both displacements are $O(\epsilon)$.
+
+Exclude slices where the root is within $C\epsilon$ of either endpoint of $[-1,1]$, or where any third package is within $C\epsilon$ of $h_x^0$ at the root. Their total probability is $O(\epsilon)$ for every fixed $C$. The endpoint test involves a nonconstant affine form in the remaining uniforms since the margin has a second nonzero coefficient. Each third-package test also involves a nonconstant form by the linear independence just proved. Conditioning on any input with nonzero coefficient bounds each such probability. On any slice, a reversal of the pair requires an interval of length $O(\epsilon)$ on which its cost is $O(\epsilon)$. The excluded slices therefore contribute $O(\epsilon^3)$.
+
+On the remaining slices, for sufficiently large fixed $C$, this pair can change winners only if its old root was interior and at the top. In that case the two options beat every other one throughout the interval between the two perturbed roots, for both objectives.
+
+\newpage
+The integrated loss for this pair on such a slice is exactly
+\[
+          \tfrac14 a_s(u_t-u_s)^2
+             =\frac{[(f_x^0-f_y^0)\cdot(s-t)]^2}{4a}+O(\epsilon^3).
+\]
+The factor $1/4$ combines the triangular area with density $1/2$. Distinct winners count exactly once, since ties under either perturbed score have probability zero for sufficiently small $\epsilon$. Integrate over slices and restore the excluded top-tie slices in the leading term, at cost $O(\epsilon^3)$.
+
+The resulting quadratic form is diagonal. Reversing the sign of one personal trait permutes the uniform table entries, leaves every $h_x$ unchanged, and reverses the sign of $f_{xB}$ exactly when that trait is in $B$. The quadratic form must be invariant under this simultaneous coordinate sign change in $s,t$. For $B\ne C$ one can reverse a trait in the symmetric difference to eliminate the cross term. The argument applies to each pair contribution, whose quadratic coefficient is intrinsic to its expected loss. In particular it cannot depend on the choice of the slicing entry. This proves \eqref{eq:loss}.
+
+Finally $X_0$ depends only on population scores. The same symmetry gives $\E_F f_{X_0,B}=0$ for every $B$. Taking $t=0$ in \eqref{eq:loss} proves \eqref{eq:phi}.
+\end{proof}
+
+\lab{Scope of the calculation.} The proof uses a finite uniform box of independent inputs, linear scores, nondegenerate pair margins, rank two for the two margins on any triple, and invariance in law under trait reversals. It allows any fixed menu of distinct assignments. When the menu is selected using earlier utility reports, the conditional density on the slices can change. The result does not automatically apply at every intermediate date of a history-dependent election.
+
+\lab{General covariance.} Without the trait-reversal symmetry the same argument gives a positive semidefinite matrix with entries given by \eqref{eq:weight} using the product of the two corresponding coefficient differences. A linear term in the expansion of $\Phi$ can then remain. For the centered population experiments below it vanishes after taking expectations.
+
+\newpage
+\section{A two-sided guarantee for every electorate size}\label{sec:bounds}
+Call a trait set $B$ \emph{active} if some local table contains it and a shared issue that varies on the menu. Retain only active coordinates. For example, a table on two issues and three traits supplies up to seven nonconstant trait products. Unless stated otherwise fix the dependencies.
+
+\begin{theorem}[Uniform quadratic comparison]\label{thm:global}
+On any fixed menu in the split model there are constants $0<c\le C<\infty$ depending only on the dimensions, dependencies and menu such that for every $s,t$ in the cube,
+\[
+  c\norm{s-t}^2 \ \le\ D(s,t):=\E_F[\max_x U_x(s)-U_{X_t}(s)]\
+                     \le C\norm{s-t}^2 .
+\]
+The same conclusion holds for bounded random utility tensors whose active coefficient vector has bounded density, bounded below on a neighborhood of zero, provided all shared singletons are available and for every active $B$ there is a varying issue $j$ with coefficient on $x_j\chi_B$ available. Here the vector includes all coefficients used in comparisons, including those independent of traits.
+\end{theorem}
+
+\begin{proof}
+Use the distinct tensor monomials available in the tables as coordinates, removing terms constant on the menu. In the split model one may first transform every local table separately into its tensor coefficients. This invertible linear change gives bounded support, a bounded density and a positive lower density on a box about zero. Summing copies of the same monomial and dropping unused coefficients preserves these properties. Indeed complete the surjective linear map to an invertible change of coordinates and integrate out the remaining bounded coordinates, using an interior box for the lower bound.
+
+For the upper bound take two distinct packages $x,y$ and choose a singleton $j$ on which they differ. Hold all but its coefficient $u$ fixed. The margin is affine with slope $2$ or $-2$ for every $s$. Changing $s$ to $t$ changes it by at most $C_0\norm{s-t}$ on the support. A reversal thus confines $u$ to an interval of length at most $C_0\norm{s-t}$, with loss at most $C_0\norm{s-t}$. Integrate the bounded joint density on this slab and sum over pairs. This also proves uniqueness almost surely for each fixed $s$.
+
+\newpage
+For the lower bound fix an active $B$ and take $j$ as in the statement. We construct a box inside the region of positive lower density. Reserve an interval $[-a,a]$ for the singleton coefficient $u$ on $j$. First use small generic coefficients on the other singletons, setting all remaining coefficients to zero. Each of the two groups $x_j=+1$ and $x_j=-1$ then has a unique best option, say $x$ and $y$, since the remaining coordinates distinguish all options within a group. Choose the singleton coefficients small enough that the two winners tie at some $|u|<a/2$.
+
+Let the other singleton coefficients vary slightly about these values and all higher terms vary independently in small intervals centered at zero. By the strict gaps and bounded characters we can take the box small enough to preserve both within-group winners and keep the root inside $[-a,a]$ simultaneously for the entire cube of $s$. Each option in a group gets the same shift from $u$.
+
+Write the margin as $2u+v(s)$. Integrating the loss in $u$ with Lebesgue measure gives exactly
+\[
+                    \frac{(v(s)-v(t))^2}{4}.
+\]
+The difference has coefficient $2(s_B-t_B)$ on the term $x_j\chi_B$. Integrating that coefficient's square contribution over its symmetric interval, the cross term vanishes. Multiplying by the volume of the remaining box and the positive lower density gives $D(s,t)\ge c_B(s_B-t_B)^2$ with $c_B>0$. Average these inequalities over the active sets. If there are none the claim is immediate.
+\end{proof}
+
+In particular every active $L_B$ is strictly positive by Theorem~\ref{thm:local} applied along its coordinate at zero. The two bounds use different features of the distribution. An upper density bound controls how often a small error can change the winner. The interior box supplies close elections in which each measured interaction can matter. Independent entries, a product law across voters' measurements and symmetry of the tensor coefficients are unnecessary for this comparison.
+
+\newpage
+\subsection{When does a ballot preserve all welfare information?}
+Let $S$ be any experiment in Section~\ref{sec:model} and let $S'$ be a coarsening by an independent channel. Each decision rule also knows the realized landscape. Write $Z=\E[T\mid S]$ and $Z'=\E[T\mid S']$ on the active sets. The following result applies even when the measurements link voters and contain real numbers.
+
+\begin{corollary}[Lossless reports]\label{cor:exactinfo}
+At every $n$,
+\[
+ c\sum_B \E(Z_B-Z'_B)^2\ \le\ V(S)-V(S')\
+                           \le C\sum_B \E(Z_B-Z'_B)^2 .
+\]
+The reports preserve optimal expected welfare if and only if they preserve every active posterior character mean almost surely. The same bounds hold for the regret of using any cube-valued estimate $\widehat Z$ computed from $S$ and independent randomization, with $Z'$ replaced by $\widehat Z$.
+\end{corollary}
+\begin{proof}
+Condition on the more informative experiment and the independent randomization. The expected loss is $D(Z,Z')$ or $D(Z,\widehat Z)$ by independence from the entries. Apply Theorem~\ref{thm:global} and integrate.
+\end{proof}
+
+For example, partition the profile into finitely many possible messages. An optimal decoder uses the mean of $Z$ in each message cell. A partition minimizing ordinary squared error on $Z$ has regret at most $C/c$ times the optimum for the same message budget. This statement concerns messages about the electorate chosen before seeing utility entries. For a finite profile alphabet the partition can be chosen deterministic. Indeed, for fixed decoding scores, assign each profile to a message giving the smallest conditional loss, then recompute the conditional means. Randomization can also be removed by disclosing its independent seed and choosing a best realization in the finite family of partitions.
+
+For random dependencies these conclusions apply conditionally on the graph. A measurement design fixed independently of the graph uses the averaged loss, with the union of the active coordinates across graphs of positive probability. One can take a positive lower constant by weighting the conditional lower bounds by the graph probabilities. If the experiment itself varies with the graph, the squared errors and coefficients must be averaged together.
+
+\newpage
+\section{An information formula for the electorate}
+The experiment $S$ may depend on $n$ and may link reports from many voters. It can reveal particular traits, a noisy estimate, a summary of the whole profile or a randomized message. It is generated without using the landscape entries. The resulting action may use the entire landscape.
+
+\begin{theorem}[Value of a signal]\label{thm:experiment}
+For every such experiment, uniformly in its design,
+\[
+ V(S)-V_{\rm pop}=\frac12\sum_B L_B\,\Var(\E[T_B\mid S])+O(n^{-3/2}).
+\]
+If $S'$ is a coarsening of $S$ using only independent randomization, the value lost to first order is
+\[
+      \frac12\sum_B L_B\,\E(\E[T_B\mid S]-\E[T_B\mid S'])^2 .
+\]
+More generally, at $Z=\E[T\mid S]$, using $U(\widehat Z)$ for any $S$-based estimate with $\E\norm{\widehat Z}^3=O(n^{-3/2})$ has regret
+\[
+                \tfrac12\sum_B L_B\,\E(Z_B-\widehat Z_B)^2+O(n^{-3/2}).
+\]
+\end{theorem}
+\begin{proof}
+Every $T_B$ is a mean of $n$ independent fair signs with fourth moment $(3n^2-2n)/n^4$. The dimension is fixed, so $\E\norm T^3=O(n^{-3/2})$. Conditional Jensen gives the same bound for $Z$ and its mean is zero. Integrate Theorem~\ref{thm:local} and use the conditional variance identity. Estimates may be restricted to the cube, or one may extend the remainder bound outside the cube by linear growth of payoffs.
+\end{proof}
+
+The signal values add by trait order even when interactions between policies are arbitrary. For example, with separate signals $S_i$ generated independently across people from their own traits, the variance term is $n^{-2}\sum_i\Var(\E[\chi_B(t_i)\mid S_i])$. Therefore the best separate message design to first order maximizes an independent weighted sum of explained variances for each voter. This description holds before specifying an alphabet or a distribution of forecast accuracy.
+
+\newpage
+\subsection{What should a one-bit report describe?}
+Suppose each voter sees a proxy $z_i$ obtained from the true traits by independent sign errors with coordinate correlations $r_{ij}$. Their assignment may be known or a hidden uniform permutation independent of the traits and the landscape. Write $q_{iB}=\prod_{j\in B}r_{ij}$ in the known case. In the hidden case replace this by the average of the same products over the list. Each proxy is uniform, and even together the proxies reveal nothing about the assignment.
+
+Allow each voter to transmit one bit, chosen by any randomized function of their proxy alone. The designer can specify different functions for different voters. The experiment is fixed before the table entries are drawn. The rule sees these bits and the realized landscape. This is a restriction on the measurement of personal information. A report chosen after inspecting the utility table can have different value.
+
+\begin{corollary}[Optimal one-bit message]\label{cor:bit}
+Up to $O(n^{-3/2})$ the greatest expected improvement over $V_{\rm pop}$ is
+\[
+           \frac{1}{2n^2}\sum_i\max_{B\in\calB} L_B q_{iB}^2 .
+\]
+Have each voter report the sign $\chi_B(z_i)$ of a product attaining their maximum. Compute the posterior score using the reported character and its multiplier. If all the other weights vanish, any maximizing choice still works.
+\end{corollary}
+\begin{proof}
+With independent randomization the proxies and messages are independent across voters. Conditional expectations of true characters equal the corresponding proxy conditional expectations times $q_{iB}$. For a nonconstant binary message $D_i$, its centered variance-one normalization $g$ spans all centered functions of that message. Thus
+\[
+ \sum_{B\ne\emptyset}\Var(\E[\chi_B(z_i)\mid D_i])
+     =\sum_{B\ne\emptyset}\E[\chi_B(z_i)g]^2\le1
+\]
+by orthonormality in the joint law of proxy and message. A constant contributes zero. Put all this unit budget on the largest weight by reporting its character. Apply Theorem~\ref{thm:experiment}. A shared independent seed may be revealed to the decoder and conditioned on for the upper bound.
+\end{proof}
+
+For $l$ possible messages the upper bound replaces each maximum by the sum of the $l-1$ largest weights, padding by zeros. Project onto an orthonormal basis of centered message functions to see this. For $l=2^k$ the bound is attained when those characters are precisely the nonconstant products generated by $k$ independent binary characters. Transmit the generators.
+
+\newpage
+\section{Unequal accuracy and welfare from ordinary scores}
+Let each proxy $z_i$ persist, with its coordinates independently retained from the true traits with probability $r_i$, and otherwise drawn afresh from a fair sign. Put $m_b=n^{-1}\sum_i r_i^b$. Let $\widetilde T_B=n^{-1}\sum_i\chi_B(z_i)$ and $L_b^*=\sum_{|B|=b}L_B$. Conditional on all proxy traits and the landscape, the posterior score for a hidden assignment has coefficients
+\[
+                          Z_B=m_{|B|}\widetilde T_B .
+\]
+This follows by reversing the independent refresh operation given a rate, then averaging the posterior over the hidden assignment. Ordinary Score maximizes the average of $P_i(x)=F(x,z_i)$. It uses $\widehat Z_B=\widetilde T_B$ without needing to observe the proxies or the landscape separately.
+
+\begin{theorem}[Four welfare comparisons]\label{thm:four}
+Write $V_{\rm true}$ for the expected optimum with true traits, $V_{\rm id}$ for the optimum with proxies and identified accuracies, $V_m$ for the optimum with proxies and a known list under hidden assignment, and $J_{\rm Score}$ for ordinary Score. For any sequence of rate lists,
+\begin{align*}
+ V_{\rm true}-V_{\rm pop}
+    &=\frac{1}{2n}\sum_b L_b^*+O(n^{-3/2}),\\
+ V_{\rm id}-V_{\rm pop}
+    &=\frac{1}{2n}\sum_b L_b^* m_{2b}+O(n^{-3/2}),\\
+ V_m-V_{\rm pop}
+    &=\frac{1}{2n}\sum_b L_b^* m_b^2+O(n^{-3/2}),\\
+ V_m-J_{\rm Score}
+    &=\frac{1}{2n}\sum_b L_b^*(1-m_b)^2+O(n^{-3/2}).
+\end{align*}
+For scores using arbitrary fixed order multipliers $p_b\in[0,1]$ instead of one, replace $(1-m_b)^2$ in the final line by $(p_b-m_b)^2$.
+\end{theorem}
+\begin{proof}
+For observed identities, $Z_B$ is $n^{-1}\sum_i r_i^{|B|}\chi_B(z_i)$ after using the assigned rates, with variance $m_{2|B|}/n$. Without identities the variance is $m_{|B|}^2/n$. Substitute these and $\Var(T_B)=\Var(\widetilde T_B)=1/n$ in Theorem~\ref{thm:experiment}.
+\end{proof}
+
+\newpage
+\subsection{Consequences and a bound for finite electorates}
+The leading value of identifying individual accuracies is $(2n)^{-1}\sum_b L_b^*\Var_i(r_i^b)$. The leading gain of ordinary Score over the population-average winner is $(2n)^{-1}\sum_b L_b^*(2m_b-1)$. The two comparisons depend on different properties of the electorate.
+
+If only a single coefficient $p$ may multiply all nonconstant terms, the best first-order choice is
+\[
+                 p=\frac{\sum_b L_b^*m_b}{\sum_b L_b^*}
+\]
+when the denominator is positive. Use $(1-p)h+p\bar P$ with $\bar P$ the mean forecast. No layer decomposition is needed once this one weight and the population baseline $h$ are known.
+
+\begin{corollary}[Accuracy errors at every electorate size]\label{prop:finite}
+Let $N_b$ count active trait sets of size $b$. Write $J_p$ for the expected welfare of the tally using $p_b$ when the moments are $m_b$. Then
+\[
+ \frac{c}{n}\sum_b N_b(m_b-p_b)^2 \ \le\
+ V_m-J_p \ \le\ \frac{C}{n}\sum_b N_b(m_b-p_b)^2 .
+\]
+The same bounds hold for $V_{\rm id}-V_m$ with $\Var_i(r_i^b)$ in place of $(m_b-p_b)^2$. In particular the identities have strictly positive value exactly when some active power differs across voters.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:exactinfo}. The mean squared difference on $B$ is $(m_b-p_b)^2/n$ in the first case. In the second it is the variance of $n^{-1}\sum_i (r_i^b-m_b)\chi_B(z_i)$, equal to $\Var_i(r_i^b)/n$ by independence of the fair proxy signs across voters.
+\end{proof}
+
+For the original uniforms an explicit upper bound for $V_m-J_p$ is
+\[
+ \frac{2^{K-1}}n\sum_{x<y}
+       \left(\sum_B C_{xy,B}|m_{|B|}-p_{|B|}|\right)^2 ,
+\]
+where $C_{xy,B}$ bounds $|f_{xB}-f_{yB}|$. Given the proxies, use a table owned by a differing issue. A most probable posterior setting of its at most $K$ traits has probability at least $2^{-K}$ under the posterior for a uniformly sampled voter. The corresponding entry contributes with at least that coefficient to the posterior margin, on only one side. Its uniform draw bounds the margin density by $2^{K-1}$. On a reversal the absolute margin is at most $E=\sum_B C_{xy,B}|m_{|B|}-p_{|B|}|\,|\widetilde T_B|$. Integrate absolute margin over $[-E,E]$, then use $\E|\widetilde T_B\widetilde T_C|\le1/n$ and sum over pairs.
+
+\newpage
+\section{A sharp guarantee when the accuracy list is unknown}\label{sec:robust}
+The assignment is hidden. Competing rules know the realized landscape and proxies but receive no accuracy information beyond a specified compact set $\Theta$ of possible moment vectors. The comparator knows the vector $m\in\Theta$ as well. Its expected welfare is $V_m$. Regret is a difference of expected values. Randomized procedures are allowed.
+
+Write $\norm u_L^2=\sum_b L_b^*u_b^2$, ignoring zero-weight coordinates. Let $p^*$ be a center of a smallest enclosing ball for $\Theta$ in this weighted Euclidean distance, with radius $R$. Take a center in the convex hull of $\Theta$.
+
+\begin{theorem}[Minimax calibration]\label{thm:center}
+For any such uncertainty set, possibly varying with $n$,
+\begin{equation}\label{eq:minimax}
+          \inf_\pi\sup_{m\in\Theta}(V_m-J_\pi(m))
+                       =\frac{R^2}{2n}+O(n^{-3/2}).
+\end{equation}
+The rule using multipliers $p^*$ attains this value to the stated order. If there are simultaneous coordinatewise least and greatest lists of moments, their midpoint is an optimal center.
+\end{theorem}
+\begin{proof}
+The upper bound follows from Theorem~\ref{thm:four}. For the lower bound choose a distribution on the farthest points whose mean equals the center in positive-weight coordinates. To see existence, rescale by square roots of the positive weights. If the center lay outside the convex hull of the farthest points, a small movement toward that hull would strictly reduce the maximal squared distance by compactness and separation. Take $p^*$ to be the mean in all coordinates, including the irrelevant ones.
+
+For any fixed rule the perceived inputs have a common law across the possible lists. Its welfare is affine in $m$ by conditioning on those inputs. The rule's mean welfare under this distribution therefore cannot exceed the optimum for the mean vector, using the same posterior formula even if the mean does not describe a literal $n$-person list. Its average regret is at least $\E_m V_m-V_{p^*}$. Theorem~\ref{thm:four} evaluates this lower bound as $\E_m\norm{m-p^*}_L^2/(2n)+O(n^{-3/2})$. Finally the ball on the coordinatewise extreme points as diameter contains their whole box, and no smaller ball covers both points.
+\end{proof}
+
+\newpage
+\subsection{An exact rule for a finite electorate}\label{sec:exactcenter}
+There is also an exact solution at every $n$ for the informed experiment. Let $k$ be the number of active orders. Extend the optimum to an arbitrary vector $p$ of order multipliers by
+\[
+       G(p)=\E\max_x\left[h_x+\sum_B f_{xB}p_{|B|}\widetilde T_B\right].
+\]
+This uses only the common law of the proxies and landscape. In particular $G(m)=V_m$.
+
+\begin{theorem}[Exact minimax tally]\label{thm:finitecenter}
+Over all randomized procedures with the landscape and proxies, the minimax regret equals
+\[
+ \max_{\substack{m^1,\ldots,m^{k+1}\in\Theta\\
+                  w_j\ge0,\ \sum_j w_j=1}}
+ \left[\sum_j w_j G(m^j)-G\left(\sum_j w_jm^j\right)\right].
+\]
+For any maximizer use the single vector $p=\sum_j w_jm^j$ to score the packages. Every minimax procedure makes the same choice almost surely. Only the active coordinates matter.
+\end{theorem}
+\begin{proof}
+The maximizer of the random score is almost surely unique at each fixed $p$ by the singleton argument. Bounded convergence gives differentiability of $G$ with gradient equal to the expected vector of order contributions of that winner. Hence the welfare of the $p$ tally under moments $m$ is $G(p)+\nabla G(p)\cdot(m-p)$.
+
+First maximize over all distributions on $\Theta$. The attainable pairs $(\E m,\E G(m))$ form the compact convex hull of the graph. A maximizer lies on its upper boundary, so it is a mixture of at most $k+1$ points by the supporting hyperplane and Carathéodory's theorem in that plane. This bound also holds if the hull itself has dimension at most $k$.
+
+Call the maximum $D_*$ and the maximizing mean $p$. Every procedure has average regret at least $D_*$ since its average welfare cannot exceed $G(p)$. Mix the maximizing distribution with a point mass at arbitrary $m\in\Theta$. The right derivative at zero of its objective is
+\[
+              G(m)-G(p)-\nabla G(p)\cdot(m-p)-D_*\le0 .
+\]
+This proves the matching guarantee. Equality in the average requires choosing the unique winner at $p$ almost surely.
+\end{proof}
+
+\newpage
+\subsection{A one-dimensional computation and stability}
+For a single unknown moment in $[a,b]$, $a<b$, convexity puts the worst case at an endpoint. With one active order the exact minimax coefficient solves
+\[
+                       G'(p)=\frac{G(b)-G(a)}{b-a}.
+\]
+Indeed, a mixture on the endpoints maximizes the expectation of $G$ at fixed mean. The displayed equation maximizes the gap between their chord and $G$. The finite lower bound in Corollary~\ref{prop:finite}, which uses only the common proxy law and holds throughout the multiplier cube, implies strict convexity and uniqueness. This determines the answer by scalar bisection even for a complicated menu. With several active orders, the same argument applies along any prescribed line segment.
+
+\lab{Example.} Take one issue and one trait with $F(x,t)=x(H+At)$, $H$ uniform on $[-1,1]$, $A$ independently uniform on $[-2,2]$. Let $n=1$, and suppose the unknown accuracy is in $[0,1]$. Conditional on $|A|$ and the observed sign, integrating over $H$ gives $(1+p^2 A^2)/2$ for $p|A|\le1$ and $p|A|$ otherwise. Thus
+\[
+ G(p)=
+ \begin{cases}
+   1/2+2p^2/3,&0\le p\le1/2,\\
+   p+1/(12p),&1/2\le p\le1 .
+ \end{cases}
+\]
+The endpoint slope is $7/12$. The exact minimax weight is $7/16$. The half weight from the leading formula need not be exact at small $n$.
+
+\lab{Uniformity for narrow uncertainty sets.} With the original split tables the remainder in \eqref{eq:loss} can be sharpened to $O((\norm s+\norm t)\norm{s-t}^2)$. In the slice proof the two roots are uniformly Lipschitz in the perturbation near zero, with bounded second derivatives. Their displacement difference is its linear part plus $O(\epsilon\norm{s-t})$. This gives the stated remainder on good slices. On the excluded $O(\epsilon)$ fraction the integrated cost is $O(\norm{s-t}^2)$ by the root separation. Away from zero use Theorem~\ref{thm:global}. Substituting the empirical characters gives
+\[
+ V_m-J_p=\frac{\norm{m-p}_L^2}{2n}\big(1+O(n^{-1/2})\big),
+\]
+uniformly, since all active weights are positive and $\E\norm{\widetilde T}^3=O(n^{-3/2})$. The same relative precision holds in \eqref{eq:minimax} by applying this bound both to the center rule and to its average regret under the farthest-point distribution. For radius zero the regret is exactly zero.
+
+\newpage
+\subsection{Two rules that do not require fitting a distribution}
+If the mean accuracy $\mu$ is known, the smallest $b$th moment is $\mu^b$ and the largest is
+\[
+                  U_b=\frac{\lfloor n\mu\rfloor+
+                                 (n\mu-\lfloor n\mu\rfloor)^b}{n}.
+\]
+Equalization gives the first bound. Transferring mass from the smaller to the larger of two interior rates until one hits an endpoint increases every convex power sum, giving the second. Both bounds are attained at once in all orders. Thus the effective weights are $(\mu^b+U_b)/2$. At $K=1$ there is no cost to missing the other moments.
+
+If every list is possible, the extreme moment vectors are zero and one. The sharp leading minimax regret is
+\[
+                  \frac{1}{8n}\sum_b L_b^*.
+\]
+A single score $(h+\bar P)/2$ attains it. In comparison, ordinary Score has leading worst regret $(2n)^{-1}\sum_b L_b^*$, four times as large when the sum is positive. The factor four concerns the leading worst regret. At perfect accuracy ordinary Score is exactly optimal.
+
+\subsection{Recovering the baseline from the ballots}
+A shared landscape with a fixed menu has finitely many possible forecast tables, given the realized utility entries. Subtract the value at the same reference package from each table. A trait is \emph{relevant} here if it is read by at least one table whose shared input vector varies over the menu. Let $l$ be the number of such traits.
+
+\begin{proposition}[Uniform types]\label{prop:types}
+Almost surely in the utility draws, the possible centered reports are indexed without repetitions by the $2^l$ settings of the relevant traits. Conditional on the landscape each report has probability $2^{-l}$. Their uniform average equals $h$ up to a constant. The probability that some report is missing among $n$ voters is at most
+\[
+                    2^l(1-2^{-l})^n .
+\]
+\end{proposition}
+\begin{proof}
+Two different settings differ on a trait in a table with at least two distinct shared input vectors on the menu. Choose two packages realizing that difference. The corresponding utility contrast in this table uses disjoint entries at the two trait settings. Equality of the total contrasts imposes a proper linear condition on independent continuous entries. Exclude the finite union of such events. Independence and uniformity of the proxies give the remaining claims by a union bound.
+\end{proof}
+
+\newpage
+\section{A rule using only the reported scores}\label{sec:distinct}
+Write $\bar P_{\rm distinct}$ for the average over distinct centered reports. The rule in \eqref{eq:half} uses each report through two weights, its observed share of voters and its share when every observed type has equal mass. A type occurring $s$ times receives total weight $s/(2n)+1/(2|\mathcal D|)$.
+
+\begin{theorem}[Optimal leading guarantee from score ballots alone]\label{thm:only}
+For all accuracy lists allowed, rule \eqref{eq:half} has worst regret
+\[
+                     \frac{1}{8n}\sum_b L_b^*+O(n^{-3/2})
+\]
+on the fixed split model. This is the minimum to that order among every randomized function of the current score ballots. The conclusion holds both against a comparator told the landscape, proxy traits and list and against one told only the list and the score ballots. For known $\mu$ at $K=1$, using $(1-\mu)\bar P_{\rm distinct}+\mu\bar P$ has exponentially small expected regret against the richer comparator.
+\end{theorem}
+\begin{proof}
+On complete coverage, the two baseline estimates $h$ and $\bar P_{\rm distinct}$ have identical contrasts. Thus the winner can be coupled exactly with that of the corresponding informed tally. On a missing type event the loss is bounded by the welfare range, at most twice the number of tables. Proposition~\ref{prop:types} makes its expected cost exponentially small at fixed dimension. For $K=1$ the only active trait order is one, giving the known-mean formula exactly on coverage.
+
+For unknown accuracy, Theorem~\ref{thm:center} gives the upper bound and the lower bound against the richer comparator. For the weaker comparator retain only the two endpoint populations, each with probability one half. At perfect accuracy it can implement the optimum exactly by Score. At zero accuracy it can use $\bar P_{\rm distinct}$ and lose at most the exponentially small term. The same two-point lower bound as in Theorem~\ref{thm:center} therefore still applies.
+\end{proof}
+
+\lab{A smaller coverage requirement.} If the ballot identifies the contribution of each local table, take the distinct average \emph{within each table}, then sum. A relevant local table contains at least one shared input and at most $K$ traits. With $M_0$ relevant tables the failure probability is bounded by $M_0 2^K(1-2^{-K})^n$. This version uses additional information. When $l$ is large the original complete-report bound may be uninformative at accessible electorate sizes.
+
+\newpage
+\section{Recovering a global optimum by local votes}\label{sec:history}
+When $K=1$ the mean reported table on the entire cube has the form
+\[
+                \bar P(x)=c+\sum_j \bar h_j x_j+\sum_{j<k}J_{jk}x_jx_k .
+\]
+Every $J_{jk}$ is shared by all voters. All trait effects on comparisons are in the linear fields. Write $h^0_j$ for their population counterparts. At issue $j$ define $l_j$ to be the number of traits appearing together with $j$ in a table. Observe the individual half-differences for switching $j$ at some offered context $x$. The resulting voter-specific reports are
+\[
+                       h_{ij}+\sum_{k\ne j}J_{jk}x_k.
+\]
+Let $\delta_j$ be the distinct average of these reports minus their ordinary mean. The common context term cancels. With all local types represented, $\delta_j=h^0_j-\bar h_j$ almost surely.
+
+\begin{corollary}[Revisiting pairs under imperfect perception]\label{cor:91}
+In the continuous split model with $K=1$ and mean accuracy $\mu$, use the designed agenda and the decoder of \cite{learning}. After recovering the reported fields and interactions, replace each field by $\bar h_j+(1-\mu)\delta_j$ before maximizing and installing the result. This needs
+\[
+                (2+\lceil\log_2(d+2)\rceil)\lceil d/2\rceil
+\]
+votes on pairs, including the implementation pass. With probability at least $1-\sum_j 2^{l_j}(1-2^{-l_j})^n$ conditional on the dependencies, it attains the best conditional expected welfare over the whole cube given the landscape, proxies and accuracy list. If accuracy is wholly unknown, use $\mu=1/2$ in this correction. The resulting rule is minimax to the order of Theorem~\ref{thm:only} for the full cube.
+\end{corollary}
+\begin{proof}
+The decoder uses successive changes in gradients to recover interactions and the first readings to recover fields. The first individual readings suffice for all the $\delta_j$. By Proposition~\ref{prop:types} on each of these comparisons and a union bound, the corrections recover the required fields except on the stated event. The last pass installs their joint optimum. The two endpoint populations in the lower bound of Theorem~\ref{thm:only} can likewise attain their respective optima up to the missing-type error on this agenda.
+\end{proof}
+
+\newpage
+\section{An exact model at every electorate size}
+A binary comparison illustrates the role of ties without a remainder term. Take $x\in\signs$ and
+\[
+                 F(x,t)=x\left(H+\sum_B c_B\epsilon_B\chi_B(t)\right).
+\]
+Here $H$ is uniform on $[-1,1]$, $\epsilon_B$ are independent fair signs independent of $H$, and the fixed coefficients satisfy $\sum_B|c_B|\le1$. All trait orders may occur. The rule is told the landscape. As before the measurement experiment is independent of the landscape.
+
+\begin{theorem}[Exact squared loss]\label{thm:exact}
+For any $n$, the expected loss from using a vector $\widehat Z$ in place of the posterior character means $Z$ is exactly
+\[
+                     \frac12\sum_B c_B^2\,\E(Z_B-\widehat Z_B)^2
+\]
+for estimates in the cube independent of the table draws jointly with the experiment. The signal value, one-bit optimum, moment formulas and minimax radius in Theorems~\ref{thm:experiment}, \ref{thm:four}, \ref{thm:center} and Corollary~\ref{cor:bit} are exact with weights $L_B=c_B^2$ and no remainder. The minimax assertion concerns rules told the landscape and proxies.
+\end{theorem}
+\begin{proof}
+Given the signs and the experiment, let $a,b$ be the two field corrections computed from $Z,\widehat Z$. Both are in $[-1,1]$. An error occurs on the interval with endpoints $-a,-b$, and the loss there is $2|H+a|$. Integrating against density $1/2$ gives $(a-b)^2/2$. Averaging over signs kills cross terms. Taking $\widehat Z=0$ gives the information value exactly. The earlier projection and bounding arguments therefore hold without remainders.
+\end{proof}
+
+Under wholly unknown accuracy the half blend with the true population average now reduces worst regret by exactly a factor of four when some coefficient is nonzero. An arbitrary sum of such binary comparisons on independently selectable signs has the sum of their exact losses, even if their trait sets overlap. The distinct-report estimate need not equal the population average at finite $n$.
+
+\newpage
+\section{Checks using the split NK generator}\label{sec:checks}
+We use the \href{https://github.com/joshnunley/voting-optimization/tree/7051bac757991c46e6ea64d8293fe24fd3530917}{original implementation} of the split landscape, with 25 shared issues and 25 traits. The dependency fraction $\alpha$ specifies the expected share of each table's $K$ additional inputs across the split, with stochastic rounding. Fitness sums the 50 local table values. Proxies are drawn first, with independent fair traits retained as distinct voters even if two reports coincide. Posterior welfare integrates out the true traits and the hidden assignment. Each experiment uses seeds $10{,}000j$ for the initial population and split and $10{,}000j+1{,}000$ for the landscape, starting at $j=0$.
+
+\subsection{A single four-package ballot}
+Offer the four combinations of the first two shared issues in the randomly ordered split, fixing the other issues at their shared start. Use 2,500 independently generated landscapes per setting. Compare ordinary Score with the optimum knowing the landscape, proxies and accuracy list. The common population has all $r_i=.5$, the mixed one equal numbers at zero and one. Both have mean $.5$.
+
+\begin{center}\small
+\begin{tabular}{@{}rr rrr rrr@{}}
+\toprule
+&& \multicolumn{3}{c}{Common}&\multicolumn{3}{c}{Mixed}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$K$&$\alpha$ & Predicted & $100$ & $500$ & Predicted & $100$ & $500$\\
+\midrule
+1&.50&.041&.039&.041&.041&.039&.041\\
+2&.50&.150&.142&.148&.127&.123&.126\\
+3&.50&.262&.247&.244&.191&.178&.180\\
+3&.75&.306&.297&.308&.220&.212&.227\\
+4&.50&.554&.498&.523&.344&.300&.330\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} $n$ times expected Score regret. Predicted values estimate the leading constant in Theorem~\ref{thm:four} directly on top ties. Other columns estimate the finite-$n$ quantity. \href{\repo/blob/main/results/near-ties.csv}{Coefficients by order, estimates for 10 and 50 voters, and paired standard errors}.\par}
+
+At $K=4$ and $n=100$, the common population's scaled gap was $.498$, about $.056$ below its leading approximation (paired standard error $.025$). The mixed population's gap was $.300$, about $.044$ below its approximation ($.015$). The leading formula measures a rate and its coefficient. Its accuracy in finite samples depends on the distribution of scores near the boundary.
+
+\newpage
+\subsection{Complete reports and reports of local contributions}
+For the same experiments, now take all accuracies zero or all one. These are the two populations used for the minimax lower bound. Compare \eqref{eq:half} with the estimator taking distinct averages inside each relevant table. The latter requires separate local contribution reports, all expressed on a common scale. The ordinary method observes one total score per package and person.
+
+\begin{center}\small
+\begin{tabular}{@{}rr rrr rrr@{}}
+\toprule
+&& \multicolumn{3}{c}{Complete score tables}&\multicolumn{3}{c}{Separate contributions}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$K$&$\alpha$ & Coverage & $r=0$ & $r=1$ & Coverage & $r=0$ & $r=1$\\
+\midrule
+1&.50&.979&.043&.040&1.000&.042&.040\\
+2&.50&.208&.352&.047&1.000&.129&.125\\
+3&.50&.018&.665&.017&1.000&.183&.179\\
+3&.75&.006&.834&.011&1.000&.224&.218\\
+4&.50&.000&1.259&.003&1.000&.346&.316\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Fraction of trials with all needed report types present and $n$ times expected regret of the corresponding half blend at the two endpoints, $n=100$. The table evaluates the endpoints only. Other accuracy lists might give higher regret at finite $n$. \href{\repo/blob/main/results/near-endpoints.csv}{Complete results}.\par}
+
+At $K=4,\alpha=.50$ the complete ballots were so diverse that the distinct average was usually close to the ordinary mean. All relevant local types were represented in every trial for the more detailed ballot. The shared generator can therefore make the baseline easy to estimate from component reports even when estimating it from totals alone is difficult.
+
+\lab{Numerical method.} The \href{\repo/blob/main/checks/near_ties.py}{program} uses the same conditioning as the proof of Theorem~\ref{thm:local}. For each pair it solves for a top tie in one uniform entry to evaluate \eqref{eq:weight}. For finite regret it separately computes the intervals of that entry on which one package maximizes the true posterior score and the other maximizes the estimated score. Each comparison is affine in the entry. Integrating the linear gap over the intersection removes sampling noise from that entry. For grouping, the simulator uses the equivalent relevant trait codes and checks selected runs against distinct score contrasts from direct evaluation. The implemented statistics require only the indicated reports.
+
+\newpage
+\subsection{A record of local votes}
+For the sequence in Corollary~\ref{cor:91}, use $K=1$ and 1,000 landscapes per setting. The mean accuracy is $.5$. The 91 ballots open consecutive pairs in seven sweeps of the 25 issues. The first six sweeps acquire measurements and the last installs the computed optimum. The uncorrected rule already uses memory and globally optimizes the \emph{reported} mean. The corrected version changes only the fields. The benchmark maximizes posterior mean welfare given the landscape, the proxies and the rate list.
+
+\begin{center}\small
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+ &&&\multicolumn{2}{c}{Mean loss}&\multicolumn{2}{c}{Miss probability}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$\alpha$ & Voters & Coverage & Raw & Corrected & Raw & Corrected\\
+\midrule
+.25&100&1.000&.00196&.00000&.080&.000\\
+.50&10 &.083&.04324&.00632&.399&.075\\
+.50&30 &.728&.01388&.00054&.260&.009\\
+.50&100&.980&.00504&.00000&.164&.000\\
+.75&100&.905&.00725&.00000&.229&.000\\
+1&100&.730&.00974&.00004&.297&.002\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 3.} Coverage requires all relevant types on each first issue comparison. Miss probability counts shortfalls greater than $10^{-8}$. The mean losses are in fitness units without rescaling by $n$. \href{\repo/blob/main/results/observed-types.csv}{All settings and standard errors}.\par}
+
+At $n=100$ the corrected procedure attained the posterior optimum to numerical tolerance on 4,998 of 5,000 trials, including all 1,000 at $\alpha=0$ where there were no trait-dependent comparisons. Missing types can leave the optimal signs unchanged. At $n=10,\alpha=.50$ the correction made outcomes better in 365 trials and worse in 20. It is an estimate when coverage is incomplete.
+
+The \href{\repo/blob/main/checks/observed_types.py}{verification program} computes the benchmark independently by pairing traits with their sign complements to recover the population fields. The voting rule sees only reported local half-differences. At $K=1$ every list with the same mean gives exactly the same conditional benchmark and rule value. These experiments evaluate conditional welfare averaged over hidden assignments.
+
+\newpage
+\section*{Scope and related work}
+The model of a common utility landscape, a split between issues and personal traits, and random local tables is due to Nunley \cite{nunley}. The accuracy moments come from the product noise operator \cite{odonnell}. The accompanying analysis of unequal perception \cite{tensor} develops the posterior representation and compares experiments across menus. Here the distribution of close elections determines how much each moment affects optimized welfare. The local integration is related to boundary calculations in the study of excess classification risk \cite{samworth}. The exact minimax tally applies the decision-theoretic relation between minimax regret and information capacity \cite{dawid}.
+
+Three distinctions are important for applying the formulas.
+\begin{itemize}
+\item The expected shortfall of Score is averaged over the table draws. A persistent tie or an atom at a decision boundary can change the rate. The fixed-dimension assumption keeps the number of possible margins finite as $n$ grows.
+\item The value of a signal in Theorem~\ref{thm:experiment} assumes a measurement channel chosen independently of the utility entries, with the landscape known to the decision rule. The distinct-report rule in Theorem~\ref{thm:only} instead works from reported differences. Its proof uses the finite type structure directly.
+\item A current menu, a predetermined sequence that can learn a full table, and an arbitrary agenda of overlapping elections are different information problems. The local-vote result uses accurate reporting of \emph{perceived} scores on the designed sequence. Persistent proxy mistakes may remain. Rounding or independent report noise can make exact equality of types unreliable.
+\end{itemize}
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{nunley} J. Nunley (2026).
+\href{https://arxiv.org/abs/2606.02813}{Democracy on rugged landscapes: Phase transitions in optimal voting rules}. arXiv:2606.02813.
+\bibitem{odonnell} R. O'Donnell (2014).
+\href{https://arxiv.org/abs/2105.10386}{Analysis of Boolean Functions}. Cambridge University Press.
+\bibitem{samworth} R. J. Samworth (2012).
+\href{https://arxiv.org/abs/1101.5783}{Optimal weighted nearest neighbour classifiers}. \emph{Annals of Statistics} 40, 2733--2763.
+\bibitem{tensor} Voting Optimality Theory (2026).
+\href{\repo/blob/main/output/pdf/tensor.pdf}{Optimal voting with interacting issues and unequal perception}. Research draft.
+\bibitem{dawid} P. D. Gr\"unwald and A. P. Dawid (2004).
+\href{https://arxiv.org/abs/math/0410076}{Game theory, maximum entropy, minimum discrepancy and robust Bayesian decision theory}. arXiv:math/0410076.
+\bibitem{learning} Voting Optimality Theory (2026).
+\href{\repo/blob/main/output/pdf/learning.pdf}{Learning a welfare landscape from repeated votes}. Research draft. Theorem 2 and its decoder.
+\end{thebibliography}
+\endgroup
+\end{document}

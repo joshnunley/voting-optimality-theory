@@ -2,6 +2,19 @@
 
 When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
+These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
+
+## [Optimal voting on a shared utility landscape](output/pdf/shared.pdf)
+
+[Proofs](paper/shared.tex) · [Exact checks](checks/shared.py) · [Close elections](results/near-ties.csv) · [Unknown accuracy](results/near-endpoints.csv) · [Repeated votes](results/observed-types.csv)
+
+A voter forecasts utility using imperfect information about their own traits. Each trait is retained with probability $r_i$ and otherwise redrawn. The assignment of rates is hidden. The moments $m_b=n^{-1}\sum_i r_i^b$ determine how much weight to give products of $b$ traits.
+
+* **Every electorate size.** With a known landscape and a measurement of voters independent of the utility draws, a shorter report preserves all attainable expected welfare exactly when it preserves the posterior means of all active trait products averaged over voters. On a fixed menu, regret from using the wrong moments is bounded above and below by positive constants times the sum of squared errors on active orders divided by $n$. With $k$ active orders, a mixture of at most $k+1$ possible moment vectors determines a single exact minimax tally for the rule seeing the landscape and proxies.
+* **Close elections.** The leading regret of ordinary Score is $\sum_b L_b^*(1-m_b)^2/(2n)$. The weights measure how strongly each trait order changes comparisons tied for first place. The paper estimates them directly on the original generator. It also solves the choice of one binary question per voter to leading order. A binary model with uniform common margin gives exact formulas for every $n$.
+* **Score ballots alone.** If all accuracies are possible, average ordinary Score with the mean counting each distinct centered report once. This attains the leading minimax regret among all randomized rules using these ballots, one quarter of Score's worst leading regret when the latter is positive. This uses exact reports and fixed dimensions. At $K=4$ with 100 voters, all 2,500 simulated ballots lacked some types. Reporting separate local contributions greatly reduced the coverage requirement.
+* **Memory and imperfect perception.** A correction to the 91-vote procedure below reached the optimum in conditional expected welfare in 4,998 of 5,000 trials with 100 voters, $K=1$ and mean retention 0.5. The comparator knows the landscape, proxies and accuracy list. It averages over the unobserved true traits and assignment.
+
 ## [Optimal voting with interacting issues and unequal perception](output/pdf/tensor.pdf)
 
 [Theory](paper/tensor.tex) · [Package tallies](paper/packages.tex) · [Many-issue limit](paper/package_limit.tex) · [Shared landscapes](paper/trait_order.tex) · [Exact examples](results/package-exact.csv) · [Simulation](results/package-limits.csv)
@@ -120,7 +133,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The thirteen core checks need only the standard library. Run all thirteen with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The fourteen core checks need only the standard library. Run all fourteen with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -130,6 +143,7 @@ python3 -B checks/memory.py
 python3 -B checks/learning.py
 python3 -B checks/tensor.py
 python3 -B checks/links.py
+python3 -B checks/shared.py
 python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
@@ -142,7 +156,19 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All eight PDFs are included. The linked decisions paper builds with `make links`. The tensor paper builds with `make tensor`. The landscape learning paper builds with `make learning`. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all eight papers.
+All nine PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+
+| Paper | Build command |
+|---|---|
+| [Shared utility landscape](output/pdf/shared.pdf) | `make shared` |
+| [Interacting issues and unequal perception](output/pdf/tensor.pdf) | `make tensor` |
+| [Learning a landscape](output/pdf/learning.pdf) | `make learning` |
+| [Linked decisions](output/pdf/links.pdf) | `make links` |
+| [Finite records](output/pdf/memory.pdf) | `make memory` |
+| [Unknown preference intensity](output/pdf/robust-rankings.pdf) | `make rankings` |
+| [Hidden interactions](output/pdf/hidden-interactions.pdf) | `make hidden` |
+| [Score and Borda](output/pdf/voting-optimality.pdf) | `make main` |
+| [Priority ballots](output/pdf/priority-ballots.pdf) | `make companion` |
 
 ~~~sh
 python3 -m venv .venv
@@ -173,6 +199,8 @@ For the original landscape generator, use a separate checkout of [voting-optimiz
 UROC=../voting-optimization/src/UROC
 python -B checks/priority_nk.py --uroc "$UROC"
 python -B checks/learning_nk.py --uroc "$UROC"
+python -B checks/near_ties.py --uroc "$UROC"
+python -B checks/observed_types.py --uroc "$UROC"
 python -B checks/random_memory_nk.py --uroc "$UROC"
 python -B checks/prefix_nk.py --uroc "$UROC"
 python -B checks/cubic_nk.py --uroc "$UROC"

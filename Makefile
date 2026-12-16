@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
@@ -9,6 +9,7 @@ check:
 	$(PYTHON) -B checks/learning.py
 	$(PYTHON) -B checks/tensor.py
 	$(PYTHON) -B checks/links.py
+	$(PYTHON) -B checks/shared.py
 	$(PYTHON) -B checks/reopening.py
 	$(PYTHON) -B checks/robust_rankings.py
 	$(PYTHON) -B checks/priorities.py
@@ -16,7 +17,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links
+paper: main companion hidden rankings memory learning tensor links shared
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -60,3 +61,8 @@ links: paper/links.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/links.tex
 	cp tmp/pdfs/links.pdf output/pdf/links.pdf
+
+shared: paper/shared.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/shared.tex
+	cp tmp/pdfs/shared.pdf output/pdf/shared.pdf
