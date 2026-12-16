@@ -1,0 +1,461 @@
+\def\ManuscriptTitle{How much of an earlier vote should be remembered?}
+\def\RunningTitle{Remembering earlier votes}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\Gauss}{\mathcal N}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf1}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}How much of an earlier vote\\should be remembered?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Successive rounds of voting supply independent information about one final decision. How should a rule record the earlier reports? For a finite menu we give an exact decomposition of the welfare lost at each update. With Gaussian information the leading loss for a large record is the sum of explicit terms, one for each time the rule must compress its observations. Optimizing the current update gives the same leading answer as optimizing the whole sequence. For two rounds on independently selectable signs we give the optimal one-bit rule. Even one bit can use every issue. For many independent copies of an arbitrary interacting decision, we derive the optimal welfare at any positive number of bits per copy and the sharp gain per bit when this ratio tends to zero. In a model of imperfect perception the formulas use moments of personal accuracy at each interaction order.
+
+\section{What does one bit buy?}
+Two groups will vote on the same package. One reports today and one tomorrow. Their interests count equally. The final choice uses tomorrow's reports and one bit from today's vote. With ten independent binary issues of equal importance, should the bit record the result on one issue or combine information on all ten?
+
+When the two groups' contributions to each issue have independent standard Gaussian distributions, the optimum records the sign of the sum of today's ten margins. Tomorrow each margin gets the same signed adjustment, of magnitude $\sqrt{2/(10\pi)}$. This rule maximizes welfare over every way of recording a bit, even if the rule can inspect the entire initial profile. The symmetry of the issues makes the best adjustment easy to state. With unequal accuracy the optimal bit can omit some issues and weight the others differently.
+
+\newpage
+\section{A final choice after several rounds}\label{sec:setup}
+Identify a feasible decision with a feature vector $x$ in a finite set $\calX\subset\R^d$. Work in the span of differences between decisions, ignoring common utility terms. Thus $\calX$ affinely spans $\R^d$. Define
+\[
+                         h(v)=\max_{x\in\calX} v^\top x .
+\]
+A committee, a single winner, a binary issue vector and a feasible package of interacting signs all fit this description. In the latter case the features may be products $x_A=\prod_{j\in A}u_j$ of issue signs, without assuming that every combination of product signs is attainable.
+
+There are $T\ge2$ rounds of independent observations. In round $t$ the observations determine a vector $Z_t$ of finite first moment. Conditional on all the reports, expected terminal welfare is
+\begin{equation}\label{eq:welfare}
+              S_T^\top x,\qquad S_t=\sum_{j=1}^t Z_j .
+\end{equation}
+The reports themselves can be much larger than these vectors. They can include all individual ballots in each round. The objective is ex ante expected welfare.
+
+A rule sees the current observations and the preceding record. It passes one of $m_t$ symbols to the next round for each $t<T$. At round $T$ it chooses the decision. There is no other persistent information. There are no binding intermediate decisions in this experiment. The model with a public incumbent and a changing set of feasible moves is treated in \cite{memory,agendas}. Randomization is allowed throughout. Public random seeds independent of the observations can be conditioned on before comparing expected values.
+
+\lab{Benchmarks.} Define the continuation functions
+\[
+       F_t(v)=\E h\left(v+\sum_{j>t}Z_j\right),\qquad F_T=h .
+\]
+They are convex and Lipschitz, with constant at most $\max_{x\in\calX}\norm{x}_2$. Full recall gives $\E h(S_T)$. With no record at any time the optimum is
+\[
+                         \E h(\E S_{T-1}+Z_T).
+\]
+Independence is important. For example, learning a persistent unknown common tendency from a sequence of conditionally independent votes need not give the additive posterior~\eqref{eq:welfare} under unconditional independence.
+
+\newpage
+\subsection{A tensor with unequal perception}
+Take a total of $n$ voters in $T$ groups of sizes $n_t$. A member $i$ of group $t$ reports a utility tensor with coefficients $Y_{ti,A}$ on a common collection of nonempty products $A$. Suppose all reports are independent among people with centered Gaussian coefficients, independent across features, and with variance $v_{t,A}$ within the group.
+
+To form the person's true coefficients, multiply each reported coefficient by the product of random orientation signs on the issues in $A$. Conditional on a personal rate $r_{ti}\in[0,1]$, the orientation signs are independent of reports and one another, each of mean $r_{ti}$. The same issue sign is used on every product containing that issue. Consequently the posterior multiplier on a term of order $b$ is $r_{ti}^b$. With a prescribed list assigned uniformly and invisibly within the group, write
+\[
+        m_{t,b}=\frac1{n_t}\sum_i r_{ti}^b .
+\]
+The mean utility of the full electorate satisfies~\eqref{eq:welfare} with
+\begin{equation}\label{eq:tensor}
+    Z_{t,A}=\frac{m_{t,|A|}}{n}\sum_i Y_{ti,A},
+       \qquad \Var Z_{t,A}=
+             \frac{n_t v_{t,A}}{n^2}m_{t,|A|}^2 .
+\end{equation}
+If voter identities and rates are observed, weight each coefficient by the person's own power before summing. The variance then contains $m_{t,2|A|}$ in place of $m_{t,|A|}^2$. These formulas implement the distinction in \cite{tensor}. All record comparisons below apply at either information level with the corresponding covariance matrices.
+
+For example a group with half its rates zero and half one has multiplier $1/2$ at every positive order. A group in which everyone has rate $1/2$ has multiplier $1/4$ on pairs and $1/8$ on triples. With hidden assignment the first group's contribution to the variance of a triple is sixteen times the second's at equal size and report variance. A record intended to preserve useful contrasts can therefore depend on the accuracy distribution even at fixed average accuracy.
+
+The results for arbitrary finite $\calX$ allow interactions that constrain one another. A separate simplification for one bit uses the stronger condition that the individual feature signs can be chosen independently.
+
+\newpage
+\section{What is lost at each update?}\label{sec:finite}
+Let $A_t$ denote the symbol kept after round $t$. For a given rule set
+\begin{equation}\label{eq:update}
+               U_0=0,\qquad V_t=U_{t-1}+Z_t,\qquad
+                    U_t=\E[S_t\mid A_t]\quad(t<T).
+\end{equation}
+Use $V_T=U_{T-1}+Z_T$ at the final choice. A symbol can be represented by a stored index into a fixed table of vectors. Computing the table can require knowledge of the model and the rule. Only the index varies with the history.
+
+\begin{theorem}[Exact record accounting]\label{thm:account}
+For any record sizes, an optimal rule exists. It can select the symbol at round $t<T$ by maximizing $m_t$ fixed affine functions of $V_t$, with a fixed convention on ties. At the last round maximize $V_T^\top x$. For any rule making this last choice the welfare loss relative to full recall is exactly
+\begin{equation}\label{eq:sum}
+               \sum_{t<T}\big\{\E F_t(V_t)-\E F_t(U_t)\big\}.
+\end{equation}
+Each term is nonnegative. If $F_t$ is differentiable the term equals $\E D_{F_t}(V_t,U_t)$, where
+\[
+           D_F(v,u)=F(v)-F(u)-\nabla F(u)^\top(v-u).
+\]
+\end{theorem}
+
+\begin{proof}
+Given the preceding symbol and the current data, the conditional mean of $S_t$ is $V_t$ by independence. A new symbol uses only these data, the preceding symbol and fresh independent randomness. Hence $\E[V_t\mid A_t]=U_t$. This proves optimality of the last decision, nonnegativity by Jensen and the equality involving the Bregman divergence $D_F$. The gradients are bounded by the Lipschitz constant. Independence gives
+\[
+                         \E F_{t+1}(V_{t+1})=\E F_t(U_t).
+\]
+The sum telescopes from $\E F_1(Z_1)$ to $\E h(V_T)$, proving~\eqref{eq:sum}. The partial sum through time $t$ is also $\E F_t(S_t)-\E F_t(U_t)$.
+
+\newpage
+\subsection{Why an affine rule suffices at each date}
+For existence, at each date and incoming symbol consider the conditional probabilities $q_j$ of its possible outputs as measurable functions of the new data. At the last date the outputs are the possible decisions. The finite arrays of numbers
+\[
+                         \E q_j,\qquad \E Z_t q_j
+\]
+form a compact set. To see this take a weakly convergent subsequence of the bounded functions in $L^2$ for the probability measure proportional to $1+\norm{Z_t}_2$ times the data law. The constraints $q_j\ge0$ and $\sum_jq_j=1$ are closed convex constraints and persist under weak convergence. The listed integrals are continuous for this convergence by dividing their integrands by the change of density. By independence, summing over paths of symbols expresses expected welfare as a polynomial in these arrays. Thus a maximizing rule exists.
+
+Fix an optimal rule and work forward. Holding the future instructions fixed, sending symbol $j$ induces an expected final feature vector $a_j$ and an expected contribution $b_j$ from the future increments evaluated on the final decision. Neither depends on the past by independence. The expected welfare given current information and this outgoing symbol is
+\[
+                              a_j^\top V_t+b_j.
+\]
+Taking a maximizer with a fixed tie convention preserves optimality. Continue with the posterior means under the modified earlier instructions. This proves the asserted form.
+\end{proof}
+
+\lab{Two rounds.} With a single record of size $m$ and differentiable $F_1$, the minimum loss is exactly
+\begin{equation}\label{eq:quant}
+      e_m(F_1,Z_1)=\inf_{u_1,\ldots,u_m}
+                   \E\min_{j\le m}D_{F_1}(Z_1,u_j).
+\end{equation}
+Indeed every record has loss at least the right side by using its conditional means as centers. Conversely assign the input to its best center and replace each center by the conditional mean in its cell. The loss can only fall, since for a random vector $V$ of mean $\bar v$,
+\[
+               \E D_F(V,u)=\E D_F(V,\bar v)+D_F(\bar v,u).
+\]
+This is the usual mean property of Bregman divergence \cite{banerjee}. The calculation applies equally to the immediate term at any round with its incoming distribution fixed. At several rounds the choice of cells also affects the distribution at the next round.
+
+\newpage
+\section{The optimal use of a single bit}\label{sec:bit}
+In two rounds let the early contribution be $Z_1=BU$ for $U$ a standard Gaussian vector in $\R^q$ and $B$ of full column rank. In particular the rule can compute $U$ from $Z_1$. Write $Y=Z_2$ and $F=F_1$. Use $\phi,\Phi$ for the standard Gaussian density and distribution function, and $c=\sqrt{2/\pi}$.
+
+\begin{proposition}[A formula for every menu]\label{prop:bit}
+The best expected welfare with one bit is
+\begin{equation}\label{eq:bit}
+   \max_{\norm u_2=1,\ t\in\R}
+        \left[p F\left(\frac{\phi(t)}p Bu\right)
+              +(1-p)F\left(-\frac{\phi(t)}{1-p}Bu\right)\right],
+            \qquad p=1-\Phi(t).
+\end{equation}
+Send the bit $\one_{\{u^\top U\ge t\}}$ and add the indicated conditional mean to the second-round signal.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:account}, a single comparison of two affine functions suffices. A nonconstant comparison gives a halfspace. Gaussian projection onto its normal gives conditional means $\phi(t)u/p$ and $-\phi(t)u/(1-p)$ by integrating the one-dimensional density. If the optimal comparison is constant, any halfspace with optimal decoding does at least as well because the decoder can ignore it.
+\end{proof}
+
+For a large class of feasible packages the threshold optimization disappears. Suppose
+\begin{equation}\label{eq:sumabs}
+                    h(v)=v^\top x_0+\sum_{j=1}^l |g_j^\top v|.
+\end{equation}
+This holds on a cube of independently selectable signs, or more generally when the convex hull of the decisions is the sum of a point and line segments $[-g_j,g_j]$. Assume each $g_j^\top Y$ has an even density nonincreasing on the positive half-line. Dependence between these margins is allowed. Define
+\[
+               G_j(a)=\E|g_j^\top Y+a|-\E|g_j^\top Y|.
+\]
+This function is even and nonnegative. In the following result even an asymmetric use of the two symbols is allowed in the comparison.
+
+\newpage
+\subsection{A balanced bit}
+\begin{theorem}[Combining the early margins]\label{thm:bit}
+Under~\eqref{eq:sumabs} and the stated marginal assumption a fair bit is optimal. Its gain over no record is
+\begin{equation}\label{eq:fair}
+                 \max_{\norm u_2=1}\sum_{j=1}^l G_j(c\,g_j^\top B u).
+\end{equation}
+Use a maximizing direction at threshold zero. Tomorrow's expected utility coefficients change from $Y$ to $Y+cBu$ or $Y-cBu$ according to this bit.
+\end{theorem}
+\begin{proof}
+For $a>0$, $G_j'(a)=2\int_0^a f_j(x)\,dx$ where $f_j$ is the marginal density. Thus $G_j(\sqrt s)$ is increasing and concave on $s\ge0$. Its derivative is the average of $f_j$ over $[0,\sqrt s]$. At fixed $u$ the two values of the conditional mean of the standard Gaussian projection have weighted second moment
+\[
+                       \frac{\phi(t)^2}{p(1-p)}\le\frac2\pi .
+\]
+In fact the reciprocal equals
+\[
+       \int_0^\infty\!\!\int_0^\infty
+          \exp\big(-(v^2+w^2)/2+t(v-w)\big)\,dv\,dw .
+\]
+Average the integrand with its exchange of $v,w$. The resulting hyperbolic cosine is at least one, proving that this integral is minimized at zero. In~\eqref{eq:bit} the linear term has the same expectation as with no record. Apply Jensen to each remaining gain as a function of the squared projection and use the bound just proved. At $t=0$ the two squared values agree and meet the bound, so all the inequalities are equalities.
+\end{proof}
+
+\lab{Independent feature signs.} Let $g_j$ be the coordinate vectors and $B$ diagonal with entries $\sigma_j>0$. Suppose $Y_j$ is centered normal with standard deviation $\tau_j>0$. Write
+\[
+     G_\tau(a)=2\tau[\phi(a/\tau)-\phi(0)]
+                           +a[2\Phi(a/\tau)-1] .
+\]
+This formula follows by integration, or by differentiating and using $G_\tau(0)=0$. For $w_j=u_j^2$ the optimization is now
+\begin{equation}\label{eq:bitalloc}
+          \max_{w_j\ge0,\ \sum_j w_j=1}
+                    \sum_j G_{\tau_j}(c\sigma_j\sqrt{w_j}).
+\end{equation}
+
+\newpage
+\subsection{Which issues enter the bit?}
+Each summand in~\eqref{eq:bitalloc} is strictly concave. Give positive weight to precisely the issues for which
+\[
+                           c^2\sigma_j^2\phi(0)/\tau_j>\lambda ,
+\]
+and for these solve
+\[
+       \frac{c\sigma_j}{2\sqrt{w_j}}
+        \left[2\Phi\left(\frac{c\sigma_j\sqrt{w_j}}{\tau_j}\right)-1\right]
+                    =\lambda .
+\]
+The left side decreases from the threshold expression to zero. Choose the common $\lambda$ so the weights sum to one. These are the first-order conditions of the concave maximization, hence sufficient. One optimal message is the sign of
+\[
+                        \sum_j\sqrt{w_j}\,\frac{Z_{1,j}}{\sigma_j}.
+\]
+For independent selectable product terms of a tensor,~\eqref{eq:tensor} supplies the $\sigma_j,\tau_j$ from the voter counts, coefficient variances and accuracy moments. A large early variance raises the initial marginal value of remembering an issue. A large late variance lowers it because later reports can more often settle the choice.
+
+\lab{Equally informative issues.} For $d$ equal issues, take $\sigma_j=\sigma$ and $\tau_j=\tau$. The unique squared weights are $1/d$ and any choices of their signs give the same optimum. The expected values for no record, a single bit and full recall, respectively, are
+\[
+        c d\tau,\qquad c d\tau+dG_\tau(c\sigma/\sqrt d),
+                        \qquad c d\sqrt{\sigma^2+\tau^2}.
+\]
+For large $d$ the one-bit gain tends to $c^2\sigma^2\phi(0)/\tau$. This follows from $G_\tau(a)=\phi(0)a^2/\tau+O_\tau(a^4)$ near zero. The gain from remembering the sign on just one issue is $G_\tau(c\sigma)$, strictly smaller for every $d>1$ by strict concavity.
+
+Independent selection can hold even with interactions. For example include all pair products along the edges of a forest and at most one main effect per tree. Prescribe the sign at the root and propagate the desired products along edges. Every assignment is possible. For a cycle the product of its edge signs must be positive. The general one-bit formula~\eqref{eq:bit} still applies, but the simplification to separate absolute values is no longer automatic.
+
+\newpage
+\section{How large records should be used across rounds}\label{sec:large}
+Suppose $T,d$ are fixed. Each $Z_t$ has an everywhere positive continuous density bounded above by $C\exp(-c_0\norm z_2^2)$ for constants $C,c_0>0$. This includes every nonsingular Gaussian experiment above. Let $f_t$ denote the density of $S_t$, the full sum through round $t$.
+
+Use the usual constant for squared Euclidean quantization on the unit cube,
+\[
+ Q_d=\lim_{m\to\infty}m^{2/d}
+         \inf_{u_1,\ldots,u_m}\int_{[0,1]^d}\min_j\norm{x-u_j}_2^2\,dx .
+\]
+In particular $Q_1=1/12$. Define for $t<T$
+\begin{equation}\label{eq:const}
+ C_t=\frac{Q_d}{2}
+       \left(\int_{\R^d} f_t(x)^{d/(d+2)}
+                  \det(\nabla^2F_t(x))^{1/(d+2)}\,dx
+          \right)^{(d+2)/d}.
+\end{equation}
+
+\begin{theorem}[Adding the costs of successive records]\label{thm:large}
+Let every $m_t$ tend to infinity, with arbitrary relative growth. The least possible loss from full recall is
+\begin{equation}\label{eq:leading}
+                       (1+o(1))\sum_{t<T} C_t m_t^{-2/d}.
+\end{equation}
+All constants are positive and finite. A rule attaining this leading term optimizes the immediate loss~\eqref{eq:quant} for $F_t$ and its actual input $V_t$ at each update. Store the index of the winning center, and use the conditional mean in that cell for the next update. Approximate solutions with additive error $o(m_t^{-2/d})$ in the immediate loss suffice.
+\end{theorem}
+
+The formula assigns different costs to the same number of symbols at different dates. The density in~\eqref{eq:const} describes what current information must be represented. The Hessian measures how the value of that information depends on the remaining votes. The input to a later update depends on every preceding compression. The proof must therefore justify using the density of the full sum in the leading term.
+
+\newpage
+\subsection{Curvature of the continuation functions}
+For $t<T$ the remaining sum has a positive continuous density $g$ bounded by a Gaussian envelope, by convolution. Then $F_t$ is twice continuously differentiable with positive definite, bounded Hessian. To see this fix a unit direction $u$ and use lines $a+s u$ with $a\in u^\perp$. On each line $h$ is a convex piecewise linear function. Its slope increases from $-h(-u)$ to $h(u)$, so its second derivative is a finite positive measure $\nu_a$ of total mass $h(u)+h(-u)>0$. The last inequality is the positive width of the spanning decision set.
+
+Convolving this derivative with $g$ gives
+\[
+      \partial^2_{uu}F_t(x)=\int_{u^\perp}\int_{\R}
+                     g(a+su-x)\,d\nu_a(s)\,da .
+\]
+One can first take derivatives against smooth compactly supported test functions, integrate by parts on each linear piece, and then use continuity of the resulting expression. The Gaussian envelope bounds the integral over $u^\perp$ uniformly in $x$ by translating the projected Gaussian. It also gives a local integrable majorant for continuity. The integrand is strictly positive. Using the coordinate directions and their pairwise sums gives all continuous second partial derivatives by polarization. This proves the assertion, including the one-dimensional case with just one line.
+
+\lab{The single-distribution theorem used here.} For a fixed density $f$ with Gaussian upper bound, the Bregman quantization theorem of Boutoille and Pag\`es \cite[Theorem 4.1]{bp} at exponent two gives
+\begin{equation}\label{eq:zador}
+ \lim_{m\to\infty}m^{2/d}e_m(F_t,f)=
+      \frac{Q_d}{2}\left(\int f^{d/(d+2)}
+                  \det(\nabla^2 F_t)^{1/(d+2)}\right)^{(d+2)/d}.
+\end{equation}
+Here $e_m(F_t,f)$ denotes the integral in~\eqref{eq:quant} minimized over centers, with input density $f$. The hypotheses hold on the whole of $\R^d$ by the preceding Hessian calculation, the Lipschitz bound and the moment assumption. The formula applies to a nonnegative integrable density of arbitrary mass by normalization and homogeneity. Compact restrictions are allowed. Finiteness and positivity in~\eqref{eq:const} follow at once. The remaining issue is varying input distributions.
+
+\newpage
+\subsection{Why the full sum determines the leading term}
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Consider any sequence of records for which the cumulative loss through update $t-1$ tends to zero. By the partial sum identity in Theorem~\ref{thm:account},
+\[
+             \E D_{F_{t-1}}(S_{t-1},U_{t-1})\longrightarrow0
+\]
+when $t>1$. Thus $U_{t-1}-S_{t-1}\to0$ in probability. Indeed the divergence has a positive minimum on compact sets of pairs separated by a fixed positive distance, and both entries are uniformly tight. The latter follows from Jensen applied to the conditional mean. In fact $\E\exp(c'\norm{U_{t-1}}_2^2)$ is uniformly bounded for small $c'>0$, by the same argument.
+
+The density $g_{t,m}$ of $V_t$ is a convolution of the law of $U_{t-1}$ with the density of $Z_t$, where $m$ here indexes the sequence of record budgets. It converges uniformly to $f_t$ since the latter increment density is bounded and uniformly continuous. Moreover all these densities have a common Gaussian envelope. For example split according to whether $\norm{U_{t-1}}_2$ exceeds $\norm x_2/2$ and use its uniform exponential bound on the first event. At $t=1$ the input density is already $f_1$.
+
+On any fixed ball $B_R$, $f_t$ has a positive minimum. For any $\epsilon>0$, for sufficiently large budgets we have
+\[
+     (1-\epsilon) f_t\one_{B_R}\le g_{t,m}
+                           \le f_t+\epsilon b ,
+\]
+where $b$ is a fixed Gaussian density with slower decay than the common envelope. The upper inequality follows first outside a large ball by this slower decay, and on the remaining compact set by uniform convergence. The infimum of integrals of nonnegative losses is monotone in the density. Thus~\eqref{eq:zador}, followed by $R\to\infty$ and $\epsilon\downarrow0$, gives
+\[
+                   m_t^{2/d} e_{m_t}(F_t,g_{t,m})\to C_t .
+\]
+Dominated convergence applies on the upper side because of the Gaussian bounds.
+
+For the stated construction apply this conclusion successively from the first round. Each immediate loss tends to zero, justifying the next application. For the lower bound the optimal total loss tends to zero by that construction. Hence every partial sum tends to zero, and the immediate quantization bound applies at every date. Summing proves~\eqref{eq:leading}.
+\end{proof}
+
+\newpage
+\subsection{A record budget spread across rounds}
+Suppose a total of $B$ bits can be transmitted over all $T-1$ updates, measured by $\sum_{t<T}\log_2 m_t\le B$. This counts the logarithm of the product of alphabet sizes. Write $k=T-1$ and $\bar C=(\prod_{t<T} C_t)^{1/k}$. The optimal leading loss is
+\[
+                         k\bar C\,2^{-2B/(dk)} .
+\]
+Take the integer parts of
+\[
+                    m_t=2^{B/k}(C_t/\bar C)^{d/2}.
+\]
+These equalize the leading losses across dates. The arithmetic-geometric mean inequality gives the converse for any allocations with all sizes tending to infinity. In an asymptotically optimal allocation every size must diverge. Otherwise on a subsequence some $U_t$ takes only a bounded number of values. The partial sum argument would imply convergence in probability to $S_t$ with a continuous density. This is impossible since the probability covered by a bounded number of small balls tends uniformly to zero with the radii.
+
+\lab{One binary decision.} For $h(v)=|v|$ let the increments be independent centered Gaussians and put
+\[
+             a_t=\Var S_t,\qquad b_t=\Var(S_T-S_t).
+\]
+The second derivative of $F_t$ is twice the density of the remaining sum evaluated at $-v$. Substituting the two Gaussian densities into~\eqref{eq:const} gives
+\begin{equation}\label{eq:scalar}
+            C_t=\frac{\sqrt{6\pi}}4\,\frac{a_t b_t}{(a_t+b_t)^{3/2}} .
+\end{equation}
+Indeed the integral in that equation is $(\pi\sqrt{a_t b_t})^{-1/3}\sqrt{6\pi a_t b_t/(a_t+b_t)}$, to be cubed and divided by $24$.
+
+Thus the most valuable time to expand a record in this example is when the accumulated variance is nearest half of the total, for equal initial alphabet sizes and a large budget. In the perception model, replacing a group by one with the same average accuracy but a different distribution of individual rates can change where this happens for an interaction term.
+
+\newpage
+\section{Many independent groups of issues}\label{sec:many}
+Now keep two rounds and repeat the same voting problem on $d$ independent components. Here $d$ counts copies, and each copy may itself involve several interacting features. The final decision set is the product of the feasible sets. Welfare adds over components. A single shared record of $m$ symbols may encode the entire first round jointly.
+
+In a single component write $X$ for the early contribution, $Y$ for the independent late contribution, and
+\[
+                 \mu=\E X,\qquad F(x)=\E h(x+Y).
+\]
+Only finite first moments are needed in this section. Let $G_d(m)$ be the greatest increase in total welfare above having no record. Use natural logarithms here, so one bit gives $\log 2$ units of information. For a finite random variable $A$ produced from $X$ by any randomized channel, let $I(X;A)$ denote mutual information and put
+\begin{equation}\label{eq:rate}
+      \gain(R)=\sup_{I(X;A)\le R}
+                     \{\E F(\E[X\mid A])-F(\mu)\}.
+\end{equation}
+The supremum permits all finite output sizes. The function is increasing in the weak sense and concave by randomizing between channels with an independent flag included in the output. It vanishes at zero and is bounded by the full-recall gain.
+
+\begin{theorem}[Welfare at a specified rate]\label{thm:rate}
+For every $d,m$,
+\[
+                   G_d(m)\le d\,\gain\big((\log m)/d\big).
+\]
+If $d\to\infty$ and $(\log m)/d\to R\in(0,\infty)$, then $G_d(m)/d\to\gain(R)$.
+\end{theorem}
+
+This is the rate-distortion calculation \cite{gray} with a reproduction describing what to add to tomorrow's ballot. We give the coding argument to spell out the comparison with arbitrary voting procedures. The record can combine all issues, and the decoder can likewise inspect every new ballot before making any decision.
+
+\begin{proof}
+Let $A$ be the actual record. New reports are independent of the past. The best decoder uses $\E[X_i\mid A]+Y_i$ on each component. Independence across the $X_i$ and the chain rule give
+\[
+                \sum_i I(X_i;A)\le I((X_i)_i;A)\le\log m .
+\]
+Use~\eqref{eq:rate} for each summand of the gain and apply concavity. The same bound holds if additional data or randomization were available in the first round, provided the later reports are independent as assumed.
+
+\newpage
+\subsection{Constructing the joint record}
+Take a finite channel with $I=I(X;A)<R$ and choose $\epsilon>0$ so $I+2\epsilon<R$. For each letter $a$ of positive probability define $b_a=\E[X\mid A=a]$. The decoder on that letter takes a fixed maximizing decision $x_a(y)$ for $b_a+y$. Define
+\[
+            v(x,a)=\E_Y[(x+Y)^\top x_a(Y)] .
+\]
+Its expectation under the joint law is $\E F(\E[X\mid A])$. It is bounded in absolute value by a constant times $1+\norm x_2$, uniformly in $a$.
+
+Consider $d$ independent draws of the joint pair. Call a pair of strings acceptable if the average of $v$ is at least its expectation minus $\epsilon$ and the average of
+\[
+                          \log\frac{\Prob(A=a\mid X=x)}{\Prob(A=a)}
+\]
+is at most $I+\epsilon$. The joint probability of acceptability tends to one by the law of large numbers. The latter random variable is integrable since the output alphabet is finite. With probability tending to one over the input string the conditional probability of acceptability exceeds $1/2$. For any such string, an independent draw from the output marginal product law has probability at least $e^{-d(I+\epsilon)}/2$ of being acceptable, by the likelihood ratio bound.
+
+Draw $\lceil e^{d(I+2\epsilon)}\rceil$ such output strings independently as a common table. Store the index of an acceptable string if one exists and a default otherwise. The probability of using the default tends to zero. Its effect on expected welfare per component tends to zero as well. The empirical averages of $1+\norm{X_i}_2$ are uniformly integrable by truncating the individual terms and bounding the expected remainder. Thus the average gain per component over tables is at least the chosen channel's gain minus $\epsilon+o(1)$. Some deterministic table does as well.
+
+Use rates increasing to $R$ and continuity of the finite concave function on the positive half-line. This proves the lower bound.
+\end{proof}
+
+The theorem describes a limit with a positive amount of storage per component. A single bit shared by the entire electorate is different. The next result treats records whose size in bits grows without bound but more slowly than the number of components.
+
+\newpage
+\section{The gain from a small record}\label{sec:small}
+Suppose $F$ is differentiable at $\mu$. Let $P$ denote the law of $X$ and let $\KL(Q\Vert P)=\int\log(dQ/dP)\,dQ$ for $Q$ absolutely continuous with respect to $P$. Put
+\begin{equation}\label{eq:eta}
+             \eta=\sup_Q
+                 \frac{F(\E_Q X)-F(\mu)-\nabla F(\mu)^\top(\E_Q X-\mu)}
+                       {\KL(Q\Vert P)} .
+\end{equation}
+Use laws with finite first moment and finite positive denominator, and zero for an empty supremum. The ratio may be unbounded.
+
+\begin{theorem}[Welfare per unit of information]\label{thm:small}
+For all $d,m$, $G_d(m)\le\eta\log m$ when $\eta$ is finite. If $\log m\to\infty$ and $(\log m)/d\to0$, then
+\[
+                      \frac{G_d(m)}{\log m}\longrightarrow\eta .
+\]
+For a nonsingular Gaussian early contribution with mean $\mu$ and covariance $\Sigma$,
+\begin{equation}\label{eq:gauss}
+               \eta=2\sup_{v\ne0}\frac{D_F(\mu+v,\mu)}
+                                                 {v^\top\Sigma^{-1}v}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any finite channel the expected $D_F(\E[X\mid A],\mu)$ is precisely its welfare gain, and the average relative entropy of the conditional laws of $X$ relative to $P$ is the mutual information. Thus $\gain(R)\le\eta R$, giving the finite bound by Theorem~\ref{thm:rate}.
+
+For the converse first take $Q$ having bounded density ratio $w=dQ/dP$. Make a binary channel sending one with probability $a w(X)$ for a sufficiently small $a>0$. That event has probability $a$ and conditional law $Q$. Given zero the ratio to $P$ is $(1-a w)/(1-a)$. Its relative entropy is $O(a^2)$ by Taylor expansion and the vanishing integral of the first-order change. Since each conditional divergence for $F$ is nonnegative, the gain is at least $a D_F(\E_Q X,\mu)$ at information cost $a\KL(Q\Vert P)+O(a^2)$. General admissible $Q$ follow by restricting to $\{w\le K\}$ and normalizing, then letting $K\to\infty$. The first moments and entropies converge by integrability. Concavity of $\gain$ implies $\lim_{R\downarrow0}\gain(R)/R=\eta$.
+
+\newpage
+\subsection{Concentrating the record on some of the components}
+For fixed $R>0$ take $l=\lfloor(\log m)/R\rfloor$ components and use the whole record on that subcollection, ignoring early information on the others. Eventually $l\le d$ and $l\to\infty$. By Theorem~\ref{thm:rate} the lower limit of $G_d(m)/\log m$ is at least $\gain(R)/R$. Let $R$ decrease to zero.
+
+For Gaussian $P$, among distributions with a given mean $\mu+v$ the translated Gaussian with the same covariance minimizes relative entropy. Indeed subtract its log density ratio to $P$ inside the integral, leaving nonnegative relative entropy to the translated law. The subtracted linear function plus constant integrates to $v^\top\Sigma^{-1}v/2$. This proves~\eqref{eq:gauss}.
+\end{proof}
+
+\lab{Independent signs.} For one early margin of variance $\sigma^2$ and one late margin of variance $\tau^2$, both centered normal, $D_F(v,0)=G_\tau(v)$. By concavity in $v^2$ the largest ratio $G_\tau(v)/v^2$ is the limit at zero. Thus in the small-record regime
+\[
+             G_d(m)\sim \frac{2\sigma^2\phi(0)}{\tau}\log m .
+\]
+At $m=2$ the exact formula in Section~\ref{sec:bit} instead tends to $(2/\pi)\sigma^2\phi(0)/\tau$ as the number of issues increases. The difference in gain per bit arises because the rate theorem requires the total number of bits to grow.
+
+For a single component with several independently selectable margins, independent centered Gaussian early coordinates and centered Gaussian late margins, the same calculation gives
+\[
+                          \eta=2\phi(0)\max_j\sigma_j^2/\tau_j .
+\]
+One can attain the limit by concentrating storage on a maximizing coordinate in every copy. With a single bit among a fixed number of margins,~\eqref{eq:bitalloc} can instead allocate weight across many of them. For constrained interactions, use~\eqref{eq:gauss} with the smoothed support function on the feasible packages. All the variances in these comparisons can be calculated at the stated perception moments before choosing the record.
+
+\newpage
+\section{Calculations}
+\lab{One-bit comparisons.} The \href{\repo/blob/main/checks/records.py}{script} solves~\eqref{eq:bitalloc} and checks the result against $50{,}000$ choices of directions and thresholds per case. Simulated gains are paired comparisons with the no-record rule on $250{,}000$ independent two-round elections per case. The single-issue rule keeps the sign of the most valuable early margin to record separately. The \href{\repo/blob/main/results/one-bit.csv}{complete results} give the squared weights and the value of full recall above the same benchmark.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Case & Optimal bit & Single issue & Simulation & Std.\ error\\
+\midrule
+Ten equal issues & .25264 & .24131 & .25631 & .00378\\
+Five unequal issues & .85781 & .84483 & .85950 & .00507\\
+Hidden assignment & .12372 & .12066 & .12317 & .00110\\
+Identified assignment & .08862 & .08749 & .08665 & .00094\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the second row the early standard deviations are $(2,1.8,1.5,1,.8)$ and the late ones $(1,1,.9,1,1)$. The optimal squared weights are approximately $(.771,.229,0,0,0)$. For the last two rows take disjoint products of orders $(1,2,3,1)$ and normalize each uncalibrated aggregate report to unit variance. All early rates are $1/2$. Half the late rates are one and half zero. By~\eqref{eq:tensor}, identifying the assignments changes each late standard deviation from $1/2$ to $1/\sqrt2$. The later observations now contain more useful information on their own. The incremental value of remembering the earlier vote is smaller.
+
+\lab{Several updates.} A second calculation uses one binary choice with Gaussian increments of variances $(1,1,1)$ or $(1,.5,1.5,1)$. It constructs deterministic cells using the quantiles of the density proportional to $(f_t F_t'')^{1/3}$, a Gaussian with variance $3 a_t b_t/(a_t+b_t)$. At each step it integrates the actual input mixture of Gaussians over the cells and stores the corresponding conditional means. These are specific feasible rules. No finite-size optimality of these cell boundaries is required.
+
+\newpage
+\subsection{Comparing the loss with its leading term}
+In the \href{\repo/blob/main/results/record-limit.csv}{sequential calculation} the same record size $m$ is used at each update. Divide total loss by $\sum_{t<T} C_t/m^2$ using~\eqref{eq:scalar}. The table gives the ratios from integrating over successive record distributions.
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+Symbols & Three rounds & Four rounds\\
+\midrule
+2 & .90107 & .80070\\
+8 & .98432 & .96050\\
+32 & .99646 & .99071\\
+128 & .99913 & .99775\\
+512 & .99978 & .99945\\
+1,024 & .99989 & .99972\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The tendency toward one illustrates the large-record calculation. Theorem~\ref{thm:large} gives the sharp constant for the optimum by comparing distributions at each update. The table evaluates a particular construction on two examples. For general menus the cells can be computed by optimizing the Bregman quantization criterion, with the continuation functions determined by future votes.
+
+\lab{Which limit describes which experiment?} Section~\ref{sec:large} keeps the dimension and the number of rounds fixed. Sections~\ref{sec:many} and~\ref{sec:small} repeat a component on independent groups of issues while permitting joint compression across groups. The gain per bit there refers to growth in the total number of bits. The exact single bit in Section~\ref{sec:bit} needs no limiting argument.
+
+\begin{thebibliography}{9}\small
+\bibitem{memory} \href{\repo/blob/main/output/pdf/memory.pdf}{What should a voting rule remember?} Research draft, 2026.
+\bibitem{agendas} \href{\repo/blob/main/output/pdf/agendas.pdf}{Optimal voting on overlapping agendas}. Research draft, 2026.
+\bibitem{tensor} \href{\repo/blob/main/output/pdf/tensor.pdf}{Optimal voting with interacting issues and unequal perception}. Research draft, 2026.
+\bibitem{banerjee} A. Banerjee, S. Merugu, I. S. Dhillon and J. Ghosh. \href{https://www.jmlr.org/papers/volume6/banerjee05b/banerjee05b.pdf}{Clustering with Bregman divergences}. \emph{JMLR} 6, 2005.
+\bibitem{bp} G. Boutoille and G. Pag\`es. \href{https://arxiv.org/abs/2604.02354}{Zador theorem for optimal quantization with respect to Bregman divergences}. Preprint, 2026.
+\bibitem{gray} R. M. Gray. \href{https://ee.stanford.edu/~gray/sourcecodingtheory_rmg.pdf}{Source Coding Theory}. Kluwer, 1990.
+\end{thebibliography}
+\end{document}

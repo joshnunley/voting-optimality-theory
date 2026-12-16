@@ -4,6 +4,15 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [How much of an earlier vote should be remembered?](output/pdf/records.pdf)
+
+[Proofs](paper/records.tex) · [Simulations and integration](checks/records.py) · [One bit](results/one-bit.csv) · [Several rounds](results/record-limit.csv)
+
+Independent rounds of voting inform a single final choice. The expected contribution from a group depends on perception moments at each interaction order. A procedure carries forward a record with a prescribed number of possible symbols.
+
+* **One bit.** With ten independently selectable issues and independent standard Gaussian margins today and tomorrow, store the sign of the sum of today's ten margins. Tomorrow add the same signed adjustment to all ten. This maximizes welfare over all ways of encoding one bit. The predicted gain over keeping no record is $0.25264$ in summed utility, compared with $0.24131$ for remembering one issue.
+* **Successive updates.** For a finite menu the loss from full recall splits exactly into the losses incurred at each update. With smooth positive densities bounded by Gaussian tails, optimizing each update in turn achieves the sharp leading loss as record sizes increase. The paper gives the constants and also solves the limit for many independent copies sharing a record.
+
 ## [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf)
 
 [Proofs](paper/unanimity.tex) · [Exact constructions and score lotteries](checks/unanimity.py) · [Bounds for 55 designs](results/unanimity.csv)
@@ -265,10 +274,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All nineteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [How much of an earlier vote should be remembered?](output/pdf/records.pdf) | `make records` |
 | [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf) | `make unanimity` |
 | [Which voting problems have an optimal point system?](output/pdf/scoring.pdf) | `make scoring` |
 | [What can rounded scores reveal about an electorate?](output/pdf/rounded.pdf) | `make rounded` |
@@ -315,6 +325,7 @@ python -B checks/menu_games.py
 python -B checks/slate_scores.py
 python -B checks/graph_scores.py
 python -B checks/rounded.py
+python -B checks/records.py
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py
