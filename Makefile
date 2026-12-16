@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties plurality
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/additive.py
@@ -8,6 +8,7 @@ check:
 	$(PYTHON) -B checks/grade_moments.py
 	$(PYTHON) -B checks/grade_certificates.py
 	$(PYTHON) -B checks/tie_summary.py
+	$(PYTHON) -B checks/plurality.py
 	$(PYTHON) -B checks/identity.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
@@ -33,7 +34,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties plurality
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -167,3 +168,9 @@ ties: paper/ties.tex paper/style.tex paper/tie_figure.py paper/calibration_figur
 	$(PYTHON) -B paper/tie_figure.py
 	$(LATEX) paper/ties.tex
 	cp tmp/pdfs/ties.pdf output/pdf/ties.pdf
+
+plurality: paper/plurality.tex paper/style.tex paper/plurality_figure.py paper/calibration_figure.py checks/plurality.py
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/plurality_figure.py
+	$(LATEX) paper/plurality.tex
+	cp tmp/pdfs/plurality.pdf output/pdf/plurality.pdf

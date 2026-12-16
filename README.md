@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| When can a sample match a count of every observable ballot? | A known fraction of support is unobserved. Voters report one name or divide a unit among candidates. | [Plurality and unobserved support](output/pdf/plurality.pdf), §§2–5 and 8 |
 | Can ties reveal how far apart voters rate their choices? | Tied rankings obtained by hiding numerical ratings. | [Rating gaps from tied ranks](output/pdf/ties.pdf), §§2–5 |
 | Can changing the count undo a change in grade labels? | Matched experimental ballots and a separate rating for each candidate. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
 | What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
@@ -29,6 +30,16 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [When does a finite sample of ballots suffice?](output/pdf/plurality.pdf)
+
+[Proofs](paper/plurality.tex) · [Exact finite checks](checks/plurality.py) · [Figure](paper/plurality_figure.py)
+
+Select a candidate from a sample of one part of the population. The rest may favor anyone. The loss is the shortfall in the selected candidate's support across the whole population.
+
+* **A threshold for Plurality.** For every fixed number of names and all sufficiently large samples, Plurality minimizes worst expected loss up to a specific unobserved share. Beyond it, replacing some sampled names by independent uniform draws before counting achieves the same guarantee as knowing the observable shares exactly. The threshold only needs the expected largest count in a perfectly even race.
+* **Three candidates.** If a fifth of the population is unobserved, 29 independent draws from the remaining four fifths suffice to reach that bound. No procedure using 28 can do it. The exact checks establish the threshold for three candidates through 30 ballots and for smaller ranges through eight candidates.
+* **Other ballots.** The optimal guarantee stays the same if each voter can divide one unit of support. For grades with a common convex set of possible links to population means, the largest difference in means compatible with identical grade distributions determines the exact minimax value after finitely many ballots.
 
 ## [What ties reveal about the strength of a preference](output/pdf/ties.pdf)
 
@@ -333,7 +344,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The thirty core checks need only the standard library. Run all thirty with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The thirty-one core checks need only the standard library. Run all thirty-one with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -342,6 +353,7 @@ python3 -B checks/finite_ranks.py
 python3 -B checks/grade_moments.py
 python3 -B checks/grade_certificates.py
 python3 -B checks/tie_summary.py
+python3 -B checks/plurality.py
 python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
@@ -380,10 +392,11 @@ tmp/additive_counts > results/additive.csv
 
 ### Building the papers
 
-All twenty-five PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-six PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [When does a finite sample of ballots suffice?](output/pdf/plurality.pdf) | `make plurality` |
 | [What ties reveal about the strength of a preference](output/pdf/ties.pdf) | `make ties` |
 | [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf) | `make grades` |
 | [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf) | `make calibration` |

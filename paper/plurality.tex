@@ -1,0 +1,378 @@
+\def\ManuscriptTitle{When does a finite sample of ballots suffice?}
+\def\RunningTitle{Plurality and unobserved support}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\crit}{d_{m,n}}
+\newcommand{\uu}{\mathbf u}
+\linespread{1.12}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}When does a finite sample\\of ballots suffice?\par}
+\vspace{6pt}
+\textbf{Abstract.} Suppose a sample tells us how one part of a population divides its support among candidates. Another part is entirely unobserved. Which voting method minimizes the largest expected shortfall in the winner's population support? For each fixed number of candidates and all sufficiently large samples, Plurality is optimal up to an exact threshold in the unobserved share. Above it, replacing some reports with independent uniform draws before counting is optimal. The resulting guarantee equals the one available if the sampled group's shares were known exactly. The threshold depends only on the expected winning count in a perfectly even race. It also applies to voters who can divide a unit of support among candidates.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/plurality-size.pdf}
+\end{center}
+{\small\lab{Figure 1.} Three candidates. At left, the unobserved fraction at which sampling ceases to increase minimax expected loss. At right, a lower bound from giving one candidate a lead over two equally popular rivals, evaluated on a grid. With one fifth unobserved the optimal loss reaches $2/15$ for the first time at 29 ballots. The distinction between 28 and 29 follows from exact inequalities.}
+
+\newpage
+\section{A choice based on part of a population}
+Each member of a population supports one of $m\ge2$ candidates. From a group containing a fraction $1-\varepsilon>0$ of the population we observe $n\ge1$ independent draws with replacement. The probabilities of the names are $p\in\Delta_m$, the simplex of probability vectors. In the remaining fraction $\varepsilon$ the shares $q\in\Delta_m$ are unrestricted. The support of each candidate in the population is
+\[
+                 y=(1-\varepsilon)p+\varepsilon q .
+\]
+A rule can use the entire sample, in any order, and can randomize. We seek the smallest worst expected loss $\max_j y_j-\E y_W$, where $W$ is the selected candidate. This loss gives more weight to mistakes in races with larger margins. It measures support in the population, including those whose choices were never observed.
+
+For the proofs divide welfare by $1-\varepsilon$ and put
+\[
+               d=\frac{\varepsilon}{1-\varepsilon},\qquad
+               \uu=\one/m,\qquad b_m=1-1/m .
+\]
+The scaled target becomes $p+dq$. If $Q(p)$ gives a rule's selection probabilities averaged over samples, its worst scaled loss at $p$ is
+\begin{equation}\label{eq:risk}
+ \max_i R_i(p,d),\qquad R_i(p,d)=p_i-p^\top Q(p)+d(1-Q_i(p)).
+\end{equation}
+Indeed the largest possible advantage of candidate $i$ is attained by $q=e_i$, the point mass at $i$. The same formula holds if the target is $p+r$ for arbitrary $r$ with $\osc(r)=\max_i r_i-\min_i r_i\le d$. Thus the argument only needs a bound on the error in any one margin, together with the possibility of the extreme shifts $de_i$.
+
+\lab{A bound even with unlimited data.} At $p=\uu$ some name has selection probability at most $1/m$. That name could have all the unobserved support. This forces scaled loss at least $d b_m$, or $\varepsilon b_m$ in population shares. We show that sampling need not add anything to that bound. Knowing $p$ would still help at many particular distributions.
+
+\newpage
+\section{The optimal count}
+For a sample with equal probabilities $\uu$, let $M$ be the largest of the $m$ counts. Define
+\begin{equation}\label{eq:threshold}
+                 \crit=\frac{m-1}{m\,\E_{\uu} M-n}.
+\end{equation}
+The denominator is positive since the counts are unequal with positive probability. Plurality selects a largest count, uniformly in case of ties.
+
+\begin{theorem}[Plurality with unobserved support]\label{thm:main}
+For each fixed $m$ there is $n_0(m)$ such that for every $n\ge n_0(m)$ the following statements hold simultaneously for all $d\ge0$.
+\begin{enumerate}
+\item If $d\le\crit$, Plurality minimizes worst expected loss among all rules. A worst case has some name leading or tied for the lead in $p$ and all unobserved support going to that name.
+\item If $d\ge\crit$, independently retain each sampled name with probability $\crit/d$ and otherwise draw a uniform name. Apply Plurality to the resulting $n$ names. This attains scaled loss $d b_m$, the minimax value. When $d>\crit$, unmodified Plurality has strictly higher worst loss.
+\end{enumerate}
+For \emph{every} $m,n$, if $d<\crit$ no procedure can attain $d b_m$. For every fixed $d>0$ the bound is attained after finitely many ballots. For $m=2$ the conclusions hold from $n=1$.
+\end{theorem}
+
+The theorem gives equality at finite sample sizes. The proof of existence of $n_0(m)$ gives no practical upper bound on it. Section~\ref{sec:finite} checks the second part directly for small samples. In the example on page 1 the first attainable size is 29, with a retention probability of about $0.9991$. One may also use the 29-ballot rule on a random subset of any larger sample. In particular, a fixed amount of tally memory suffices for the optimal guarantee whenever the unobserved fraction is positive.
+
+\lab{What the replacement does.} Even a very large sample cannot reveal which candidate the unobserved group favors. At a near tie the chance of selecting each candidate has to change at a particular rate with the observed shares. Beyond the threshold ordinary Plurality responds too sharply. The replacement rule corrects its response.
+
+\newpage
+\section{Why the threshold is necessary}
+Give a uniformly random name $i$ a lead $h\in[0,1]$ over all rivals, so $p=\uu+h(e_i-\uu)$, and give it all the unobserved support. Conditional on the counts, the posterior probability of being that name increases with a candidate's count by the multinomial likelihood. Plurality therefore minimizes average loss in this experiment. Write $B(h)$ for its chance of selecting $i$. This gives the lower bound
+\begin{equation}\label{eq:line}
+                   (d+h)(1-B(h)).
+\end{equation}
+At zero $B(0)=1/m$. The likelihood derivative conditional on $i$, evaluated at zero, is $mN_i-n$, where $N_i$ is its count. Averaging over $i$ and using the fact that the selected count always equals $M$ gives
+\[
+              B'(0)=\E_{\uu} M-n/m=b_m/\crit .
+\]
+The derivative of~\eqref{eq:line} at zero is positive when $d<\crit$. Hence even the optimal rule loses strictly more than $d b_m$. When $d>\crit$ the derivative is negative. A small \emph{negative} $h$ then gives Plurality itself a loss above $d b_m$ in~\eqref{eq:risk}. This last calculation only uses a fixed comparator $i$.
+
+At equality, any procedure attaining the bound must select a largest count almost surely. Indeed the same derivative calculation for an arbitrary procedure replaces $\E_{\uu} M$ with the expected selected count. At zero the average loss against the random comparator is still $d b_m$. A smaller derivative of the success probability would violate the bound at some positive $h$.
+
+\subsection{From the threshold to larger unobserved shares}
+Suppose Plurality attains $d b_m$ at $d=\crit$. For $d\ge\crit$ the modified count has independent observations from
+\[
+          p'=\lambda p+(1-\lambda)\uu,\qquad \lambda=\crit/d .
+\]
+Since $p'+\crit q=\lambda(p+dq)+(1-\lambda)\uu$, dividing the bound for the modified problem by $\lambda$ proves the second part of Theorem~\ref{thm:main}. It remains to establish optimality up to and including the threshold.
+
+\newpage
+\section{Exact checks at small sample sizes}\label{sec:finite}
+Order the names so that $p_1\ge\cdots\ge p_m$ and set $p_{m+1}=0$. Write $v_k$ for the uniform distribution on the first $k$ names. Then
+\[
+                      p=\sum_{k=1}^m k(p_k-p_{k+1})v_k.
+\]
+Consider $n+1$ independent draws from $p$. Hold one draw out uniformly at random and apply Plurality to the other $n$. In~\eqref{eq:risk} the held-out draw can evaluate both $p_i$ and $p^\top Q$, by checking whether it equals $i$ or the selected name.
+
+Draw each index $k$ first according to the mixture above. Conditional on the unordered list $L$ of these $n+1$ indices, let $A(L\setminus k)$ be the probability vector of the Plurality winner on the remaining $n$ independent uniform draws after deleting an occurrence of $k$. A sufficient condition for optimality at $d=\crit$ is
+\begin{equation}\label{eq:check}
+ \sum_{k\in L}\big[d(A_i(L\setminus k)-1/m)+v_k^\top A(L\setminus k)-(v_k)_i\big]\ge0
+\end{equation}
+for every $L$ and $i$, counting multiplicities. Indeed division by $n+1$ and averaging gives $d b_m-R_i(p,d)$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Names & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Checked through $n$ & 30 & 13 & 8 & 6 & 5 & 4\\
+Lists over all sizes & 5,980 & 3,055 & 1,996 & 1,709 & 1,708 & 1,278\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{\repo/blob/main/checks/plurality.py}{integer check} verifies~\eqref{eq:check} from $n=1$ through each displayed size. For three names,
+\[
+       d_{3,28}=0.25350988\ldots,\qquad d_{3,29}=0.24977593\ldots .
+\]
+Thus $d=1/4$ first permits the bound at 29. A rule using fewer than 28 would also be available at 28 by ignoring observations. The check establishes the threshold and the rule above it for these sizes. It leaves optimality below the threshold to a separate argument.
+
+\newpage
+\section{A comparison for arbitrary ballot allocations}
+The sample can contain considerably more information than one name per ballot.
+
+\begin{corollary}[A unit of support]\label{cor:unit}
+Allow any observations $X_t\in\Delta_m$, $1\le t\le n$, with common conditional expectation $p$ given all past observations. The target is $p+dq$ as above. The value for every $m,n,d$ equals the value for independent single-name ballots. To implement an optimal rule, using fresh independent randomness, draw one name from each allocation $X_t$ and apply an optimal single-name rule.
+\end{corollary}
+\begin{proof}
+The random draws use private coins independent of the observation process. Given the past, each new name has probabilities $p$ by iterated expectation. Thus the names are independent with that law. Conversely, the model includes independent observations at simplex vertices, where no procedure can beat the single-name value.
+\end{proof}
+
+This argument allows dependence and changes of dispersion between voters. It also works for independent reports with different laws but the same mean. The lower bound uses the availability of extreme reports. A restriction such as giving positive shares to at least two names could change the value.
+
+\subsection{Two reductions for the proof}
+From here on $Q$ denotes Plurality. If the maximum of~\eqref{eq:risk} is attained at $(p,i)$ with $p_i=\max_j p_j$, Plurality is minimax. To see this, permute the names of that configuration uniformly, including the assignment of the unobserved group. A largest count maximizes expected support given the observations. Indeed pair each possible assignment with the one exchanging two names. The larger underlying share is more likely at the larger count, and its target is weakly larger. Equal shares give equal likelihoods even if one gets the unobserved support. Thus the average loss under this distribution of states is a lower bound attained by Plurality at its worst case.
+
+For two names the success probability $B$ from Section 3 extends to $-1\le h\le1$. For odd $n=2a+1$, direct differentiation of the binomial tail gives $B'(h)\propto(1-h^2)^a$. An even sample with fair ties has the same selection probabilities as one fewer draw, by deleting a random draw. Hence for $d\le d_{2,n}$, $(d+h)(1-B(h))$ increases on $h<0$. At equality its maximum is at zero since $B'/(1-B)$ is increasing by log concavity of $B'$ and its upper tail. This proves both conclusions in the binary case.
+
+\newpage
+\section{The worst configuration under normal noise}\label{sec:normal}
+Let $Z_1,\ldots,Z_k$ be independent standard normal variables. Give each name a score $z_j$ and select the largest $z_j+Z_j$. Write $P_j(z)$ for the chance of selecting $j$. For a fixed comparator $i$ define
+\[
+ L_i(z,D)=D(1-P_i(z))+z_i-z^\top P(z),\qquad D\ge0 .
+\]
+The normal problem will describe every set of contenders that can remain close in large samples. The following fact concerns the entire space of score vectors. Write
+\[
+ \mu_k=\E\max_{j\le k} Z_j,\qquad
+ a_k=\frac{\mu_k}{k-1},\qquad
+ H_k(t)=\Pr\{t+Z_1>\max_{2\le j\le k} Z_j\}.
+\]
+
+\begin{theorem}[Equal rivals]\label{thm:normal}
+For $k\ge2$ and every $D\ge0$ there is a unique maximizer of $L_i$, up to common translation. All rivals there have the same score, and the maximum equals
+\begin{equation}\label{eq:normal}
+                   \max_{t\in\mathbb R}(D+t)(1-H_k(t)).
+\end{equation}
+The maximizing lead $t$ is positive, zero or negative according as $D$ is below, equal to or above $1/a_k$. The Hessian of $L_i$ at its maximum is strictly negative definite with translations removed.
+\end{theorem}
+
+\lab{Decision consequence.} If the observation is $z+Z$ and welfare is $z+r$ with $\osc(r)\le D$, the largest observed coordinate is minimax for $D\le1/a_k$. The proof is the same permutation argument as for counts, using the normal likelihood and the nonnegative lead. Above this threshold add independent normal noise to each coordinate with variance $(a_kD)^2-1$ before selecting the largest. Dividing the observations by $a_k D$ reduces the problem to the threshold and gives the optimal value $D(1-1/k)$ by the equal-score lower bound. This is a separate exact result for normally distributed observations.
+
+\newpage
+\subsection{Why all rivals must have equal scores}
+Put $z_i=0$ and minimize $F=D P_i+\sum_{j\ne i} z_j P_j$, so $L_i=D-F$. Use $\phi,\Phi$ for the normal density and distribution function. For $j\ne l$,
+\[
+ -\partial_j P_l=h_{lj}
+ =\int_{\mathbb R}\phi(v-z_l)\phi(v-z_j)
+          \prod_{a\ne l,j}\Phi(v-z_a)\,dv=h_{jl}>0.
+\]
+Differentiation is justified by normal tails, locally uniformly in the scores. Consequently
+\begin{equation}\label{eq:grad}
+ \frac{\partial_j F}{P_j}
+   =1-(D-z_j)\frac{h_{ij}}{P_j}
+      +\sum_{l\ne i,j}(z_j-z_l)\frac{h_{lj}}{P_j},\qquad j\ne i.
+\end{equation}
+
+The ratio $h_{ij}/P_j$ equals the conditional expectation of $\rho(v)=\phi(v)/\Phi(v)$ at the winning score $v$ given that $j$ wins. This function is strictly decreasing. Moreover the winning score conditional on a higher-scoring rival winning is stochastically larger. To check this, the density for a win by $j$, before normalization, is $\rho(v-z_j)\prod_l\Phi(v-z_l)$. The ratio for $z_j>z_l$ is increasing in $v$ by log concavity of $\rho$. Indeed
+\[
+ (\log\rho)''(v)=-1+v\rho(v)+\rho(v)^2
+           =-\operatorname{Var}(Z_1\mid Z_1\le v)<0 .
+\]
+Thus $h_{ij}/P_j$ is smallest for a highest rival and largest for a lowest rival.
+
+At a stationary point, a highest rival must have $z_j<D$ by~\eqref{eq:grad}. The product $(D-z_j)h_{ij}/P_j$ must be at least one for that rival and at most one for a lowest rival. Distinct extreme scores give the opposite strict ordering.
+
+\lab{Attainment.} If a score tends to $+\infty$, $F\to+\infty$ since the expected score selected is at least $\max_j z_j-\mu_k$. Along a bounded-above sequence with some scores tending to $-\infty$, those names disappear from $F$ by normal tails. Each smaller problem attains its minimum by induction, starting with $i$ alone. Adding a rival sufficiently far below the others strictly reduces $F$. Indeed in~\eqref{eq:grad} the last sum is nonpositive and $h_{ij}/P_j$ is at least the corresponding ratio for any fixed rival, which has a positive limit. With only $i$ present, adding a rival below $D$ reduces $F$ directly. Thus no minimum is lost at infinity.
+
+\newpage
+\subsection{The best lead and strict curvature}
+With equal rivals the loss has the form~\eqref{eq:normal}. The random variable $\max_{j\ne i}Z_j-Z_i$ has a log-concave density. The density of the maximum is $(k-1)\phi\Phi^{k-2}$, and integration and convolution preserve log concavity \cite{log}. Therefore its upper tail $1-H_k$ is log concave. On $t>-D$ the log of the objective has strictly negative second derivative, and the positive maximum is unique. At zero,
+\[
+ H_k'(0)=\E[Z_1\one_{\{Z_1=\max_j Z_j\}}]=\mu_k/k,
+ \qquad
+ -\frac{d}{dt}\log(1-H_k(t))\bigg|_{0}=a_k.
+\]
+The first equality follows by differentiating the density of the shifted normal. This proves the assertion about the sign of the lead, including $D=0$.
+
+The Hessian of $F$ at the minimum has one eigenvalue along the common rival direction, already strictly positive, and a single other eigenvalue on the zero-sum rival directions by symmetry. To see positivity of the latter, raise one rival by $h>0$ and lower another by $h$. Denote them by $j,l$. In~\eqref{eq:grad} the last sum is nonnegative for $j$ and nonpositive for $l$. The difference between the two normalized derivatives is at least $2h\, h_{ij}/P_j$ since $D-z_j>0$ for small $h$ and $h_{ij}/P_j\le h_{il}/P_l$. At the minimum the denominators agree and the derivatives vanish. Dividing by $h$ and passing to zero gives strictly positive curvature. This completes the proof of Theorem~\ref{thm:normal}.
+
+\begin{corollary}[Fewer competitors]\label{cor:fewer}
+For $k<m$, the maximum in~\eqref{eq:normal}, at any fixed common $D$, is strictly smaller for $k$ than for $m$.
+\end{corollary}
+\begin{proof}
+At the maximizing finite $t$ the factor $D+t$ is positive and $1-H_k(t)$ strictly increases with the number of rivals.
+\end{proof}
+
+This last comparison keeps the variance fixed. A smaller field of contenders in a sample of votes can have \emph{larger} variance in its margins. The next section accounts for this difference.
+
+\newpage
+\section{How many candidates can remain close?}
+Write $A_k=1/(\sqrt{k}\,a_k)$. We first need a comparison that includes changes of variance.
+
+\begin{proposition}\label{prop:monotone}
+The numbers $A_k=(k-1)/(\sqrt{k}\,\mu_k)$ strictly increase for $k\ge2$.
+\end{proposition}
+\begin{proof}
+Let $w(u)=\phi(\Phi^{-1}(u))$ and $C=\sqrt{8/\pi}$. Then
+\[
+                    w(u)\ge C u(1-u).
+\]
+Indeed $w''=-1/w$. On $(1/2,1)$ the difference has strictly decreasing second derivative, initially positive, and starts with value and slope zero. It ends at zero, hence stays nonnegative. Use symmetry on the other half.
+
+Integration by parts in the density of the maximum and subtraction of successive distribution functions give
+\begin{align*}
+ \mu_k&=k(k-1)\int_0^1 w(u)u^{k-2}\,du
+              \ \ge\ C\frac{k-1}{k+1},\\
+ \mu_{k+1}-\mu_k&=\int_0^1\frac{u^k(1-u)}{w(u)}\,du
+              \ \le\ \frac{1}{C k}.
+\end{align*}
+For $k\ge3$ these imply $\mu_{k+1}/\mu_k<k\sqrt{k/(k+1)}/(k-1)$. In detail, the required inequality is
+\[
+  \frac{k+1}{C^2 k}< k\sqrt{k/(k+1)}-k+1.
+\]
+For $k\ge4$ the left side is below $1/2$ and the right side exceeds $1/2$ by convexity of $(1+x)^{-1/2}$ at zero. For $k=3$ substitute directly. Finally $\mu_3/\mu_2=3/2$ by symmetry in the first integral. Rearrangement gives the claim.
+\end{proof}
+
+Let $n$ tend to infinity for fixed $m$. The multinomial central limit theorem at $\uu$ gives
+\[
+ \frac{M-n/m}{\sqrt{n/m}}\ \Longrightarrow\
+       \max_j Z_j-\frac1m\sum_j Z_j,\qquad
+ \sqrt n\,\crit\longrightarrow A_m .
+\]
+The expectations converge because the normalized squared deviations have bounded means. In particular $\crit$ tends to zero.
+
+\newpage
+\subsection{Limiting loss at every scale of ambiguity}
+Suppose $\sqrt n\,d\to D\in[0,\infty)$ along a sequence. For Plurality,
+\begin{equation}\label{eq:limit}
+ \lim_{n\to\infty}\sqrt n\max_{p,i}R_i(p,d)
+ =\max_{\substack{2\le k\le m\\ 1/m\le s\le1/k}}
+    \max_{t\in\mathbb R}(D+\sqrt{s}\,t)(1-H_k(t)).
+\end{equation}
+The variable $s$ is the limiting share of each of $k$ close contenders. For a positive lead the largest feasible variance is worst. For a negative lead the smallest is worst.
+
+\begin{proof}
+Pass to subsequences on which the maximizing comparator $i$ is fixed and the largest share converges to $s\ge1/m$. Its gap over $p_i$ is $O(n^{-1/2})$. Indeed the expected share of the selected candidate is within $2\E\|\widehat p-p\|_\infty\le2/\sqrt n$ of the largest share, where $\widehat p$ denotes empirical frequencies. A comparator further behind cannot maximize the nonnegative worst loss.
+
+Pass again to a subsequence where each $\sqrt{n/s}(p_j-p_i)$ has a finite limit $z_j$ or tends to $-\infty$. The $k$ names with finite limits have common limiting share $s\le1/k$. A name behind by $g=p_i-p_j>0$ wins with probability at most $\exp(-ng^2/2)$ by the bounded differences tail bound for the sample mean of the two indicators' difference. Thus excluded names contribute $o(1)$ even after multiplying their gaps by $\sqrt n$.
+
+On contrasts within the remaining field, the covariance of $\sqrt{n/s}(\widehat p-p)$ tends to the identity on the zero-sum subspace. The central limit theorem for bounded summands gives the same limiting order as independent standard normal errors added to $z$. Ties have limiting probability zero. For $k=1$ the limit is zero. Otherwise it is $\sqrt s\, L_i(z,D/\sqrt{s})$, giving the upper bound by Theorem~\ref{thm:normal}.
+
+Conversely, take $k$ candidates of average share $s$ with a lead $t\sqrt{s/n}$ for $i$ over each of the other $k-1$. Split any remainder equally among the outsiders. At $s=1/m$ with $k<m$, first increase the average by $n^{-1/4}$ to separate the outsiders. These sequences realize every displayed limit.
+\end{proof}
+
+\newpage
+\subsection{The maximizer at the threshold}
+At $D=A_m$, the right side of~\eqref{eq:limit} is $D b_m$, uniquely at $k=m$, $s=1/m$ and $t=0$. Indeed for $t\le0$ we may take $s=1/m$ and use Corollary~\ref{cor:fewer} and Theorem~\ref{thm:normal}. Only the region with positive first factor can maximize. For $t\ge0$ take $s=1/k$. As $D\ge A_k$, the best nonnegative lead is zero, with value $D(1-1/k)$ by Theorem~\ref{thm:normal}. It follows also from the uniqueness in that theorem that every maximizing sequence at this scale satisfies $\sqrt n(p-\uu)\to0$.
+
+For $0\le D<A_m$ the maximum strictly exceeds $D b_m$ by taking a small positive lead with $k=m$. It can only be attained with a strictly positive lead. In fact at $t\le0$ take $s=1/m$ again. At the same $t$ with $m$ names the expression is at most $D b_m$ since its maximum over $t\le0$ is at zero. Thus the limiting maximizers all have the comparator strictly above every other contender. For example at $D=0$ the expression simplifies to
+\[
+               \max_{2\le k\le m}\frac1{\sqrt{k}}
+                          \max_{t\ge0} t(1-H_k(t)).
+\]
+For $k=5,6,7$ the respective numerical values are about $0.23785$, $0.23965$ and $0.23927$.\footnote{These illustrations use one-dimensional normal integration and scalar maximization. The proof does not require an ordering of these three numbers.} A full tie of all the underlying shares is therefore an inadequate description of the large-sample problem.
+
+\subsection{Why a limit alone would be insufficient}
+At $d=\crit$ the scaled worst losses could converge to $A_m b_m$ while exceeding the bound by a small amount at every finite $n$. We need a local argument for exact equality. Use the coordinate $w=\sqrt n(p-\uu)$ with $\one^\top w=0$. On each fixed compact neighborhood of the origin the function
+\[
+       G_n(w)=\sqrt n\,R_i(\uu+w/\sqrt n,d)
+\]
+and its first two derivatives converge uniformly to those of $m^{-1/2}L_i(\sqrt m\, w,\sqrt m\,D)$ whenever $\sqrt n\,d\to D$.
+
+\newpage
+\subsection{Derivatives of selection probabilities}
+Here are details of the local convergence. For a fixed centered direction $v$, let
+\[
+ T_v=\sum_j\frac{v_j(N_j-np_j)}{\sqrt n\,p_j},
+ \qquad U_v=\sum_j\frac{v_j^2 N_j}{n p_j^2}.
+\]
+Differentiating the finite multinomial sum for each winner probability, the first derivative inserts $T_v$ in its expectation and the second inserts $T_v^2-U_v$. At bounded $w$ the denominators $p_j$ are bounded below for large $n$. Along every sequence $w_n\to w$, $T_v$ converges jointly with the ordering scores to the centered normal likelihood derivative $\sqrt m\,v^\top Z$, and $U_v\to m\|v\|^2$ in probability. The fourth moments of $T_v$ stay bounded by expansion as a sum of independent centered terms. Thus the expectations converge to the corresponding derivatives of the normal experiment, since its tie set is null. Polarization gives mixed derivatives, and subsequential compactness gives uniform convergence. The formula for $G_n$ now gives the assertion.
+
+\subsection{Completion of Theorem~\ref{thm:main}}
+At the threshold scale $D=A_m$ the limit has negative definite Hessian at the origin by Theorem~\ref{thm:normal}. Thus $G_n$ is strictly concave on a fixed small centered ball for all sufficiently large $n$ along this sequence. All global maxima for the fixed comparator lie inside the ball, by the limiting characterization and symmetry. The unique maximum is invariant under permutation of the rivals, so it lies on the line from Section 3. There the derivative at $h=0$ has the sign of $1-d/\crit$. At exact equality the maximizer is the origin, proving the finite bound. At or below the threshold the maximizing lead is nonnegative.
+
+If optimality for $d\le\crit$ failed for arbitrarily large $n$, take a subsequence with $\sqrt n\,d\to D\in[0,A_m]$. At $D=A_m$ the preceding argument supplies a maximizing comparator with a largest underlying share. At $D<A_m$ the positive limiting lead gives the same conclusion by the subsequence argument of~\eqref{eq:limit}. Both contradict failure by the permutation argument of Section 5. Finally Section 3 gives the rule for $d>\crit$. This proves the theorem.
+
+\newpage
+\section{Calibrating grades to a different measure of support}
+Suppose instead that a respondent gives each name one of $K$ grades. Ballots are independent with the same law, and grades within a ballot can have arbitrary dependence. For each candidate $j$, the marginal grade distribution $P_j$ and the population mean $y_j$ of a second measure belong to a common known compact convex set $\mathcal H\subset\Delta_K\times\mathbb R$. Allow all choices of these pairs across candidates and every coupling of their grade distributions. A natural example is the convex hull of a reference collection of grade distributions and rating means.
+
+\begin{theorem}[The information in grades]\label{thm:grades}
+Define the largest hidden gap
+\[
+    W=\max\{y-y': (P,y),(P,y')\in\mathcal H\}.
+\]
+If $W>0$, the smallest worst expected loss among all rules equals $W b_m$ for every sufficiently large finite sample. The value also equals $W b_m$ with the entire grade distribution known.
+\end{theorem}
+\begin{proof}
+For the lower bound choose the same marginal $P$ for all names, with one mean high and the rest low at a maximizing pair. Give all names the same grade on each ballot. Whatever the sample size, some designation of the high name forces loss at least $W b_m$.
+
+For an upper bound, points $\beta$ assigned to the grades satisfy the dual identity
+\begin{equation}\label{eq:width}
+   W=\min_{\beta\in\mathbb R^K}
+       \left[\max_{(P,y)\in\mathcal H}(y-P^\top\beta)
+             -\min_{(P,y)\in\mathcal H}(y-P^\top\beta)\right].
+\end{equation}
+Indeed maximize $y-y'-(P-P')^\top\beta$ over two elements of $\mathcal H$ and take the infimum in $\beta$. Interchange extrema by convex minimax with the compact set $\mathcal H^2$. The inner infimum excludes distinct grade distributions. The minimum is attained since on the span of $P-P'$ the oscillation of $P^\top\beta$ is a norm, and the component orthogonal to that span is irrelevant.
+
+\newpage
+Assign minimizing points to the grades on each ballot, then subtract the mean over names to give a centered vector $S$. Put $s=\E S$, so $\osc(y-s)\le W$. Choose a fixed $C>0$ large enough that $X=\uu+S/C$ is always in $\Delta_m$. Its expectation $p$ satisfies
+\[
+                          \osc(y/C-p)\le W/C .
+\]
+Apply Corollary~\ref{cor:unit} with $d=W/C>0$. For all sufficiently large $n$ the loss after multiplying back by $C$ is at most $W b_m$. With the entire law known, we can simulate this experiment. The next argument also gives a direct rule in that case.
+\end{proof}
+
+\lab{An illustration using measured gaps.} Use each candidate's grade distribution and average 0--100 rating from a paired French experiment as a reference pair \cite{french}. For each ballot take the convex hull separately. Then $W$ is exactly the minimum largest margin error over all point assignments in that study, by~\eqref{eq:width}. For a three-way choice among arbitrary mixtures the implied optimal large-sample losses are as follows, in rating points.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&2017, 3 grades&2017, 4 grades&2022, 3 grades&2022, 4 grades\\
+\midrule
+Starting at $0$ &5.18&3.33&5.51&3.34\\
+Starting at $-1$ &2.63&1.82&2.46&1.73\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculation multiplies the \href{\repo/blob/main/results/grades-summary.csv}{unrestricted errors} by $2/3$. Each hypothetical candidate may separately mix the reference rows. That assumption is material. The table measures how much can remain hidden under this model of new choices. In the actual experiments the two ordinary grade totals and the separate rating means agreed on the winner in each comparison.
+
+\lab{Dependence within a ballot.} The upper bound uses only the mean score vector. Correlations between grades could help on particular populations. The worst-case lower bound persists because this model also permits identical reports across names. Observing additional information that distinguishes the high and low cases would require a new bound.
+
+\newpage
+\section{Different respondents and nearly optimal tallies}
+Consider independent, possibly different, centered ballot scores $S_t$ with coordinates in $[-B,B]$. Write $\widehat s$ for their average and $s=\E\widehat s$. Suppose $\osc(y-s)\le W$ with $W>0$. The scores may include interactions within a ballot. For a centered vector $x$ let $\Pi(x)$ be its Euclidean projection onto $\Delta_m$. This assigns probabilities $(x_j-\theta)_+$ for the unique cutoff $\theta$ making the probabilities sum to one.
+
+\begin{proposition}[A guarantee for differing means]
+The lottery $\Pi(s/W)$ loses at most $W b_m$ if $s$ is known. For $B>0$ and all sufficiently large $n$, the lottery $\Pi(\widehat s/W)$ has expected loss at most
+\[
+              W b_m+K\exp\{-nW^2/(8m^3B^2)\},
+\]
+where $K$ and the sufficient size depend only on $m,B,W$. Both statements also hold when the average of the conditional means given the past is the same fixed vector $s$ almost surely.
+\end{proposition}
+\begin{proof}
+Set $x=s/W$, $a=\Pi(x)$. In units of $W$, loss against any name $i$ is bounded by
+\[
+     (e_i-a)^\top x+1-a_i\ \le\ 1-\|a\|^2
+       =b_m-\|a-\uu\|^2
+\]
+by the projection inequality. If $\|x\|\ge1/(2m)$ then $\|a-\uu\|\ge1/(2m)$, since an interior projection equals $\uu+x$ and any boundary point is at least $1/m$ from $\uu$. The expected change of lottery in Euclidean norm is at most $\sqrt m B/(W\sqrt n)$ by nonexpansiveness and orthogonality of the centered increments. Since $\osc(y)\le2B+W$, the slack absorbs the resulting loss uniformly for large $n$.
+
+For $\|x\|<1/(2m)$, the projection on the sample is $\uu+\widehat s/W$ unless some sample coordinate differs from its mean by more than $W/(2m)$. The unprojected expression averages to the ideal lottery. The probability of the exceptional event is at most $2m\exp\{-nW^2/(8m^3B^2)\}$ by the conditional Hoeffding bound. The projection changes the expression by a bounded amount, so the stated estimate follows.
+\end{proof}
+
+\newpage
+\section{Related work and scope}
+The statistical problem is closely related to minimax regret in treatment choice. Stoye \cite{many} considers many options under incomplete population information. Stoye \cite{finite,limited} develops finite-sample rules, including a binary problem in which a range of true differences is consistent with one observed distribution. In particular Proposition 7 and Corollary 8 of the April 2011 version of \cite{limited} already give a binary threshold and randomization over sample sizes. The binary phenomenon of reaching the ambiguity bound with finite data thus has a direct precedent. See also Montiel Olea, Qiu and Stoye \cite{mqs} on partial identification in normal experiments.
+
+Chen and Guggenberger \cite{chen} analyze multiple treatments, with results depending on the assignment scheme. Here each sampled observation allocates a single unit over the full set of names. The unknown part of support can favor any one name. Theorem~\ref{thm:main} links the multiway threshold to an expected maximum count. Its proof controls configurations near every face of the simplex.
+
+The results concern population means. If the sampled voters themselves constitute the entire population of interest, their realized ballots could reveal much more about their own realized utilities. The guarantee here also allows randomization in the choice. Requiring a deterministic winner would already change the bound when the shares are known and exactly equal.
+
+\lab{Open question.} Does Theorem~\ref{thm:main} hold with $n_0(m)=1$ for every $m$? The lists in Section~\ref{sec:finite} test the threshold. A proof for all sizes would also have to handle smaller unobserved shares.
+
+\begin{thebibliography}{9}\small
+\bibitem{many} J. Stoye (2007). \href{https://stoye.economics.cornell.edu/docs/ManyTreatments.pdf}{Minimax regret treatment choice with incomplete data and many treatments}. \emph{Econometric Theory} 23, 190--199.
+\bibitem{finite} J. Stoye (2009). \href{https://stoye.economics.cornell.edu/docs/stoye-joe2009-pre.pdf}{Minimax regret treatment choice with finite samples}. \emph{Journal of Econometrics} 151, 70--81.
+\bibitem{limited} J. Stoye (2012). \href{https://stoye.economics.cornell.edu/docs/CeMMAP-Stoye.pdf}{Minimax regret treatment choice with covariates or with limited validity of experiments}. \emph{Journal of Econometrics} 166, 138--156.
+\bibitem{mqs} J. L. Montiel Olea, C. Qiu and J. Stoye (2026). \href{https://doi.org/10.1093/restud/rdag015}{Decision theory for treatment choice problems with partial identification}. \emph{Review of Economic Studies} 93, 3981--4011.
+\bibitem{chen} H. Chen and P. Guggenberger (2026). \href{https://ideas.repec.org/a/cup/etheor/v42y2026i3p723-749_8.html}{A note on minimax regret rules with multiple treatments in finite samples}. \emph{Econometric Theory} 42, 723--749.
+\bibitem{log} A. Saumard and J. A. Wellner (2014). \href{https://doi.org/10.1214/14-SS107}{Log-concavity and strong log-concavity. A review}. \emph{Statistics Surveys} 8, 45--114.
+\bibitem{french} Voting optimality theory (2026). \href{\repo/blob/main/output/pdf/grades.pdf}{How group size changes the accuracy of a voting scale}. Research draft using the \href{https://doi.org/10.5281/zenodo.1199545}{2017} and \href{https://doi.org/10.5281/zenodo.10568799}{2022} online \emph{Voter Autrement} experiments.
+\end{thebibliography}
+\end{document}
