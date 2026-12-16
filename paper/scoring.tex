@@ -1,0 +1,394 @@
+\def\ManuscriptTitle{Which voting problems have an optimal point system?}
+\def\RunningTitle{Optimal point systems}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf1}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Which voting problems have\\an optimal point system?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+When can a fixed assignment of points to ballots maximize expected welfare at every electorate size? We give an exact test for arbitrary positive laws on finite ballots, including rankings, approvals and scores. The distribution of ballots is known up to a common permutation of the alternatives. Voters can have different laws and different levels of perception in observable groups. The test compares a point system to every randomized method, including methods that use the entire profile. A single formula identifies the only possible point system up to scale whenever the conditional welfare problem is nonconstant. With distinct prior contributions, each ballot probability must be a symmetric baseline tilted exponentially by the proposed points. When there are ties we give the larger class of possible laws. The characterization includes real points. For rational points a finite collection of elections suffices to test the result for all sizes.
+
+\section{The inverse question}
+Suppose rankings have a known distribution apart from the names of the candidates. A procedure can use every ballot to infer which candidates have the greatest expected utility. When will adding Borda points do just as well? If Borda fails, could some other choice of rank points recover the entire advantage of the inference procedure?
+
+For example take three candidates with distinct expected utilities. Suppose the expected utility of a candidate given the voter's rank is a blend of its Borda points and its average Borda points under the ranking distribution. Let the weight on the actual ballot be less than one. Write $p(abc)$ for the probability of the order $a>b>c$. We will show that Borda is optimal at every size exactly when there are positive numbers $u_a,u_b,u_c$ such that
+\[
+                   p(abc)\ \propto\ u_a/u_c
+\]
+for all six orders with a common normalizer. A middle rank contributes zero after centering. The identity is restrictive. When the weight on the actual ballot is also positive, changing the point values cannot rescue a distribution that fails it.
+
+\newpage
+\section{The voting problem}\label{sec:problem}
+There are $M\ge2$ candidates and finitely many observable groups $t$. Each group has a finite ballot set $\calB_t$, closed under relabeling candidates. An election has $N$ voters from each group, for any positive integer $N$. Fixed rational proportions are covered by repeating groups. Within group $t$ the reports are independent draws from a law $p_t$ positive on every ballot. The groups are independent. A single unknown permutation $g$ of the candidates acts on all these laws simultaneously, so ballot $y$ has probability $p_t(g^{-1}y)$.
+
+Let $v_t(y)\in\R^M$ specify utility points on ballot $y$. Throughout, subtract the mean across candidates from any vector of points. Such centering leaves every comparison unchanged. The points are neutral, meaning $v_t(gy)=g v_t(y)$. Define
+\[
+          \mu_t=\sum_y p_t(y)v_t(y).
+\]
+Suppose the conditional expected utility vector after a report, given $g$, is
+\begin{equation}\label{eq:perception}
+                  r_t v_t(y)+(1-r_t)g\mu_t,\qquad 0\le r_t\le1 .
+\end{equation}
+One way to obtain this formula is to use the reported evaluation with probability $r_t$ and a fresh evaluation from the person's law otherwise. It also allows a fixed heterogeneous list of accuracies assigned at random within each group, independently of reports. Then $r_t$ is the group average. Only the indicated conditional means of total utility given all the reports matter.
+
+\lab{The comparison.} First give $g$ the uniform distribution over all $M!$ permutations. Choose a candidate, or a lottery, to maximize expected total utility. A procedure is optimal precisely when it chooses only posterior maximizers at every profile, since every profile has positive probability. Dividing by electorate size gives the same comparison in terms of mean utility.
+
+Equivalently, for a neutral rule test minimax regret over $g$ against a benchmark told $g$ and the reports. A neutral rule has constant regret on the orbit. The optimal posterior rule with uniform ties is itself neutral. Hence the minimum worst regret coincides with the minimum average, and a neutral rule attains one exactly when it attains the other. This argument also permits a stronger benchmark whose expected utility is constant over relabelings.
+
+\lab{Point systems.} A proposed method assigns arbitrary fixed centered neutral points $s_t(y)\in\R^M$ and selects uniformly from the candidates of greatest total. The points may depend on the entire ballot and on the group. We exclude the identically zero system. A change of common positive scale is immaterial.
+
+\newpage
+\subsection{Three arrays that determine the test}
+Use one row for each pair $(t,y)$. Write $S$ for the array with rows $s_t(y)^\top$ and $D$ for that with rows $r_t v_t(y)^\top$. Let $c$ be the count vector on these rows. Define the remaining contribution per group block and the centered log probabilities by
+\begin{align}
+    \beta&=\sum_t(1-r_t)\mu_t,\label{eq:beta}\\
+    \ell_{ty}&=\log p_t(y)-|\calB_t|^{-1}\sum_{z\in\calB_t}\log p_t(z).\label{eq:log}
+\end{align}
+The action on arrays indexed by ballots permutes rows by $y\mapsto gy$. Write $g\ell$ for the resulting vector. Conditional on $g$ the expected total utility is $D^\top c+Ng\beta$. The posterior expected total is
+\begin{equation}\label{eq:post}
+                D^\top c+
+           N\frac{\sum_g e^{c^\top g\ell}g\beta}
+                    {\sum_g e^{c^\top g\ell}}.
+\end{equation}
+The counts are sufficient even against rules that know which people cast which ballots. Formula~\eqref{eq:post} is the unrestricted solution at each size.
+
+\lab{The part of log probability explained by the points.} Put $\Pi=I_M-\one\one^\top/M$. By neutrality $S^\top S$ has constant diagonal and constant off-diagonal. It annihilates the constants, so $S^\top S=b\Pi$ with $b>0$. Split the log probabilities orthogonally as
+\begin{equation}\label{eq:split}
+        \ell=S\theta+h,\qquad \theta=S^\top\ell/b,\qquad S^\top h=0 .
+\end{equation}
+Both $\ell$ and $h$ sum to zero within each group. The columns of $S$ and $D$ do too, since summing the centered points over a complete alphabet gives a permutation-invariant centered vector. The vector $\theta$ is centered.
+
+The residual $h$ may carry information about the permutation. Write
+\[
+                  H=\{g:gh=h\}
+\]
+for the group of permutations that leave it fixed. For example, if $h$ depends only on the size of an approval set then $H$ is the full permutation group. If some relationships between particular candidates affect the residual, $H$ can be smaller.
+
+\lab{A preliminary case.} When $\beta=0$, only $D^\top c$ is needed. The characterization below includes this case whether the individual prior vectors vanish or cancel across groups.
+
+\newpage
+\section{An exact characterization}\label{sec:main}
+\begin{theorem}[When adding points is optimal]\label{thm:main}
+For the experiment~\eqref{eq:perception}, a proposed point system $S$ is optimal among all randomized rules for every $N$ if and only if the following tests pass.
+\begin{enumerate}
+\item \textbf{Direct utility.} $D=aS$ for some $a\ge0$.
+\item If $\beta\ne0$, impose the following additional tests on~\eqref{eq:split}.
+\begin{enumerate}
+\item \textbf{Permutations.} Keeping the residual fixed still permits every rearrangement of $\theta$,
+\[
+             \{g\theta:g\in H\}=\{g\theta:g\in\mathfrak S_M\}.
+\]
+\item \textbf{Ties.} $\theta_i=\theta_j$ implies $\beta_i=\beta_j$.
+\item \textbf{Order.} Index the candidates so $\theta_1\ge\cdots\ge\theta_M$. For every $j=2,\ldots,M$,
+\begin{equation}\label{eq:prefix}
+                          \beta_j\le\frac1{j-1}\sum_{i<j}\beta_i .
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+It is enough to assume optimality at every sufficiently large multiple of any one positive integer.
+\end{theorem}
+
+The order test says the successive averages of the initial segments cannot increase. If the ballot points and the utility points give the same weak ordering on each ballot, this test will follow from the others. We prove the more general test for point systems that need not agree with the within-ballot welfare comparisons.
+
+\lab{Distinct contributions.} If $\beta$ has distinct entries, then so does $\theta$. The permutation test forces $H=\mathfrak S_M$. Equivalently, the laws must have the form
+\begin{equation}\label{eq:tilt}
+        p_t(y)=Z_t^{-1}\nu_t(y)\exp\big(\theta^\top s_t(y)\big)
+\end{equation}
+for symmetric positive baselines $\nu_t(gy)=\nu_t(y)$ and a common vector $\theta$. Indeed the residual gives the log baseline. Conversely every symmetric baseline is orthogonal after centering to the columns of $S$, by neutrality. Thus the three tests reduce to proportional direct utility, this tilt representation and the order check.
+
+\newpage
+\subsection{One candidate system for the entire class}
+\begin{corollary}[Finding the points]\label{cor:recover}
+Suppose $\beta\ne0$. Form the array
+\begin{equation}\label{eq:recover}
+                   K=\frac1{M!}\sum_{g\in\mathfrak S_M}
+                             (g\ell)(g\beta)^\top .
+\end{equation}
+If any neutral point system is optimal for all electorate sizes, $K$ is nonzero and every such system is a positive multiple of $K$. Thus it suffices to test $K$ by Theorem~\ref{thm:main}.
+
+If $\beta=0$ and $D\ne0$, the unique system up to positive scale is $D$. When both are zero, all rules have identical expected utility.
+\end{corollary}
+
+\begin{proof}
+$K$ is centered and neutral by averaging. Suppose the tests hold for $S$ with $\beta\ne0$. Conditional on any value of $gh$, the possible values of $g\theta$ are all rearrangements, equally often by the permutation test. The tie test makes $g\beta$ a function of $g\theta$. Consequently the residual is independent of the permuted contribution, whose mean is zero. Substituting~\eqref{eq:split} in~\eqref{eq:recover} yields
+\[
+                 K=S\,\frac{\langle\theta,\beta\rangle}{M-1}.
+\]
+Here the average of $(g\theta)(g\beta)^\top$ is a multiple of $\Pi$ determined by its trace.
+
+Every initial sum of $\beta$ is nonnegative by~\eqref{eq:prefix}, since the last average is zero. Some initial sum at a strict drop in $\theta$ must be positive. Otherwise all block sums are zero and the tie test makes $\beta$ zero. Summation by parts gives $\langle\theta,\beta\rangle>0$. The remaining cases follow directly from the first test.
+\end{proof}
+
+On a complete ranking a neutral point system is precisely a list of rank points, since any ranking can be carried to any other by a unique relabeling. Thus~\eqref{eq:recover} searches all real rank points at once. For approval sets it allows the scores for approval and disapproval to depend on the number of approvals. For a score vector the proposed points may depend on all entries. The comparison in each case is against the optimum over \emph{all} procedures, so failure means that no one such system attains that optimum for every size.
+
+\newpage
+\section{Why the order test suffices}\label{sec:order}
+The main calculation is a comparison of expected welfare under a random assignment of strengths to candidates.
+
+\begin{lemma}[The leader of an exponential assignment]\label{lem:order}
+Let $\theta_1\ge\cdots\ge\theta_M$, with $\beta$ constant on equal entries of $\theta$. For any total $T\in\R^M$, give a permutation $g$ probability proportional to $\exp(T^\top g\theta)$. Then every leader of $T$ maximizes the corresponding mean of $g\beta$ for every $T$ if and only if~\eqref{eq:prefix} holds. For necessity it suffices to test totals on any positive multiple of the integer lattice with coordinate sum zero.
+\end{lemma}
+\begin{proof}
+Let candidate $a$ have greatest total and compare it to $b$. Subtract $T_a$ from every total so all are nonpositive. For $i<j$ put $z_i=\exp(T_b\theta_i)$, and let $C_{ij}$ be the sum of the products of likelihood factors over assignments of the remaining indices to all slots other than $a,b$. Take $C_{ij}=1$ when there are no such slots. Pair the two possible orders of $i,j$ at $a,b$. The unnormalized expected advantage of $a$ is
+\begin{equation}\label{eq:pair}
+                  \sum_{j=2}^M\sum_{i<j}
+                        (z_j-z_i) C_{ij}(\beta_i-\beta_j).
+\end{equation}
+For fixed $j$, the weights $(z_j-z_i)C_{ij}$ are nonnegative and nonincreasing as $i$ increases toward $j$. The first factor has this property. So does the second, since for $i<l<j$, excluding $i$ leaves the smaller $\theta_l$ to assign in place of $\theta_i$ when compared with excluding $l$. A smaller strength at a nonpositive total weakly increases each likelihood product.
+
+For every $k<j$, $\sum_{i\le k}(\beta_i-\beta_j)\ge0$ by the nonincreasing initial averages. Any nonnegative nonincreasing sequence of weights is a nonnegative combination of indicators of initial segments. Each inner sum in~\eqref{eq:pair} is therefore nonnegative.
+
+\newpage
+\subsection{Separating the successive averages}
+For necessity, take $j-1$ candidates tied at the highest total, one at the next total and the rest below both. These totals can be chosen on the stated lattice by starting with levels $2,1,0$, centering, multiplying by $M$ and rescaling. Multiply all totals by an integer tending to infinity. Only assignments maximizing $T^\top g\theta$ survive in the limit. By swapping inverted pairs these put the first $j-1$ strengths at the highest slots and the $j$th at the next, with possible exchanges of identical strengths. The expected contribution at a highest slot tends to the initial average, by symmetry. The next gets $\beta_j$. Optimality proves~\eqref{eq:prefix}.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:main}]
+If $\beta=0$, the first test suffices immediately. Otherwise under the uniform permutation, $gh$ is independent of the pair $(g\theta,g\beta)$ by the two permutation and tie tests, as in Corollary~\ref{cor:recover}. In the posterior its factor $\exp(c^\top gh)$ therefore cancels. The remaining likelihood is exactly that of Lemma~\ref{lem:order} with $T=S^\top c$. The direct contribution is $aT$. The lemma proves the conclusion.
+\end{proof}
+
+\lab{An order comparison.} At strengths $(2,1,0)$, contributions $(3,0,1)$ pass the test whereas $(3,0,2)$ fail it. Centering either vector does not change this fact. For the latter vector, when two candidates are almost certain to occupy the two strongest positions and are indistinguishable between them, each has expected contribution close to $3/2$. The remaining candidate gets nearly $2$. The first comparison illustrates why the largest individual contribution alone cannot settle the question, and why one need not ask the entire ranking of expected contributions to match the reported totals.
+
+\lab{Beyond a redraw.} The proof of sufficiency only uses the conditional welfare formula~\eqref{eq:post}. The same is true of the necessity proof below up to the sign of the direct coefficient. Thus the characterization works for any specified centered $\beta$ carried along by the permutation and fixed by permutations preserving all the laws, provided $\langle S,D\rangle_F\ge0$. The redraw experiment will allow us to derive this sign without imposing it.
+
+\newpage
+\section{Why the tests are necessary}\label{sec:necessity}
+We assume the point system is optimal at every sufficiently large multiple of a fixed positive integer $m$. Our first step separates the information in $\ell$ orthogonal to the proposed tally. Integer count vectors require some care because the points can be irrational.
+
+Let $\calH$ be the real vectors on ballot rows with sum zero in each group. In this space use the subgroup $\Lambda$ of integer vectors. Put $U=\{u\in\calH:S^\top u=0\}$ and let $b_0$ be the vector giving mass $1/|\calB_t|$ to each ballot in group $t$. Both arrays of points have zero sums in each group, so $S^\top b_0=D^\top b_0=0$.
+
+\begin{lemma}[Attainable comparisons]\label{lem:lattice}
+Either $S^\top\Lambda$ is discrete or it is dense in $\one^\perp$. In both cases it contains a positive multiple of the entire integer lattice in $\one^\perp$.
+\end{lemma}
+\begin{proof}
+Take a difference between two candidates' points on a ballot. Replacing the ballot by its transposition shows that this difference times the corresponding difference of coordinate vectors is in $S^\top\Lambda$. Relabeling gives the same multiple of every coordinate difference. At least one difference is nonzero. The additive subgroup of the line generated by all point differences is dense if it has arbitrarily small positive elements, in which case the assertion follows. Otherwise this subgroup is discrete. Every point is a multiple of $1/M$ times an element of it, by centering. Thus all attainable totals are on a discrete grid.
+\end{proof}
+
+\lab{Isolating a residual.} Take $v\in U$ such that only one distinct member $h_0$ of the residual orbit maximizes $\langle v,gh\rangle$. This holds on a dense subset of $U$ since distinct residuals differ in $U$. Every residual can be selected by taking $v=h_0$, by equal norms. If the orbit is a singleton take all $v$. Let $G_0=\{g:gh=h_0\}$ and define
+\begin{equation}\label{eq:conditional}
+    F_0(T)=\frac{\sum_{g\in G_0}\exp(T^\top g\theta)\, g\beta}
+                  {\sum_{g\in G_0}\exp(T^\top g\theta)} .
+\end{equation}
+
+\newpage
+\subsection{Elections close to a complete tie}
+For any sufficiently small fixed $t>0$, $b_0+tv$ is positive. Given any $f\in\Lambda$, there is a sequence of nonnegative integer profiles with $N$ voters per group, $N\to\infty$ through multiples of $m$, such that
+\begin{equation}\label{eq:profiles}
+                      c_N=N(b_0+tv)+f+o(1).
+\end{equation}
+To see this, take multiples of a common denominator for $b_0$ that also absorbs $m$. For the first $|\calB_t|-1$ coordinates of each group, integer multiples of the resulting vector of perturbations approach zero modulo one along an unbounded sequence. Indeed partition the unit cube into successively finer boxes. Differences of two multiples in the same box approach the integer lattice. If the positive differences of indices stay bounded on a subsequence, some nonzero multiple is exactly integral and can be repeated. Round in these coordinates and use the group sums for the last. Positivity holds eventually.
+
+Write $T=S^\top f$. Under~\eqref{eq:profiles} the reported tally tends to $T$. In~\eqref{eq:post}, the term of order $N$ in the log likelihood is $Nt\langle v,gh\rangle$. Thus probability concentrates on $G_0$. The factor from $f$ within this set is a common factor times $\exp(T^\top g\theta)$. Dividing posterior total utility by $N$, the limit is
+\begin{equation}\label{eq:limit}
+                             tD^\top v+F_0(T).
+\end{equation}
+
+In the discrete case the tallies eventually equal $T$ exactly. Every leader of $T$ must therefore maximize~\eqref{eq:limit}. In the dense case this holds first for any attainable $T$ with a strict leader. For a prescribed leader of any real $T$ in $\one^\perp$, approach $T$ by attainable totals giving that candidate a strict lead. Apply the preceding limit separately at each fixed approximating total, then use continuity. Thus in both cases the conclusion applies to all totals on the lattice in Lemma~\ref{lem:lattice}, including the origin.
+
+\lab{Direct utility.} At $T=0$ every candidate is a leader. Therefore~\eqref{eq:limit} must be zero, since it is centered. Using two choices of $t$ gives $D^\top v=0$. By density this holds throughout $U$. Every column of $D$ is thus a linear combination of columns of $S$. By neutrality $S^\top D$ has constant diagonal and constant off-diagonal and is centered. Using $S^\top S=b\Pi$ gives $D=aS$ for a real scalar $a$. We defer its sign to the end.
+
+\newpage
+\subsection{What tied leaders reveal about the likelihood}
+Take $h_0=h$, so $G_0=H$. By~\eqref{eq:limit} every leader of $T$ maximizes $F_0(T)$ for all totals on the indicated lattice. Consider two distinct candidates $i,j$ and write $e=e_i-e_j$ for their coordinate difference. For any such total with $i,j$ tied at the top we have
+\begin{equation}\label{eq:tie}
+              \sum_{g\in H} (e^\top g\beta)\exp(T^\top g\theta)=0 .
+\end{equation}
+If $g\theta=g'\theta$ for two members of $H$, they give the same $g\ell$ and hence the same laws. Consequently $g\beta=g'\beta$ by~\eqref{eq:beta}. Each distinct strength vector in the $H$-orbit occurs with the same multiplicity.
+
+Group the terms by the projection of $g\theta$ onto $\one^\perp\cap e^\perp$. The sum of coefficients in each group is zero. Indeed one can choose a lattice vector $T$ with $i,j$ strictly above all others and with distinct inner products on the distinct projections. The open cone of such ties avoids a finite union of proper hyperplanes at some rational direction, which can then be rescaled to the lattice. Apply~\eqref{eq:tie} at positive integer multiples of $T$ and use the Vandermonde determinant on the distinct positive exponentials. For $M=2$ there is only one projection and $T=0$ suffices.
+
+All $g\theta$ have equal norm. A line parallel to $e$ cuts their sphere in at most two points. Two distinct points on this line and sphere are exchanged by the transposition of $i,j$. It follows that
+\begin{enumerate}
+\item if $\theta_i=\theta_j$ then $\beta_i=\beta_j$, since $\theta$ is alone on its line,
+\item whenever $(g\beta)_i\ne(g\beta)_j$ for $g\in H$, the vector $g\theta$ with positions $i,j$ exchanged also belongs to the $H$-orbit.
+\end{enumerate}
+The first assertion makes $\beta$ a function of the strength coordinate, the same function after every permutation. The second assertion therefore exchanges both vectors together.
+
+\newpage
+\subsection{From pair exchanges to every permutation}
+If $\beta\ne0$, it has at least two distinct entries. Elements with different contributions can be exchanged by the second assertion. To exchange two with the same contribution, use a third with a different contribution, making three exchanges with this third element as it moves. Every exchange is then between different contributions. This generates every permutation of the strength entries while the residual remains fixed. The permutation and tie tests follow.
+
+Now~\eqref{eq:conditional} for $h_0=h$ is the exponential assignment in Lemma~\ref{lem:order}. The lottery on permuted strengths there is uniform before tilting because all members of the orbit have equal multiplicity. Its lattice necessity proves the order test.
+
+\lab{The sign of the direct contribution.} For $\beta=0$ a negative $a$ would reverse every strict reported comparison. There exist profiles with a unique leader by Lemma~\ref{lem:lattice}, after padding by uniform counts. For $\beta\ne0$ suppose toward a contradiction that $a<0$. For any group with nonzero proposed points, $D=aS$ forces $r_t>0$ and $v_t=(a/r_t)s_t$. A group with zero proposed points contributes no difference in its prior means. In fact the permutation test makes $H$ transitive on candidates, since the orbit of a nonconstant strength vector under $H$ contains every rearrangement. To see transitivity, a proper orbit of positions would keep its sum of strengths fixed under all rearrangements, which is impossible. On a zero-point group $H$ preserves $p_t$ and hence fixes $\mu_t$.
+
+Take $\theta_i>\theta_j$. The permutation test gives a second arrangement with the same residual and with just these strengths exchanged. The two laws on each group obey
+\begin{equation}\label{eq:ratio}
+       \log\frac{p_t(y)}{p'_t(y)}
+                      =(\theta_i-\theta_j)(s_{ti}(y)-s_{tj}(y)).
+\end{equation}
+The centering constants in~\eqref{eq:log} are unchanged by permutations. Hence the expected point difference for this pair under $p_t$ is at least its value under $p'_t$, by summing the point difference times $p_t(y)-p'_t(y)$. For the utility points the inequality reverses when $a<0$. Multiply by $1-r_t$ and sum. The two prior contributions are exchanged, giving $\beta_i-\beta_j\le0$. This contradicts $\langle\theta,\beta\rangle>0$ proved from the order and tie tests in Corollary~\ref{cor:recover}. This completes necessity. \hfill$\square$
+
+For the more general conditional formula with $\langle S,D\rangle_F\ge0$, proportionality already implies $a\ge0$. Also, if every within-ballot utility comparison has nonnegative product with the corresponding proposed point comparison,~\eqref{eq:ratio} instead gives $\beta_i\ge\beta_j$ whenever $\theta_i>\theta_j$. This proves the earlier simplification of the order test.
+
+\newpage
+\section{A finite certificate for rational points}\label{sec:certificate}
+For rational $S$ one can test the structural conclusions on finitely many elections. The sizes required may be large. The order comparison is a separate finite test. We also give a finite election witnessing a failed order test.
+
+\begin{proposition}[Testing ties by repetition]\label{prop:finite}
+For each pair of candidates $i,j$, let $e=e_i-e_j$ and take the affine space of frequency arrays $x$ summing to one within every group and satisfying $x^\top S e=0$. Choose affinely spanning rational points in its relatively open region where all frequencies are positive and $i,j$ lead strictly over all others. Avoid the hyperplanes
+\[
+              x^\top(g\ell-g'\ell)=0
+          \quad\text{when }g\ell-g'\ell\notin\Span(S e),
+\]
+where $\Span(S e)$ denotes the linear span. For each point clear denominators to give a profile and test it and its repetitions through $M!$ copies.
+
+If the tally is optimal on these profiles, $D=aS$ for a real $a$. For $\beta\ne0$ the permutation and tie tests of Theorem~\ref{thm:main} hold. The sign and order tests then complete the characterization.
+\end{proposition}
+\begin{proof}
+The region is nonempty because $S^\top$ maps $\calH$ onto $\one^\perp$. Perturb $b_0$ in a direction giving the requested lead. For $M=2$ use the whole positive tie region. The excluded hyperplanes are proper since the differences of log probabilities are in $\calH$ and $b_0$ annihilates them. Rational points are dense by rationality of the affine space.
+
+For each selected $x$, the two posterior scores must agree on every tested repetition. Divide by group size. In the resulting exponential sum the coefficients $x^\top D e+e^\top g\beta$ do not depend on the repetition number. Group the terms of equal exponent. There are at most $M!$ distinct exponentials so the Vandermonde determinant makes each group sum zero. The groups are precisely the fibers of $g\ell$ modulo $\Span(S e)$, independent of the chosen $x$. Hence $x^\top D e$ is constant across the spanning points and therefore zero, by evaluation at $b_0$. Thus $D e$ is proportional to $S e$. Neutrality gives the same scalar for all pairs.
+
+\newpage
+The sum of prior contrasts on each fiber vanishes. Since $g\ell=S g\theta+gh$ is an orthogonal decomposition, a fiber fixes the residual and the projection of $g\theta$ perpendicular to $e$. For residual $h$ these are exactly the groups of~\eqref{eq:tie}. The same sphere and exchange argument gives the result.
+\end{proof}
+
+One may choose the tied elections independently of the probabilities. In each tie region use a rational grid spanning a small box in affine coordinates, with more than $(M!)^2+1$ different values per axis. A proper hyperplane contains at most the reciprocal of that number as a fraction of the grid, by fixing all but one coordinate. Thus even after excluding the stated hyperplanes the remaining points span the affine space. In dimension zero one point suffices. Test the entire grid.
+
+\subsection{A finite witness for the remaining tests}
+If the order test fails at $j$, put
+\[
+                \delta=\beta_j-\frac1{j-1}\sum_{i<j}\beta_i>0 .
+\]
+Use a lattice total $T$ with three levels as in Lemma~\ref{lem:order}. Let $d$ be the smallest positive difference between the maximum of $T^\top g\theta$ and any smaller value. It exists since $\theta$ is nonconstant when the tie test holds and $\beta\ne0$. At total $LT$, the posterior probability of an assignment below the maximum is at most $M!e^{-Ld}$. Choose a positive integer $L$ so this is below $\delta/(8\norm\beta_\infty)$. Relative to the conditional distribution on maximizing assignments, the contribution difference between two candidates changes by at most $4\norm\beta_\infty$ times this probability. The next slot therefore beats a highest slot by more than $\delta/2$ in the prior term per block.
+
+Write $LT=S^\top f$ for $f\in\Lambda$. Add sufficiently many uniform blocks $Nb_0$ to make a valid profile and to have $2|a|L\norm T_\infty/N<\delta/2$. Then the tally fails on this profile. If the order test holds and $\beta\ne0$, a negative $a$ is impossible in~\eqref{eq:perception} by the sign argument above. With $\beta=0$ a single strict profile detects a negative coefficient.
+
+Thus for rational points there is a finite test, with arithmetic on the specified parameters, even when only the answer at all sizes is sought. The direct array test and~\eqref{eq:recover} usually avoid constructing any profiles.
+
+\newpage
+\section{Continuous and mixed reports}\label{sec:measurable}
+The characterization extends to simultaneous scores on a cube and to general measurable ballots. We give the precise change of interpretation. On each ballot space let candidate permutations act measurably. Assume all permuted laws of $p_t$ are mutually absolutely continuous. Use their uniform mixture as invariant reference measure $\nu_t$, and let $p_t(y)$ now denote the density relative to it. Densities are positive and finite almost everywhere. Utility points are integrable and proposed points are finite measurable functions, nonzero on a set of positive measure in at least one group. Retain neutrality and centering.
+
+\begin{theorem}[General ballot spaces]\label{thm:continuous}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:recover} hold with equalities of ballot functions understood almost everywhere. When $\beta\ne0$, use the following interpretation of the split. There must exist a centered $\theta$ such that
+\begin{equation}\label{eq:general}
+              \log p_t(y)=\theta^\top s_t(y)+h_t(y)
+\end{equation}
+and the common stabilizer of the functions $h_t$ satisfies the permutation test. Use the same tie and order tests. In~\eqref{eq:recover} use the pointwise formula
+\[
+           K_t(y)=\frac1{M!}\sum_g
+                       \log p_t(g^{-1} y)\,g\beta .
+\]
+No moment assumption on $\log p_t$ or on the proposed points is needed.
+\end{theorem}
+
+\lab{A formula for the strength vector.} On any full candidate orbit of a ballot with nonzero points, a passing residual is orthogonal to the point columns. Indeed the sum over this orbit of $s_t(y)h_t(y)$ is fixed by the stabilizer, which acts transitively on candidates. The sum is centered and therefore zero. Consequently the projection formula~\eqref{eq:split} on that single orbit gives $\theta$. Equivalently one may use sums over all $M!$ relabelings of a typical such ballot, counting repetitions. This also proves uniqueness for an almost everywhere split. The projection argument is pointwise on finite orbits, even for unbounded functions.
+
+\begin{proof}
+Sufficiency and the formula for $K$ use the finite sum over permutations exactly as before. For necessity we reduce to finite collections of ballot values. The following argument takes care of ties even if the probability of an exact tie is zero.
+
+\newpage
+\subsection{Approximating a finite set of ballots}
+For each group consider the distribution under $\nu_t$ of the finite real vector
+\[
+              \left(s_t(y),\,r_t v_t(y),\,
+                     (\log p_t(g^{-1}y))_{g\in\mathfrak S_M}\right).
+\]
+The support of this vector is invariant under relabeling on these entries. Formula~\eqref{eq:post} at a fixed number of ballots is continuous in the entries, with $\beta$ held fixed. Every profile of support points with a strict reported leader must give it maximal posterior utility. A strict defeat would persist in neighborhoods of positive joint probability by independence and equivalence of measures.
+
+Choose finitely many support points and include their complete candidate orbits. Use at least one per group, some nonzero score, and enough points to distinguish every pair of permuted laws which differ on a set of positive measure. This last requirement needs only finitely many witnesses. Suitable points can be chosen among actual evaluations on a common full-measure set. Any further finite set from this set can be included as well.
+
+If in every group the score vector has a purely atomic distribution, take the points also in the conditional support of the other entries given their exact score. This is a full-measure condition since only countably many atoms matter. A strict posterior defeat of any reported leader then persists at the exact scores on an event of positive probability. Uniform tie breaking rules it out.
+
+Otherwise include an orbit through a support point in some group whose score has no atom. There are support points arbitrarily close to this one with a different score. Consider a tied profile with at least $M!$ copies of every selected point. Choose a nearby point with score change $u\ne0$ and a greatest coordinate $i$ of $u$. To favor a prescribed tied leader $j$, make one replacement in the relabeled orbit for each permutation carrying $i$ to $j$, with its corresponding relabeled change. The total change is the sum of these permutations of $u$. Its $j$th coordinate is strictly positive, since $u$ is nonzero and centered. All other coordinates are equal and negative. The replacements are available even if some orbit points coincide. The chosen leader becomes strict. Taking the replacement distance to zero proves the required posterior inequality by continuity.
+
+We have thus recovered the optimality comparisons on all profiles of the chosen finite orbits with sufficiently many copies of every point. The finite necessity proof uses only profiles of this form in~\eqref{eq:profiles}. The log entries restricted to each finite group alphabet can be normalized to log probabilities by subtracting a group constant. This does not change the posterior. The prior contribution $\beta$ is kept fixed from the original law, and equal restricted likelihood arrays give equal permuted contributions by the distinguishing witnesses.
+
+\newpage
+\subsection{Passing to the full ballot law}
+Apply the finite necessity proof up to the sign of $a$, which only uses these comparisons. Direct proportionality has the same scalar on all extensions by the nonzero score on the fixed initial set. When $\beta\ne0$, the strength vector is the same on every extension by the single-orbit formula above. For each permutation of $\theta$, there is a permutation preserving the residual on the finite set and giving that rearrangement. A single such permutation works on the full-measure set. Otherwise each of the finitely many candidates for this permutation would fail at some point, and adjoining all these witnesses gives a contradiction. The tie and order tests depend only on $\theta,\beta$. Finally the sign argument using~\eqref{eq:ratio} works with integration under the original laws. In the case $\beta=0$ a negative coefficient is ruled out by padding a strict profile on the initial set. This proves necessity.
+\end{proof}
+
+\lab{Independent scores of the candidates.} Suppose there is one group, $s(y)=v(y)$ is the centered score vector on $[0,1]^M$, and $0\le r<1$. Let the scores have independent positive densities $f_j$ on a common measure on $[0,1]$, with distinct means. The measure may include atoms. Score is optimal at every size precisely when
+\[
+                    f_j(x)=Z_j^{-1} f(x) e^{\theta_j x}
+\]
+for a common positive baseline $f$. Indeed with distinct prior contributions the residual is symmetric. Comparing a vector and its transposition at $i,j$ then gives
+\[
+ \log\frac{f_i(x)}{f_j(x)}-\log\frac{f_i(y)}{f_j(y)}
+                            =(\theta_i-\theta_j)(x-y)
+\]
+almost everywhere. Fubini's theorem implies the claimed representation by fixing one reference candidate. Conversely it gives a symmetric baseline on full reports. With tied but nonconstant means the same equivalence holds. Indeed independent products make the residual a sum of one-coordinate functions. Invariance under a transitive group implies all these functions agree up to constants by varying one coordinate at a time. If all means agree, simply use the direct term, with no restriction on densities.
+
+\lab{A common score scale.} With several groups and $s_t(y)=w_t v_t(y)$ for $w_t>0$, Theorem~\ref{thm:main} requires $r_t=a w_t$ whenever $v_t$ is nonzero. With distinct prior contributions the tilt in group $t$ must use $w_t\theta$. Thus the same weights govern how the individual reports predict personal utility and how the entire profile predicts the common ordering.
+
+\newpage
+\section{Examples with discrete ballots}
+Suppose throughout this section that candidate names are unknown up to permutation. Compare each rule with all procedures observing the same ballots. Use one group unless otherwise indicated.
+
+\lab{First or last choice.} For first choices with one utility point on the named candidate, the law is always a tilt with $\theta_j=\log p(j)$ up to centering. Plurality is optimal for all $N$, for every positive law and every common rate or hidden list of accuracies assigned independently of the votes. For last choices with one point on all candidates except the named one, take $\theta_j=-\log p(j)$. Veto is optimal. Since the same rule works on every orbit, it also minimizes worst regret over their union against the informed benchmark. These conclusions use identical ballot laws across voters in the single group.
+
+\lab{Approval.} Give one utility point per approved candidate. For $r<1$ and distinct marginal approval probabilities, Approval is optimal at every size precisely when, for arbitrary approval sets $A$,
+\begin{equation}\label{eq:approval}
+                      p(A)=Z^{-1}c_{|A|}\prod_{j\in A}u_j
+\end{equation}
+for positive $c_l,u_j$. This follows from~\eqref{eq:tilt} since sets of the same cardinality form one orbit and the proposed points agree with the utility points. Thus the odds of replacing one member of a given set by another must be independent of the rest of the set. Independent marks are the special case with constant $c_l$ and $u_j$ equal to approval odds. The result also applies to a ballot alphabet consisting of all sets of a fixed positive size less than $M$.
+
+\lab{Rankings.} Let $w_j$ be proposed points for rank $j$, and $v_j$ the utility at that rank. Suppose both sequences are nonincreasing and nonconstant. In the case of distinct prior means and $r<1$, optimality at every size requires and, with the direct test, is implied by
+\[
+         p(\pi)=Z^{-1}\exp\left(\sum_{j=1}^M w_j\theta_{\pi(j)}\right),
+\]
+where $\pi(j)$ is the candidate ranked $j$th. The baseline is constant because the action on complete rankings is transitive. If $r>0$, the points $w_j$ must be a positive affine transformation of $v_j$. If $r=0$ one can instead recover the only possible choice of $w$ from~\eqref{eq:recover}, up to the same normalization. Taking $w=(1,0,-1)$ proves the opening example.
+
+\newpage
+\subsection{When tied priors enlarge the family}
+The symmetric baseline in~\eqref{eq:approval} need not hold with tied means. Arrange five candidates around a cycle. Write $x_i=2y_i-1$ for signed approval marks and interpret indices modulo five. Give each approval ballot a baseline mass proportional to
+\[
+                         10+\sum_{i=1}^5 x_i x_{i+1} x_{i+2}.
+\]
+This is positive and invariant under rotations. It distinguishes some sets of the same size. Under this baseline each mark is fair and each pair independent. Indeed under uniform independent signs the constant, main effects, pair effects and distinct triple products are mutually orthogonal.
+
+Multiply the baseline by $4^{y_1}$ and normalize. The marginal probabilities become $4/5$ for candidate one and $1/2$ for each other candidate. The stabilizer of the residual contains the rotations, which can put the single exceptional strength anywhere. The tie and order tests pass. Approval is optimal for all electorate sizes. The three-way co-approvals can contain information about which positions are adjacent, but conditional on the totals this information does not change the posterior probabilities of the exceptional position. The law has no symmetric baseline representation of the form~\eqref{eq:approval}. The split is unique and this residual is not symmetric.
+
+\subsection{Two groups with different accuracies}
+Suppose voters in two observed groups name one of three candidates. Their probabilities are proportional to $(1,2,4)$ and $(1,4,16)$ respectively, up to the same permutation. Utility is one point for a first choice. At accuracies $1/3,2/3$, one vote from the second group gets the same weight as two from the first. Both the likelihood and the direct test give this ratio. The tally is exactly optimal against all methods at every common group size.
+
+If both accuracies become $1/3$, the direct test requires equal weights. The distinct prior contributions require a common tilt with those very weights, which would give identical probabilities across the two groups. Thus no fixed neutral point system attains the unrestricted optimum at every common group size. The optimum at each size is still explicitly given by~\eqref{eq:post}.
+
+\newpage
+\section{Checks and connections}
+A \href{\repo/blob/main/checks/scoring.py}{calculation with integer likelihoods} evaluates posterior expected utilities at every listed profile, summing over all candidate permutations. It uses integer point scales and multiplies through by common denominators. A failure means that at least one reported leader has strictly less posterior utility than some candidate. The counts refer to histograms within each group.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Test & Largest $N$ & Profiles & Failures\\
+\midrule
+Plurality, four candidates & 10 & 1,000 & 0\\
+Veto, four candidates & 10 & 1,000 & 0\\
+Borda, exponential ranking law & 9 & 5,004 & 0\\
+Borda, one ranking mass multiplied by seven & 9 & 5,004 & 840\\
+Approval, symmetric baseline & 4 & 4,844 & 0\\
+Approval, cyclic triples & 3 & 6,544 & 0\\
+Two groups, weights $1,2$ & 8 & 4,916 & 0\\
+Same weights, equal accuracies & 8 & 4,916 & 246\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{\repo/blob/main/results/scoring.csv}{results} separate failures with a unique leader. A further calculation checks Lemma~\ref{lem:order} with four slots, three strength vectors in integer units of $\log 2$ and all $775$ compatible vectors of contributions in $\{0,\ldots,4\}^4$ across those strengths. On ordered integer totals between zero and ten with minimum zero, all $166$ passing cases obeyed the posterior comparison and all $609$ failing cases had a witness.
+
+\lab{Related questions.} The statistical literature asks which voting rules admit a probabilistic interpretation \cite{cs,cx,pivato}. Bayesian voting rules and the relation between neutrality and minimaxity are studied in \cite{xia}. Here the experiment and the conditional utility scale are given. The inverse problem asks which laws permit a point system to attain the optimum for the full electorate at every size. The direct component of welfare and the information in the common permutation impose separate restrictions. The geometric argument of \cite{feasible} gives sufficient symmetries on more general feasible sets. With unrestricted independent distributions for each voter, the permutation experiment here is a subfamily, and a method optimal on it need not solve the full minimax problem \cite{menus}.
+
+\begin{thebibliography}{9}\small
+\bibitem{cs} V. Conitzer and T. Sandholm. \href{https://scholars.duke.edu/publication/766186}{Common voting rules as maximum likelihood estimators}. UAI, 2005.
+\bibitem{cx} V. Conitzer and L. Xia. \href{https://ijcai.org/proceedings/2009/29}{Preference functions that score rankings and maximum likelihood estimation}. IJCAI, 2009.
+\bibitem{pivato} M. Pivato. \href{https://doi.org/10.1007/s00355-011-0619-1}{Voting rules as statistical estimators}. \emph{Social Choice and Welfare} 40, 2013.
+\bibitem{xia} L. Xia. \href{https://proceedings.mlr.press/r14/xia16a.html}{Bayesian estimators as voting rules}. UAI, 2016.
+\bibitem{feasible} \href{\repo/blob/main/output/pdf/feasible.pdf}{When should a voting method add the ballots?} Research draft, 2026.
+\bibitem{menus} \href{\repo/blob/main/output/pdf/menus.pdf}{Optimal voting on finite menus}. Research draft, 2026.
+\end{thebibliography}
+\end{document}

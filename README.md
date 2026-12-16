@@ -4,6 +4,16 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [Which voting problems have an optimal point system?](output/pdf/scoring.pdf)
+
+[Proofs](paper/scoring.tex) · [Integer posterior checks](checks/scoring.py) · [Results](results/scoring.csv)
+
+Suppose the ballot laws in one or more observable groups are given up to the same permutation of candidate names. A voter’s conditional utility blends their reported evaluation with their group mean at a specified perception rate. We ask whether **any fixed assignment of points to ballots** matches the best unrestricted procedure at every electorate size with those group proportions.
+
+* **One candidate system.** A formula recovers the only possible neutral point system up to common scale whenever the decision problem is nonconstant. An exact test determines whether it works. It covers arbitrary real rank points, approvals and scores, including continuous and mixed reports. With rational points a finite set of elections suffices.
+* **Approval and Borda.** In one group with distinct means and imperfect perception, Approval is optimal at every size exactly when a set’s probability is proportional to a factor for its size times the product of candidate-specific factors. For three-candidate Borda the corresponding ranking probability is proportional to the first candidate’s strength divided by the last candidate’s strength. These examples use the indicated points as the welfare scale.
+* **Observable differences in perception.** For groups scoring the same way, weighted voting must use weights proportional to the rates whenever any direct contribution is present. With distinct prior contributions the log probabilities must tilt by the same weighted points. A separate test handles ties and permits some asymmetric patterns of co-approval.
+
 ## [What can rounded scores reveal about an electorate?](output/pdf/rounded.pdf)
 
 [Proofs](paper/rounded.tex) · [Reconstruction and linear programs](checks/rounded.py) · [Winners and welfare](results/rounded.csv) · [Precision limits](results/ambiguity.csv)
@@ -217,7 +227,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-one core checks need only the standard library. Run all twenty-one with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-two core checks need only the standard library. Run all twenty-two with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -233,6 +243,7 @@ python3 -B checks/approval_certificate.py
 python3 -B checks/two_approvals.py
 python3 -B checks/slates.py
 python3 -B checks/feasible.py
+python3 -B checks/scoring.py
 python3 -B checks/flags.py
 python3 -B checks/flag_moments.py
 python3 -B checks/reopening.py
@@ -247,10 +258,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All seventeen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All eighteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Which voting problems have an optimal point system?](output/pdf/scoring.pdf) | `make scoring` |
 | [What can rounded scores reveal about an electorate?](output/pdf/rounded.pdf) | `make rounded` |
 | [When should a voting method add the ballots?](output/pdf/feasible.pdf) | `make feasible` |
 | [Voting with many alternatives](output/pdf/slates.pdf) | `make slates` |

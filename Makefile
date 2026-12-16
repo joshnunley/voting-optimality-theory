@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
@@ -15,6 +15,7 @@ check:
 	$(PYTHON) -B checks/two_approvals.py
 	$(PYTHON) -B checks/slates.py
 	$(PYTHON) -B checks/feasible.py
+	$(PYTHON) -B checks/scoring.py
 	$(PYTHON) -B checks/flags.py
 	$(PYTHON) -B checks/flag_moments.py
 	$(PYTHON) -B checks/reopening.py
@@ -24,7 +25,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -114,3 +115,8 @@ rounded: paper/rounded.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/rounded.tex
 	cp tmp/pdfs/rounded.pdf output/pdf/rounded.pdf
+
+scoring: paper/scoring.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/scoring.tex
+	cp tmp/pdfs/scoring.pdf output/pdf/scoring.pdf
