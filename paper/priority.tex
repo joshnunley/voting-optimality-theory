@@ -35,7 +35,7 @@ Voter $i$ has private information $S_i$. The vectors $(S_i,Y_i)$ are independent
        \E[Y_{ij}\mid S_i]=\epsilon_{ij}D_{ij},\qquad
        \epsilon_{ij}\in\{-1,1\},\quad D_{ij}\ge0.
 \]
-The sign is the preferred direction given available information. The magnitude $D_{ij}$ is the expected stake in that direction. We assume finite first moments. The signs are independent fair draws, independent of the vector of magnitudes. Each person's magnitudes are exchangeable across issues. They need not be independent. Randomly order ties without using the signs.
+The sign is the preferred direction given available information. The magnitude $D_{ij}$ is the expected stake in that direction. We assume finite first moments. The signs are independent fair draws, independent of the vector of magnitudes. Each person's magnitudes are exchangeable across issues. They need not be independent. Break ties by a uniform random order independent of the signs.
 
 \subsection{The information in a ballot}
 Each ballot consists of the preferred directions and a message $Z_i$ about priorities. The message depends only on the magnitudes and independent private randomization. All voters use a common reporting rule. The optimization ranges over reporting rules together with all randomized maps from complete profiles to the $2^d$ outcomes. Section~\ref{sec:incentives} gives an equilibrium interpretation of the optimum.
@@ -112,7 +112,7 @@ Group sizes & Replies & Weights & $G(b)$ & $(G(b)-G_0)/G_0$\\
 For groups of three the upper and lower mean stakes are $5/7$ and $2/7$. Scaling by seven gives each voter three weights of five and three weights of two. This vector maximizes $G$ among the $32$ groupings subject to at most $20$ possible replies. Theorem~\ref{thm:tier} extends the comparison to the full class of transitive messages and all tallies. A \href{\repo/tree/main/examples}{five-voter example} shows the corresponding margins.
 
 \subsection{Two decisions and a familiar ranking rule}
-For two issues a strict ranking of the four packages identifies the preferred signs and which issue is stronger. Suppose the stakes have no ties, $\mu=\E D_1>0$, and put $g=\E|D_1-D_2|/(2\mu)$. The expected high and low stakes are $\mu(1+g)$ and $\mu(1-g)$. Scoring each voter's packages by the sum of the two signed weights gives, after rescaling,
+For two issues a strict ranking of the four packages identifies the preferred signs and which issue is stronger. Suppose both stakes are positive almost surely with no ties, $\mu=\E D_1>0$, and put $g=\E|D_1-D_2|/(2\mu)$. The expected high and low stakes are $\mu(1+g)$ and $\mu(1-g)$. Scoring each voter's packages by the sum of the two signed weights gives, after rescaling,
 \[
         \left(1,\ \frac{1+g}{2},\ \frac{1-g}{2},\ 0\right).
 \]
@@ -141,7 +141,7 @@ Given sincere behavior by others, their weighted margin on each issue has the sa
 \end{proof}
 
 \begin{proposition}[Cost of estimated weights]\label{prop:sample}
-For a fixed design let weights $\widehat w$ be fitted independently of the electorate. Conditional on these weights, the expected loss per issue is at most
+Hold sincere reports fixed. For a fixed design let $\widehat w$ be fitted independently of the electorate. Conditional on these weights, the expected loss per issue is at most
 \[
            \frac{2}{\sqrt n}\left(\sum_a (b_a/d)(\widehat w_a-w_a^*)^2\right)^{1/2}.
 \]
@@ -157,7 +157,7 @@ When a coordinate can be revised, only the payoffs up to its next revision depen
 
 Let dates be $1,\ldots,T$. At each date a publicly specified set of coordinates can be revised, with a separate finite choice set for each. A coordinate may itself index a package of interacting issues. All combinations across coordinates must be feasible. An action stays in force until the coordinate is next reopened. At date $s$ the welfare contribution of coordinate $j$ using action $a$ is the integrable random variable $U_{sj}(a)$, with discount weights included. Contributions add across dates and coordinates.
 
-The ballot and information process and the schedule are exogenous to the actions, though they may be correlated with each other and with the payoffs. Rules have full recall of the allowed information $\mathcal H_t$. Define $\tau_j(t)$ as the next reopening of $j$ after $t$, or $T+1$ if none occurs. The next reopening need not be known when voting.
+The ballot and information process and the schedule are exogenous to the actions, though they may be correlated with each other and with the payoffs. The current editable set is observed. Rules have full recall of $\mathcal H_t$ and use independent randomization. Define $\tau_j(t)$ as the next reopening of $j$ after $t$, or $T+1$ if none occurs. The next reopening need not be known when voting.
 
 \begin{theorem}[Value until the next revision]\label{thm:revision}
 On each editable coordinate $j$ choose a maximizer of
@@ -199,7 +199,7 @@ Conditional on $H$, the signed tally maximizes the linear part. Its loss to a ma
 A sharper equality is available when every linear margin dominates its interactions. If $|a_j(H)|>\sum_{S\ni j,\ |S|\ge2}|c_S(H)|$ for each $j$, changing any disagreeing coordinate to the sign of its coefficient strictly increases welfare regardless of the other signs. The signed tally is then the unique optimum conditional on $H$.
 
 \subsection{Relation to earlier work}
-Casella and Gelman \cite{casella} analyze bonus votes, including noncumulative votes and weights based on order statistics. Hortala-Vallve \cite{hortala} studies allocation of voting power across decisions. Boutilier et al.\ \cite{boutilier} derive scoring rules from conditional expected welfare. Lang and Xia \cite{lang} study sequential decisions over multiple issues. Theorem~\ref{thm:tier} optimizes jointly over the symmetric message and the tally for a finite electorate.
+Casella and Gelman \cite{casella} derive a priority allocation equilibrium and an order-statistic welfare formula, including full ranking weights for uniform stakes. Hortala-Vallve \cite{hortala} studies allocation of voting power across decisions. Boutilier et al.\ \cite{boutilier} derive scoring rules from conditional expected welfare. Lang and Xia \cite{lang} study sequential decisions over multiple issues. Permutation source codes \cite{nguyen} also group consecutive ranks and use their mean order statistics. With square-integrable stakes, their squared-error objective differs by a constant and sign from $d^{-1}\sum_a b_a(w_a^*)^2$, the criterion for large electorates. Theorem~\ref{thm:tier} compares all transitive messages and tallies under the finite-electorate absolute margin.
 
 \subsection{Two distinct restrictions}
 The rank partition theorem uses a common distribution of issue strengths invariant under relabeling and a single orbit of messages. It does not require a large electorate. The revision theorem instead uses additivity across coordinates and exogeneity of the observation process. It allows repeated observations, asymmetric payoffs and arbitrary dependence among voters. Their conclusions coincide when the present ranks contain all information relevant to the payoffs until the next revision.
@@ -220,6 +220,8 @@ For a rank interval from $l$ to $h$ in decreasing order, the integer weight is $
 \small
 \renewcommand{\refname}{References}
 \begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{nguyen} H. Q. Nguyen, L. R. Varshney and V. K. Goyal.
+\href{https://arxiv.org/abs/0909.0704}{Concentric permutation source codes}, Section II.B.
 \bibitem{casella} A. Casella and A. Gelman (2008).
 \href{https://econ.columbia.edu/wp-content/uploads/sites/18/2017/10/referenda.jpube_.pdf}{A simple scheme to improve the efficiency of referenda}.
 \emph{Journal of Public Economics} 92, 2240--2261. See especially Section 7.1.2.

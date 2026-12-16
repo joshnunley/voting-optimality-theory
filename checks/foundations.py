@@ -81,7 +81,19 @@ def check_path(states, W, pieces, agenda, start):
     bound = 4*sum(abs(a)*max(0,len({last[j] for j in s if j in last})-1)
                   for s,a in pieces.items())
     assert z==target and 0<=W[target]-W[x]==eps<=direct==bound
-    return eps,bound
+    sharp = 4*sum(abs(a)*(len({last[j] for j in s if j in last})//2)
+                  for s,a in pieces.items())
+    assert eps <= sharp <= bound
+    for s, a in pieces.items():
+        def term(u):
+            return a*prod(u[j] for j in s)
+        local = sum(term(apply(after[t], {j for j in last if last[j]==t}, target))
+                    - term(after[t]) for t in set(last.values()))
+        delta = term(target) - term(x) - local
+        h = len({last[j] for j in s if j in last})
+        assert abs(delta) <= 4*abs(a)*(h//2)
+        assert not a or delta % (4*a) == 0
+    return eps,sharp
 
 
 def agenda_checks():
@@ -103,7 +115,20 @@ def agenda_checks():
         W={(x,y):(1-e)*x+2*y+x*y for x,y in states}
         pieces={frozenset([0,1]):1}
         assert check_path(states,W,pieces,[{0},{1}],(-1,-1))==(4-2*e,4)
-    print("Sharp constant approached with rational two-issue coefficients.")
+    for h in range(2,9):
+        states = cube(h)
+        start = (1,)*(h%2)+(-1,)*(h-h%2)
+        agenda = [{j} for j in range(h)]
+        fields = {frozenset([j]):F(99,100) for j in range(h)}
+        fields[frozenset(range(h))] = 1
+        W = {x:F(99,100)*sum(x)+prod(x) for x in states}
+        assert check_path(states,W,fields,agenda,start) == (4*(h//2)*F(99,100),4*(h//2))
+        scores = {x:F(99,200)*sum(x)+int(len(set(x))==1) for x in states}
+        x = (-1,)*h
+        for block in agenda:
+            assert scores[x] == max(scores[apply(x,block,y)] for y in states)
+        assert max(scores.values())-scores[x]==h*F(99,100)
+    print("Interaction bounds approached at each number of dates from 2 through 8.")
     for d in (2,3,4):
         for b in range(1,d+1):
             blocks=list(combinations(range(d),b))

@@ -64,31 +64,31 @@ Write $x^t$ for the state after vote $t$. For each touched coordinate $j$, let $
 \[
         h_S=\card{\{\ell_j:j\in S\cap U\}} .
 \]
-An interaction involving many coordinates may still have $h_S=1$. Only the last dates of the touched coordinates enter this count. Write $\pos{a}=\max(a,0)$.
+An interaction involving many coordinates may still have $h_S=1$. Only the last dates of the touched coordinates enter this count.
 
 \begin{theorem}[Loss from separate final decisions]\label{thm:bound}
 For binary coordinates write $\chi_S(x)=\prod_{j\in S}x_j$, $x_j=\pm1$, and expand $W(x)=\sum_S c_S\chi_S(x)$. Let $y$ be a best reachable outcome. For every start, every agenda and any maximizing tie choices under accurate Score,
 \begin{equation}
-  0\le W(y)-W(x^T)\le 4\sum_S |c_S|\pos{h_S-1}.
+  0\le W(y)-W(x^T)\le 4\sum_S |c_S|\lfloor h_S/2\rfloor.
   \label{eq:bound}
 \end{equation}
-The constant $4$ is sharp. On a general finite product, any decomposition $W=\sum_S f_S(x_S)$ gives the same bound with $4|c_S|$ replaced by $2(\max f_S-\min f_S)$.
+On any finite product, for any $W=\sum_S f_S(x_S)$ the loss is at most
+$\sum_{S:h_S\ge2} h_S(\max f_S-\min f_S)$. Both bounds are sharp at each number of final dates.
 \end{theorem}
 \begin{proof}
-Starting from $x^T$, replace the groups $L_t$ by their values in $y$, in reverse date order. Just before replacing $L_t$, the state agrees with $x^t$ outside $F_t=\{j:\ell_j>t\}$, where only touched coordinates enter $F_t$. Indeed, the coordinates already finalized at $t$ have their terminal values, and untouched ones never change.
+Let $z^t$ replace $L_t$ in $x^t$ by its target values in $y$. This was feasible at vote $t$, so $W(z^t)-W(x^t)\le0$. Subtracting these differences from the loss bounds it by the sum over $S$ of
+\[
+ D_S=f_S(y)-f_S(x^T)-\sum_{t:L_t\cap S\ne\varnothing}
+             [f_S(z^t)-f_S(x^t)] .
+\]
+The last relevant $x^t$ agrees with $x^T$ on $S$. Thus the terminal difference minus the last bracket costs at most one range. The other $h_S-1$ brackets each cost at most one range. For $h_S=0$ or $1$ the discrepancy vanishes.
 
-At $x^t$, replacing only $L_t$ by its target values cannot increase $W$. The resulting state was feasible on the ballot just maximized. Compare this nonpositive gain with the gain from the same replacement in the reverse construction. A term $f_S$ contributes the same gain in both contexts unless $S$ meets \emph{both} $L_t$ and $F_t$. Otherwise either the replacement or the context change leaves the term untouched. In the remaining case the difference between its two gains is at most twice its range.
+For a nonzero Walsh term, $D_S/(2c_S)$ is an even integer. Each sign change contributes $1$ or $-1$. The local sign changes have the parity of the terminal-to-target change, since each touched coordinate belongs to one $L_t$ and has its terminal value there. The range bound gives magnitude at most $h_S$ after division. Rounding down to an even integer proves \eqref{eq:bound}.
 
-The sum of the reverse gains telescopes to the terminal loss. Each $S$ meets both groups once for every distinct final date it contains except its latest, hence $\pos{h_S-1}$ times. A nonconstant Walsh term has range $2|c_S|$.
-
-For sharpness take $W(x,y)=(1-\eps)x+2y+xy$, $0<\eps<1$. Start at $y=-1$ and vote first on $x$, then on $y$. Score sets $x=-1$ and then $y=1$. The optimum is $(1,1)$. The loss $4-2\eps$ tends to four, with a single unit interaction.
+On $h\ge2$ singleton dates take $W=(1-\eps)\sum_{j=1}^h x_j+\prod_{j=1}^h x_j$ with $0<\eps<1$. Start with the largest even number of negative signs. The product is positive, so every sign stays fixed. The all-positive optimum improves welfare by $4(1-\eps)\lfloor h/2\rfloor$. For the general bound take $W=(1-\eps)\sum_j x_j/2+\mathbf1_{\{\text{all signs equal}\}}$ and start all negative. The loss is $h(1-\eps)$.
 \end{proof}
 
-The Walsh basis is a tensor product of the two functions $1,x_j$ on each factor. Equivalently, each coefficient is a contraction of the welfare table against a signed product,
-\[
-       c_S=2^{-d}\sum_{x\in\{-1,1\}^d}W(x)\prod_{j\in S}x_j .
-\]
-Averaging the individual coefficient tensors gives the coefficients of mean welfare by linearity. The bound discards all one-coordinate effects and all interactions whose touched coordinates are finalized together. It is independent of the number of earlier revisions of those coordinates.
+The Walsh basis is a tensor product of $1,x_j$ on the separate factors. Averaging individual coefficient tensors gives the coefficients of mean welfare. Only interactions split across final dates enter the bound, regardless of the number of earlier revisions.
 
 \newpage
 \section{Agenda averages and a quadratic model}
@@ -188,7 +188,7 @@ Suppose the same voters repeatedly rank the four assignments of a selected pair.
 \[
    \E[W(x)\mid X]=c(X)+\frac{\lambda}{n}\sum_{ij}X_{ij}x_j,\qquad \lambda>0.
 \]
-The agenda is fixed or independent of the electorate. Each rule sees the present rankings and the agenda information, with no history of ballots, past choices or incumbent signal. The objective is terminal mean welfare.
+The starting state and agenda are jointly independent of the utility and signal arrays, with fixed values allowed. Each rule sees the present rankings and the agenda information, with no history of ballots, past choices or incumbent signal. The objective is terminal mean welfare.
 
 \begin{theorem}[Optimal scores for two issues]\label{thm:pair}
 Put $g=\E|D_{i1}-D_{i2}|/(2\mu)$. At every horizon and for every exogenous agenda of pairs, an optimal rule among all current-ranking rules has scores, from \emph{best to worst},
@@ -213,7 +213,7 @@ Consider binary states $x$ and binary personal traits $t$, both in sign coding. 
 \]
 The two index sets distinguish interactions among issues from dependence on individual characteristics. A split NK landscape is a sum of tables each reading at most $K+1$ coordinates \cite{nunley,buzas}. A term that depends on at least one issue then involves at most $K$ traits. Let $L$ be the largest such trait order, with $L=0$ if none occurs.
 
-Traits are independent fair signs. Assign a list of rates $r_1,\ldots,r_n\in[0,1]$ by a hidden uniform permutation, independently of the landscape, traits and start. Conditional on its assigned rate, each voter retains each true trait with that probability and otherwise draws a fresh fair sign, independently across traits. The resulting proxy vector $\tilde t_i$ is fixed through time. Forecasts use $F(x,\tilde t_i)$. A rule can use any permitted function of the forecasts, history and independent seeds. It receives no actual-welfare feedback or assignment information. Let $m_b=n^{-1}\sum_i r_i^b$ and $m_0=1$.
+The landscape, initial state and other exogenous inputs have a joint law independent of the rate list, with integrable landscape entries. Conditional on these inputs, true traits are independent fair signs. Assign a list of rates $r_1,\ldots,r_n\in[0,1]$ by an independent hidden uniform permutation. Conditional on its assigned rate, each voter retains each true trait with that probability and otherwise draws a fresh fair sign. All these coin draws are fresh and independent across voters and traits. The resulting proxy vector $\tilde t_i$ is fixed through time. Forecasts use $F(x,\tilde t_i)$. A rule can use any permitted function of the forecasts, history and independent seeds. It receives no actual-welfare feedback or assignment information. Let $m_b=n^{-1}\sum_i r_i^b$ and $m_0=1$.
 
 \begin{theorem}[Accuracy moments]\label{thm:moments}
 At every finite horizon, the expected gain in actual mean welfare for each fixed procedure $\pi$ is of the form
@@ -273,14 +273,14 @@ These are independent symmetric random walks of length $n$, since each pair of s
 \[
  f_n(g)=\frac1n\E|A+gB|=\frac1n\E\max(|A|,g|B|).
 \]
-The second identity averages over relative signs. The ballot law is independent of $g$, so every fixed current-ranking rule has affine expected value in $g$. Every $0<g<1$ is realized by independent stakes $D=U^p$ with uniform $U$ and $p>0$, since $g=p/(p+2)$. The endpoints below are limits.
+The second identity averages over relative signs. The ballot law is independent of $g$, so every fixed current-ranking rule has affine expected value in $g$. Every $0<g<1$ is realized by independent stakes $D=U^p$ with uniform $U$ and $p>0$, since $g=p/(p+2)$. The endpoints are limits, so worst regret means a supremum.
 
 \begin{corollary}[Unknown stake dispersion]
 The minimum worst expected regret per touched issue is
 \[
     \max_{0\le g\le1}\big[(1-g)f_n(0)+gf_n(1)-f_n(g)\big].
 \]
-At an interior maximizing kink $g_*$, the scores of Theorem~\ref{thm:pair} attain this value with the following tie lottery. For $A+g_* B=0$ and $B\ne0$, choose the sign of $B$ with probability
+For $n=1,2$ the function is affine and any interior scoring parameter has zero regret. At an interior maximizing kink $g_*$, the scores of Theorem~\ref{thm:pair} attain this value with the following tie lottery. For $A+g_* B=0$ and $B\ne0$, choose the sign of $B$ with probability
 \[
      t=\frac{f_n(1)-f_n(0)-f'_{n,-}(g_*)}{f'_{n,+}(g_*)-f'_{n,-}(g_*)}
 \]
@@ -294,19 +294,25 @@ Convexity makes the endpoint regrets decisive. Theorem~\ref{thm:minimax} on thes
 
 \newpage
 \section*{Relation to earlier work}
-The optimal scoring calculation in Section~\ref{sec:ranks} builds on expected utilitarian welfare conditional on rankings \cite{boutilier}. The distinction between expected welfare and expected distortion is important for distributional comparisons \cite{binomial}. The comparison of gains over uniform random choice in Section~\ref{sec:information} follows the effectiveness criterion studied by Weber \cite{weber}. The rank characterization uses order-statistic expectations \cite{huang} to connect a common signal law to the optimal scores across different numbers of alternatives.
+The expected order scores in Section~\ref{sec:ranks} build on \cite{apesteguia,boutilier}. Armstrong and Mattei \cite{armstrong} give a related Gaussian argument for uniqueness. Here strict reversal on a finite profile suffices. The distinction between expected welfare and expected distortion is important for distributional comparisons \cite{binomial}. Weber's formulas \cite{weber} give the uniform top-set limit directly. Section~\ref{sec:information} treats general neutral ballots and scores. The rank characterization uses order-statistic expectations \cite{huang} to connect a common signal law to the optimal scores across different numbers of alternatives.
 
-Multiple-issue voting is studied by Lang and Xia \cite{lang}. In Sections~\ref{sec:score}--\ref{sec:bound}, issues can recur and the benchmark is defined by the reachable set of an entire agenda. The interaction expansion of NK landscapes \cite{buzas,nunley} and the product noise operator \cite{odonnell} yield separate reductions for sequential updates and imperfect signals. The minimax formula uses the convex minimax theorem \cite{minimax} and is related to regret under uncertain rewards \cite{regan}.
+Multiple-issue voting is studied by Lang and Xia \cite{lang}. In Sections~\ref{sec:score}--\ref{sec:bound}, issues can recur and the benchmark is defined by the reachable set of an entire agenda. The interaction expansion of NK landscapes \cite{buzas,nunley} and the product noise operator \cite{odonnell} yield separate reductions for sequential updates and imperfect signals. The minimax formula uses the convex minimax theorem \cite{minimax} and relates to maximum expected value of perfect information \cite{drezner} and regret under uncertain rewards \cite{regan}.
 
 \subsection{Computational verification}
 The \href{\repo}{accompanying repository} contains exact checks and simulation code.
-\href{\repo/blob/main/checks/foundations.py}{The algebraic checks} evaluate the hybrid-state bound on 1,920 paths, enumerate the agenda probabilities in \eqref{eq:prob} through four issues and four dates, and check the rank formulas on 30,304 profiles counting the two signal laws separately.
+\href{\repo/blob/main/checks/foundations.py}{The algebraic checks} evaluate the interaction bound on 1,920 paths and examples approaching equality through eight dates, enumerate the agenda probabilities in \eqref{eq:prob} through four issues and four dates, and check the rank formulas on 30,304 profiles counting the two signal laws separately.
 \href{\repo/blob/main/checks/verify_structure.py}{The structural checks} compare commutation with direct enumeration and evaluate the moment formula by summation over hidden traits.
 \href{\repo/blob/main/checks/verify_optimality.py}{The ordinal checks} sum losses over all 10,201 signed margin pairs for 100 voters. \href{\repo/blob/main/checks/ordinal_information.py}{The partial-ranking checks} compare the top-set computations with direct evaluation on 44,064 profile and ballot-size combinations.
 
 \begingroup
 \small
-\begin{thebibliography}{10}\setlength{\itemsep}{3pt}
+\begin{thebibliography}{15}\setlength{\itemsep}{3pt}
+\bibitem{apesteguia} J. Apesteguia, M. A. Ballester and R. Ferrer (2011).
+\href{https://jose-apesteguia.github.io/OJDR.pdf}{On the justice of decision rules}. \emph{Review of Economic Studies} 78, 1--16.
+\bibitem{armstrong} B. Armstrong and N. Mattei (2026).
+\href{https://arxiv.org/abs/2610.33293}{Optimal voting: Beyond a utilitarian view}. arXiv:2610.33293.
+\bibitem{drezner} Z. Drezner (2001).
+\href{https://doi.org/10.1287/ited.1.3.117}{The maximum possible EVPI}. \emph{INFORMS Transactions on Education} 1, 117--118.
 \bibitem{boutilier} C. Boutilier, I. Caragiannis, S. Haber, T. Lu, A. D. Procaccia and O. Sheffet (2015).
 \href{https://procaccia.info/wp-content/uploads/2020/03/optvoting.pdf}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
 \bibitem{huang} J. S. Huang (1975).

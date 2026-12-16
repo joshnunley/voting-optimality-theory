@@ -18,7 +18,7 @@ Let $\kappa_m$ be the expected maximum of $m$ independent standard normal variab
       \frac{\langle Z,S\rangle}{\|S\|}.
 \]
 If $\|Z\|>0$, the limiting fraction of optimal gain is the cosine
-$\langle Z,S\rangle/(\|Z\|\|S\|)$. If $\|Z\|>0$ and a neutral ballot $H'$ is obtained by coarsening $H$, the limiting ratio of the two optimal gains is
+$\langle Z,S\rangle/(\|Z\|\|S\|)$. If $\|Z\|>0$ and a neutral ballot $H'$ is obtained from $H$ by a coarsening independent of utilities given $H$, the limiting ratio of the two optimal gains is
 \[
  \lim_{n\to\infty}\frac{G_n^*(H')}{G_n^*(H)}
  = \frac{\|\E[Z\mid H']\|}{\|Z\|}.
@@ -50,7 +50,7 @@ The squared norms of the two centered score vectors are $m(m^2-1)/[12(m+1)^2]$ f
   \lim_{n\to\infty}\frac{G_n^*(\text{top }k)}{G_n^*(\text{full ranking})}
        =\sqrt{\frac{3k(m-k)}{m^2-1}} .}
 \]
-The limit is largest for $k$ nearest $m/2$. For plurality it equals $\sqrt{3/(m+1)}$. Each ratio concerns the gain over uniform random choice, with the number of alternatives held fixed as the electorate grows.
+This ratio follows also by dividing Weber's \href{https://pdf.stafforini.com/weber-1978-comparison-public-choice.pdf\#page=71}{vote-for-$k$} and \href{https://pdf.stafforini.com/weber-1978-comparison-public-choice.pdf\#page=75}{Borda} effectiveness formulas \cite{weber}. Weber identifies the maximizing $k$ nearest $m/2$. For plurality it equals $\sqrt{3/(m+1)}$. Each ratio concerns the gain over uniform random choice, with the number of alternatives held fixed as the electorate grows.
 
 \begin{center}
 \small
@@ -95,3 +95,28 @@ Differentiation almost everywhere yields $h(u)=\mu+D(2u-1)$, proving (iii). Conv
 \end{proof}
 
 \lab{Connection with Borda.} Theorems~\ref{thm:borda} and~\ref{thm:cutoff} identify the same class of signal laws by two different invariances. Under that calibration, Borda is optimal on complete rankings for every slate size, and Approval is optimal on threshold reports for every list of cutoffs. In the separate top-set model, a voter's expected gap is $bm/[2(m+1)]$ regardless of $k$. Consequently unweighted counts remain optimal even when the prescribed set sizes differ across voters.
+
+\newpage
+\section{Recovering the optimal rule from partial ballots}\label{sec:recover}
+Fix the number $m$ of alternatives. Suppose independent voters have a common neutral law of utilities and strict rankings. Assume the conditional mean scores strictly increase with rank. Write $s_1,\ldots,s_m$ for these scores in \emph{best-to-worst} order, centered to sum to zero. Let $A_k=\sum_{j=1}^k s_j$. Members of the top set have score $A_k/k$, others $-A_k/(m-k)$. Thus the weight on one approval is
+\[
+                   D_k=\frac{m A_k}{k(m-k)}.
+\]
+Each voter's prescribed set size is fixed before signals are drawn. The size can differ across voters.
+
+\begin{theorem}[A fixed slate]\label{thm:curve}
+The following conditions are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Borda maximizes expected welfare from full rankings for every electorate size.
+\item Unweighted approval counts maximize expected welfare from sets for every electorate size and every list of prescribed sizes.
+\item The optimal scores $s_j$ are equally spaced.
+\end{enumerate}
+With finite second moments these are also equivalent to the limiting fraction $R_k$ of the optimal full-ranking gain retained by a common top-$k$ ballot equaling $\sqrt{3k(m-k)/(m^2-1)}$ for every $k$. In general, the whole curve $(R_k)$ determines the optimal scores up to scale and translation.
+\end{theorem}
+\begin{proof}
+The finite-profile argument of Theorem~\ref{thm:rank} gives (i) exactly under (iii). Constant $D_k$ suffice for (ii). If $D_k<D_l$, take $q+1$ voters of size $k$ including $A$ but excluding $B$, and $q$ of size $l$ doing the reverse, with $(q+1)D_k<qD_l$. Add equally many singleton ballots for $A$ and $B$ until both outrank all others in both tallies. Counts choose $A$, while posterior welfare strictly favors $B$. This profile has positive probability. Thus (ii) forces constant $D_k$, equivalent by successive differences of $A_k$ to (iii).
+
+By Theorem~\ref{thm:projection}, $R_k=\sqrt{m/[k(m-k)]}\,A_k/\|s\|_2$. Set $b_0=b_m=0$ and $b_k=R_k\sqrt{k(m-k)/m}$. Then $s_j/\|s\|_2=b_j-b_{j-1}$. The stated curve makes $b_k$ proportional to $k(m-k)$, exactly the equal-spacing case.
+\end{proof}
+
+\lab{Example.} With four alternatives and independent utilities $U^3$ for uniform $U$, the ascending order means are $j(j+1)(j+2)/210$. The centered descending scores are proportional to $(45,5,-19,-31)$. The three limiting fractions are $89.48\%$, $86.10\%$ and $61.64\%$. Plurality retains more of the optimal ranking gain than the top-two ballot.

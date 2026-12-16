@@ -44,7 +44,37 @@ def uniform_limit_squared(m,k):
     return F(3*k*(m-k),m*m-1)
 
 
+def check_curve():
+    for m in range(2, 12):
+        for degree in (1, 2, 3):
+            scores = []
+            for j in range(m, 0, -1):
+                value = F(1)
+                for k in range(degree):
+                    value *= F(j+k, m+1+k)
+                scores.append(value-F(1, degree+1))
+            scale = sum(s*s for s in scores)
+            curve, gaps = [], []
+            recovered = [F(0)]
+            for k in range(1,m):
+                above, below = sum(scores[:k])/k, sum(scores[k:])/(m-k)
+                gaps.append(above-below)
+                ratio2 = (k*above**2 + (m-k)*below**2)/scale
+                curve.append(ratio2)
+                recovered.append(sqrt(ratio2*F(k*(m-k),m)))
+            recovered.append(F(0))
+            assert all(abs(b-a-v/sqrt(scale))<1e-12
+                       for a,b,v in zip(recovered,recovered[1:],scores))
+            assert (len(set(gaps))==1) == (degree==1 or m==2)
+            assert (len(set(gaps))==1) == all(v==uniform_limit_squared(m,k)
+                                                for k,v in enumerate(curve,1))
+            if m == 4 and degree == 3:
+                assert [round(100*sqrt(x),2) for x in curve]==[89.48,86.10,61.64]
+    print("Top-set ratios recover rank scores for 30 slate and utility laws.")
+
+
 def verify():
+    check_curve()
     for m in range(2,12):
         full = [2*r-m-1 for r in range(1,m+1)]
         for k in range(1,m):
