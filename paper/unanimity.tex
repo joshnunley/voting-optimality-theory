@@ -1,0 +1,441 @@
+\def\ManuscriptTitle{How many unanimous rivals can a favorite have?}
+\def\RunningTitle{Unanimous rivals}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pos}[1]{[#1]_+}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}How many unanimous rivals\\can a favorite have?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Voters independently report approval sets or cardinal scores. Their distributions and levels of perception can differ arbitrarily, subject to a common lower bound on perception. We give a one-dimensional bound on the minimax welfare loss. Ordinary Approval and an explicit lottery for scores attain the guarantee. We characterize exactly when the bound gives the value in a stated range of menu sizes. At each fixed number of voters we give the expansion through the first term sensitive to integer rounding for every growing menu. Both ballot types have the same expansion. The lower bound uses elections in which one alternative is certain of unanimous approval while the number of other unanimous options takes at most two consecutive values.
+
+\section{What is hidden among the leaders?}
+Suppose one alternative is approved by everyone in every realization. Many other alternatives may receive unanimous approval on the observed ballots. A rule ignorant of the voters' propensities has to decide which of these leaders is likely to have the greatest underlying support.
+
+A large number of unanimous rivals makes guessing hard. Creating that many rivals also requires substantial underlying support for them, which reduces the cost of a wrong guess. Balancing these effects gives a preferred number of rivals. It is usually fractional. Should the hardest election have a fixed number of rivals near this number, or should it sometimes have one more?
+
+The answer affects both approvals and the whole cube of cardinal scores. In a short interval around each transition, allowing the number of unanimous rivals to vary can give a strictly larger lower bound than any fixed count in the construction. The effect determines the first correction beyond the smooth approximation in \cite{slates}. It also suggests how to assign probability to close contenders when voters report scores instead of sets.
+
+\newpage
+\section{Model and results}
+Take $n\ge1$ voters and $M=J+1\ge2$ alternatives. Voter $i$ reports $Y_i$ in $\{0,1\}^M$ for Approval or $[0,1]^M$ for scores. Reports are independent across people with arbitrary personal laws. Each person's conditional mean utility given their type and ballot is
+\[
+                 r_iY_i+(1-r_i)\mu_i,\qquad
+                  \mu_i=\E Y_i,\qquad r_i\in[r,1].
+\]
+One interpretation is correct perception with probability $r_i$ and an independent redraw from the voter's law otherwise. We use mean utility, and compare with an informed rule observing both types and reports. Minimize worst expected regret over all randomized methods observing just the reports. Dependence between the coordinates of each report is unrestricted.
+
+At $r=1$ choosing a reported leader solves the problem. Otherwise express loss in units of $1-r$, putting
+\[
+    T=\frac1n\sum_iY_i,\qquad m=\frac1n\sum_i\mu_i,\qquad
+                   \lambda=\frac r{1-r}.
+\]
+For a lottery $\pi$ depending on the entire profile its normalized worst loss is
+\begin{equation}\label{eq:value}
+ R(\pi)=\sup\E\left[\max_j(m_j+\lambda T_j)
+                        -\sum_j\pi_j(m_j+\lambda T_j)\right].
+\end{equation}
+Write $V_A,V_S$ for the infima in the two experiments. Multiplying by $1-r$ returns ordinary regret. The supremum is over the laws alone. Indeed the loss of a fixed rule is convex in the rate list, so it suffices to take rates $r,1$. Condition on all reports at rate one. Replace their laws by point masses at those reports and lower their rates to $r$, preserving conditional welfare. Averaging proves~\eqref{eq:value} \cite{majority}. The same optimum holds under a uniform hidden assignment of the list and a benchmark told the list alone. Symmetrize voters and make the replacements before assigning them. At the common floor the benchmark needs only the average $m$.
+
+\lab{A continuous approximation.} As in \cite{slates}, define
+\begin{equation}\label{eq:continuous}
+        Jp^{n+1}+(n+1)p=n,\qquad
+        k_*=Jp^n=\frac np-(n+1),\qquad C_*=\frac{n+1}{n}p .
+\end{equation}
+Use the unique positive root. The earlier large-menu upper bound on both values is $1-C_*$. We will quantify the effect of $k_*$ lying between integers.
+
+\newpage
+\subsection{A calculation with two neighboring integers}\label{sec:formula}
+For real $x\ge0$ let
+\[
+        \alpha=\frac{n}{n+1},\quad \gamma=\frac1\alpha,\quad
+           z_x=\frac1{1+x},\quad b_x=\frac{x}{(1+x)^\alpha}.
+\]
+Write $k=\lfloor k_*\rfloor$. For $0\le u\le1$ put
+\begin{align}
+     b(u)&=(1-u)b_k+u b_{k+1},\notag\\
+     C(u)&=(1-u)z_k+u z_{k+1}+J^{-1/n}b(u)^\gamma,\qquad
+     C=\min_{0\le u\le1} C(u).\label{eq:C}
+\end{align}
+The unique minimizer $u_0$ is found by clipping the following number to $[0,1]$,
+\[
+      \frac{J\left[(z_k-z_{k+1})/\{\gamma(b_{k+1}-b_k)\}\right]^n-b_k}
+                      {b_{k+1}-b_k}.
+\]
+Given $B=b(u_0)$ define
+\begin{equation}\label{eq:dual}
+        H=\gamma(B/J)^{1/n},\qquad K=\frac1n(B/J)^\gamma,
+                   \qquad L=C+JK .
+\end{equation}
+
+\begin{theorem}[Finite guarantees and equality]\label{thm:main}
+For Approval assume $k\ge1$ and $C<1/(n+1)$. For scores assume $k\ge1$ and $L\le1/(4n+2)$. In the respective experiments the following methods have normalized worst loss at most $1-C$.
+\begin{itemize}
+\item \textbf{Approval.} Choose uniformly among the alternatives with most approvals.
+\item \textbf{Scores.} Put $c=2L$, $s=nc$ and $\psi(x)=x-\min\{cx,Hx^\alpha\}$ for $x\ge0$. Solve for $w$ so that
+\begin{equation}\label{eq:lottery}
+       \pi_j=\psi^{-1}\!\big(\pos{(\lambda+s)T_j-w}\big),
+                         \qquad \sum_j\pi_j=1 .
+\end{equation}
+\end{itemize}
+In each stated range the minimax value equals $1-C$ if and only if the minimizing count in~\eqref{eq:C} is a single integer $l=k+u_0$ and
+\begin{equation}\label{eq:arith}
+             (l/J)^{1/n}=a/d\text{ in lowest terms},\qquad d^n\mid J .
+\end{equation}
+When equality fails the displayed rule itself has strictly smaller worst loss.
+\end{theorem}
+
+\newpage
+\subsection{The size of the correction}
+The lottery is well defined. The increasing continuous function $\psi$ starts at zero and has slope at least $1-c>0$ on both pieces. Varying $w$ lowers total probability continuously and strictly while it is positive. Each ballot matters only through the vector of totals.
+
+\begin{theorem}[Every growing menu at fixed electorate size]\label{thm:asym}
+Fix $n$ and let $J\to\infty$. In either experiment, uniformly over $0\le r<1$, the minimax value and the normalized worst loss of the corresponding rule in Theorem~\ref{thm:main} are
+\begin{equation}\label{eq:bound}
+          1-C+O_n\left(p^{3+4/[3(n+2)]}\right).
+\end{equation}
+Writing $f=k_*-\lfloor k_*\rfloor$, the value is therefore
+\begin{equation}\label{eq:cubic}
+   1-C_*-\frac{(n+1)p^3}{2n^4}
+       \min_{0\le u\le1}\left\{(u-f)^2+
+             \left(1-\frac1{(n+1)^2}\right)u(1-u)\right\}
+       +o_n(p^3).
+\end{equation}
+The same expansion holds for the two displayed rules.
+\end{theorem}
+
+The minimizer in~\eqref{eq:cubic} is $1/2+(n+1)^2(f-1/2)$ clipped to $[0,1]$. Thus to this order the correction is ordinary squared distance to the nearest integer except in the interval
+\[
+                        |f-1/2|<\frac1{2(n+1)^2}.
+\]
+In that interval the optimal mixture can improve the lower bound at order $p^3$. For example with two voters the interval runs from $4/9$ to $5/9$. Arbitrarily large integer menu sizes can put $f$ arbitrarily close to any prescribed fraction, since $J=k_*((k_*+n+1)/n)^n$ is increasing with derivative tending to infinity. Restricting to a fixed count cannot attain the same correction near the middle of this interval.
+
+A fixed count here means a constant number of unanimous rivals at a designated option that always receives full approval. The lower and upper bounds on voting rules impose no restriction of this kind on the adversary.
+
+\newpage
+\section{Why only two counts matter}
+\begin{lemma}[Integer optimization]\label{lem:two}
+Over all random variables $X$ with values in $\{0,\ldots,J\}$,
+\begin{equation}\label{eq:min}
+      \min\{\E z_X+J^{-1/n}(\E b_X)^\gamma\}=C .
+\end{equation}
+The minimizing distribution is unique, with mass $1-u_0$ at $k$ and $u_0$ at $k+1$. Moreover $C\ge C_*$ and
+\begin{equation}\label{eq:line}
+                  \min_{l=0,\ldots,J}(z_l+H b_l)=L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider $z$ as a function of $b$ using the continuous parameter $x$. It is strictly decreasing and strictly convex since its inverse
+\[
+                         b=z^{-1/(n+1)}-z^{n/(n+1)}
+\]
+has both properties. For fixed $\E b_X$ the least $\E z_X$ is therefore given by linear interpolation on consecutive integers. This follows by applying Jensen's inequality to the piecewise linear interpolant, whose slopes increase strictly. Equality requires just the two neighboring knots, or one knot when the mean is a knot.
+
+The continuous objective without interpolation is
+\begin{equation}\label{eq:smooth}
+          z_x+J^{-1/n}b_x^\gamma
+                    =\frac{1+x(x/J)^{1/n}}{1+x}.
+\end{equation}
+Its derivative has the sign of $(n+1+x)(x/J)^{1/n}-n$, giving minimum $C_*$ at $k_*$. Interpolation raises the function between knots. The left derivative in $b$ at $b_k$ after interpolation is no larger than the original derivative there, which is nonpositive. At $b_{k+1}$ the right derivative is nonnegative by the reverse argument. Ignore a missing derivative at an endpoint. Strict convexity of the power term puts the unique minimum between these knots. Differentiating gives~\eqref{eq:C} and the clipping formula.
+
+Finally, at $B$ the derivative of $J^{-1/n}b^\gamma$ is $H$. The supporting line condition for the interpolant gives the same minimizer when we replace the power term by its tangent $H b-JK$. This proves~\eqref{eq:line}.
+\end{proof}
+
+\newpage
+\section{Approval on arbitrary independent ballots}\label{sec:approval}
+Take a candidate $t$ with largest prior support $m_t=1-\delta$. Write $W$ for the winner of Approval. Since $W$ maximizes reported score, the loss in~\eqref{eq:value} is at most $1-\delta-\E m_W$. Let $G$ be the event that every voter approves $t$, of probability $g\ge 1-n\delta$. On $G$, let $X$ be the number of other unanimous alternatives and $I_j$ the indicator of unanimity for $j$.
+
+For each rival $j\ne t$ put
+\[
+                P_j=\E[\one_G I_j],\qquad q_j=\E[\one_G I_j z_X],
+\]
+taking products zero off $G$. By independence and the arithmetic-geometric mean inequality $P_j\le\prod_i\mu_{ij}\le m_j^n$. Thus, discarding contributions outside $G$,
+\begin{align}
+ \E m_W &\ge (1-\delta)g\,\E[z_X\mid G]+\sum_{j\ne t}q_j P_j^{1/n},\notag\\
+ \sum_{j\ne t}q_j P_j^{1/n}
+ &\ge J^{-1/n}\left(\sum_{j\ne t}q_j^\alpha P_j^{1-\alpha}\right)^\gamma
+ \ge J^{-1/n}\left(g\E[b_X\mid G]\right)^\gamma .\label{eq:holder}
+\end{align}
+The first inequality on the second line is the power mean inequality. For the last one use concavity of $z^\alpha$ conditional on $G$ and $I_j=1$, then sum over rivals. This is the overlap argument of \cite{slates} before relaxing the integer count.
+
+If $\delta\ge1/(n+1)$ then $\delta>C$ already. Otherwise $g>0$, and both $(1-\delta)g$ and $g^\gamma$ are at least $1-(n+1)\delta$. By~\eqref{eq:min},
+\[
+                 \delta+\E m_W\ge
+                    \delta+\big(1-(n+1)\delta\big)C\ge C .
+\]
+This proves the Approval guarantee. Equality needs $\delta=0$, so $t$ is always approved. If $X$ were required to be constant with this property, the corresponding bound would use the least integer value in~\eqref{eq:smooth}. The difference between that restriction and~\eqref{eq:min} will matter for the lower bound.
+
+\newpage
+\section{The score lottery}\label{sec:scores}
+The score cube has no fixed gap separating a tie from a strict win. The next lemma gives a cost function for which the best allocation of probability has a definite integer support even though arbitrary scores are allowed.
+
+\begin{lemma}[Uniform on its positive entries]\label{lem:prob}
+With the constants in the score part of Theorem~\ref{thm:main} put
+\[
+        h(x)=\min\{c x,Hx^\alpha\},\qquad F(x)=x^2+(1-x)h(x).
+\]
+On the probability simplex of size $M$ the minimum of $\sum_j F(\pi_j)$ equals $L$. Each minimizer is uniform on its support. At each positive entry $H\pi_j^\alpha<c\pi_j$.
+\end{lemma}
+
+\begin{proof}
+A uniform distribution on $l+1$ entries costs at most $z_l+H b_l$, so the minimum is at most $L$ by~\eqref{eq:line}. Fix a minimizer. No entry is one since $L<1$. At least one positive entry $y$ has $F(y)/y\le L$, by averaging with weights $\pi_j$. This entry belongs strictly to the power branch since on the linear branch the ratio is $c+(1-c)y> L$. There $F'(y)\le 2F(y)/y\le c$. On the linear branch every positive entry has derivative $c+2(1-c)x>c$. Transferring mass from it to $y$ would decrease the cost, also at the junction using the left derivative. Hence all positive entries are strictly on the power branch.
+
+On that branch
+\[
+ F''(x)=2-H\alpha(1-\alpha)x^{\alpha-2}
+                      -H\alpha(1+\alpha)x^{\alpha-1}
+\]
+is strictly concave. For distinct positive entries $x<y$ stationarity gives $F'(x)=F'(y)$. Thus the integral average of $F''$ between them is zero, strictly greater than the average at the endpoints. It follows that $F''(x)+F''(y)<0$, contrary to the second derivative test for a transfer between the two entries. They must all be equal. Their cost is now exactly the corresponding value in~\eqref{eq:line}.
+\end{proof}
+
+\newpage
+\subsection{A bound depending only on one candidate}
+Write $G_j=\prod_i Y_{ij}$. Then
+\[
+              \E G_j=\prod_i\mu_{ij}\le m_j^n,\qquad
+                         n(1-T_j)\ge1-G_j .
+\]
+For any $m>0$, $x\ge0$ and $0\le G\le1$,
+\begin{equation}\label{eq:payment}
+         m x+c(1-G)x+K G/m^n
+             \ \ge\ \min\{c x,H x^\alpha\}=h(x).
+\end{equation}
+Indeed the expression is affine in $G$. At $G=0$ this is immediate and at $G=1$ minimize $m x+K/m^n$ over $m>0$. Its infimum is $H x^\alpha$ by~\eqref{eq:dual}. Define $D_j=K G_j/m_j^n$ if $m_j>0$ and zero otherwise. The case $m_j=0$ has $T_j=0$ almost surely. Thus
+\begin{equation}\label{eq:rival}
+           (m_j+s(1-T_j))x\ge h(x)-D_j,\qquad \E D_j\le K .
+\end{equation}
+If $m_j\ge c$ one may set $D_j=0$ instead.
+
+\lab{Why the inverse function enters.} Let $t$ be an informed winner in~\eqref{eq:value}, breaking ties by greater reported score. It may depend on the reports. Let $j_0$ maximize $m_j$, with $m_{j_0}=1-\delta$. Then $T_t\ge T_{j_0}$, so $\E(1-T_t)\le\delta$. From~\eqref{eq:lottery} and $\psi(x)=x-h(x)$,
+\[
+       (\lambda+s)(T_t-\pi\cdot T)
+                   \le\psi(\pi_t)-\sum_j\pi_j\psi(\pi_j).
+\]
+It follows that one minus the realized normalized shortfall is at least
+\begin{align*}
+ &1-m_t+\pi\cdot m-\lambda(T_t-\pi\cdot T)\\
+ &\quad\ge (1-m_t)(1-\pi_t)-s(1-T_t)+h(\pi_t)
+        +\sum_j\pi_j\psi(\pi_j)
+        +\sum_{j\ne t}(m_j+s(1-T_j))\pi_j\\
+ &\quad\ge \delta(1-\pi_t)-s(1-T_t)+\sum_j F(\pi_j)-\sum_{j\ne t}D_j .
+\end{align*}
+We dropped $s(1-T_t)\pi_t\ge0$, then used~\eqref{eq:rival}. The choice of $\psi$ gives the same function $F$ at the informed winner and all its rivals.
+
+\newpage
+\subsection{Completing the score bound}
+Lemma~\ref{lem:prob} and $\sum_j F(\pi_j)\ge\pi_t^2$ give
+\[
+ \sum_j F(\pi_j)+\delta(1-\pi_t)
+    \ge(1-\delta)L+\delta(\pi_t^2+1-\pi_t)
+    \ge L+\delta(3/4-L).
+\]
+For $1-\delta\ge c$, the term of $j_0$ in the sum of deductions can be left out even if $t\ne j_0$. Otherwise allow one extra deduction. Taking expectations, the complement of loss is at least
+\[
+         C+\delta(3/4-L-s)-K\one_{\{1-\delta<c\}} .
+\]
+Here $3/4-L-s\ge1/4$ since $L\le1/(4n+2)$ and $s=2nL$. Also $K\le L/((n+1)J)\le1/12$ by~\eqref{eq:dual}. The possible extra deduction requires $\delta>1-c\ge2/3$. This proves the score guarantee with strict inequality if $\delta>0$.
+
+\lab{An equality case must be binary.} For equality take $t=j_0$, which now has $m_t=T_t=1$ almost surely. Every rival must have $m_j>0$ and its expected deduction must equal $K$. For any positive probability entry, Lemma~\ref{lem:prob} puts $h$ strictly below the linear branch, so equality in~\eqref{eq:payment} requires $G_j=1$ for a selected rival. For zero probability, equality in~\eqref{eq:rival} requires $D_j=0$, hence $G_j=0$ since the unreduced deduction is needed. Conversely every unanimous option receives positive probability by~\eqref{eq:lottery}.
+
+Thus each product is either zero or one. Equality of $\E G_j$ with $m_j^n>0$ ensures a positive probability of positive score from every voter. By independence a strictly intermediate score with positive probability would therefore give a strictly intermediate product with positive probability. All scores are binary, with the rule uniform on the unanimous options.
+
+Finally, the worst loss of this particular lottery is attained, since the space of probability laws on a compact cube is weakly compact, there are finitely many voters, and the lottery and integrand in~\eqref{eq:value} are continuous in the scores and means. Continuity of the lottery follows from its scalar equation by uniqueness and boundedness of the cutoff on this domain. Approval has the same attainment property on its finite alphabet.
+
+\newpage
+\section{Exactly when is the bound sharp?}\label{sec:exact}
+By the preceding arguments equality for either rule requires a designated alternative $t$ always approved, a binary experiment and equality throughout~\eqref{eq:holder}. We first rule out equality when the two counts have strictly positive mixing probabilities.
+
+The power mean step requires $q_j^\alpha P_j^{1-\alpha}=B/J$ for every rival. In particular all $P_j$ are positive. The concavity step requires that for each rival the number of unanimous rivals be constant conditional on its being unanimous. Thus the rivals split into groups according to this count. Write $J_l$ for the size of group $l$ and $w_l=\Prob(X=l)$. For each active count $l$,
+\begin{equation}\label{eq:allocation}
+              J_l (B/J)=w_l b_l .
+\end{equation}
+Indeed for members of group $l$ we have $q_j=z_l P_j$ and $\sum_{j\text{ in group }l}P_j=w_l l$.
+
+Suppose both $k,k+1$ occur. The first-order condition for~\eqref{eq:C} and~\eqref{eq:allocation} imply
+\begin{equation}\label{eq:impossible}
+            \frac{J_k}{b_k}+\frac{J_{k+1}}{b_{k+1}}
+             =\frac J B
+             =\left(\gamma\,\frac{b_{k+1}-b_k}{z_k-z_{k+1}}\right)^n .
+\end{equation}
+Put $Q=(k+1)^\alpha$, $R=((k+2)/(k+1))^{1/(n+1)}$, $A=k$, $D=(k+1)^2/(k+2)$. Then $b_k=A/Q$, $b_{k+1}=DR/Q$. Divide~\eqref{eq:impossible} by $Q$ to obtain
+\[
+       \frac{J_k}A+\frac{J_{k+1}}{DR}=c_0(DR-A)^n
+\]
+with positive rational $c_0$, since $Q^{n+1}$ is rational.
+
+The degree of $R$ over the rationals is $n+1$. Indeed if the degree is $d$, every conjugate has absolute value $R$, so the absolute value of the constant term of its monic minimal polynomial is $R^d\in\mathbb Q$. If $d<n+1$, then $R^{\gcd(d,n+1)}$ is rational. The relatively prime consecutive integers $k+1,k+2$ would both be perfect powers with the same exponent greater than one, which is impossible.
+
+\newpage
+\subsection{The divisibility condition and a matching election}
+Since $1/R$ is a rational multiple of $R^n$, the left side uses only the powers zero and $n$. For $n\ge2$ the right side has a nonzero coefficient of $R$, contradicting linear independence of $1,R,\ldots,R^n$. For $n=1$ the constant terms have opposite signs. This excludes a genuine mixture at equality.
+
+Suppose the unique count is $l$. Every rival has unanimity probability $l/J$ by the power mean equality. Equality in the arithmetic-geometric mean step makes every voter's approval probability of every rival the same number $x=(l/J)^{1/n}$. Condition on one voter's set, with $d_1$ rivals approved. The expected number of unanimous rivals is $d_1 x^{n-1}$ by independence. It must equal $l$, so $d_1=Jx$. Thus $x$ is rational. Writing $x=a/d$ in lowest terms and using $Jx^n=l$ gives $d^n\mid J$.
+
+Conversely assume~\eqref{eq:arith}. In each of $J/d^n$ identical blocks label the rivals by the $n$-tuples of digits from $1$ through $d$. Voter $i$ draws a uniform $a$-subset of the digits and approves precisely those rivals whose $i$th digit lies in it, using the same draw in every block. Voters draw independently. Include $t$ on every ballot. Every rival has mean $x$, and exactly $l$ receive full approval in every realization.
+
+Hide the labeling by a uniform random permutation of all names. At any profile, all unanimous names are interchangeable under this prior. The posterior mean of each of their underlying supports is
+\[
+                      \frac{1+l x}{1+l}=C.
+\]
+Every other name has prior support $x$, and its reported score is lower. A unanimous name therefore maximizes expected welfare even among all rules using the full profile. The informed rule can always choose $t$. This gives the required lower bound $1-C$ in both experiments. Attainment for the two displayed rules proves the strict assertion as well. This completes Theorem~\ref{thm:main}. \hfill$\square$
+
+For $n=1$ the divisibility test always holds at a single minimizing count. For any $n$ the construction includes $a=1$, $l=n(d-1)-1$, $J=l d^n$ from \cite{slates}. The earlier paper gives less restrictive sufficient size conditions for that particular case.
+
+\newpage
+\section{Making almost balanced elections}\label{sec:boxes}
+To prove Theorem~\ref{thm:asym} we construct elections for every sufficiently large $J$. We first describe a convenient way to create dependence within each ballot while keeping voters independent. Give voter $i$ a private independent uniform draw on $[0,1)$. Associate each rival with a box, a product of $n$ measurable subsets of this interval. Voter $i$ approves the rival when their draw is in its $i$th set. The probability that all approve is the volume. The underlying mean support of the rival is the arithmetic mean of the $n$ side measures. The sets may be unions of intervals. Repeated boxes correspond to distinct alternatives.
+
+Write $a\asymp b$ when the ratio is bounded above and below by positive constants depending only on fixed $n$. All estimates in the construction are for $J\to\infty$ and fixed $n$. In particular $k\asymp p^{-1}$ and $J\asymp p^{-n-1}$.
+
+\begin{lemma}[A cover with prescribed count and number of boxes]\label{lem:boxes}
+In a slab of first side length $v\le1$ and other sides of length one, take integers $l\asymp p^{-1}$ and $N$ such that $x=(vl/N)^{1/n}\asymp p$. Suppose $p/v\to0$. There are $N$ boxes covering each point of the slab exactly $l$ times. Write $P_j$ for their volumes and $m_j$ for their mean side measures. All side measures are $x+O_n(p^2/v)$, and
+\begin{equation}\label{eq:balance}
+                 \sum_j P_j m_j
+             \le vl\left(x+O_n\left(\frac{p^{3+2/(n+2)}}{v^2}\right)\right).
+\end{equation}
+The estimates are uniform for fixed comparison constants in $\asymp$.
+\end{lemma}
+
+A single grid with side lengths near $x$ would give deviations of order $p^2/v$. The loss from deviations enters quadratically, and we need to improve even that order. The construction uses a large number of simultaneous covers to allow finer adjustment of the side measures. A smaller group of single covers absorbs the remaining integer discrepancy.
+
+\newpage
+\subsection{Proof of the covering lemma}
+\begin{proof}
+Let $a=\lfloor l^{1/(n+2)}\rfloor$ and write $l=m a^n+d$ with $a^n\le d<2a^n$. For large $l$ take $m=\lfloor l/a^n\rfloor-1$. Denote the side lengths of the slab by $v_i$, with $v_1=v$. For a cover of multiplicity $a^n$, divide each side into $D_i$ equal intervals and form all cyclic unions of $a$ consecutive intervals on that side. Use every product of such unions. Each coordinate belongs to $a$ of them, so this gives $\prod_i D_i$ boxes and exactly the desired multiplicity.
+
+Use two versions, taking all $D_i$ rounded down from $a v_i/x$, or all rounded up. Each $D_i$ exceeds $a$ for large enough $J$. The two counts bracket $a^n v/x^n$ and differ by at most $O_n(a^{n-1}x^{1-n})$, by varying the factors one at a time. Each side measure is $a v_i/D_i=x+O_n(x^2/(av))$. With $m$ copies, choose how many copies of the larger version to use so the total count differs from $m a^n v/x^n$ by at most the difference between the two versions.
+
+The remaining count of boxes is thus
+\[
+             d v/x^n+O_n(a^{n-1}x^{1-n}).
+\]
+Divide this integer as evenly as possible across $d$ single covers. Each count is $(v/x^n)(1+O_n(x/v))$, including rounding. For each such cover, partition the unit sides into $\lfloor1/x\rfloor$ intervals apiece. This gives $\lfloor1/x\rfloor^{n-1}$ strips, interpreted as one strip when $n=1$. Divide the count as evenly as possible among the strips. In each strip split the first side into this many equal parts, namely $(v/x)(1+O_n(x/v))$ parts. All side measures in these single covers are $x+O_n(x^2/v)$. The smaller set of single covers accounts for $O_n(a^n/l)$ of the boxes.
+
+\newpage
+\subsection{The error is quadratic in side differences}
+Write the side measures of box $j$ as $x(1+e_{ij})$. Let $e_j=\max_i|e_{ij}|$ and $\bar e_j=n^{-1}\sum_i e_{ij}$. Uniformly $e_j=o(1)$. Then
+\[
+     P_j=x^n(1+n\bar e_j+O_n(e_j^2)),\qquad
+     P_jm_j=x^{n+1}(1+(n+1)\bar e_j+O_n(e_j^2)).
+\]
+The first equation sums to $vl=Nx^n$ since the cover has constant multiplicity. This cancels the linear term in the second equation up to the same quadratic error. The resulting cost per unit of total volume is
+\[
+    x+O_n\left(\frac{x^3}{v^2}
+                           \left(\frac1{a^2}+\frac{a^n}{l}\right)\right).
+\]
+Both terms in parentheses are $O_n(p^{2/(n+2)})$. This proves~\eqref{eq:balance}.
+\end{proof}
+
+\subsection{How many boxes should go to each slab?}
+Use one or two slabs with first side lengths $v_l$ summing to one, indexed by the active counts $l\in\{k,k+1\}$. The count in slab $l$ is always $l$. Write $N_l$ for its number of rivals, different rivals in different slabs. We would like to choose $N_l$ to minimize
+\begin{equation}\label{eq:ideal}
+       \sum_l v_l z_l+
+                  \sum_l z_l v_l l\left(\frac{v_l l}{N_l}\right)^{1/n},
+                  \qquad \sum_l N_l=J .
+\end{equation}
+This is the expected mean support of a uniform unanimous name when each box in its slab has all side measures equal. The extra unanimous name $t$ accounts for the first sum. Real counts of boxes need not be feasible, but the continuous minimum gives the right allocation up to rounding.
+
+The second sum is $\sum_l (v_l b_l)^\gamma N_l^{-1/n}$. By differentiation or strict convexity, take
+\begin{equation}\label{eq:target}
+              N_l^*=\frac{Jv_l b_l}{\sum_j v_j b_j}.
+\end{equation}
+The minimum of~\eqref{eq:ideal} is exactly $C(v_{k+1})$, taking missing proportions as zero. This explains the allocation forced by equality in~\eqref{eq:allocation}.
+
+\newpage
+\subsection{The lower bound for all procedures}
+\begin{proof}[Proof of~\eqref{eq:bound}]
+Put $\tau=p^{2/[3(n+2)]}$. Start with $v_{k+1}=u_0$. If either positive proportion is less than $\tau$, move it to the other count. The objective $C(u)$ increases by at most $O_n(p^3\tau^2)$. Indeed a change occurs only at an interior minimizer. Its first derivative is zero, and $C''(u)=O_n(p^3)$ uniformly, since $J^{-1/n} b(u)^\gamma=O_n(p)$ and $(b_{k+1}-b_k)/b(u)=O_n(p)$.
+
+Round~\eqref{eq:target} to integers summing to $J$ with each change at most one. Because $N_l^*\asymp v_l J$ and $v_l\ge\tau$ on active counts, $x_l=(v_l l/N_l)^{1/n}\asymp p$. The increase in~\eqref{eq:ideal} is at most $O_n(p/(\tau J^2))$ by Taylor expansion. The first derivatives of the active terms agree at the optimum. Each second derivative along the change is at most a constant times $v_l p/(v_l J)^2$.
+
+Apply Lemma~\ref{lem:boxes} separately in each slab and include $t$ on every ballot. The expected prior support of a uniform unanimous name is at most
+\[
+        C+O_n\left(p^3\tau^2+\frac{p}{\tau J^2}
+                              +\frac{p^{3+2/(n+2)}}{\tau}\right)
+           = C+O_n\left(p^{3+4/[3(n+2)]}\right).
+\]
+Here the contribution from the boxes of slab $l$ is $z_l\sum_{j\text{ in slab }l}P_j m_j$. All rival means are $p+o_n(p)$ uniformly. In fact $x_l/p\to1$ by~\eqref{eq:target}, $k/k_*\to1$ and the negligible relative rounding error. The individual deviations are $O_n(p^2/\tau)$.
+
+Finally hide all names by a uniform permutation. For every profile and every labeling producing it, the average support of the unanimous names is $p+1/(1+l)+o_n(p)$ with $1/(1+l)\sim p/n$. This exceeds the largest support of any nonunanimous name for sufficiently large $J$. Conditional on the profile the unanimous names are interchangeable. Each therefore has greater posterior welfare than any nonunanimous name, also after adding $\lambda T$. As the benchmark can take $t$, this gives the asserted lower bound against every procedure. Theorem~\ref{thm:main} gives the upper bound, since $C,L=O_n(p)$.
+\end{proof}
+
+\newpage
+\section{The first rounding term}
+\begin{proof}[Proof of~\eqref{eq:cubic}]
+Let $X=k$ or $k+1$ with probabilities $1-u,u$. Put $q=k_*$ and $Z=X-q$. Then $|Z|\le1$, $\E Z=u-f$ and $\operatorname{Var}(Z)=u(1-u)$. Write $b(x)=x/(1+x)^\alpha$ in this proof, $z(x)=1/(1+x)$ and $g(b)=J^{-1/n}b^\gamma$. Expand the objective at $q$. The first-order term vanishes by optimality in~\eqref{eq:smooth}. To second order this gives
+\begin{align*}
+    C(u)-C_*={}&
+      \tfrac12\big[z''(q)+g'(b(q)) b''(q)\big]\E Z^2\\
+       &+\tfrac12 g''(b(q)) b'(q)^2(\E Z)^2+O_n(q^{-4}).
+\end{align*}
+For the uniform remainder note $b(q+Z)/b(q)=1+O_n(q^{-1})$ and $g(b(q))=O_n(q^{-1})$. The first three derivatives of $b$ divided by $b(q)$ are $O_n(q^{-j})$ for derivative $j$ on this interval. Expanding the relative power $\gamma$ therefore leaves an error $O_n(q^{-4})$ after multiplication by $g(b(q))$.
+
+To compute the coefficients use $g(b(q))=pq/(1+q)$, $p=n/(q+n+1)$ and
+\[
+ \frac{b'(q)}{b(q)}=\frac{1}{(n+1)q}+O_n(q^{-2}),\qquad
+ \frac{b''(q)}{b(q)}=-\frac{n}{(n+1)^2 q^2}+O_n(q^{-3}).
+\]
+The first bracket is $(n+2)/((n+1)q^3)+O_n(q^{-4})$ and the coefficient before halving on the second line is $1/(n(n+1)q^3)+O_n(q^{-4})$. Substituting $\E Z^2=(u-f)^2+u(1-u)$, the coefficient on the squared mean before halving becomes $(n+1)/(n q^3)$ to this order. Replace $q^{-3}$ by $p^3/n^3+O_n(p^4)$ and minimize the uniform expansion over $u$ to obtain~\eqref{eq:cubic} from~\eqref{eq:bound}.
+\end{proof}
+
+The integer correction depends on the number of alternatives through both the smooth scale $p$ and the location of $k_*$ between consecutive integers. In particular it can vanish on an infinite sequence and be a positive multiple of $p^3$ on another. The bound on what can be gained over the two simple methods is smaller in order than this variation.
+
+\newpage
+\section{Two voters and 147 alternatives}
+A finite example exhibits the improvement from a varying count. Take one designated alternative and two rectangular arrays of other names. The first has eight rows and ten columns. The second has two rows and thirty-three columns. Always approve the designated alternative. Put $v=6139/14025$.
+\begin{itemize}
+\item Voter one chooses the second array with probability $v$ and the first otherwise. In the first array approve three consecutive rows starting at a uniform random row, with wraparound. In the second array approve one uniform row. Approve nothing in the unchosen array.
+\item Voter two approves two consecutive columns of the first array and seven consecutive columns of the second array. Choose both starting columns uniformly and independently, again with wraparound.
+\end{itemize}
+The voters draw independently. There are six unanimous rivals when the first array is chosen and seven when the second is chosen. The two mean supports per rival are
+\[
+     m_1=\tfrac12\left((1-v)\tfrac38+\tfrac2{10}\right),
+       \qquad m_2=\tfrac12\left(v\tfrac12+\tfrac7{33}\right).
+\]
+Both $(1+6m_1)/7$ and $(1+7m_2)/8$ exceed $\max(m_1,m_2)$. The uniform relabeling argument therefore applies. The expected mean support of a uniform unanimous name is
+\[
+        D=(1-v)\frac{1+6m_1}7+v\frac{1+7m_2}8
+                       =\frac{164104379}{518364000}.
+\]
+This is smaller than the best fixed-count bound in~\eqref{eq:smooth}, approximately $.31659344$. One checks the two adjacent counts by squaring the rational inequalities $146((1+l)D-1)^2<l^3$ for $l=6,7$. Since $k=6$ and $C<1/3$, Theorem~\ref{thm:main} gives
+\[
+                       .6834186 < V_A < .6834673.
+\]
+This interval holds for every perception floor below one in normalized units. For example at a floor of $1/2$ divide both endpoints by two. The numerical improvement over always taking a fixed count is small here. It resolves which type of construction can give the sharp expansion.
+
+\newpage
+\subsection{Reproducible comparisons}
+The \href{\repo/blob/main/checks/unanimity.py}{calculation script} checks the example with rational arithmetic, counting each possible overlap in the chosen array. It verifies the fixed-count comparison at all $147$ integer counts. It also checks cyclic covers on $1{,}571$ cells and solves the two scalar equations for the score lottery on $100$ numerical examples.
+
+To check the asymptotic construction near the middle of a transition, choose $J$ by rounding
+\[
+                (k+1/2)\left(\frac{k+n+3/2}{n}\right)^n .
+\]
+Compute the minimizing slab proportions in~\eqref{eq:C}, approximate them by rational numbers and construct the boxes of Lemma~\ref{lem:boxes}. In the \href{\repo/blob/main/results/unanimity.csv}{table of designs}, let $D$ again denote the mean support under the constructed experiment and $D_0$ the smallest fixed-count expression from~\eqref{eq:smooth}. Smaller numbers give stronger lower bounds. The table below gives the first tested $k$ with $D<D_0$ at each voter count. The differences are in units of $p^3$.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $k$ & $(D_0-C)/p^3$ & $(D-C)/p^3$\\
+\midrule
+1 & 300 & .063544 & .035710\\
+2 & 300,000 & .0026042 & .0021641\\
+3 & $10^{10}$ & .00038580 & .00018411\\
+4 & $10^{15}$ & .00009766 & .00001559\\
+5 & $10^{20}$ & .00003333 & .00000329\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sizes can be extremely large. The computation groups identical side measures with their exact integer multiplicities. It checks total volume, the comparison with nonunanimous names and the two neighboring fixed-count inequalities by rational arithmetic. Of the 55 designs tested, 27 strictly improved the fixed-count bound. The smooth root, the two-count bound and the scaled errors are numerical calculations. These checks concern the constructed experiments. The comparison with all randomized methods comes from the proofs.
+
+\begin{thebibliography}{9}\small
+\bibitem{majority} \href{\repo/blob/main/output/pdf/majority.pdf}{Majority with unequal perception}. Voting optimality theory, research draft, 2026. See also the section on a shared approval ballot for $n=1$.
+\bibitem{slates} \href{\repo/blob/main/output/pdf/slates.pdf}{Voting with many alternatives}. Voting optimality theory, research draft, 2026.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,12 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf)
+
+[Proofs](paper/unanimity.tex) · [Exact constructions and score lotteries](checks/unanimity.py) · [Bounds for 55 designs](results/unanimity.csv)
+
+In the independent approval and score experiments below, a scalar calculation using two neighboring integers sharpens the large-menu bound. It gives an explicit lottery for scores and a guarantee for ordinary Approval. In the stated size ranges an arithmetic test determines exactly when the bound equals the minimax value. At every fixed voter count the two rules match the optimum through the first term sensitive to rounding, uniformly in the perception floor. For **two voters and 147 alternatives** the Approval minimax loss divided by $1-r$ is between $0.6834186$ and $0.6834673$ for all $r<1$.
+
 ## [Which voting problems have an optimal point system?](output/pdf/scoring.pdf)
 
 [Proofs](paper/scoring.tex) · [Integer posterior checks](checks/scoring.py) · [Results](results/scoring.csv)
@@ -227,7 +233,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-two core checks need only the standard library. Run all twenty-two with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-three core checks need only the standard library. Run all twenty-three with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -244,6 +250,7 @@ python3 -B checks/two_approvals.py
 python3 -B checks/slates.py
 python3 -B checks/feasible.py
 python3 -B checks/scoring.py
+python3 -B checks/unanimity.py
 python3 -B checks/flags.py
 python3 -B checks/flag_moments.py
 python3 -B checks/reopening.py
@@ -258,10 +265,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All eighteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All nineteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf) | `make unanimity` |
 | [Which voting problems have an optimal point system?](output/pdf/scoring.pdf) | `make scoring` |
 | [What can rounded scores reveal about an electorate?](output/pdf/rounded.pdf) | `make rounded` |
 | [When should a voting method add the ballots?](output/pdf/feasible.pdf) | `make feasible` |
