@@ -1,6 +1,6 @@
 # Comparing voting rules across electorates
 
-Suppose a survey gives a mean level of forecast accuracy, but little about its dispersion. How many kinds of electorates must an analyst try before recommending one rule over another? This note gives a finite test for an important set of cases. A single simulation path also supplies an entire curve of conditional expected welfare.
+At a fixed mean accuracy, which distributions suffice to compare all voting rules? In the product model, one simulated path determines a polynomial in voter accuracy. At degree three the comparison over all populations of a fixed size reduces to a finite list.
 
 ## Model and useful output
 
@@ -16,7 +16,7 @@ The polynomial is the rule's value in homogeneous electorates. In the split NK m
 
 **Proof.** A refresh from the prior and a retained draw both give the same marginal distribution. The joint law of the true and proxy value is symmetric in the two values, and the independent product across coordinates preserves this property. Conditional on a proxy and a rate, the true coordinate thus follows the same refresh rule in reverse. Given the landscape, proxies and independent seeds, the entire path is fixed and the assignment remains uniform. For each term expand the reverse expectation by the subset of retained coordinates. A subset of size $b$ among $l$ coordinates has weight $r^b(1-r)^{l-b}$. The resulting polynomial has degree at most $l$. Average over the hidden assignment, then over citizens and draws. Policy-independent terms cancel from the gain. This gives the formula without requiring fair binary traits. See [the spectral proof](general-optimality.md) for binary traits and [O'Donnell](https://arxiv.org/abs/2105.10386) for the underlying noise operator.
 
-**How to apply it.** Evaluate each simulated path at $L+1$ rates using the reverse expectation. Interpolate once per rule. For larger $L$ it can be preferable to work directly with the subset weights. Pad smaller tables with unused coordinates to reach $L$. Conditional on retaining exactly $b$ out of $L$ coordinates, each subset is equally likely. If one rule wins at every one of the $L+1$ retention counts in expectation, it wins for every accuracy distribution by nonnegative binomial mixing. This sufficient certificate extends to exchangeable retention masks independent of the trait values, with common retention-count weights for all padded terms after averaging the assignment.
+**Interpolation.** The conditional values at $L+1$ distinct rates determine a polynomial for each simulated path. Equivalently, each table can be padded with unused coordinates to reach $L$. Conditional on retaining exactly $b$ out of $L$ coordinates, each subset is equally likely. If one rule wins at every one of the $L+1$ retention counts in expectation, it wins for every accuracy distribution by nonnegative binomial mixing. This sufficient certificate extends to exchangeable retention masks independent of the trait values, with common retention-count weights for all padded terms after averaging the assignment.
 
 ## A finite test when the mean is known
 

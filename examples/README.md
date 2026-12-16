@@ -1,25 +1,16 @@
-# A six-question pilot
+# A profile on six binary issues
 
-Suppose a town can fund all six projects and wants advice on each one. The sample contains five fictional residents. It demonstrates the counting rule in [the paper](../output/pdf/priority-ballots.pdf), with no real voter data.
+The [profile](ballots.csv) consists of five ballots. Each row specifies a direction on each of six issues. A star denotes membership in the upper group of three. Under the independent uniform model in the [companion paper](../output/pdf/priority-ballots.pdf), mean strengths in the two groups are 5/7 and 2/7. Multiplying both by seven gives integer weights 5 and 2.
 
-> Vote yes or no on each project. Add a star to the three projects whose outcomes matter most to you. You can star a yes or a no. A starred vote counts five on that question. Every other vote counts two. The higher total wins. A tie requires a fair draw.
+| Issue | Yes | No | Weighted yes | Weighted no |
+|---|---:|---:|---:|---:|
+| A | 3 | 2 | 6 | 10 |
+| B | 3 | 2 | 9 | 7 |
+| C | 4 | 1 | 17 | 2 |
+| D | 3 | 2 | 12 | 7 |
+| E | 1 | 4 | 5 | 11 |
+| F | 3 | 2 | 15 | 4 |
 
-Run the example from the repository root.
+Only issue A changes sign. All three positive votes have weight 2, while both negative votes have weight 5. The total weight of each ballot is 21. Under the model the posterior expected utility difference between the two resulting packages is twice the weighted margin on A divided by seven and by the number of voters, or 8/35, in favor of the weighted tally.
 
-~~~sh
-python3 examples/tally.py
-~~~
-
-The [sample file](ballots.csv) has one resident per row. In the first column three residents vote yes on the shelter, and two vote no. Only the two opponents give that issue priority. Separate majority votes favor the shelter 3 to 2. With three marks, support totals 6 and opposition totals 10. Each resident has exactly 21 weight units across all six questions.
-
-This example explains how a result can change. Determining whether it improves welfare requires a separate measure of consequences. The 5 and 2 weights come from the uniform-stakes example. A local pilot could collect confidential estimates of impacts and compare the implied weights against the proposed ones.
-
-## A practical comparison
-
-1. Choose independently feasible decisions. Record any budget or policy links that require evaluating packages together.
-2. Decide what a gain means before tallying. Record expected impacts for different groups, forecast accuracy, and the length of time each choice will apply.
-3. Randomize pilot participants across direction-only, three-mark and full priority questions. Compare completion, time spent and consistency alongside outcomes. Account for sample sizes when comparing different groups.
-4. Estimate the average stakes in each group on separate training data. Evaluate on held-out decisions using an independent measure of consequences and uncertainty. Comparing winners alone cannot identify the better policy.
-5. If using historical ballots, measure whether they improve decisions enough to justify retention. Collect only information needed for the pilot.
-
-The script is an educational calculator. It displays ties, leaves any random draw to the pilot protocol, and rejects incomplete example rows. It supplies no election infrastructure. Use synthetic data in this public repository.
+The calculation is reproduced by `python3 examples/tally.py` from the repository root.

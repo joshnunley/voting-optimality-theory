@@ -18,14 +18,14 @@ def label(x,y,words,size=9,bold=False,color=ink,right=False):
     pdf.setFillColor(color)
     (pdf.drawRightString if right else pdf.drawString)(x,y,words)
 
-label(0,149,'PRIORITY REQUEST',8,True,muted)
+label(0,149,'RANK INFORMATION',8,True,muted)
 label(185,149,'POSSIBLE REPLIES',8,True,muted,True)
 label(210,149,'SHARE OF THE FULL RANKING GAIN',8,True,muted)
 pdf.setStrokeColor(HexColor('#A8BACA'))
 pdf.setLineWidth(.5)
 pdf.line(0,141,450,141)
-for i,(key,name) in enumerate([('1-5','Mark one issue'),('2-4','Mark two issues'),('3-3','Mark three issues'),
-                              ('2-2-2','Sort into three pairs'),('1-1-1-1-1-1','Rank all six issues')]):
+for i,(key,name) in enumerate([('1-5','Highest issue'),('2-4','Top two'),('3-3','Top three'),
+                              ('2-2-2','Three ordered pairs'),('1-1-1-1-1-1','Full ranking')]):
     y=120-i*27
     ratio=float(rows[key]['gain_percent'])/float(rows['1-1-1-1-1-1']['gain_percent'])
     label(0,y,name,10,i==2)

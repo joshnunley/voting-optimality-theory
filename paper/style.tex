@@ -1,0 +1,35 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,top=1.07in,bottom=1.04in,headheight=23pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{sea}{HTML}{006757}
+\definecolor{slate}{HTML}{425C71}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={\ManuscriptTitle},
+pdfauthor={Voting Optimality Theory project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate} Voting optimality theory}
+\fancyhead[R]{\sffamily\small\color{slate} \RunningTitle}
+\fancyfoot[L]{\sffamily\small\color{slate} \ManuscriptSeries\quad / \quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{sea}\thesection}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing{\section}{0pt}{9pt}{6pt}
+\titlespacing{\subsection}{0pt}{8pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,topsep=2pt,itemsep=3pt,parsep=0pt}
+\newtheoremstyle{research}{6pt}{3pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\repo}{https://github.com/joshnunley/voting-optimality-theory}
+\raggedbottom

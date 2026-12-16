@@ -1,30 +1,38 @@
 # Voting optimality theory
 
-How much welfare can a voting rule secure when voters disagree, policy choices interact, and sincere forecasts can be wrong?
+When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
-This is a working research project on repeated decisions over parts of a common policy. We compare rules with the same ballot information, and state explicitly when a benchmark sees more. The project builds on [Democracy on Rugged Landscapes](https://arxiv.org/abs/2606.02813) and its [simulation code](https://github.com/joshnunley/voting-optimization).
+## [When are Score and Borda optimal?](output/pdf/voting-optimality.pdf)
 
-**Research status.** These are mathematical drafts with reproducible checks. The proofs, code and exposition were developed with AI assistance. They await independent review. No claim of priority or universal optimality for a named rule is intended.
+[LaTeX source](paper/main.tex) · [Exact checks](checks/foundations.py)
 
-## Working paper 01
+The paper studies four questions. The first concerns a fixed welfare function and every possible agenda. The remaining three concern expected welfare under an explicit model of the information in the ballots.
 
-**[How much should a ballot ask? Choosing priorities across public decisions](output/pdf/priority-ballots.pdf)** · [LaTeX source](paper/main.tex) · [Worked ballot](examples/README.md) · [Model calculations](results/priority-ballots.csv) · [Simulation](results/priority-nk.csv)
+| Question | Result |
+|---|---|
+| When does Score attain the best reachable outcome on every agenda? | For accurate utilities, distinct welfare values and complete edits of each block, exactly when the block updates commute. A sharp bound on the loss counts interactions across distinct final voting dates. |
+| When does Borda maximize expected welfare from rankings? | For independent candidate signals with increasing nonconstant calibration, Borda is optimal across all electorate and candidate counts exactly when expected utility is affine in signal percentile. For combinations of two additive issues a separate formula depends on the dispersion of stakes. |
+| Which features of voter accuracy determine the ranking of procedures? | Under the hidden-assignment product model, interaction order bounds the number of accuracy moments that enter every procedure’s value, including procedures with memory. |
+| What is the value of knowing the environment? | For affine rule values and a compact convex set of attainable coefficients, minimax regret equals the largest gap between the average optimal value and the optimal value at the average parameter. |
 
-When several proposals can be decided independently, what extra information should a ballot request? Our benchmark asks people to give a direction on every issue and to identify their priorities. Everyone gets the same number of marks.
+The tensor expansion separates interactions among issues from interactions between issues and voter traits. The former govern the loss from revising issues at different dates. The latter determine how forecast errors enter expected welfare.
 
-* **Design.** For independent voters with additive, exchangeable stakes and independent fair directions, consider any symmetric priority question whose possible replies can all be obtained by relabeling the issues. With a limit on the number of replies, an optimum sorts stakes into groups of fixed sizes. A tally using average stakes within each group is optimal among all tallies of that ballot.
-* **Example.** Six decisions, 100 voters and independent uniform stakes. Asking for three priorities captures 78.7% of the extra expected welfare a full priority ranking provides over separate majority votes. Asking for three ordered pairs captures 92.1%. These are fractions of a modeled improvement. Actual impacts, voting costs and distributional consequences need separate measurement.
-* **Revision.** When choices can be reopened and the information and agenda processes are exogenous, evaluate each option over the period it will govern. The paper specifies the separability assumptions and shows how to estimate the value of retaining an earlier ballot.
-* **Simulation.** Using the original split NK generator, three priority marks improved the sample mean over separate majorities in six settings. The estimate in the most uncertain setting is only 1.2 paired standard errors above zero. The experiment uses one six-issue ballot, 1,000 paired draws per setting and a specified reporting convention for interacting policies.
+## [Welfare-optimal aggregation of issue priorities](output/pdf/priority-ballots.pdf)
 
-For a hands-on introduction, run the fictional ballot with `python3 examples/tally.py`. The design builds on earlier [work on bonus votes in referenda](https://econ.columbia.edu/wp-content/uploads/sites/18/2017/10/referenda.jpube_.pdf). The paper identifies the precise optimization class and gives proofs, a numerical comparison and pilot considerations.
+[LaTeX source](paper/priority.tex) · [Example profile](examples/README.md) · [Exact calculation](results/priority-ballots.csv) · [NK simulations](results/priority-nk.csv)
+
+For additive stakes, independent voters, exchangeable magnitudes and independent fair preference directions, the companion paper optimizes both the reporting rule and the tally. Under a bound on the number of symmetric priority messages of a single format, an optimum groups consecutive ranks and assigns each issue the expected stake of its group. The paper also gives an equilibrium result, a bound on estimation error and an extension to repeated decisions.
+
+For six issues, 100 voters and independent uniform stakes, the set of the three strongest issues retains 78.7% of the full ranking’s additional expected welfare over separate majorities. Three ordered pairs retain 92.1%. The simulation section compares the same fixed tallies in 6,000 elections on interacting landscapes using the [split NK model](https://arxiv.org/abs/2606.02813) and [original generator](https://github.com/joshnunley/voting-optimization).
+
+Both manuscripts are research drafts. AI tools assisted with derivations, writing and code. The proofs await independent review.
 
 ## Further research notes
 
 | Question | Note | Scope |
 |---|---|---|
-| How can a designer compare rules if voter accuracy varies? | [Accuracy tests](notes/accuracy-tests.md) | Product traits, finite population tests and a 100-voter simulation |
-| What should a voting model explain? | [Model criteria](notes/voting-model.md) | Interests, feedback, conflict and welfare |
+| Which accuracy distributions determine rule comparisons? | [Accuracy tests](notes/accuracy-tests.md) | Product traits, finite population tests and a 100-voter simulation |
+| Which features distinguish models of repeated elections? | [Model criteria](notes/voting-model.md) | Interests, feedback, conflict and welfare |
 | When is greedy Score globally optimal? | [General results](notes/general-optimality.md) | Complete edits on arbitrary blocks, distinct welfare levels |
 | What can a ranking of four packages reveal? | [Ordinal rules](notes/ordinal-optimality.md) | Four packages on two additive issues, current ballots or linked history |
 | How does forecast accuracy matter? | [Voter alignment](notes/voter-alignment.md) | Persistent mistaken forecasts and issue expertise |
@@ -35,20 +43,21 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The four core checks need only the standard library. Run all four with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The five core checks need only the standard library. Run all five with `make check`, or run these commands individually.
 
 ~~~sh
+python3 -B checks/foundations.py
 python3 -B checks/priorities.py
 python3 -B checks/accuracy.py
 python3 -B checks/verify_structure.py
 python3 -B checks/verify_optimality.py
 ~~~
 
-These rebuild the paper’s ballot calculations, the [100 accuracy lists](results/cubic-100.csv) and the [ordinal coefficient table](results/optimality-coefficients.csv). The [checks](checks/) directory includes exact enumeration, numerical tests and separate Monte Carlo experiments. The [results](results/) directory contains generated outputs. Keep assertions enabled.
+These check the analytic formulas and rebuild the companion’s ballot calculations, the [100 accuracy lists](results/cubic-100.csv) and the [ordinal coefficient table](results/optimality-coefficients.csv). The [checks](checks/) directory includes exact enumeration, numerical tests and separate Monte Carlo experiments. The [results](results/) directory contains generated outputs. Keep assertions enabled.
 
-### Building the paper
+### Building the papers
 
-The PDF is included. Rebuilding it requires a full TeX installation with latexmk and pdfLaTeX, plus ReportLab for the vector figure. The paper reads the checked-in results. The main source includes [the simulation section](paper/interactions.tex).
+Both PDFs are included. The main paper builds with `make main` using latexmk and pdfLaTeX. The companion also uses ReportLab to draw its vector figure from the checked-in results. Its source includes [the simulation section](paper/interactions.tex). The following commands build both papers.
 
 ~~~sh
 python3 -m venv .venv
@@ -72,7 +81,7 @@ python -B checks/compare_voting.py
 python -B checks/electorate.py
 ~~~
 
-For the original landscape generator, use a separate checkout of [voting-optimization at 7051bac](https://github.com/joshnunley/voting-optimization/tree/7051bac757991c46e6ea64d8293fe24fd3530917) as a sibling of this project. The scripts import the code in that checkout. They write results only here. The first command reproduces Table 2 of the paper. The remaining commands reproduce companion checks, simulations and the diagnostics plot.
+For the original landscape generator, use a separate checkout of [voting-optimization at 7051bac](https://github.com/joshnunley/voting-optimization/tree/7051bac757991c46e6ea64d8293fe24fd3530917) as a sibling of this project. The scripts import the code in that checkout. They write results only here. The first command reproduces Table 2 of the companion. The remaining commands reproduce companion checks, simulations and the diagnostics plot.
 
 ~~~sh
 UROC=../voting-optimization/src/UROC

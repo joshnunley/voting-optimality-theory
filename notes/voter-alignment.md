@@ -2,24 +2,11 @@
 
 An extension to the [model criteria](voting-model.md). The [earlier proofs](voting-axioms.md) assume voters know their payoffs exactly. This note separates the information problem from differences in people's interests.
 
-## The additional criterion
+## Realized utility and forecasts
 
-**Voters may differ in how well they anticipate what a policy will do for them.** A testable model should vary this ability separately from the stakes of a policy, the diversity of interests and the ballot format. It should allow genuine disagreement even under perfect understanding, and mistaken agreement even when people have different interests.
+Write $U_i(s)$ for the realized utility of state $s$ to voter $i$ and $P_i(s)$ for the forecast reported by that voter. A ranking orders the forecasts, while welfare is evaluated on realized utilities. The two functions may differ even with sincere voting. Heterogeneity of interests is variation in realized utilities. Heterogeneity of forecasting ability is variation in the conditional relationship between forecasts and realized utilities. The distinction is related to the concepts of decision and experienced utility in [Kahneman, Wakker and Sarin](https://personal.eur.nl/wakker/pdfspubld/97.1kwsqje.pdf).
 
-Consider a bus service change. A rider may know their work schedule perfectly and misunderstand whether a proposed route will serve it. Another may correctly anticipate a longer commute and still favor the route because it benefits neighbors. Only the first case is a prediction error under this interpretation.
-
-For voter $i$ distinguish the following objects.
-
-| Object | Example |
-|---|---|
-| Consequence under a specified welfare criterion $U_i(s)$ | The value of the travel time, cost, access and other outcomes the person cares about |
-| Forecast $P_i(s)$ | What the voter expects that package to deliver |
-| Preference over packages | How the person evaluates forecasts, uncertainty, other people's welfare and values |
-| Ballot | The ranking, score or approval permitted by the institution |
-
-Begin with sincere reports of forecasts, with values held fixed. Treat strategic reporting, altruism and uncertainty about one's values as separate experiments. Define welfare before generating votes. Neither losing an election nor disagreeing with the mean is evidence of poor judgment. The distinction between what drives decisions and what people experience has a related precedent in [Kahneman, Wakker and Sarin](https://personal.eur.nl/wakker/pdfspubld/97.1kwsqje.pdf). Here the welfare metric is an explicit modeling choice.
-
-### A control that prevents a misleading conclusion
+### Conditional calibration
 
 Suppose the reported cardinal differences satisfy, for each proposal relative to a common baseline,
 
@@ -121,9 +108,9 @@ Every ballot and the distribution of expertise on each individual issue are iden
 
 In 250,000 single-election trials per setting with four voters, two copies of each profile and independent standard normal true coefficients and guesses, the optimal rule differed from raw Score in 16.58% of trials with specialists and 5.64% when expertise was concentrated. The simulated gains were 0.0173 and 0.0025 welfare units respectively. With perfect understanding it coincided with Score in every trial. A separate five-vote check in the CSV evaluates fixed Borda and Score paths. The single-election maximization is not a dynamic optimality claim.
 
-## What to test next
+## Scope
 
-Keep distinct controls for perfect information, uncertainty recognized by the voter, unrecognized prediction errors and shared sources of error. Separately vary whether citizens learn from outcomes and whether uncertainty is correlated with who bears the largest consequences. These changes break assumptions behind the exact formulas. Measure forecast error on policy contrasts, preference reversals weighted by the individual's actual stakes, and realized gains by group. Keep reliability hidden from voting methods unless the information is independently available.
+The exact formulas assume a fixed observation law across the populations compared. Feedback about realized outcomes, correlated forecast errors and observed individual reliabilities can change this law and the resulting posterior.
 
 ### Reproduce
 

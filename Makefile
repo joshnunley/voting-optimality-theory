@@ -1,13 +1,22 @@
 PYTHON ?= python3
-.PHONY: check paper
+LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
+.PHONY: check paper main companion
 check:
+	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/priorities.py
 	$(PYTHON) -B checks/accuracy.py
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: results/priority-ballots.csv paper/main.tex paper/interactions.tex paper/figure.py
+paper: main companion
+
+main: paper/main.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/main.tex
+	cp tmp/pdfs/main.pdf output/pdf/voting-optimality.pdf
+
+companion: results/priority-ballots.csv paper/priority.tex paper/style.tex paper/interactions.tex paper/figure.py
 	mkdir -p tmp/pdfs output/pdf
 	$(PYTHON) -B paper/figure.py
-	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs paper/main.tex
-	cp tmp/pdfs/main.pdf output/pdf/priority-ballots.pdf
+	$(LATEX) -jobname=priorities paper/priority.tex
+	cp tmp/pdfs/priorities.pdf output/pdf/priority-ballots.pdf

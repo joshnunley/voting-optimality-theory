@@ -141,7 +141,7 @@ Expanding the variance proves the claim for $M\ge2$. The dependence is generally
 
 ## 4. A rule that protects against unknown accuracy
 
-Regret compares a rule with a designer who knows the distribution of accuracy but still sees only the same admissible election information. This differs from comparing with a planner who can see the future agenda or actual individual outcomes.
+Regret compares a rule with the optimal procedure for a known accuracy distribution subject to the same information restrictions. This differs from comparing with a planner who can see the future agenda or actual individual outcomes.
 
 Let $\Theta$ be a compact set of possible moment vectors, of affine dimension $p$. Permit randomization once at the beginning over procedures. Use a compact convex set of achievable coefficient vectors. This holds for finite observation and action trees with randomized full-recall policies. An extension to continuous reports is given below. A convexified class of stationary procedures permits drawing one rule for the entire run. Requiring independent identical lotteries on every visit is a different restriction.
 

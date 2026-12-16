@@ -1,44 +1,25 @@
-# What would make a voting model compelling?
+# Structure of repeated voting models
 
-**Proposed research question.** When the same citizens repeatedly choose partial changes to a shared policy, which voting rule best serves them over time, given what their ballots reveal and what outcomes the rule is permitted to select?
+A repeated election concerns a fixed set of voters and a sequence of partial assignments to a shared policy vector. The [split NK model](https://arxiv.org/abs/2606.02813) combines persistent individual traits, a common utility landscape and an agenda that repeatedly selects subsets of the policy coordinates.
 
-Consider a town choosing whether to fund a bus route, allow denser housing and build a parking facility. A route may be worth more with denser housing. A resident who cannot drive faces different consequences from someone who commutes by car. This month the council can revise two decisions. A future council can reopen some of them. The example motivates a model of **collective choice with interdependent consequences**. The model makes no claim that actual policy agendas are uniform or that these three decisions have particular payoffs.
+## Distinguishing properties of the environment
 
-We use the [split NK model](https://arxiv.org/abs/2606.02813) as the substantive model. Use the smallest analytically tractable case to identify a mechanism, then test it in the larger simulation. The small case earns its place by making a prediction that could fail elsewhere.
-
-## What the model has to earn
-
-Axioms for the environment say what can happen. Axioms for a rule say what it may do. A welfare criterion says what an evaluator values. Keeping these separate prevents a favorite rule from winning by definition.
-
-| Proposed criterion | Operational test | Why it matters |
+| Property | Mathematical content | Consequence |
 |---|---|---|
-| **Persistent consequences** | Holding the population and environment fixed, returning to a policy package restores each person's utility. | A vote changes the world the next vote inherits. Persistent traits are a particularly attractive feature of the paper. |
-| **Genuine conflict** | Citizens sometimes disagree over their favorite available change. Check the fraction and size of dissent, including the same subgroups over time. | With unanimous strict rankings every rule respecting unanimous preference makes the same choice. |
-| **Limited and revisable agendas** | The status quo is feasible. Some policies remain fixed each round. Agendas can overlap, and earlier choices can survive to the end. | One election over all possible packages collapses a terminal mean objective to static maximization. |
-| **Consequential interactions** | On some realizations the best choice on a pair changes when a third policy changes. Measure the loss from taking the immediate best option. | Nonzero interaction coefficients alone can leave every relevant decision unchanged. |
-| **Democratically feasible alternatives** | Sometimes a different first choice can improve terminal welfare without being unanimously dominated now. | A planner could ask everyone to take a loss. A voting rule subject to current Pareto efficiency may be unable to do so. |
-| **Forecast accuracy** | Separate each person’s expected effects from realized welfare. Vary accuracy independently of interests and measure gains by accuracy group. | A sincere ballot may reflect a mistaken forecast. The same overall welfare gain can hide unequal benefits. |
-| **Limited information** | Compute how much of the attainable improvement can be predicted from the ballot before the next agenda is revealed. Compare means, rankings and full ballots. | An advantage requiring future information is a bound on what a rule could gain. It is not a usable voting procedure. |
-| **Independent evaluation** | Generate individual consequences before naming a rule. Use common environments, starts and agendas. Relabel voters, policies and binary values as a check. | The model should be able to disconfirm a proposed mechanism. |
-| **Explicit stakes** | Report mean utility, the distribution of individual gains, and at least one measure of interim harm. Check an alternative horizon and utility scaling. | Maximizing the mean at an announced deadline is one particular value judgment. |
+| Persistence | Each person's utility is a fixed function of the state. | Returning to a state restores every utility. |
+| Conflict | Citizens can disagree on the best available state. | Unanimity alone need not select a winner. |
+| Limited agendas | Each vote can revise only a subset of coordinates. | Some values from an earlier vote survive to the end. |
+| Interaction | The optimum on one block can depend on other coordinates. | Greedy maximization can lose welfare on a later ballot. |
+| Current Pareto efficiency | Feasible outcomes exclude alternatives dominated on the present ballot. | Some paths to a larger terminal payoff become unavailable. |
+| Forecast accuracy | Perceived utility can differ from realized utility. | Sincere ballots can contain persistent errors. |
+| Information | A rule observes specified ballot data, with or without past votes and agenda information. | Optimal values across information classes can differ. |
+| Objective | Terminal welfare, cumulative welfare and variance of individual gains are distinct functionals. | Optimality is always relative to the specified functional. |
 
-The original model and the results below assume accurate forecasts. The [voter alignment extension](voter-alignment.md) develops two alternatives, including an exact result for the split NK model.
+The calculations below assume accurate forecasts. The [alignment model](voter-alignment.md) relaxes this assumption.
 
-For a project about **which information aggregation rule matters**, I would add a stronger test. Can the distribution of individual ballots predict a better decision after the four proposal means are already known? It is a demanding test. Fair representation, political legitimacy or protection of minorities can matter even in a setting where this predictive gain vanishes.
+## Two elections on a split NK landscape
 
-### A useful way to reject a model
-
-- If voters always agree, the experiment isolates a search problem.
-- If they disagree but greedy mean maximization reaches the best possible outcome for every agenda, there is no dynamic mean-welfare case for rejecting it.
-- If the only better paths require a unanimously dominated step, the debate is over acceptable sacrifices.
-- If a better admissible path exists only in hindsight, ask what evidence on the current ballot a real rule can use.
-- If a measurable gain disappears when the deadline changes or when interim costs count, describe its dependence on those assumptions.
-
-These are informative controls. A good model family should include them and have a region where the proposed mechanism survives all the relevant tests. A crossover between named methods is never a required property.
-
-## An experiment using the original code
-
-I used the original split dependency generator, trait initialization and fitness tables at $K=1$, with 25 shared policy bits, 25 trait bits and 100 voters. For each of seven $\alpha$ values I drew 1,000 landscapes and populations, each with a start and 64 independent two-vote agendas. The seeds were paired across $\alpha$. For each agenda I evaluated every first choice followed by the best available final choice. I compared the original profile calculation to the reduced pairwise model voter by voter on one ballot per landscape.
+The experiment uses the original dependency generator, trait initialization and fitness tables at $K=1$, with 25 shared policy bits, 25 trait bits and 100 voters. Each of seven interaction settings has 1,000 landscapes and populations, one start per landscape and 64 independent two-vote agendas. Seeds are paired across settings. Each of the four first moves is followed by the best available final choice. On one ballot per landscape, the reduced pairwise model is checked against the original individual utility profiles.
 
 ![Three diagnostics for the split NK model](../results/nk-diagnostics.png)
 
@@ -50,15 +31,15 @@ I used the original split dependency generator, trait initialization and fitness
 | 0.75 | 74.05% | 1.35% | 0.55% |
 | 1 | 86.68% | 0% | 0% |
 
-“Different favorites” means at least two voters have different first choices. A Pareto-efficient proposal has no alternative that would improve at least one person's utility without hurting anyone else. Here individual ties occur with probability zero. The last two columns allow the evaluator to see the second agenda. **The last column measures an opportunity, not an achieved gain.** At $\alpha=0.5$ the estimate is $0.7625\%$ with a standard error of $0.0403$ percentage points across landscapes. The average available improvement over all agendas is 0.00428 fitness units. The effect is small over two votes. This experiment does not estimate the paper's long-run rankings.
+“Different favorites” means at least two voters have different first choices. A Pareto-efficient proposal has no alternative that would improve at least one person's utility without hurting anyone else. Here individual ties occur with probability zero. The last two columns allow the evaluator to see the second agenda. The last column bounds the frequency of improvements attainable with a Pareto-efficient first move. At $\alpha=0.5$ the estimate is $0.7625\%$ with a standard error of $0.0403$ percentage points across landscapes. The average available improvement over all agendas is 0.00428 fitness units. The effect is small over two votes. The simulation horizon is two votes.
 
 The endpoint zeros follow analytically. At $\alpha=0$, every citizen's utility is a common function of the policies plus a personal constant. At $K=1,\alpha=1$ each table reads at most one policy, so every utility is additive in the policies. Score then sets each visited policy to its mean-optimal value. There can be abundant disagreement and no improvement over Score. At intermediate settings both phenomena can occur on the same agenda. The highest point of the measured curve does not establish an exact maximizing $\alpha$.
 
-This also identifies a limitation of treating $\alpha$ as a one-dimensional complexity measure. At $K=1$ it simultaneously creates voter heterogeneity and removes interactions between policies. Vary the two independently in a companion model.
+This also identifies a limitation of treating $\alpha$ as a one-dimensional complexity measure. At $K=1$ it simultaneously creates voter heterogeneity and removes interactions between policies. The quadratic model below separates these effects.
 
-## The smallest useful family
+## Pairwise interactions
 
-I would start with binary policy packages and individual utilities
+Consider the binary state space with individual utilities
 
 $$
 u_i(s)=b_i+\sum_j h_{ij}s_j+\sum_{j<k}J_{ijk}s_js_k,\qquad s_j\in\{-1,+1\}.
@@ -71,17 +52,15 @@ This form follows exactly if changing a third policy never changes the interacti
 - **Three policies** are minimal if a ballot can edit two binary policies and must leave something outside it. Two policies suffice for single-bit ballots.
 - **Two votes** are minimal for a decision today to change a later opportunity.
 - **Two citizens** suffice for disagreement. Three are the smallest group that also allows a strict two-against-one majority. The theorems use arbitrary population sizes as specified in the appendix.
-- **Four proposals** retain the paper's distinction between choosing a favorite, scoring a ranking and comparing finalists. With two proposals, Borda and Plurality coincide under strict rankings.
+- **Four proposals** distinguish a favorite from a complete ranking. With two proposals, Borda and Plurality coincide under strict rankings.
 
-Binary choices, an exogenous uniform agenda, sincere reporting and a terminal mean are modeling decisions. No general principle of democracy forces those choices. The [mathematical appendix](voting-axioms.md) shows what additional symmetry and aggregation assumptions select a Gaussian benchmark.
+The reference model uses binary choices, an exogenous uniform agenda, sincere reporting and a terminal mean. The [mathematical appendix](voting-axioms.md) shows what additional symmetry and aggregation assumptions select a Gaussian benchmark.
 
-## What counts as a voting rule?
+## Classes of voting rules
 
-For the first comparison, allow **every probability distribution over the four proposals conditional on the permitted information**. Require anonymity, symmetry under relabeling of policy bits and their values, invariance to each voter's utility baseline, and current Pareto efficiency. Allow random tie-breaking. Compare rules that know the remaining horizon separately from rules that use the same mapping every time.
+For a given information set, an unrestricted randomized rule specifies a probability distribution over the four assignments. Anonymity, symmetry under relabeling coordinates and their values, invariance to individual utility baselines, and current Pareto efficiency define further restrictions. The agenda, incumbent and ballot history can supply distinct signals. A stationary rule that uses only the current profile has less information than a rule that also knows the horizon and full history.
 
-A policy package has public structure. The rule may recognize which proposals differ on one issue. Arbitrary permutations that erase that structure define a narrower comparison. The rule receives the current ballot and the model assumptions, never the realized hidden payoffs or future agenda. Separately compare rankings, full cardinal ballots and the proposal means alone. Full ballots can always reproduce the rankings, so a claim that the *best possible* ordinal rule beats the *best possible* cardinal rule would be incoherent under these nested information sets.
-
-These requirements leave out some reasonable institutions. The paper's Approval implementation also observes the incumbent. A general model should admit that information for all competitors in a separate comparison. Sincere reporting is an assumption, so the results do not establish strategyproofness. A version that can recognize time, or an incumbent, or past ballots should always say so.
+Full cardinal observations determine both the rankings and proposal means. Therefore, with the same other information and constraints, the best cardinal rule attains at least the value of the best rule in either smaller class. This comparison concerns optima over classes. It leaves open which of two particular rules wins.
 
 ## What makes the electorate consequential?
 
@@ -89,15 +68,9 @@ The appendix gives an optimal rule over the entire time-aware family for a known
 
 A small modification changes the answer. Let the strength of interactions be shared and initially uncertain. The same uncertainty affects everyone, just as citizens in the original model share an unknown dependency structure. Now the spread of opinions helps infer which environment they inhabit. Two example electorates have **the same four means, identical rankings for every voter and the same Pareto set**. The optimal first decision reverses. In a simulation of 250,000 random electorates the unrestricted rule using full ballots differed from the optimal means-only rule in 3.99% of first votes. The expected gain estimated from conditional values was 0.00169 welfare units. The corresponding direct simulation estimate was 0.00175 with standard error 0.00063. This is evidence for the existence of a mechanism, with modest consequences in this calibration.
 
-The key empirical test in the larger NK model is whether observable disagreement predicts continuation gains **within** a given $K,\alpha$ cell after controlling for the four current means. A rule that only infers which experimental cell was sampled would be a much weaker discovery.
+The predictive question within a fixed pair of landscape parameters is whether the full ballot profile changes the posterior ranking of continuation values conditional on the current means. Variation across parameter settings alone does not answer this question.
 
-## A research standard worth defending
-
-Use the three-policy model for proofs, the original split NK model for larger tests, and an interpretable domain for external validation. A practical design would sample two concrete policy tradeoffs and one contextual issue. Elicit the same respondents' ratings of all eight packages. Hold out the four packages on the other side of the contextual issue. Test whether the patterns of disagreement predict welfare changes on the held-out side better than a model using only means. This requires a defensible common utility scale and repeated respondents. A single cross-sectional ranking dataset cannot validate that mechanism.
-
-Before comparing rule winners, specify the estimand and alternatives. I would report terminal mean, discounted flow welfare, the share of people who lose relative to the starting state, and the bottom decile of individual changes. Use a common externally chosen horizon or a random stopping time. In the paper, iterations increase with $K$, so cross-regime comparisons also vary the search budget. A fixed-horizon replication would separate these effects.
-
-This design connects to [multi-issue voting](https://www.sciencedirect.com/science/article/pii/S0165489608001261), [dynamic social choice](https://procaccia.info/wp-content/uploads/2020/03/dynamic.pdf), [experimental design in computational social choice](https://www.ijcai.org/proceedings/2024/0881.pdf) and [validation using multiple empirical patterns](https://onlinelibrary.wiley.com/doi/full/10.1111/brv.12729). The criteria here are a research proposal. Neither the simulations nor the literature check establish external validity or priority.
+The model is related to [multi-issue voting](https://www.sciencedirect.com/science/article/pii/S0165489608001261) and [dynamic social choice](https://procaccia.info/wp-content/uploads/2020/03/dynamic.pdf).
 
 ### Supporting material
 

@@ -1,4 +1,4 @@
-"""Compare the paper's six-question example with separate majority votes."""
+"""Compare the paper's six-issue profile with separate majority votes."""
 import argparse
 import csv
 from pathlib import Path
@@ -37,6 +37,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     with args.file.open(newline='',encoding='utf-8-sig') as f:
         votes = tally(csv.reader(f))
-    print(f"{'Issue':24}{'Majority':21}Three priorities")
+    print(f"{'Issue':24}{'Majority':21}Weighted")
     for name,(y,n,yp,np) in votes.items():
         print(f"{name:24}{result(y,n):21}{result(yp,np)}")
