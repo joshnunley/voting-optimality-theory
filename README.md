@@ -2,6 +2,18 @@
 
 When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
+## [Optimal voting with unknown preference intensity](output/pdf/robust-rankings.pdf)
+
+[LaTeX source](paper/rankings.tex) · [Exact solver](checks/robust_rankings.py) · [Finite certificates and tie lotteries](results/robust-rankings.csv)
+
+Suppose voters submit independent uniform rankings and higher ranks have weakly higher expected utility. How much of the expected gain over random choice can a rule guarantee relative to a rule told the utility gaps? With $m$ alternatives just $m-1$ threshold tests suffice for the finite optimization. If any one voter could be the sole informative voter, Plurality with uniform ties is optimal. With common unknown calibration, the optimal large-electorate scores from best to worst are
+
+$$
+v_j=h_j-h_{j-1},\qquad h_k=\sqrt{k(m-k)/m}.
+$$
+
+The best guarantee over all randomized rules tends to $1/\lVert v\rVert_2$. With ten candidates it is 69.17%, compared with 52.22% for Borda. A bound on the concentration of voter reliability gives a family of intermediate problems. The benchmark, voter model and placement of the expectation in this ratio matter.
+
 ## [Voting with hidden interactions](output/pdf/hidden-interactions.pdf)
 
 [LaTeX source](paper/hidden.tex) · [Exact game solver](checks/hidden_interactions.py) · [Examples](results/hidden-interactions.csv)
@@ -65,12 +77,13 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The seven core checks need only the standard library. Run all seven with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The eight core checks need only the standard library. Run all eight with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
+python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
 python3 -B checks/accuracy.py
 python3 -B checks/verify_structure.py
@@ -81,7 +94,7 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All three PDFs are included. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The companion also uses ReportLab to draw its vector figure from the checked-in results. Its source includes [the simulation section](paper/interactions.tex). The following commands build all three papers.
+All four PDFs are included. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all four papers.
 
 ~~~sh
 python3 -m venv .venv

@@ -1,0 +1,261 @@
+\def\ManuscriptTitle{Optimal voting with unknown preference intensity}
+\def\RunningTitle{Unknown preference intensity}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\opt}{\mathcal H}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Optimal voting with unknown preference intensity\par}
+{\sffamily\large\color{slate}Welfare guarantees from rankings and hidden voter reliability\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Rankings reveal the order of expected utilities but may leave every gap unknown. Among all randomized rules we maximize the fraction of the expected welfare gain over random choice attainable by a rule that knows these gaps. For independent uniform rankings with additive conditional means, $m-1$ threshold tests suffice at every electorate size. A positional rule with suitable tie resolution is optimal. When any one voter could supply all the information, Plurality is optimal. When voters have a common unknown calibration and the electorate grows, optimal scores are successive differences of $\sqrt{k(m-k)}$. Their sharp guarantee is asymptotic to $\sqrt{2/\log m}$ as the number of alternatives subsequently grows. Allowing different calibrations across voters gives a precise cost for uncertainty about reliability.
+
+\section{The question}
+Consider ten candidates. Some voters care mainly about obtaining their first choice. For others the main distinction is between the last choice and the other nine. A ranking alone can look identical in these two cases. Suppose that everyone has the same unknown relationship between rank and expected utility, and that independent voters submit uniformly distributed rankings.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{tmp/pdfs/rank-curves.pdf}
+\end{center}
+{\small\lab{Figure 1.} Large-electorate performance for ten candidates when utility is one for a voter's top $k$ and zero otherwise. The denominator is the expected gain over random choice attainable by a rule told $k$. The optimal guarantee over all decreasing rank utilities is $69.17\%$. Theorem~\ref{thm:root} shows why the horizontal line is optimal even among rules that can use the entire ranking profile in arbitrary ways.\par}
+
+\newpage
+\section{Information and the welfare comparison}\label{sec:model}
+There are $m\ge2$ alternatives and $n\ge1$ voters. Rank $1$ is best. Voter $i$ reports a permutation $R_i$, where $R_i(a)$ is the rank of $a$. The permutations are independent and uniform. This common ballot law makes every environment observationally identical. A rule may use the whole profile, voter and candidate labels, and independent randomization.
+
+For realized utilities $Y_i(a)$ in comparable units, center by the within-voter mean $\bar Y_i$. Assume integrability and
+\begin{equation}\label{eq:posterior}
+ \E[Y_i(a)-\bar Y_i\mid R_1,\ldots,R_n]=s_{i,R_i(a)},
+ \qquad s_{i1}\ge\cdots\ge s_{im},\qquad \sum_j s_{ij}=0.
+\end{equation}
+The vectors $s_i$ are fixed and unknown. They may describe actual preference intensity, the accuracy of a perceived ranking, or both. Independent voters with candidate-neutral signal and utility pairs satisfying monotone rank calibration give this model. Conversely every array here is realized by drawing rankings uniformly and assigning the indicated utilities. Ties in expected utility allow strict reports. Requiring strictly positive gaps gives the same infima by approximation when the model class is dense in its closure.
+
+For a procedure $\pi$ with winner $A_\pi$, its expected gain in mean welfare over random choice and the largest such gain when $s$ is known are
+\[
+ \gain_\pi(s)=\frac1n\E\sum_i s_{i,R_i(A_\pi)},\qquad
+ \opt(s)=\frac1n\E\max_a\sum_i s_{i,R_i(a)}.
+\]
+The informed rule still observes only rankings on election day. It knows the mapping in \eqref{eq:posterior}. Unless all vectors vanish, $\opt(s)>0$ by centering and the positive probability of a common favorite. Our objective over a specified class $\mathcal S$ of nonzero arrays is
+\[
+            \sup_\pi\inf_{s\in\mathcal S}
+                       \frac{\gain_\pi(s)}{\opt(s)} .
+\]
+This ratio compares two expectations. Adding constants to voter utilities has no effect, and the gain over random choice can be small even when the fraction is large.
+
+\lab{The common case.} Write $H_n(v)=n^{-1}\E\max_a\sum_i v_{R_i(a)}$ when every voter has the same centered vector $v$. We also use this definition for arbitrary centered scoring vectors. It is convex, positively homogeneous and invariant to permuting the components of $v$.
+
+\newpage
+\section{A finite reduction for hidden reliability}
+Let $e_k$ pay one for a top-$k$ placement and zero otherwise, then subtract $k/m$ everywhere. The $m-1$ vectors $e_k$ generate the entire cone in \eqref{eq:posterior}, since
+\[
+        s_i=\sum_{k=1}^{m-1} a_{ik}e_k,\qquad a_{ik}=s_{ik}-s_{i,k+1}\ge0 .
+\]
+We can bound the concentration of each gap across people. Given an integer $1\le r\le n$, impose $a_{ik}\le r^{-1}\sum_j a_{jk}$ for every $i,k$. At $r=n$ all voters have the same score vector. At $r=1$ the restriction is empty. For example, if $s_i=w_iv$ for a common shape $v$ and nonnegative reliabilities $w_i$, the condition just caps each person's share of total reliability.
+
+An anonymous rule treats voters symmetrically. Define
+\[
+ G_{\pi k}=\E\left[\frac1n\sum_i\one_{\{R_i(A_\pi)\le k\}}-\frac{k}{m}\right],
+ \qquad b_k=H_r(e_k).
+\]
+Thus $G_{\pi k}$ measures the excess fraction of voters who place the winner in their top $k$. The benchmark $b_k$ is the gain from a top-$k$ tally with $r$ voters.
+
+\begin{theorem}[Threshold tests]\label{thm:finite}
+The optimal guaranteed fraction is
+\begin{equation}\label{eq:dual}
+ \rho_{m,n,r}=\max_{\pi\ {\rm anonymous}}\min_{1\le k<m}\frac{G_{\pi k}}{b_k}
+ =\min_{q\in\Delta_{m-1}} H_n\left(\sum_{k=1}^{m-1}\frac{q_k}{b_k}e_k\right).
+\end{equation}
+Here $\Delta_{m-1}$ denotes probability vectors on $m-1$ thresholds. The value is unchanged if the environment is restricted to a common unknown shape with unknown reliability weights satisfying the cap. For any minimizing $q$, some optimal rule sums the displayed scores and resolves ties among the highest totals.
+\end{theorem}
+
+\lab{The size of the search.} Equation~\eqref{eq:dual} uses $m-1$ weights regardless of the electorate size. Evaluating an objective can still require averaging over many ranking profiles. The optimization over weights allows the rule to compete with procedures far outside the class of positional tallies.
+
+\newpage
+\section{Proof and the special role of Plurality}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Averaging over voter permutations preserves every uniform lower guarantee, since the class is invariant under these permutations and the informed value is unchanged. Candidate symmetrization works as well. For an anonymous rule the contribution of any one voter at threshold $k$ has expectation $G_{\pi k}$. Put $A_k=\sum_i a_{ik}$. Then
+\[
+       \gain_\pi(s)=n^{-1}\sum_k A_k G_{\pi k},\qquad
+       \opt(s)\le n^{-1}\sum_k A_k b_k .
+\]
+For the inequality, maximize each threshold separately. If $A_k>0$, the weights $a_{ik}/A_k$ sum to one, with entries at most $1/r$. The extreme points place weight $1/r$ on $r$ voters, since two interior entries can be perturbed in opposite directions and one interior entry alone is impossible. Expected maximal weighted score is convex and has the same value $b_k$ at every extreme point.
+
+Any nonnegative lower bound on all $G_{\pi k}/b_k$ therefore holds for every array. The value sought is nonnegative by random choice. Conversely, the environment using only threshold $k$ with exactly $r$ equally informative voters realizes that ratio. It already has a common shape. This proves the first equality.
+
+Apply finite minimax to the threshold choice and the finite set of deterministic profile rules with randomization. Symmetrization leaves every threshold payoff unchanged in this game. Against $q$ the best response maximizes the sum of the displayed scores on each profile, giving $H_n$. A maximizing rule and any minimizing $q$ form a saddle point. Since every profile has positive probability, the rule can choose only score maximizers there. On ties it must still meet the individual threshold guarantees.
+\end{proof}
+
+\begin{corollary}[Unrestricted reliability]\label{cor:plurality}
+For $r=1$ Plurality with uniform tie breaking is optimal, with value $H_n(e_1)/(1-1/m)$. Every optimum elects a plurality winner on every profile.
+\end{corollary}
+\begin{proof}
+For Plurality, conditional on first choices, each nonfavorite has probability $(k-1)/(m-1)$ of being in the top $k$. Thus $G_{\pi k}=G_{\pi1}(m-k)/(m-1)$, equalizing the ratios because $b_k=1-k/m$. No rule can exceed $H_n(e_1)$ at the first threshold. Even without anonymity the average payoff over the $n$ possible single informative voters at $k=1$ forces equality at this threshold, hence Plurality on every profile.
+\end{proof}
+
+\newpage
+\section{Finite elections and ties}\label{sec:finite}
+For three candidates and three equally reliable voters an optimal primary vector is $(3,2,0)$. With probability $1/22$ prefer, among tied leaders, the candidate with more second places. Otherwise keep all tied leaders. Finally favor more first places, then more top-two positions, then draw uniformly among any remaining ties. The guarantee is $79/88$ of the gain attainable with known rank utilities. This example uses $q=(4/11,7/11)$ in \eqref{eq:dual}.
+
+\begin{center}\small
+\begin{tabular}{@{}rcrrr@{}}
+\toprule
+$r$ & Primary scores & Optimum & Borda & Plurality\\
+\midrule
+1 & $(1,0,0,0)$ & .32813 & .27086 & .32813\\
+2 & $(5,3,1,0)$ & .57249 & .54172 & .32813\\
+3 & $(13,8,6,0)$ & .66713 & .62623 & .32813\\
+4 & $(13,8,6,0)$ & .73817 & .69102 & .36207\\
+5 & $(8,5,4,0)$ & .83419 & .77075 & .40385\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Four candidates and five voters. Each entry is a guaranteed fraction of the informed gain under the gap cap $1/r$. Borda and Plurality here use uniform tie breaking. The optimal scores in column two require the corresponding \href{\repo/blob/main/results/robust-rankings.csv}{tie lotteries}. Printed decimals are rounded.\par}
+
+\subsection{How to check an optimum}
+For every profile record each candidate's vector of top-$k$ counts. A new independent ballot adds one of $m!$ possible arrays. Merge profiles that agree after candidate relabeling, keeping their exact multiplicities. Any linear combination of threshold counts can now be evaluated on this finite distribution.
+
+Begin with the $m-1$ single-threshold tallies and solve the restricted matrix game with payoffs $G_{\pi k}/b_k$. Against its minimizing $q$, use \eqref{eq:dual} to find a best response. If this response improves on the restricted value, add it and repeat. Strict improvement against $q$ adds a previously absent response, so this terminates. At equality the restricted lottery proves the lower bound and $q$ proves the upper bound against arbitrary rules.
+
+The \href{\repo/blob/main/checks/robust_rankings.py}{exact solver} checks both bounds and verifies that every selected winner maximizes the same primary score. In the data file draw one secondary vector according to the listed probabilities. Use its ordinary positional tally only among primary ties. Break further ties by lexicographically larger top-count vectors and then uniformly.
+
+\newpage
+\section{An explicit rule for large electorates}\label{sec:asymptotic}
+Keep $m$ fixed. Write $h_k=\norm{e_k}_2=\sqrt{k(m-k)/m}$ with $h_0=h_m=0$ and define the rank scores
+\begin{equation}\label{eq:scores}
+              v_j=h_j-h_{j-1},\qquad L_m=\norm{v}_2 .
+\end{equation}
+The scores are strictly decreasing by strict concavity. They sum to zero and change sign under rank reversal. For four candidates an equivalent scale is $(1,1/\sqrt{3},1-1/\sqrt{3},0)$.
+
+\begin{theorem}[Optimal limiting scores]\label{thm:root}
+If $r=r(n)\to\infty$ with $r\le n$, then
+\[
+ \lim_{n\to\infty}\sqrt{n/r}\,\rho_{m,n,r}=\frac{1}{L_m}.
+\]
+Using \eqref{eq:scores} asymptotically attains this bound, with uniform tie breaking. The comparison includes arbitrary sequences of randomized rules. Among fixed nonconstant positional vectors the optimal direction is unique up to positive scale and translation.
+\end{theorem}
+
+\begin{proof}
+For centered $w$, take $c_m=\E\max_{a\le m}Z_a/\sqrt{m-1}$ with independent standard normals $Z_a$. A uniform permutation of $w$ has covariance $\norm{w}_2^2(I-\one\one^\top/m)/(m-1)$. The central limit theorem and bounded second moments of normalized sums give
+\begin{equation}\label{eq:normal}
+                    \sqrt n\, H_n(w)\longrightarrow c_m\norm{w}_2 .
+\end{equation}
+Convergence is uniform on compact sets, since the left side is $1$-Lipschitz by the expected norm of the normalized sum of the permuted differences. Thus after rescaling, \eqref{eq:dual} converges to the distance from zero to the convex hull of $u_k=e_k/h_k$.
+
+Every $u_k$ satisfies $\langle v,u_k\rangle=1$, by telescoping. Moreover
+\[
+ v=\sum_{k=1}^{m-1}(v_k-v_{k+1})e_k,\qquad
+ L_m^2=\sum_{k=1}^{m-1} h_k(v_k-v_{k+1}).
+\]
+Hence $v/L_m^2$ is a convex combination of the $u_k$. Its length $1/L_m$ is minimal by Cauchy--Schwarz. This gives the upper bound and limiting value.
+\end{proof}
+
+\newpage
+\section{Performance of an explicit tally}
+\begin{proof}[Attainment and uniqueness in Theorem~\ref{thm:root}]
+For a fixed nonzero centered scoring vector $w$ let $\pi_w$ select a largest score. On each profile this same choice provides a feasible value at $w+t e_k$ for every real $t$. Consequently $G_{\pi_w k}$ is a subgradient at zero of $t\mapsto H_n(w+t e_k)$. Sandwich it between the left and right difference quotients at $\pm t$. Apply \eqref{eq:normal} and let $t\downarrow0$. This gives
+\[
+       \sqrt n\, G_{\pi_w k}\ \longrightarrow\
+                   c_m\frac{\langle w,e_k\rangle}{\norm{w}_2}.
+\]
+The scaled limiting threshold ratios are therefore $\langle w,u_k\rangle/\norm{w}_2$. Taking $w=v$ equalizes all of them at $1/L_m$. For any optimal vector the convex combination giving $v/L_m^2$ must also achieve at least this ratio, forcing equality in Cauchy--Schwarz and a positive multiple of $v$.
+\end{proof}
+
+\lab{Familiar rules.} With common calibration, the limiting worst fraction for Borda is $\sqrt{3/(m+1)}$. Its threshold ratios are $\sqrt{3k(m-k)/(m^2-1)}$ by summing the top $k$ centered ranks. For Plurality the worst fraction is $1/(m-1)$, since $\langle u_1,u_k\rangle=\sqrt{(m-k)/(k(m-1))}$. For a fixed top-$l$ tally the minimum occurs at $k=1$ or $m-1$, giving
+\[
+ \frac{1}{\sqrt{m-1}}\sqrt{\frac{\min(l,m-l)}{\max(l,m-l)}}.
+\]
+The best fixed size lies nearest half the slate. Here the unknown utility gaps are chosen adversely for each rule.
+
+\begin{center}\small
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+Candidates & Plurality & Top half & Borda & Optimal\\
+\midrule
+  4 & .3333 & .5774 & .7746 & .8069\\
+  6 & .2000 & .4472 & .6547 & .7467\\
+ 10 & .1111 & .3333 & .5222 & .6917\\
+ 20 & .0526 & .2294 & .3780 & .6368\\
+100 & .0101 & .1005 & .1723 & .5511\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Limiting guaranteed fractions of the optimal ranking gain over uniform random choice. Each row holds the candidate count fixed as $n$ grows with $r=n$. The informed rule knows the common rank scores.\par}
+
+\newpage
+\section{Different calibrations for different voters}
+Instead of bounding individual gaps, we may bound the size of each person's entire score vector. Set $a_i=\norm{s_i}_2$. Consider the class
+\[
+             \max_i a_i\le\frac{1}{r}\sum_i a_i.
+\]
+Voters can differ completely in where they put their largest gaps. The informed comparator knows the vector for each identified voter.
+
+\begin{theorem}[Concentration of total signal]\label{thm:signal}
+For fixed $m$ and $r/n\to\alpha\in(0,1]$, the optimal limiting guarantee under this norm bound is $\sqrt{\alpha}/L_m$. The scores \eqref{eq:scores} attain it.
+\end{theorem}
+\begin{proof}
+Using $r$ equally informative voters of common shape and zero vectors elsewhere already bounds the guarantee above by Theorems~\ref{thm:finite} and~\ref{thm:root}. To see the matching lower bound let $A=\sum_i a_i$ and $B^2=\sum_i a_i^2$. Then $B^2\le A^2/r$ and $\max_i a_i/B\le\sqrt n/r\to0$. For any sequence of such arrays, the vectors of rank scores divided by $B$ form an independent triangular array. Their summed covariance is $(I-\one\one^\top/m)/(m-1)$ and each summand has vanishing maximal norm. The Lindeberg central limit theorem and uniform integrability give
+\[
+                       n\opt(s)=(c_m+o(1))B .
+\]
+For an anonymous tally, expected welfare equals that under the common vector $\bar s=n^{-1}\sum_i s_i$. By the finite set of threshold limits in Section~7 and nonnegative gap expansion,
+\[
+ \gain_{\pi_v}(s)=\frac{c_m+o(1)}{\sqrt n\,L_m}\langle v,\bar s\rangle ,
+ \qquad \langle v,s_i\rangle=\sum_k a_{ik} h_k\ge a_i.
+\]
+The last inequality is the triangle inequality applied to the gap expansion. The ratio is at least $(1-o(1))A/(\sqrt n\, B L_m)\ge (1-o(1))\sqrt{r/n}/L_m$. The argument applies along every sequence of admissible arrays, including sequences approaching the infimum.
+\end{proof}
+
+\lab{Interpretation.} If all score lengths agree, $\alpha=1$ is admissible even if each voter has a different shape. If only half the electorate supplies equally strong information and those identities are unknown, the sharp limiting fraction drops by a factor of $1/\sqrt2$ relative to knowing the identities and using the corresponding common-shape guarantee.
+
+\newpage
+\section{As the slate grows}\label{sec:many}
+The preceding limits first let the electorate grow. We now let $m$ grow as well, after taking that first limit. Take a common calibration throughout this section.
+
+\begin{theorem}[Many candidates]\label{thm:many}
+The optimal limiting guarantee is asymptotic to $\sqrt{2/\log m}$. This leading term also holds when actual utilities are independent draws from an unknown common continuous distribution across candidates and voters, with truthful rankings and finite first moment.
+\end{theorem}
+\begin{proof}
+Let $h(x)=\sqrt{x(m-x)/m}$. For $2\le j\le m/2$, $h'(x)=(1-2x/m)/(2h(x))$ gives
+\[
+       v_j^2=\frac{1}{4j}+O(j^{-2}+m^{-1}).
+\]
+Indeed $h'(\xi)^2=1/(4\xi)+O(1/m)$ for $1\le\xi\le m/2$ and we may take $\xi\in(j-1,j)$. Reflection gives $L_m^2=\tfrac12\log m+O(1)$.
+
+For independent utilities, take nearly binary draws with probability $k/m$ on the upper of two narrow disjoint intervals near one and zero. In the limit their centered expected rank vector is $t_k=\E e_N$ with $N\sim\mathrm{Binomial}(m,k/m)$ and $e_0=e_m=0$. At each fixed $m$ we may use these limits for upper bounds by continuity. The argument of \eqref{eq:dual} against any mixture of these tests and \eqref{eq:normal} give an upper bound equal to the norm of any convex combination of $t_k/\norm{t_k}_2$.
+
+Put $d_k=v_k-v_{k+1}$. The sum $w=\sum d_k t_k$ has norm at most $L_m$. Indeed the first $j$ components of $t_k$ sum to $\E\min(j,N)-jk/m\le\min(j,k)-jk/m$. Thus $w$ has prefix sums at most those of $v$. Both are decreasing and centered. Summation by parts gives $\norm{w}_2^2\le\langle w,v\rangle$.
+
+Also $\norm{e_N-e_k}_2^2\le |N-k|$, hence $\norm{t_k-e_k}_2\le\sqrt{h_k}$. Since $-h''(x)=1/(4h(x)^3)$, $d_k=O(\min(k,m-k)^{-3/2})$ by second differences away from the endpoints and boundedness at the endpoints. Therefore $\sum d_k\sqrt{h_k}=O(1)$. The mixture with weights proportional to $d_k\norm{t_k}_2$ has norm at most $L_m/(L_m^2-O(1))$. The universal lower bound $1/L_m$ proves the claim.
+\end{proof}
+
+\newpage
+\section*{Relation to earlier work}
+Expected utility at a given rank is a classical source of positional scores \cite{apesteguia,boutilier}. The problem here is to choose one rule when that vector is unknown. Gonczarowski et al.\ \cite{binomial} study distribution-independent approximation, including guarantees conditional on particular profiles for uncentered welfare. Here the benchmark is an ex ante improvement over random choice. The order of averaging and dividing, and the subtraction of a baseline, both affect the answer.
+
+Weber \cite{weber} gives effectiveness formulas under independent uniform utilities. Dividing the top-$k$ formula by the Borda formula gives the Borda row of threshold comparisons in Section~7 by symmetry of the limiting inner product. Here a threshold describes a utility vector, and a rule still receives full rankings. Maximin efficiency under uncertainty also has a long history in statistics \cite{gastwirth}. The geometric argument above solves the particular collection of normalized rank thresholds induced by voting.
+
+\subsection{Scope}
+The optimization allows any use of the given rankings. It requires the common profile distribution in Section~\ref{sec:model}. In particular, observing another voter's ranking supplies no evidence about a person's calibration. The finite theorem controls concentration at each adjacent gap. Theorem~\ref{thm:signal} instead controls total signal strength and takes a large-electorate limit. The two restrictions are different. All comparisons hold the reporting process fixed.
+
+\subsection{Reproduction}
+Run \texttt{python3 -B checks/robust\_rankings.py} from the \href{\repo}{repository}. The \href{\repo/blob/main/results/robust-rankings.csv}{finite certificates} include primary scores, least favorable mixtures, and secondary tallies with exact rational probabilities for fifteen choices of $(m,n,r)$. The program also checks the equalizing weights in Theorem~\ref{thm:root} numerically through $10{,}000$ candidates.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{apesteguia} J. Apesteguia, M. A. Ballester and R. Ferrer (2011).
+\href{https://jose-apesteguia.github.io/OJDR.pdf}{On the justice of decision rules}. \emph{Review of Economic Studies} 78, 1--16.
+\bibitem{boutilier} C. Boutilier, I. Caragiannis, S. Haber, T. Lu, A. D. Procaccia and O. Sheffet (2015).
+\href{https://procaccia.info/wp-content/uploads/2020/03/optvoting.pdf}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
+\bibitem{binomial} Y. A. Gonczarowski, G. Kehne, A. D. Procaccia, B. Schiffer and S. Zhang (2023).
+\href{https://arxiv.org/abs/2306.15657}{The distortion of binomial voting defies expectation}. NeurIPS.
+\bibitem{weber} R. J. Weber (1978).
+\href{https://cowles.yale.edu/node/146233}{Comparison of public choice systems}. Cowles Foundation Discussion Paper 498.
+\bibitem{gastwirth} J. L. Gastwirth (1966).
+\href{https://doi.org/10.1080/01621459.1966.10482185}{On robust procedures}. \emph{Journal of the American Statistical Association} 61.
+\end{thebibliography}
+\endgroup
+\end{document}

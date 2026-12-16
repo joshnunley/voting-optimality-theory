@@ -1,16 +1,17 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden
+.PHONY: check paper main companion hidden rankings
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
+	$(PYTHON) -B checks/robust_rankings.py
 	$(PYTHON) -B checks/priorities.py
 	$(PYTHON) -B checks/accuracy.py
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden
+paper: main companion hidden rankings
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -27,3 +28,9 @@ hidden: paper/hidden.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/hidden.tex
 	cp tmp/pdfs/hidden.pdf output/pdf/hidden-interactions.pdf
+
+rankings: paper/rankings.tex paper/rank_curves.py paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/rank_curves.py
+	$(LATEX) paper/rankings.tex
+	cp tmp/pdfs/rankings.pdf output/pdf/robust-rankings.pdf
