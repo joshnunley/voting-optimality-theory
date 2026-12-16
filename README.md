@@ -2,6 +2,16 @@
 
 When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
+## [Learning a welfare landscape from repeated votes](output/pdf/learning.pdf)
+
+[Theory](paper/learning.tex) · [Experiments](paper/experiments.tex) · [Exact decoder](checks/learning.py) · [Designed agenda](results/learning-nk.csv) · [Random pairs](results/prefix-nk.csv) · [Certification times](results/random-memory-nk.csv)
+
+A rule can use changes in reported utility differences to learn which issues interact. For the continuous split NK model with 25 shared issues and $K=1$, a fixed sequence of 91 votes on pairs suffices to attain the **global maximum** almost surely. The procedure needs only the mean score differences on each offered ballot. It succeeded in all 5,000 tests with the original generator. If shared issues can interact, every fixed finite number of private states incurs strictly positive expected loss on this agenda, even with the incumbent available for signaling.
+
+For fixed $K$ on typical split dependency graphs, order $d\log d$ independent random pair votes suffice with high probability for $d$ issues. This is also the order needed to offer every issue. The paper gives sharp worst-case orders for designed agendas across all allowed dependency graphs and all table values.
+
+With **99 random votes** a rule that waits for evidence of interactions and then learns a partial graph reduced the mean shortfall at $\alpha=.5$ from 0.437 for Score to 0.341 in 1,000 paired runs. It did worse on 206 of those runs. This exploratory comparison uses a fixed horizon and accurate local reports. The proof of exact recovery at vote 91 uses the designed agenda. None of the 5,000 random agendas completed the more conservative certification and implementation procedure by vote 99.
+
 ## [What should a voting rule remember?](output/pdf/memory.pdf)
 
 [LaTeX source](paper/memory.tex) · [Repeated revision theorem](paper/reopening.tex) · [Exact record comparisons](results/memory.csv) · [Backward induction](checks/reopening.py)
@@ -85,13 +95,14 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The ten core checks need only the standard library. Run all ten with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The eleven core checks need only the standard library. Run all eleven with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
 python3 -B checks/memory.py
+python3 -B checks/learning.py
 python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
@@ -104,7 +115,7 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All five PDFs are included. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all five papers.
+All six PDFs are included. The landscape learning paper builds with `make learning`. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all six papers.
 
 ~~~sh
 python3 -m venv .venv
@@ -133,6 +144,9 @@ For the original landscape generator, use a separate checkout of [voting-optimiz
 ~~~sh
 UROC=../voting-optimization/src/UROC
 python -B checks/priority_nk.py --uroc "$UROC"
+python -B checks/learning_nk.py --uroc "$UROC"
+python -B checks/random_memory_nk.py --uroc "$UROC"
+python -B checks/prefix_nk.py --uroc "$UROC"
 python -B checks/cubic_nk.py --uroc "$UROC"
 python -B checks/verify_optimality.py --uroc "$UROC"
 python -B checks/check_voting.py --uroc "$UROC"

@@ -1,0 +1,93 @@
+\newpage
+\section{A comparison on the split NK generator}\label{sec:data}
+Use the \href{https://github.com/joshnunley/voting-optimization/tree/7051bac757991c46e6ea64d8293fe24fd3530917}{original generator} with $K=1$, 25 shared issues, 25 personal traits and 100 voters. Each row below uses 1,000 landscapes. Use run seeds $10{,}000j$ for $0\le j<1000$, adding 1,000 for the landscape and 2,000 for the agenda as in the original code. Shared starting bits and individual traits are independent fair bits. In these runs the 100 trait vectors were always distinct. Welfare is the mean of the \emph{sum} of the 50 table values per person. Loss is the difference from the global maximum on the same landscape.
+
+\subsection{The designed sequence}
+The learning rule receives only the local mean score differences in Section~\ref{sec:agenda}. For validation, independently expand the generator's tables and contract the personal coordinates at the realized traits. Compare the recovered fields and edges with this expansion. Optimize the latter separately by vertex elimination. The maximum absolute coefficient error over all 5,000 trials was below $3\times 10^{-15}$. The learning rule attained the global maximum in every run to tolerance $10^{-8}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & Mean edges & Available gain & Learned & Score & Borda\\
+\midrule
+$\alpha=0$    & 24.48 & 10.696 & 0 & .920 & .920\\
+$.25$       & 18.51 & 10.051 & 0 & .750 & .913\\
+$.50$       & 12.38 & 9.362  & 0 & .527 & .778\\
+$.75$       &  6.20 & 8.637  & 0 & .276 & .551\\
+$1$         &  0.00 & 8.049  & 0 & .000 & .266\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Average available gain over the initial state and average losses after 91 pair votes on the identical designed sequence. Score maximizes the current sum. Borda counts how many packages each voter ranks below a package. Total ties favor the first package in binary order. \href{\repo/blob/main/results/learning-nk.csv}{Results and standard errors}.\par}
+
+At $\alpha=0$ all voters agree on every contrast. The entire gap there comes from choosing among interacting packages over time. At $\alpha=1$ contrasts can differ across voters, but the shared issues are additive. Score then attains the global optimum once each issue has appeared.
+
+\newpage
+\subsection{How long does certification take on random pairs?}
+For unannounced independent pairs, consider a sufficient stopping test with exact arithmetic under the continuous model. Flip both offered signs while exploring. Store the two gradients and the mixed difference. Remove all directly measured edges from the gradient equations. If two residual gradients on the same issue coincide, exclude every remaining candidate neighbor that changed signs between those visits, as in Section~\ref{sec:partial}.
+
+Once all issues have appeared, subtract the first residual equation of each issue from its later equations. Give each remaining possible edge \emph{one} column, shared by its two endpoints. Stop at full column rank. This solves for every weight and hence for every field almost surely. The test can be conservative, since it allows a dense set of candidate edges. It is different from the sufficient pattern test in Theorem~\ref{thm:pairs}.
+
+The criterion is monotone almost surely. An exclusion from a zero residual remains valid when more directly observed edges are removed, since no then-unknown true neighbor changed in that comparison. New observations can only add constraints and remove candidate columns. This permits binary search on simulated prefixes of a precomputed exploration path. Implementation uses only subsequent pair labels. For the completion time require a fresh visit to \emph{every} issue, even if its sign is already correct.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & Median learned & Median complete & By 99 & By 150 & By 200\\
+\midrule
+$\alpha=0$ & 138.5 & 185 & 0 & .078 & .681\\
+$.25$ & 137 & 184 & 0 & .092 & .692\\
+$.50$ & 137 & 184 & 0 & .103 & .697\\
+$.75$ & 135 & 183 & 0 & .116 & .706\\
+$1$   & 134 & 181 & 0 & .127 & .715\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Median ballot counts for this learning procedure and fractions complete by the specified dates. The procedure does not receive $\alpha$. \href{\repo/blob/main/results/random-memory-nk.csv}{Additional quantiles and completion rates}.\par}
+
+All five settings used the same random agendas within each run. Every completed reconstruction passed a coefficient check. These times measure this particular certificate. A rule can reach an optimum before its record proves that the entire landscape is known. For example, at $\alpha=1$ a rule told that there are no interactions has no reason to explore.
+
+\newpage
+\subsection{Welfare at vote 99}
+The original 100 recorded states include the initial one. To compare at this horizon, draw 99 pairs using the original shuffle process. A rule with memory flips both issues for 35 votes, then uses Score through vote 46. At votes 46 and 62 it uses all earlier and current reports to infer individual edges by the two tests in Section~\ref{sec:partial}. Use the most recent context for each field in \eqref{eq:approx}. The first plan governs votes 47--62 and the second governs votes 63--88. Finish with Score. The control labeled \emph{Reset} makes the same first 35 flips and then uses Score throughout.
+
+A second version, labeled \emph{Wait}, begins with Score. It starts flipping only when it sees a nonzero mixed difference or sees an issue's gradient change between visits. The exploration cutoff remains vote 35. On an additive landscape there is no such evidence and no edges are learned, so this version agrees with Score throughout.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& Score & Borda & Reset & Memory & Wait & Wait gain (SE)\\
+\midrule
+$\alpha=0$ & .771 & .771 & .925 & .652 & .630 & .141 (.031)\\
+$.25$ & .607 & .735 & .753 & .523 & .492 & .115 (.026)\\
+$.50$ & .437 & .644 & .528 & .346 & .341 & .097 (.021)\\
+$.75$ & .232 & .481 & .298 & .177 & .176 & .056 (.014)\\
+$1$   & .002 & .274 & .037 & .037 & .002 & .000 (.000)\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 3.} Mean terminal losses on the same random agendas. The final column is the mean paired welfare gain of Wait over Score with its Monte Carlo standard error. \href{\repo/blob/main/results/prefix-nk.csv}{Full comparisons}.\par}
+
+At $\alpha=.50$, Wait had recovered every coefficient by vote 62 in only four of 1,000 trials. Yet its final loss averaged 22\% less than Score's. It did better on 346 trials and worse on 206. Its remaining ties in welfare were within $10^{-8}$. The comparison between Memory and Reset isolates the use of earlier reports after a common exploration phase.
+
+The timings were selected informally on separate pilot seeds. The Wait variant was added after observing the cost of exploration at the additive endpoint. The table is exploratory. It gives comparisons with specific current-ballot rules. The strict comparison with every finite record in Corollary~\ref{cor:split} concerns the designed agenda.
+
+\newpage
+\section*{Relation to earlier work and verification}
+The split landscape and the simulation conventions follow Nunley \cite{nunley}. Heckendorn and Wright \cite{hw} study discovery of interacting variables through probes of a function on binary strings. Weighted graphs and hypergraphs can be reconstructed using queries on arbitrary subsets \cite{choi,bm}. Here only local differences are observed, successive contexts must be reached through the decisions, and implementation consumes further ballots. The proof of Theorem~\ref{thm:split} uses the search sets of \cite{bm} for all the local gradients simultaneously. The lower bound concerns attaining a maximum, so it also applies to procedures that never reconstruct the landscape.
+
+\lab{Verification.} The \href{\repo/blob/main/checks/learning.py}{rational checks} compare reconstructed coefficients with exact inputs on 180 pseudoforests of two through ten issues at three block sizes, comparing the optimum with exhaustive search. They also check both column constructions through 56 issues. In the generator experiments the simulator can evaluate mean scores from the contracted landscape. The rule receives only the reported local differences along its path. Selected batches are cross-checked against direct evaluation of the original payoff tables.
+
+The \href{\repo/blob/main/checks/learning_nk.py}{designed agenda}, \href{\repo/blob/main/checks/random_memory_nk.py}{random stopping test} and \href{\repo/blob/main/checks/prefix_nk.py}{fixed-horizon comparison} have separate scripts. The latter checks the learned weights against the generator and verifies \eqref{eq:partial} over the second planning period of each trial. Equality and rank checks in the simulations use floating-point tolerances. Noiseless measurements, accurate interpersonal scales and persistence are substantive assumptions. Near-cancellations can make the classifications unstable under rounding. A finite count of stored real measurements does not imply a fixed finite number of bits.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{nunley} J. Nunley (2026). \href{https://arxiv.org/abs/2606.02813}{Democracy on rugged landscapes: Phase transitions in optimal voting rules}. arXiv:2606.02813.
+\bibitem{hw} R. B. Heckendorn and A. H. Wright (2004).
+\href{https://doi.org/10.1162/1063656043138914}{Efficient linkage discovery by limited probing}. \emph{Evolutionary Computation} 12, 517--545.
+\bibitem{choi} S.-S. Choi (2013).
+\href{https://proceedings.mlr.press/v30/Choi13.html}{Polynomial time optimal query algorithms for finding graphs with arbitrary real weights}. \emph{COLT}, PMLR 30, 797--818.
+\bibitem{bm} N. H. Bshouty and H. Mazzawi (2010).
+\href{https://doi.org/10.4230/LIPIcs.STACS.2010.2496}{Optimal query complexity for reconstructing hypergraphs}. \emph{STACS}, LIPIcs 5, 143--154.
+\end{thebibliography}
+\endgroup

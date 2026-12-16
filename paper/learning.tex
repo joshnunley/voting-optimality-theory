@@ -1,0 +1,324 @@
+\def\ManuscriptTitle{Learning a welfare landscape from repeated votes}
+\def\RunningTitle{Learning from repeated votes}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}Learning a welfare landscape from repeated votes\par}
+{\sffamily\large\color{slate}Local decisions, memory and global optimality\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Voters evaluate changes to a few issues at a time. Each vote measures how much the issues matter in the current context. When the same issues return in other contexts, the differences between those measurements reveal interactions. We construct procedures that use these records to attain the global maximum of terminal mean utility. With 25 shared issues and one additional input per local payoff table, 91 votes on pairs suffice almost surely in a continuous split NK model. Every fixed finite record incurs strictly positive expected loss on the same agenda when issue interactions occur with positive probability. We give sharp worst-case orders for the number of votes at any fixed interaction order. For independently drawn pairs we analyze both exact recovery and procedures that act on a partial record.
+
+\section{Why a previous ballot can change the winner}
+Suppose the first ballot offers four combinations of two issues, $u$ and $w$. The next ballot concerns $w$ and $v$. The final ballot returns to $u$ and $w$. Everyone knows the available scores on the current ballot. Only the final combination counts toward welfare.
+
+Take signs $x_i\in\signs$ and common utility
+\[
+ W(x)=A x_u-Bx_v + J x_w(x_u+x_v),
+ \qquad J>1,
+\]
+where $A,B$ are independent uniform draws on $[0,1]$ and $J$ is known. Within-ballot differences reveal $A$ on the first vote, $B$ on the second, and $A$ again on the third. The maximum requires all three signs to agree. The second vote must determine the common sign since $v$ will never return. The correct comparison is between $A$ and $B$.
+
+A rule with full recall always chooses a maximizing sign. Even the best rule without private memory loses $1/192$ in expectation. It can use the four possible outcomes of the first ballot to transmit two bits for free. With $M$ private record states the exact loss falls to $1/(192M^2)$. The same distinction survives on a much longer sequence of local ballots.
+
+\newpage
+\section{Information, decisions and the comparison class}
+There are $d$ binary issues and a fixed electorate. Individual utilities $U_l(x)$ persist for the entire experiment. Let $W(x)$ be their mean. A ballot opens a block $B$ of at most $b$ issues. It offers all assignments on $B$ with the remaining signs fixed at the incumbent. Each voter reports utility differences among these packages on a common cardinal scale. Arbitrary personal and ballot-specific offsets are immaterial. The rule sees the incumbent, the date, the current block and all current reports. The initial state is given. Unless otherwise stated, it carries no private information about the landscape.
+
+A decision installs one of the offered packages. An $M$-state rule also passes one of $M$ private symbols to the next date. Full recall gives access to the entire record. We allow randomization independent of the landscape. Menus may be specified in advance, chosen by the procedure, or drawn anew at each date, as indicated in each result.
+
+The benchmark is $\max_x W(x)$ except where we explicitly restrict the comparison to reachable outcomes. A probing decision can lower current welfare. This is a terminal objective with no requirement that a current winner maximize the current tally or respect a unanimous ranking. The observation of differences matters. Absolute scores with a fixed origin could reveal payoffs of issues outside the ballot.
+
+\begin{proposition}[Three ballots]\label{prop:three}
+In the opening example, with fixed initial signs, the smallest expected loss among all $M$-state rules is $1/(192M^2)$. It is attained by an interval code and two comparisons.
+\end{proposition}
+\begin{proof}
+Conditional on the second vote's choice of $v$, the final optimum aligns the other signs with $v$. For fixed $w$ the best $u$ agrees with $w$ since $J>A$. Switching both to agree with $v$ then pays whenever they disagree. Thus an incorrect choice on $v$ costs $2|A-B|$.
+
+Fix any random seeds. The first action and record give at most $4M$ messages. On a message cell the optimal choice compares $B$ with the conditional mean $c$ of $A$. For fixed $A$, integrating the loss over $B$ gives $(A-c)^2$. For any centers the nearest center minimizes squared loss, so intervals suffice. An interval of length $s$ contributes at least $s^3/12$, with equality at its midpoint. Convexity gives equal lengths. Encode the interval by the first package and symbol, choose $v$ by the midpoint comparison and align on the final ballot. Averaging over seeds preserves the bound.
+\end{proof}
+
+\newpage
+\section{A local measurement of a persistent interaction}
+Every welfare function on signs has a unique expansion
+\[
+ W(x)=\sum_{S\subseteq[d]}c_S\prod_{j\in S}x_j .
+\]
+The coefficients are the entries of its Walsh expansion. A ballot containing $i$ gives, at any context on the offered face, the half-difference
+\begin{equation}\label{eq:g}
+ G_i(x)=\frac{W(x_{i\gets +1})-W(x_{i\gets-1})}{2}
+       =\sum_{S\ni i}c_S\prod_{j\in S\setminus\{i\}}x_j.
+\end{equation}
+A single vote can supply measurements at several contexts, including points along a path between the old and new packages. All of these packages are already on the ballot.
+
+\subsection{The split NK model}
+There are $d$ shared issues and $d$ personal traits. Each of the $2d$ positions owns a table reading that position and $K$ others. A voter's utility sums these table values with their own traits held fixed. For the random design in \cite{nunley}, the number of other inputs on the opposite side of the split is $K\alpha$ rounded up or down with its expectation preserved. Each owner independently draws uniformly within each side, excluding itself and sampling without replacement. Assume $d>K$. The random utility tables have independent entries with densities, uniform on $[-1,1]$ in the experiments.
+
+For $K=1$ the mean takes the form
+\begin{equation}\label{eq:q}
+ W(x)=c+\sum_i h_i x_i+\sum_{i<j}J_{ij}x_ix_j,\qquad
+ G_i(x)=h_i+\sum_{j\ne i}J_{ij}x_j ,
+\end{equation}
+with $J_{ij}=J_{ji}$. A trait-owned table contributes at most a single shared issue. An issue-owned table contributes at most one interaction, which can be oriented away from its owner. After combining repetitions each induced subgraph has at most as many edges as vertices. Equivalently, each connected component contains at most one cycle. Such graphs are called pseudoforests.
+
+Conditional on the dependencies and traits, the vector of potential edge weights has a joint density. Each is a nontrivial contrast of entries in tables disjoint from those giving the other edges. The arguments below using a density require only joint absolute continuity on each fixed support. The graph itself is hidden.
+
+\newpage
+\section{A short agenda that learns the whole landscape}\label{sec:agenda}
+A sweep visits issues $1,\ldots,d$ in order, grouping consecutive issues into blocks of $b$. A final short block can be padded by issues kept at their current signs. Write $L=\lceil d/b\rceil$.
+
+\begin{theorem}[Learning by sweeps]\label{thm:generic}
+For a quadratic landscape on an unknown pseudoforest with jointly absolutely continuous edge weights, put $p=1+\lceil\log_2(d+2)\rceil$. There is a fixed agenda of $(p+1)L$ votes and a procedure attaining the global welfare maximum almost surely. It stores $pd$ real measurements during exploration. The fields $h_i$ are unrestricted.
+\end{theorem}
+The first $p$ sweeps vary the contexts in which the issues appear. The final sweep installs a maximizing assignment. When $d=25$ and $b=2$, this gives six measurement sweeps and one implementation sweep of thirteen votes each.
+
+\subsection{Making the contexts distinguishable}
+Use signs relative to the initial assignment, so $s_j^0=1$. Choose a cyclic binary word $w$ of length $2^{p-1}$ containing every $(p-1)$-bit word exactly once as a consecutive window. Start the all-zero window at offset zero. Such a de Bruijn cycle is obtained by traversing every edge of the directed graph on $(p-2)$-bit words once. Each edge shifts the word left and appends a bit. This graph is balanced and strongly connected, so it has an Euler tour.
+
+For $t=0,\ldots,p-1$ let sweep $t$ change the incumbent from $s^t$ to $s^{t+1}$ using
+\[
+ s_j^{t+1}=s_j^t(-1)^{w_{d-j+1+t}},\qquad 1\le j\le d ,
+\]
+where offsets wrap around. Within each ballot take the measurements in issue order, with earlier local coordinates already at the new settings. For $i\ne j$ write $C_{ij,t}=s_j^{t+\one_{\{j<i\}}}$. The reported gradient is
+\[
+ g_{it}=h_i+\sum_{j\ne i}J_{ij} C_{ij,t}.
+\]
+For a fixed $i$ the columns $C_{ij}$ have adjacent sign changes given by the windows starting at $d-j+1+\one_{\{j<i\}}$. These offsets are distinct and lie between $1$ and $d+1$, so the windows are distinct and nonzero. Every column varies and no two coincide up to sign.
+
+\newpage
+\subsection{Recovering the coefficients}
+For each row subtract the first measurement from each later one and divide by two. This eliminates the field, leaving
+\[
+ y_i=\sum_{j\ne i}J_{ij}a_{ij},\qquad
+ a_{ij}=\big((C_{ij,t}-C_{ij,0})/2\big)_{t=1}^{p-1}.
+\]
+The nonzero entries in each column have the same sign and magnitude one. Its support specifies the context column up to a global sign. Thus any two columns of a row are linearly independent.
+
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+First delete isolated vertices and leaves. A zero row identifies an isolated vertex. A nonzero multiple of a single available column identifies a leaf, its neighbor and the edge weight. Subtract that weight times the reverse column from the neighbor's row. Repeat using only the remaining vertices.
+
+These tests are exact almost surely. A row with at least two true remaining neighbors has an image of dimension at least two as their weights vary. Landing in any given line or at zero requires a proper linear restriction on the weights. There are finitely many choices of remaining supports and columns, so this exclusion holds throughout the procedure.
+
+If vertices remain, minimum degree two and the edge count force every degree to be two. For each row try every pair of remaining neighbor columns. Whenever the row has an exact representation on that pair with both coefficients nonzero, let it propose those weights to the corresponding neighbors. Retain an edge and weight if both endpoints propose that weight.
+
+Each true edge receives its true weight from both ends. Every proposed coefficient is a linear form in the true remaining incident weights, obtained by inverting a two-row minor. For a nonedge the two sets of incident weights are disjoint. Equality at a nonzero value therefore requires a proper linear restriction. For a true edge, any representation being tested for this edge has coefficient one on its own true weight in that linear form. The remaining terms at the two endpoints use disjoint weights. Equality is either exceptional or gives the true weight. This proves recovery. Substitution into $g_{i0}$ yields the fields.
+
+To maximize, eliminate a vertex of degree at most two. Maximizing over its sign adds $|h_i+\sum_j J_{ij}x_j|$ to the objective on its neighbors. This is a table on at most two signs. Deleting $i$ and joining its two neighbors if needed preserves the pseudoforest property. Record a maximizing sign for each neighbor assignment, then substitute in reverse order. The last sweep writes the resulting target.
+\end{proof}
+
+\newpage
+\section{Why the incumbent alone cannot always suffice}
+A long record of real measurements and a finite set of symbols have different powers even when every issue can be revised many times.
+
+\begin{theorem}[A comparison across separate ballots]\label{thm:sep}
+Fix any agenda of $T$ ballots of size at most $b$ that never offer $u$ and $v$ jointly. In the three-issue model of Proposition~\ref{prop:three}, with any additional issues of zero utility, every $M$-state rule has expected loss at least
+\[
+                    \frac{1}{3(2^bM)^{2T}}.
+\]
+\end{theorem}
+\begin{proof}
+Fix all random seeds. List each possible transcript of actions and private symbols. There are at most $N=(2^b M)^T$. Along a given transcript the incumbent at every date is specified. At that incumbent, the reports on a ballot can involve either $A$ or $B$ or neither. Each requirement for following the transcript restricts at most one of the two variables. Thus its set of parameter pairs is a measurable rectangle.
+
+For transcript $j$ let $S_j$ be the set of $s$ such that $(s,s)$ follows it. Then $S_j\times S_j$ follows it as well. The final choice of $v$ is constant on this square and incurs loss at least $2|A-B|$ on the incorrectly ordered half. If $S_j$ has length $s_j$, the integral over that half is at least $s_j^3/3$. Indeed it equals $\int_{S_j\times S_j}|a-b|\,da\,db$, minimized by an interval. The increasing map from length measure on $[0,s_j]$ to length measure restricted to $S_j$ expands distances, since any interval contains at most its length in mass.
+
+The sets $S_j$ partition $[0,1]$. Summing and using convexity gives $1/(3N^2)$. Random seeds do not affect the bound.
+\end{proof}
+
+\lab{Scope.} The comparison is against all rules of a given record size, including those using the public incumbent for signaling. The lower bound can be extremely small. It establishes a strict distinction in the exact real-valued model. Proposition~\ref{prop:three} gives a much more informative magnitude on its short agenda. The transcript argument also allows fixed personal differences in reported scores as long as each ballot still depends on at most one of the two unknown quantities.
+
+\newpage
+\subsection{A strict separation within the split model}
+\begin{corollary}\label{cor:split}
+On the repeated pair agenda of Theorem~\ref{thm:generic} at $d=25$, take $K=1$, $0\le\alpha<1$, independent uniform table entries and an independent starting state. Use $(1,2),(3,4),\ldots,(23,24),(25,1)$ in each sweep. Full recall attains the global optimum almost surely. For every finite $M$, even the supremum of expected welfare attainable by $M$-state rules is strictly smaller.
+\end{corollary}
+\begin{proof}
+Choose three issues $u,w,v$ with $u,v$ never offered jointly. With positive probability all dependencies stay on their own side. Require $u,v$ to read $w$ and $w$ to read $u$. Have every other shared issue read another issue outside the triple. Conditional on this event, reports have common contrasts. Trait contributions are constant across the ballot. The triple is isolated and has two edges.
+
+The four Walsh coefficients of each issue table are an invertible linear transformation of its four entries. Their joint density is bounded below on a box around zero. Within this box choose both aggregate edge weights positive and large relative to the three aggregate fields. All sizes can be reduced by a common factor. Fix the other coordinates, leaving one linear coefficient $A$ on $u$ and one $-B$ on $v$ free in interior intervals. The two possible optimal aligned assignments are compared by the sign of $A-B+C$, where $C$ is fixed by the other coefficients.
+
+For clarity, make each edge larger than the sum of the absolute fields on the triple. Any nonaligned assignment then loses at least the difference between the two aligned payoffs relative to the optimum. The other field contributions may be restricted to small open intervals around zero so that $|C|$ is uniformly small. Translating $A$ by $C$ leaves a common square of positive side length $\ell$ for $A+C$ and $B$. No report depends on both variables. On this square the proof of Theorem~\ref{thm:sep} gives a lower bound on the loss integral of $\ell^3/(3N^2)$. The density lower bound and the positive measure of the remaining parameter box give a positive bound uniform over the rules.
+\end{proof}
+
+The construction exploits a rare subfamily only to establish strictness. It gives no estimate of the typical gap between full recall and an optimized finite record. At $\alpha=1$ all interactions between shared issues vanish and one sweep of Score already attains the optimum.
+
+\newpage
+\section{Exact guarantees for every choice of weights}\label{sec:all}
+Ask for one procedure that works for every admissible set of tables, including ties and exact cancellations. Let $b$ be fixed. Even if the procedure can choose the next block adaptively, the following count has the correct order.
+
+\begin{theorem}[Quadratic pseudoforests]\label{thm:worst}
+The minimum number of local ballots sufficient to attain the global maximum for every quadratic pseudoforest on $d$ issues is $\Theta_b(d\log d)$. The upper bound uses a fixed agenda and applies to arbitrary fields and edge weights. The lower bound allows randomization with success probability one on each landscape.
+\end{theorem}
+\begin{proof}[Upper bound]
+Choose $r$ so that $2^r>\sum_{a=0}^3\binom{d-1}{a}$. Greedily choose $d$ binary vectors of length $r$, each outside all sums modulo two of at most three earlier vectors, including the empty sum. Any four or fewer columns are independent over the binary field. They are independent over the reals too, since an odd minor is nonzero.
+
+Use the initial all-positive assignment and $r$ further assignments, one for each row of this binary matrix, replacing a $1$ by a negative sign and a $0$ by a positive sign. At each assignment measure all gradients in a sweep that leaves every issue in place. One sweep suffices to travel to each next assignment. Including a last sweep to implement the answer, this uses $2(r+1)L$ votes.
+
+Two landscapes agreeing on the measurements must have the same edges and weights. Otherwise consider the nonzero edge differences on their incident vertices. The union of the two supports contains at most twice as many edges as vertices there. Some vertex has difference degree between one and four. Subtracting its first gradient from the others gives a nontrivial null combination of at most four chosen columns, a contradiction. The fields now follow directly. Finite enumeration of possible supports and linear solution suffice, followed by the maximization in Theorem~\ref{thm:generic}.
+\end{proof}
+
+The extra sweeps protect against every linear cancellation. The shorter six-sweep design at $d=25$ uses only pairwise column independence, with the remaining ambiguities resolved by the joint density assumption.
+
+\newpage
+\subsection{Why adaptive voting still needs many contexts}
+\begin{proof}[Lower bound in Theorem~\ref{thm:worst}]
+Run a deterministic procedure on all-zero reports. For a budget $T$, at least half the issues appear at most $q=\lfloor 2bT/d\rfloor$ times. Split these low-visit issues into two groups of comparable size. Draw a bipartite graph between them, deleting pairs ever offered jointly. At most $T\binom b2$ pairs are deleted.
+
+Color each remaining pair $(u,v)$ by two lists. The first gives the incumbent signs of $v$ at the successive appearances of $u$, the second the signs of $u$ at appearances of $v$. Pad to length $q$ with positive signs. There are at most $2^{2q}$ colors. If $T\le d\log_2(d)/(16b)$ and $d$ is sufficiently large, some color contains $\Omega(d^{7/4})$ pairs.
+
+This color contains a rectangle on $u,u'$ and $v,v'$. Indeed, without such a rectangle, summing $\binom{\deg(u)}2$ over the left side counts each pair on the right at most once. Convexity would bound the edge count by $O(d^{3/2})$.
+
+Consider the two welfare functions
+\[
+              W_\pm(x)=\pm(x_u-x_{u'})(x_v-x_{v'}).
+\]
+Both have a four-cycle as their interaction graph. At any ballot of the recorded path involving $u$ or $u'$, neither opposite vertex is offered and the signs of $v,v'$ coincide. The other side satisfies the same condition. Ballots involving none of the four see just a constant. Thus every within-ballot difference vanishes on both landscapes. Give every voter this same utility. Induction reproduces the entire path, including the agenda. The final state cannot maximize both functions.
+
+For a randomized rule, the finite family of signed rectangles would admit a common random seed on which all are solved. The deterministic argument excludes that possibility.
+\end{proof}
+
+This construction concerns a guarantee for every landscape. The signed rectangle has specially related coefficients. It supplies no lower bound of the same order for procedures required to work only almost surely under a continuous draw of the coefficients.
+
+\newpage
+\section{Higher interaction orders}\label{sec:general}
+The worst-case ballot count depends on how many shared issues a table can read \emph{other than its owner}. Let
+\[
+ a=K-\lfloor K\alpha\rfloor,\qquad
+ c=\lceil K\alpha\rceil,\qquad r=\max(a,c).
+\]
+An issue-owned table can read at most $a$ other shared issues. A trait-owned table can read at most $c$ shared issues. Both maxima are attainable under the split design. Here $K$ and $b$ are fixed. We allow every dependency choice in the support of the design and every table of real values in $[-1,1]$.
+
+\begin{theorem}[Worst-case ballot count for split NK]\label{thm:split}
+With $d$ shared issues and $d$ traits, the minimum number of ballots for a universal guarantee of a global optimum has the following orders as $d$ grows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Class & Votes needed\\
+\midrule
+$a=0$ and $c\le 1$ & $\lceil d/b\rceil$\\
+$a=r=1$ & $\Theta_b(d\log d)$\\
+$r\ge 2$ & $\Theta_{K,b}(d^{\,2-1/r})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The upper bounds use fixed agendas. The lower bounds allow adaptive agendas and require success with probability one on every input.
+\end{theorem}
+At $K=2$ an exact half split gives $r=1$. At either extreme $r=2$ and the worst-case order becomes $d^{3/2}$. The distinction concerns the most concentrated admissible dependencies. Most random draws admit a shorter agenda, as shown below.
+
+\begin{proof}[First two cases]
+In the first case welfare is additive, so one Score sweep suffices. Fewer votes can leave an issue untouched even if its initial setting is strictly inferior. In the second case the quadratic graph is a pseudoforest. The signed four-cycle from Theorem~\ref{thm:worst} is feasible by orienting it cyclically and placing each interaction in the table of its tail. Inputs besides the two endpoints may be ignored. The two bounds therefore apply directly.
+\end{proof}
+
+\newpage
+\subsection{A general reduction from local ballots to sparse measurements}
+For a family of possible welfare expansions, consider any two members and subtract them. Discard the constant. Suppose every nonempty difference has some incident vertex in at most $s$ of its nonzero terms. Assume all terms have size at most $K+1$.
+
+\begin{proposition}[One test set for all gradients]\label{prop:reduce}
+There is a common set of $O_K(s\log d/\log(2+s))$ assignments at which the gradients determine every member up to a constant, for $1\le s\le d^{O_K(1)}$ and $d\ge2$. The total number of votes, including travel and implementation, is $O_K(Ls\log d/\log(2+s))$.
+\end{proposition}
+\begin{proof}
+Consider a nonzero gradient of the difference on such a vertex. It is a sum of at most $s$ sign monomials of degree at most $K$. Substitute $x_j=2z_j-1$. The resulting polynomial contains at most $2^K s$ square-free monomials, including a possible constant. At a binary vector with ones on $S$, its value minus its value at zero is the sum of the coefficients of the nonempty monomials supported inside $S$.
+
+The real-weight search-set theorem of Bshouty and Mazzawi \cite[Theorem 3.1]{bm} supplies a fixed family of $O_K(s\log d/\log(2+s))$ such subsets distinguishing all weighted hypergraphs of rank at most $K$ with at most $2^Ks$ edges. Use also the empty set. Thus no such nonzero gradient can vanish on the test set. The same tests cover all vertices, since a polynomial that ignores one variable belongs to the same class. Small fixed values of $s$ also follow by sampling as below.
+
+At each test assignment measure all gradients by a stationary sweep. A sweep before it and one final sweep suffice for travel and implementation. The nonconstant expansion is uniquely determined. In the split model candidate supports are finite in number, and one can solve for coefficients by linear algebra on the spaces of allowed monomials. Exhaustive search for a maximizing state suffices.
+\end{proof}
+
+The result counts ballots. Searching for the measurement set, fitting the model and maximizing a general higher-order expansion need not be computationally efficient. A finite search for a test set can check linear independence for every allowed sparse support of the difference gradients.
+
+\newpage
+\subsection{A matching lower bound from concentrated dependencies}
+\begin{proof}[Proof of Theorem~\ref{thm:split} for $r\ge 2$]
+Each of the $2d$ tables contributes a bounded number of monomials depending only on $K$. On the $v$ incident vertices of a difference, every monomial of size greater than $r$ must include its owner. There are at most $2v$ such monomials since each owner produces at most one of size $r+1$ in each landscape. The smaller terms number at most $O_K(\min(d,v^r))$. By averaging incidences, some gradient therefore contains at most
+\[
+ O_K\bigl(1+\min(d/v,v^{r-1})\bigr)=O_K(d^{\,1-1/r})
+\]
+terms. Apply Proposition~\ref{prop:reduce} with $s$ a sufficiently large constant multiple of $d^{1-1/r}$ to get the upper bound.
+
+For the reverse inequality, run any deterministic procedure on the all-zero path for $T$ dates. Take the $v=\lfloor d^{1/r}\rfloor$ least visited issues as a set $H$. There are at most $bTv/d$ ballots touching $H$. Allow a welfare function of the form
+\[
+                      W(x)=\sum_{S\subseteq H,\ |S|=r} w_S\prod_{j\in S}x_j .
+\]
+This gives $\binom vr=\Theta_K(d)$ independent real parameters. If $r=c$, use a separate trait owner per monomial. If $r=a$, use distinct issue owners outside $H$. There are enough owners for all sufficiently large $d$ since $\binom vr\le d/r!$. Each chosen table reads the prescribed shared inputs, ignoring its own position and all unused inputs. Every voter can have the same payoff.
+
+Keeping all reports zero imposes at most $(2^b-1)bTv/d$ homogeneous equations on the coefficients. If $T$ is smaller than a sufficiently small constant times $d^{2-1/r}$, there is a nonzero solution. Scale to fit the table bounds. The two landscapes $W,-W$ produce the same path but have disjoint maximizing sets since a nonzero sum of these monomials is nonconstant. For randomization, there are only finitely many possible zero-report paths of bounded length, including the chosen blocks. Choose a witness pair in advance for each path. Success with probability one on all these witnesses would give a single successful deterministic seed, which is impossible.
+\end{proof}
+
+\newpage
+\section{Typical designs and random agendas}
+For fixed $K$, the high worst-case exponents come from many tables concentrating on a small set of issues. This is unusual under independent sampling of the dependencies.
+
+\begin{theorem}[Typical split dependencies]\label{thm:typical}
+For every fixed $K$ there is a fixed agenda of $O_K(L\log d)$ votes attaining the global maximum on a set of dependency designs of probability $1-o(1)$ as $d$ grows. It works for \emph{all} table values and personal traits on those designs.
+\end{theorem}
+\begin{proof}
+Consider any set of $v$ shared issues. At most $v$ tables have their owner in it. Any other table contains two or more of its issues with probability at most $C_K(v/d)^2$, by a union bound over pairs of draws. The tables select dependencies independently. For a large fixed integer $A$, the probability that some set of size $v$ has at least $Av$ such outside tables is at most
+\[
+ \binom dv\binom{2d}{Av}\big(C_K(v/d)^2\big)^{Av}
+ \ \le\ \left[e(2e C_K/A)^A(v/d)^{A-1}\right]^v.
+\]
+Take $A\ge3$ making the constant in brackets at most $1/2$ before the factor $(v/d)^{A-1}$. The sum over $v$ tends to zero by geometric domination. Thus every set supports $O_K(v)$ monomials of size at least two. Singletons add at most $v$. Any difference between two landscapes in the resulting support class satisfies Proposition~\ref{prop:reduce} with bounded $s$. Search only this class.
+\end{proof}
+
+\lab{An elementary test design for bounded $s$.} Take independent uniform sign assignments. For each set of at most $s$ monomials of degree at most $K$, ensure full column rank of its evaluations. A nonzero polynomial on those columns is nonzero on at least a $2^{-K}$ fraction of the cube. Fix all signs outside a monomial of maximal degree. Its coefficient survives in the remaining polynomial, which must be nonzero somewhere. Until full rank, take a nonzero null combination. The next assignment increases rank with probability at least $2^{-K}$. The probability of fewer than $s$ successes in a binomial sample of size $C\log d$ and probability $2^{-K}$ beats the polynomial number of column sets for $C$ sufficiently large. This proves existence without the hypergraph result in this case.
+
+\newpage
+\subsection{When each ballot is a fresh random pair}
+\begin{theorem}[Random pairs]\label{thm:pairs}
+Suppose the difference condition of Proposition~\ref{prop:reduce} holds for fixed $s,K$. With independent uniform pairs, a procedure that sees the current pair only when it arrives attains the global maximum in $O_{s,K}(d\log d)$ votes with probability $1-o(1)$, uniformly over the class. This applies to every quadratic pseudoforest and to the typical split designs of Theorem~\ref{thm:typical}. The order is necessary even on additive landscapes.
+\end{theorem}
+\begin{proof}
+During exploration flip both offered signs. Record the gradients at the pre-vote state. For each $i$ and each set $S$ of at most $sK$ other coordinates, require that every pattern on $S$ occur at a visit to $i$. A nonzero difference gradient on $i$ involving at most $s$ monomials would use at most $sK$ other variables, so this condition ensures uniqueness.
+
+For any one pattern on such an $S$, break time into blocks of $(sK+1)d$ votes. Conditional on the signs at a block's start, the probability of recording that pattern in that block is bounded below by a positive constant depending only on $s,K$. To see this, dedicate a segment of $d$ votes to each member of $S$. If its sign must change, require exactly one meeting of that member with an outside issue and no other meetings touching $S\cup\{i\}$. Otherwise require no meetings touching this set. Use the same avoidance condition on spare segments. In the last segment require a single meeting of $i$ with an outside issue and no other touches. In one vote the probability of the specified meeting is of order $1/d$, and avoidance has probability $1-O(1/d)$. Each of the finitely many segment events thus has probability bounded away from zero for large $d$.
+
+Failure decays geometrically in the number of blocks. A union bound over polynomially many patterns proves the assertion after $C d\log d$ votes for sufficiently large $C$. Solve for the landscape, then write the maximizing signs as they come up. A further $O(d\log d)$ votes cover all issues with high probability.
+
+For necessity let every initial sign be wrong on an additive landscape. The expected number untouched after $T$ votes is $d(1-2/d)^T$. Indicators of nonappearance have nonpositive pairwise covariances by counting pairs avoiding two fixed issues. For $T\le(1-\epsilon)d\log(d)/2$ the mean diverges and the variance is at most the mean. With high probability some issue remains wrong.
+\end{proof}
+
+\newpage
+\section{Acting before the entire graph is known}\label{sec:partial}
+For quadratic welfare each pair ballot gives two gradients at the incumbent and the mixed difference $J_{ij}$, equal to $(W_{++}+W_{--}-W_{+-}-W_{-+})/4$. Suppose a record identifies some edges exactly. Write $E$ for those edges, $H$ for the remaining true edges and $P$ for the vertices incident to $E$. Each vertex in $P$ must have a recorded gradient at some context $z^i$. Set
+\begin{equation}\label{eq:approx}
+ \widehat h_i=G_i(z^i)-\sum_{ij\in E}J_{ij} z^i_j .
+\end{equation}
+Maximize the quadratic function on $P$ with fields $\widehat h_i$ and edges $E$. Freeze this target for a chosen period. At each ballot install its target signs on offered members of $P$. On the other offered issues maximize current welfare given these prescribed choices. No future pair needs to be known.
+
+\begin{theorem}[Loss from a partial record]\label{thm:partial}
+Let $R$ be the issues offered at least once during this period. Write $\partial_R E$ for the learned edges with exactly one endpoint in $R$. Relative to the best outcome reachable from the same start during this period, the terminal loss is at most
+\begin{equation}\label{eq:partial}
+      4\sum_{ij\in H:\,\{i,j\}\cap R\ne\varnothing}|J_{ij}|
+           +4\sum_{ij\in\partial_R E}|J_{ij}|.
+\end{equation}
+If all issues return, the loss relative to the global optimum is at most four times the absolute weight of the omitted edges. Either guarantee holds for every choice of the recorded contexts.
+\end{theorem}
+
+In particular a fully learned component can be decided optimally if its issues return, even if some distant component is poorly understood. The result applies afresh whenever the plan is updated. A subsequent stretch of ordinary Score cannot lower welfare because each ballot includes its incumbent. The comparison in \eqref{eq:partial} refers to the opportunities available during the planning period itself.
+
+\newpage
+\begin{proof}
+Let $x$ be the end state and $y$ an optimal reachable state. They agree outside $R$. For the planned coordinates in $R$, optimality of the frozen target gives a nonpositive estimated gain from switching those coordinates to $y$ while leaving the other planned coordinates at target. In replacing the latter signs by their actual values, each learned edge crossing out of $R$ changes the gain by at most $4|J_{ij}|$.
+
+For each free coordinate in $R$ consider its last vote. Holding the other signs at their post-vote values, switching that coordinate to $y_i$ cannot help. This gives one more nonpositive comparison with a linear field equal to its gradient in that context. There is no learned edge at this vertex.
+
+Add these comparisons. All single-issue terms and learned interactions are now included, up to the preceding boundary charge. For each omitted edge $ij$, the comparisons used fields $J_{ij}z^i_j$ and $J_{ij}z^j_i$ at its endpoints, with the last-vote contexts used for free issues. Subtracting these linear contributions from its actual gain leaves
+\[
+ J_{ij}\big[y_i y_j-x_i x_j-(y_i-x_i)z^i_j-(y_j-x_j)z^j_i\big].
+\]
+Terms with unchanged endpoints are interpreted as zero without needing a recorded context. If one endpoint changes the first difference and one field difference have magnitude two. If both change the first difference is zero and the two field differences have magnitude two. The bound follows by summation.
+\end{proof}
+
+\subsection{Identifying individual edges exactly}
+Begin with direct mixed differences. At a vertex $i$, compare any two recorded gradients, divide their difference by two, and subtract known edge contributions. The residual is $\sum_{j}e_jJ_{ij}$ on unknown edges with $e_j\in\{0,\pm1\}$ known from the contexts. Under a joint density of edge weights, the following inferences are valid almost surely.
+\begin{enumerate}
+\item A zero residual excludes all unknown edges with $e_j\ne0$. If only one candidate with nonzero multiplier remains, solve directly.
+\item For each $e_j\ne0$ propose the residual divided by $e_j$ to $j$. A matching nonzero proposal in the opposite direction identifies the edge and its weight.
+\end{enumerate}
+Indeed, incident sets share only the tested edge. A false match or accidental cancellation imposes a proper linear equation on the true weights. There are finitely many contexts and possible eliminations. Iterating these tests remains valid even along paths chosen from previous reports.
+
+\input{paper/experiments}
+\end{document}
