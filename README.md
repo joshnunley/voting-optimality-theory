@@ -4,16 +4,18 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+[What can a ballot tell us about a group?](notes/empirical-evidence.md) compares the three empirical studies. It works through one runoff, separates individual accuracy from accuracy of vote shares and winners, and identifies which observations were held out.
+
 ## Which comparison fits the question?
 
 The papers differ in what the ballots reveal about other voters and in what a rule must learn. In each experiment a procedure may randomize. Expected welfare means expected utility averaged across voters. Regret is the difference in welfare from a specified informed procedure.
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
-| How would voters who approved both candidates or neither divide in a runoff? | Approval ballots and separate hypothetical runoff answers. | [Equal grades and runoff choices](output/pdf/runoffs.pdf), §§3–6 |
+| How would voters who approved both candidates or neither divide in a runoff? | Approval ballots, with separate hypothetical runoff answers held back for evaluation. | [Equal grades and runoff choices](output/pdf/runoffs.pdf), §§3–6 |
 | When can a sample match a count of every observable ballot? | A known fraction of support is unobserved. Voters report one name or divide a unit among candidates. | [Plurality and unobserved support](output/pdf/plurality.pdf), §§2–5 and 8 |
 | Can ties reveal how far apart voters rate their choices? | Tied rankings obtained by hiding numerical ratings. | [Rating gaps from tied ranks](output/pdf/ties.pdf), §§2–5 |
-| Can changing the count undo a change in grade labels? | Matched experimental ballots and a separate rating for each candidate. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
+| Can changing the count undo a change in grade labels? | Matched grade ballots, evaluated against separately elicited ratings. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
 | What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
 | How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7–9 |
 | What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
