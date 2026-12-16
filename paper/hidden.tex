@@ -1,0 +1,274 @@
+\def\ManuscriptTitle{Voting with hidden interactions}
+\def\RunningTitle{Voting with hidden interactions}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\reg}{\mathcal R}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}Voting with hidden interactions\par}
+{\sffamily\large\color{slate}How much welfare can an early decision cost?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A first ballot reveals utilities for the packages currently available. A second ballot introduces new issues and may reopen some old ones. We bound the change in each comparison when the new issues vary. For every first profile we derive a finite game whose solution minimizes worst expected welfare loss over all randomized voting procedures. The sharp guarantee over profiles is the largest expected distance between two independent draws from a distribution using at most one package per binding decision. For binary issues with bounded pairwise interactions on disjoint ballots, the value is twice the total interaction strength across a cut. For any sequence of disjoint blocks under bounds on changes in comparisons, the exact losses add, even against rules with memory.
+
+\section{A vote whose margin can change}
+Today the choice is between $0$ and $1$. Tomorrow's election will determine a different issue. Today the mean score of $1$ exceeds that of $0$ by $\delta$. At any setting of tomorrow's issue this difference can change by at most $d>0$ in either direction. Measure regret against the best final pair of choices. Tomorrow, after observing the available utilities, select the best option.
+
+The difference between the two best attainable final scores lies in $[\delta-d,\delta+d]$. Both endpoints are possible. Give the new setting a sufficiently large common benefit and change today's comparison there by $d$ or $-d$. A lottery choosing $1$ with probability $p$ therefore has worst regret
+\[
+ \max\{(1-p)(\delta+d)_+,\ p(d-\delta)_+\},\qquad u_+=\max(u,0).
+\]
+Balancing the losses, or selecting a sure winner, gives
+\begin{equation}\label{eq:binary}
+ p^*=\min\{1,\max\{0,\tfrac12+\tfrac{\delta}{2d}\}\},
+ \qquad \reg^*=\frac{(d^2-\delta^2)_+}{2d}.
+\end{equation}
+With $\delta=1$ and $d=3$, Score always selects $1$ and can lose two units. The optimal lottery selects $1$ with probability $2/3$ and can lose at most $4/3$. The guarantee concerns the expectation over the lottery with the environment fixed before the draw.
+
+\newpage
+\section{Two ballots on an interacting landscape}\label{sec:model}
+The first ballot permits any package $x$ in a finite set $X$. A partition $\{X_a:a\in A\}$ specifies the part of the decision that lasts. Selecting a package in $X_a$ commits the electorate to $a$. The second ballot permits any $(x,z)\in X_a\times Z$, where $Z$ is finite with a current setting $z_0$ and at least one new setting. For issue blocks $I$ and $J$, a commitment fixes $I\setminus J$, the coordinates in $I\cap J$ can be revised, and $z$ assigns $J\setminus I$. Untouched coordinates remain fixed.
+
+There are $n\ge1$ voters with persistent cardinal utilities in common units. Their mean is $W(x,z)$. Both votes report each person's utilities on that vote's feasible set, up to individual constants. Write
+\[
+ V(x)=W(x,z_0),\qquad u_z(x)=W(x,z)-V(x).
+\]
+The first reports reveal $V$ up to a common constant. The shifts $u_z$ for $z\ne z_0$ remain hidden. The two menus and a bound $D$ are public. The only restriction on completions of the first profile is
+\begin{equation}\label{eq:shift}
+ |u_z(x)-u_z(y)|\le D(x,y)\qquad(x,y\in X,\ z\in Z).
+\end{equation}
+Here $D$ is a finite pseudometric, symmetric and nonnegative with zero diagonal and the triangle inequality. Distinct packages may have distance zero. Bounds on individual pairs can first be tightened by shortest paths. This preserves the admissible shifts by the triangle inequality for absolute differences.
+
+\lab{Meaning of the bound.} If two early packages differ by one issue, $D$ bounds how much the later decisions can change the benefit of switching that issue. A common future benefit can be arbitrarily large. The model leaves the distribution of benefits and interactions unspecified. More detailed bounds on individual utility functions may restrict the attainable completions.
+
+\lab{The comparison.} A procedure may use the full individual reports, recall its history and randomize privately. Nature fixes the utility tables before any random draw. Regret is $\max_{x,z}W(x,z)$ minus expected terminal welfare. All completions satisfying \eqref{eq:shift} are possible even at a fixed individual profile. For example, add the same $u_z(x)$ to each person's initial utility at $x$. This fact lets a guarantee based on means compete with every procedure that sees individual reports.
+
+\newpage
+\section{An optimal tally for every first ballot}\label{sec:game}
+Construct one column for each first package $y$ and one row for each commitment $a$. Define
+\begin{equation}\label{eq:matrix}
+ C_{ay}=V(y)-\max_{x\in X_a}\{V(x)-D(x,y)\}.
+\end{equation}
+An entry compares the target $y$ with the best revision in row $a$ after a penalty for distance from $y$. Individual entries can be negative.
+
+\begin{theorem}[Exact conditional regret]\label{thm:game}
+At any first profile, the smallest worst expected regret over all procedures is
+\[
+ R(V)=\min_{p\in\Delta(A)}\max_{y\in X}\sum_a p_a C_{ay}.
+\]
+Here $\Delta(A)$ is the set of probability vectors on $A$. Draw a row from any minimizing $p$, implement any of its packages and use Score on the second ballot. For every fixed row lottery, this last step attains the displayed inner maximum as its worst regret.
+\end{theorem}
+\begin{proof}
+Final Score attains $F_a=\max_{x\in X_a,z}W(x,z)$ for each row. No continuation can do better. For any globally optimal $(y,z)$,
+\[
+ W(y,z)-F_a\le V(y)+u_z(y)-\max_{x\in X_a}\{V(x)+u_z(x)\}
+ \le C_{ay}.
+\]
+Averaging gives the upper bound.
+
+Conversely fix a target column $y$. At a single new setting put $u_z(x)=M-D(x,y)$, with $M>\max D$. At all other settings use zero. This is admissible by the reverse triangle inequality. Every row optimally uses the new setting. Comparing its best revision with the particular package $(y,z)$ gives exactly $C_{ay}$ simultaneously in every row. The global maximum can only increase this comparison. The adversary may choose the column after seeing the lottery but before its draw. Maximizing over columns proves equality.
+\end{proof}
+
+\lab{Computation.} Minimize a scalar $r$ subject to $p\in\Delta(A)$ and $\sum_a p_a C_{ay}\le r$ for each $y$. The number of inequalities depends on the first menu alone. The second menu can be arbitrarily large. A required subset of permissible first packages simply restricts the available rows if the final menu and benchmark are unchanged.
+
+\newpage
+\section{When a simple rule suffices}
+\begin{corollary}[Two commitments]\label{cor:two}
+Let $A=\{0,1\}$ and $L_i=\max_y C_{iy}$. If $L_0+L_1>0$, the optimal probability of row $1$ and the value are
+\[
+ p^*_1=\frac{L_0}{L_0+L_1},\qquad R(V)=\frac{L_0L_1}{L_0+L_1}.
+\]
+If both losses vanish, every lottery is optimal.
+\end{corollary}
+\begin{proof}
+In a fixed completion the difference $F_1-F_0$ has positive part bounded by $L_0$ and negative part in magnitude bounded by $L_1$. Theorem~\ref{thm:game} for the two pure rows gives equality in the respective worst cases. The lottery's worst loss is therefore $\max\{(1-p_1)L_0,p_1 L_1\}$. Minimize this expression.
+\end{proof}
+
+\lab{Illustration.} A first package $(a,r)$ consists of two bits. Only $a$ is binding. Take $D((a,r),(b,s))=\ind_{a\ne b}+2\ind_{r\ne s}$. All three profiles below have the same one-unit advantage for the best package in row $0$.
+\begin{center}\small
+\begin{tabular}{@{}ccccrrrr@{}}
+\toprule
+$V(0,0)$&$V(0,1)$&$V(1,0)$&$V(1,1)$&$L_0$&$L_1$&$p_1^*$&$R(V)$\\
+\midrule
+3&0&0&2&2&4&$1/3$&$4/3$\\
+3&2&1&2&1&3&$1/4$&$3/4$\\
+3&3&2&2&0&2&$0$&$0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the electorate can match either later value of $r$ while retaining the lead. In the first row matching the rival's preferred revision can cost the entire lead.
+
+\subsection{A test for zero regret}
+A row $a$ guarantees the best attainable welfare precisely when
+\[
+ \text{for every }y\in X\text{ some }x\in X_a\text{ satisfies }V(x)-V(y)\ge D(x,y).
+\]
+This follows directly from \eqref{eq:matrix}. A lottery guarantees zero regret only if each row in its support does so, because realized regret with final Score is nonnegative in every completion. With no revisions, $X_a=\{a\}$, the test asks whether the current winner's margins cover all possible reversals.
+
+\newpage
+\section{The exact cost before seeing any votes}\label{sec:global}
+The preceding rule adapts to the first profile. We now calculate its guarantee uniformly over all profiles. Put
+\[
+ H_D(q)=\sum_{x,y}q_x q_y D(x,y),\qquad
+ K=\max_{\substack{q\in\Delta(X)\\|\mathrm{supp}(q)\cap X_a|\le1\ \forall a}} H_D(q).
+\]
+Thus $K$ is a maximum of Rao's quadratic entropy \cite{rao} with a restriction on support. Draw two independent packages from $q$. They must agree completely whenever they have the same binding decision.
+
+\begin{theorem}[Sharp uniform guarantee]\label{thm:global}
+The least worst expected regret over all profiles and all admissible completions is exactly $K$. Equivalently, $\sup_V R(V)=K$. The supremum is attained.
+\end{theorem}
+\begin{proof}
+By finite minimax, $R(V)=\max_\lambda\min_a\sum_y\lambda_y C_{ay}$ for laws $\lambda$ on $X$. Fix such a law and write $\alpha_a=\lambda(X_a)$. Independently in each row with positive mass, draw one representative $Y_a$ from the conditional law there. Use the same draw for both indices when $a=b$. For every realization,
+\[
+ C_{a,Y_b}\le V(Y_b)-V(Y_a)+D(Y_a,Y_b).
+\]
+Multiply by $\alpha_a\alpha_b$, sum and take expectations. The left side bounds the minimum row payoff from above. The $V$ terms cancel. The remaining sum is at most $K$ since each realization places mass $\alpha_a$ on just one representative per row. This proves the upper bound.
+
+For the reverse direction take a maximizing $q$ with support $S$. Write $m(x)=\sum_y q_y D(x,y)$. Set $V(x)=m(x)$ on $S$ and $V(x)=-M$ elsewhere, with $M>\max D$. In each represented row the unique representative $x$ wins the penalized comparison against every $y\in S$. Averaging its column costs gives
+\[
+ \sum_y q_y C_{ay}=\sum_y q_y m(y)-m(x)+\sum_y q_yD(x,y)=K.
+\]
+An unrepresented row costs at least $K$ against the same mixture. The dual bound proves attainment.
+\end{proof}
+
+\newpage
+\section{Score, unanimity and the value of randomization}\label{sec:det}
+Define the greatest distance across different commitments by
+\[
+ B=\max\{D(x,y):x\in X_a,\ y\in X_b,\ a\ne b\},
+\]
+with $B=0$ for a single row. Current Score chooses a package of largest $V$. A procedure respects unanimous strict favorites if it implements a first package that every voter strictly prefers to every other whenever such a package exists.
+
+\begin{theorem}[Determinism and unanimity]\label{thm:det}
+The optimal uniform worst regret is $B$ in each of two classes, all deterministic procedures and all procedures respecting unanimous strict favorites. Score on both ballots attains the guarantee in both classes with deterministic resolution of ties. For unrestricted randomization and $s=|A|\ge2$,
+\[
+                    \tfrac12 B\le K\le (1-1/s)B .
+\]
+\end{theorem}
+\begin{proof}
+If $x$ maximizes $V$, then in its row $a$ every column outside that row costs at most $D(x,y)\le B$. Columns inside the row cost at most zero. This proves the upper bound for Score by Theorem~\ref{thm:game}.
+
+For the deterministic lower bound let $x,y$ realize $B$ in distinct rows. Put $V(x)=V(y)=0$ and every other score below $-\max D-1$. The choice of either row allows the opposite column to cost $B$, and any other row costs still more. For unanimity, give every voter these same scores, increasing $V(x)$ by $\epsilon>0$. The row of $x$ is forced and column $y$ costs $B-\epsilon$. Take the limit.
+
+For the lower bound on $K$ give equal probability to $x,y$. For the upper bound, samples from an admissible distribution can contribute only if their rows differ. That probability is at most $1-1/s$ by Cauchy--Schwarz.
+\end{proof}
+
+Both constants are sharp. Two commitments give the lower endpoint. Equal distances across every pair of distinct commitments give the upper endpoint under uniform row probabilities. Even when Score attains the best uniform guarantee in its class, a different deterministic row may improve the guarantee at a particular profile. The conditional test is to minimize $\max_y C_{ay}$ over permissible rows.
+
+\newpage
+\section{Interaction tables and ballot design}\label{sec:tables}
+Consider the product $X=\prod_i X_i$. A table indexed by $e$ reads a feature $f_e(x)$ and some of the new issues. Assume the change in that table from its initial setting, as a function of the feature at any fixed new setting, has range at most $d_e$. A separate term may depend arbitrarily on the new issues alone. Then \eqref{eq:shift} holds with
+\begin{equation}\label{eq:dist}
+ D(x,y)=\sum_e d_e\ind_{\{f_e(x)\ne f_e(y)\}}.
+\end{equation}
+If the original table has range $b_e$, one may always take $d_e=2b_e$.
+
+\lab{Attainability.} Suppose each table reads at least one new coordinate, all new coordinates can change together, the feature tables vary freely under their bounds, and initial scores are unrestricted. For target $y$, at changed settings use a shift of $-d_e$ when the feature differs from $f_e(y)$ and zero otherwise. Activate each shift when all of that table's new coordinates differ from their starting values. Add a common bonus at the all-changed setting large enough to force it in every row. This realizes the column used in Theorem~\ref{thm:game}. For a range bound $b_e=d_e/2$ on the original table, implement the shift by reversing the two levels $\pm b_e/2$ across the two feature classes between the original and activated settings. Absorb the initial contribution in the free initial score function.
+
+\begin{corollary}[Local tables on disjoint ballots]\label{cor:local}
+With singleton rows and $f_e(x)=x_{S_e}$ a subtuple, put $m_e=\prod_{i\in S_e}|X_i|$. Under the attainability assumptions the exact uniform minimax regret is
+\[
+                         K=\sum_e d_e(1-1/m_e).
+\]
+\end{corollary}
+\begin{proof}
+For independent draws from $q$ the contribution of feature $e$ is $d_e(1-\sum_v q_e(v)^2)$, where $q_e$ is its marginal. Uniform marginals maximize each term. Independent uniform coordinates achieve them simultaneously, including for overlapping subtuples.
+\end{proof}
+
+More generally the formula gives the exact value for balanced features whenever a common distribution with uniform feature marginals meets the support restriction. For binary parity features of any positive order the uniform product does so on disjoint ballots. Every such feature then contributes $d_e/2$.
+
+\newpage
+\section{Pairwise interactions give a cut formula}\label{sec:cut}
+Suppose two disjoint ballots decide all binary issues, first $I$, then $J$, with signs $\pm1$. Hold an arbitrary first profile fixed. Mean welfare can be written
+\begin{equation}\label{eq:pair}
+ W(x,z)=V(x)+g(z)+\sum_{i\in I,\ j\in J}J_{ij}x_i(z_j-z_j^0),
+ \qquad |J_{ij}|\le b_{ij},\quad g(z^0)=0.
+\end{equation}
+Let $d_i=4\sum_{j\in J}b_{ij}$. This gives \eqref{eq:dist} with features $x_i$ and weights $d_i$. For any target $y$ choose $J_{ij}=-b_{ij}y_i z_j^0$. At $z=-z^0$ this yields the desired shift up to a common constant, since $2b_{ij}y_i x_i=2b_{ij}-4b_{ij}\ind_{x_i\ne y_i}$. A sufficiently large additive field on the new issues forces $z=-z^0$.
+
+\begin{corollary}[Sharp cut formula]\label{cor:cut}
+For \eqref{eq:pair} the uniform worst regret of optimal randomized procedures and of deterministic Score, respectively, is
+\[
+              K=2\sum_{i\in I,\ j\in J} b_{ij},
+        \qquad B=4\sum_{i\in I,\ j\in J} b_{ij}.
+\]
+These values remain sharp for globally quadratic welfare with unrestricted linear terms and independent coefficient bounds on every edge.
+\end{corollary}
+\begin{proof}
+The first expression follows from the binary feature calculation. The second is the distance between complementary assignments. For a globally quadratic lower bound set the first scores identically zero, offsetting the initial cross effects by linear terms. A uniform target has expected distance $K$ from every decision, and the complementary target is at distance $B$ from any deterministic decision. The proposed completions are quadratic.
+\end{proof}
+
+\lab{Consequences.} When $V$ is additive the matrix in Theorem~\ref{thm:game} is a sum of binary matrices. An adversary may maximize each term separately, so applying \eqref{eq:binary} to each margin is conditionally optimal, with arbitrary dependence between the draws. Use Score where $d_i=0$. If the two ballot sizes are prescribed in advance, choosing an agenda of least uniform regret is a minimum cut with prescribed side sizes in the graph with weights $b_{ij}$. With equal sizes this is minimum bisection.
+
+\newpage
+\section{Any number of decision dates}\label{sec:many}
+Let the issues be divided into $T\ge2$ disjoint blocks. At date $t$ a ballot assigns $x_t\in X_t$ once and for all. Unvisited blocks retain their initial settings until their vote. Write $h$ for any fixed prefix $x_1,\ldots,x_{t-1}$ and $z$ for a suffix $x_{t+1},\ldots,x_T$. At every prefix assume
+\[
+ \left|[W(h,x,z)-W(h,y,z)]-[W(h,x,z^0)-W(h,y,z^0)]\right|
+ \le D_t(x,y).
+\]
+The $D_t$ are public pseudometrics on the respective blocks. Assume $X_T$ has at least two settings. Write $K_t=\max_{q\in\Delta(X_t)} H_{D_t}(q)$.
+
+\begin{theorem}[Disjoint blocks]\label{thm:many}
+Among all randomized procedures with memory the exact uniform minimax regret is $\sum_{t<T}K_t$. Use the lottery of Theorem~\ref{thm:game} at each current profile with singleton rows and bound $D_t$, then Score at the last vote. Among all deterministic procedures the value is $\sum_{t<T}\diam D_t$, attained by Score at every vote. Here $\diam D_t=\max_{x,y}D_t(x,y)$.
+\end{theorem}
+\begin{proof}
+Let $P_t$ be the best terminal welfare still reachable just before vote $t$ and $P_{T+1}$ the realized welfare. Temporarily allow one final ballot over the entire suffix. Its optimum after the current decision is exactly $P_{t+1}$. Thus the conditional expectation of $P_t-P_{t+1}$ is at most $K_t$, or at most $\diam D_t$ for Score. Sum the telescoping differences. The last ballot loses nothing.
+
+For sharpness choose maximizing laws $q_t$ and put $m_t(x)=\sum_y q_t(y)D_t(x,y)$. Draw independent targets $y_t$ from these laws before voting. Let $s$ be one new setting of the last block. Give every voter identical utility
+\[
+ W(x)=\sum_{t<T}m_t(x_t)+
+ \ind_{\{x_T=s\}}\left(M-\sum_{t<T}D_t(x_t,y_t)\right)
+\]
+with $M>\sum_{t<T}\diam D_t$. The reverse triangle inequality verifies the hypotheses. All earlier reports are independent of the targets. Against the outcome $(y_1,\ldots,y_{T-1},s)$, any early plan loses in expectation at least $\sum_{t<T} K_t$ since $\E D_t(x_t,y_t)=m_t(x_t)$. Some fixed target realizes at least this much regret. For deterministic rules replace each $m_t$ with a function zero at a diameter pair and very negative elsewhere. Predict the early plan on those reports and choose the opposite endpoint in each block, or either endpoint for off-pair choices.
+\end{proof}
+
+\newpage
+\section{An agenda with revisable issues}\label{sec:overlap}
+Let $I_1,\ldots,I_T$ be arbitrary known blocks. The feasible set contains every reassignment of the current block. For each date put
+\[
+ J_t=\bigcup_{s>t}I_s,\qquad L_t=I_t\setminus J_t,\qquad N_t=J_t\setminus I_t .
+\]
+The last decisions on $L_t$ must now be made. The settings of $I_t\cap J_t$ are temporary and $N_t$ contains other issues still to be voted on. At each reachable state fix everything outside $I_t\cup J_t$. Use the two-ballot model with $x$ assigning $I_t$, $z$ assigning $N_t$, $z_0$ the current setting, and the rows indexed by the restriction to $L_t$.
+
+\begin{proposition}[A bound for repeated issues]\label{prop:general}
+Assume \eqref{eq:shift} on each such face with a known bound $D_t$. Let $K_t$ be the value from Theorem~\ref{thm:global} for its rows, taking $K_t=0$ if $N_t$ is empty. Apply Theorem~\ref{thm:game} at each date, using Score when $N_t$ is empty. Then
+\[
+ \E[\max_{\text{reachable }y} W(y)-W(x^T)]
+ \le \sum_{t=1}^T\E R_t(V_t)\le\sum_{t=1}^T K_t ,
+\]
+where $R_t$ is zero if $N_t$ is empty. An empty $L_t$ also costs zero.
+\end{proposition}
+\begin{proof}
+Every suffix can implement any assignment on $J_t$ by writing each coordinate at its last appearance. Thus $P_{t+1}$, the best terminal value still reachable after vote $t$, is exactly the best revision in the chosen row. Theorem~\ref{thm:game} bounds the conditional expected drop from $P_t$, regardless of the procedure used later. With $N_t$ empty the ballot already contains a reachable maximizer. Sum as in Theorem~\ref{thm:many}.
+\end{proof}
+
+\lab{Reading interaction bounds from a landscape.} For $W=\sum_e f_e(x_{S_e})$, a term matters at date $t$ only if it touches both $I_t$ and $N_t$. A valid $D_t$ is the sum of twice the term ranges on those subtuples of $I_t$ where the packages differ, as in \eqref{eq:dist}. The formula applies to averages of local payoff tables, including NK landscapes. In a specified random ensemble the tables constrain one another across dates. The proposition uses each date's bound independently, so its upper bound need not be attainable in that ensemble.
+
+\newpage
+\section*{Relation to earlier work}
+Sequential votes over combinatorial domains have been studied by Lang and Xia \cite{lang}. Lu and Boutilier \cite{lu} use minimax regret for winner determination with incomplete preferences. Here voters report exact local utilities, with uncertainty about the interactions outside the current ballot. The two-action calculation is an instance of minimax regret under partial identification, as in Manski \cite{manski}. Mixed strategies and the linear programming formulation of regret games are standard \cite{mastin}.
+
+The structure used here is that distance from a single target gives a jointly feasible adverse shift. This turns the completion problem with revisions into one column per first package. In the uniform guarantee the permission to revise a choice translates into a support constraint on the maximizing distribution. The disjoint-block result uses one persistent landscape to attain the sum of the separate guarantees.
+
+\subsection{Exact checks}
+The \href{\repo/blob/main/checks/hidden_interactions.py}{verification program} solves the row and column programs separately by rational vertex enumeration. It checks 324 overlapping games with scores in $\{-1,0,1\}$ and four choices of feature weights. Direct optimization after the first vote over 5,184 normalized integer shift tables verifies the losses. Adding a common bonus to a new layer makes that layer decisive. The program also checks 114 binary margins, the \href{\repo/blob/main/results/hidden-interactions.csv}{worked examples} and the last-block construction on sets of 4, 12 and 36 early plans. Finite enumeration tests the formulas on these instances. The proofs allow arbitrary real scores.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{lang} J. Lang and L. Xia (2009).
+\href{https://www.lamsade.dauphine.fr/~lang/papers/lang-xia09.pdf}{Sequential composition of voting rules in multi-issue domains}. \emph{Mathematical Social Sciences} 57, 304--324.
+\bibitem{lu} T. Lu and C. Boutilier.
+\href{https://www.cs.toronto.edu/~tl/papers/vote_elicitation_aij2019.pdf}{Preference elicitation and robust winner determination for single- and multi-winner social choice}. \emph{Artificial Intelligence}.
+\bibitem{manski} C. F. Manski (2007).
+\href{https://www.sciencedirect.com/science/article/pii/S0304407606001047}{Minimax-regret treatment choice with missing outcome data}. \emph{Journal of Econometrics} 139, 105--115.
+\bibitem{mastin} A. Mastin, P. Jaillet and S. Chin (2014).
+\href{https://arxiv.org/abs/1401.7043}{Randomized minmax regret for combinatorial optimization under uncertainty}. arXiv:1401.7043.
+\bibitem{rao} C. R. Rao (1982).
+\href{https://doi.org/10.1016/0040-5809(82)90004-1}{Diversity and dissimilarity coefficients: A unified approach}. \emph{Theoretical Population Biology} 21, 24--43.
+\end{thebibliography}
+\endgroup
+\end{document}

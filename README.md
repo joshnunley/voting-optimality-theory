@@ -2,6 +2,14 @@
 
 When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
+## [Voting with hidden interactions](output/pdf/hidden-interactions.pdf)
+
+[LaTeX source](paper/hidden.tex) · [Exact game solver](checks/hidden_interactions.py) · [Examples](results/hidden-interactions.csv)
+
+An early election reveals current cardinal utilities, and a later election can change their differences. Given bounds on those changes, a finite matrix gives the exact minimax lottery on every first ballot, including when some issues reopen. Regret compares the expected terminal welfare of a rule to the best reachable package on each fixed landscape. The comparison ranges over every randomized procedure using the same ballots.
+
+For two disjoint ballots with binary pair interactions bounded in magnitude by $b_{ij}$, let $B$ sum the bounds across the two blocks. In the worst case over admissible landscapes the optimal randomized regret is $2B$. Deterministic Score attains $4B$, the optimum for deterministic rules and for rules respecting unanimous strict favorites. With several disjoint blocks and general bounds on changes in comparisons, the sharp guarantees add. For arbitrary repeated blocks the paper gives a bound.
+
 ## [When are Score and Borda optimal?](output/pdf/voting-optimality.pdf)
 
 [LaTeX source](paper/main.tex) · [Ballot information](paper/information.tex) · [Exact checks](checks/foundations.py)
@@ -10,11 +18,11 @@ Score is first compared with the best outcome reachable on each agenda. For part
 
 | Question | Result |
 |---|---|
-| When does Score attain the best reachable outcome on every agenda? | For accurate utilities, distinct welfare values and complete edits of each block, exactly when the block updates commute. A sharp bound on the loss counts interactions across distinct final voting dates. |
+| When does Score attain the best reachable outcome on every agenda? | For accurate utilities, distinct welfare values and complete edits of each block, exactly when the block updates commute. An interaction with Walsh coefficient $c$ split across $h$ final voting dates contributes at most $4\lvert c\rvert\lfloor h/2\rfloor$ to the loss bound. |
 | When does Borda maximize expected welfare from rankings? | For independent candidate signals with increasing nonconstant calibration, Borda is optimal across all electorate and candidate counts exactly when expected utility is affine in signal percentile. For combinations of two additive issues a separate formula depends on the dispersion of stakes. |
 | When does unweighted Approval remain optimal with different voter cutoffs? | For independent signals, the same affine calibration characterizes optimality over all exogenous cutoff lists. If voters instead report only their top $k$ as a set, the highest count is optimal for any fixed common $k$ and any increasing calibration. |
 | What fraction of the full-ranking gain survives a coarser ballot? | Under neutrality, independence across voters and finite second moments, the large-electorate ratio is the ratio of the root mean squared lengths of the two centered posterior utility vectors. |
-| Which features of voter accuracy determine the ranking of procedures? | Under the hidden-assignment product model, interaction order bounds the number of accuracy moments that enter every procedure’s value, including procedures with memory. |
+| Which features of voter accuracy determine the ranking of procedures? | Under the hidden-assignment product model with independent initial conditions, interaction order bounds the number of accuracy moments that enter every procedure’s value, including procedures with memory. |
 | What is the value of knowing the environment? | For affine rule values and a compact convex set of attainable coefficients, minimax regret equals the largest gap between the average optimal value and the optimal value at the average parameter. |
 
 The tensor expansion separates interactions among issues from interactions between issues and voter traits. The former govern the loss from revising issues at different dates. The latter determine how forecast errors enter expected welfare.
@@ -27,7 +35,9 @@ Let $q$ be the percentile of a voter’s signal for a candidate and $h(q)$ the e
 2. Approval is welfare-optimal from threshold reports for every electorate and every fixed list of cutoffs, even when competing rules observe those cutoffs.
 3. $h(q)=a+bq$ almost everywhere, with $b>0$.
 
-For independent uniform utilities, a top-$k$ ballot retains a limiting fraction $\sqrt{3k(m-k)/(m^2-1)}$ of the full-ranking gain over random choice for $m$ alternatives. [Exact finite-electorate comparisons](results/ordinal-information.csv) give the corresponding ratios for three and four alternatives.
+At a fixed candidate count Borda optimality is equivalent to approval counts being optimal for every list of prescribed set sizes. Under neutrality and independent voters with finite second moments and strictly increasing mean utility by rank, the complete curve of top-set efficiencies recovers the optimal rank scores up to a positive affine transformation.
+
+For independent uniform utilities, [Weber’s formulas](https://pdf.stafforini.com/weber-1978-comparison-public-choice.pdf#page=71) imply that a top-$k$ ballot retains a limiting fraction $\sqrt{3k(m-k)/(m^2-1)}$ of the full-ranking gain over random choice for $m$ alternatives. [Exact finite-electorate comparisons](results/ordinal-information.csv) give the corresponding ratios for three and four alternatives.
 
 ## [Welfare-optimal aggregation of issue priorities](output/pdf/priority-ballots.pdf)
 
@@ -37,7 +47,7 @@ For additive stakes, independent voters, exchangeable magnitudes and independent
 
 For six issues, 100 voters and independent uniform stakes, the set of the three strongest issues retains 78.7% of the full ranking’s additional expected welfare over separate majorities. Three ordered pairs retain 92.1%. The simulation section compares the same fixed tallies in 6,000 elections on interacting landscapes using the [split NK model](https://arxiv.org/abs/2606.02813) and [original generator](https://github.com/joshnunley/voting-optimization).
 
-Both manuscripts are research drafts. AI tools assisted with derivations, writing and code. The proofs await independent review.
+These manuscripts are research drafts. AI tools assisted with derivations, writing, review and code. The results have not undergone journal peer review.
 
 ## Further research notes
 
@@ -55,10 +65,12 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The six core checks need only the standard library. Run all six with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The seven core checks need only the standard library. Run all seven with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
+python3 -B checks/hidden_interactions.py
+python3 -B checks/ordinal_information.py
 python3 -B checks/priorities.py
 python3 -B checks/accuracy.py
 python3 -B checks/verify_structure.py
@@ -69,7 +81,7 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-Both PDFs are included. The main paper builds with `make main` using latexmk and pdfLaTeX. The companion also uses ReportLab to draw its vector figure from the checked-in results. Its source includes [the simulation section](paper/interactions.tex). The following commands build both papers.
+All three PDFs are included. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The companion also uses ReportLab to draw its vector figure from the checked-in results. Its source includes [the simulation section](paper/interactions.tex). The following commands build all three papers.
 
 ~~~sh
 python3 -m venv .venv

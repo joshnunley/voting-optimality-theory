@@ -1,15 +1,16 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion
+.PHONY: check paper main companion hidden
 check:
 	$(PYTHON) -B checks/foundations.py
+	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
 	$(PYTHON) -B checks/priorities.py
 	$(PYTHON) -B checks/accuracy.py
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion
+paper: main companion hidden
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -21,3 +22,8 @@ companion: results/priority-ballots.csv paper/priority.tex paper/style.tex paper
 	$(PYTHON) -B paper/figure.py
 	$(LATEX) -jobname=priorities paper/priority.tex
 	cp tmp/pdfs/priorities.pdf output/pdf/priority-ballots.pdf
+
+hidden: paper/hidden.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/hidden.tex
+	cp tmp/pdfs/hidden.pdf output/pdf/hidden-interactions.pdf
