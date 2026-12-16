@@ -1,0 +1,121 @@
+\newpage
+\section{Many issues at any electorate size}\label{sec:limit}
+There are $M=2^d$ packages. Perceived rankings are independent uniform permutations. Use the same matrix $K$ as in \eqref{eq:kernel} and assume throughout this section
+\[
+              0<r_-\le a_{ij}\le r_+<1
+\]
+with bounds fixed as $d$ grows. Let $R_i(x)$ be the rank of package $x$ in voter $i$'s perceived ranking, with rank one best. For centered points $s=(s_1,\ldots,s_M)$ define
+\[
+ Z_s(x)=n^{-1}\sum_i s_{R_i(x)},\qquad
+ \langle s,t\rangle_M=M^{-1}\sum_j s_j t_j,\qquad
+ \norm{s}_M^2=\langle s,s\rangle_M .
+\]
+If $s$ gives posterior perceived utility by rank, the optimal expected gain is $\E\max_x(KZ_s)(x)$. Write
+\[
+       \beta=\sum_y K(x,y)^2=
+       \frac1{n^2}\sum_{i,l}\prod_j\frac{1+a_{ij}a_{lj}}{2},
+       \qquad D=\sqrt{\frac{2\log M}{n}\,\beta}.
+\]
+All rows have the same squared length. Logs in this section are natural.
+
+\begin{theorem}[Uniform package limit]\label{thm:limit}
+For all centered point vectors with uniformly bounded entries,
+\[
+                  \frac{\E\max_x(KZ_s)(x)}{D}
+                          =\norm{s}_M+o(1).
+\]
+The error tends to zero uniformly over $n\ge1$, over the allowed accuracy arrays and over all points with a common bound. If $s$ gives posterior perceived utility and a rule instead maximizes $KZ_t$, with $\norm{t}_M$ bounded away from zero and entries uniformly bounded, its expected gain divided by $D$ is
+\[
+                      \frac{\langle s,t\rangle_M}{\norm{t}_M}+o(1).
+\]
+Any choices on ties give this limit.
+\end{theorem}
+Thus, for many issues, a projection formula applies even to a single voter's ballot. Perception error makes the welfare at each true package an average over many reported packages. The information retained depends on the shape of the points. The absolute scale $D$ may be small.
+
+\newpage
+\subsection{Approval, Borda and the cost of discarding issue labels}
+Suppose perceived utilities are independent uniform draws. The centered rank points and their squared length are
+\[
+          s_j=\frac12-\frac{j}{M+1},
+      \qquad \norm{s}_M^2=\frac{M-1}{12(M+1)} .
+\]
+A top-$k$ report replaces these points by their two group means. The resulting vector $t$ has $t_j=(M-k)/(2(M+1))$ on the first group and $-k/(2(M+1))$ elsewhere.
+
+\begin{corollary}[Top sets at any electorate size]\label{cor:tops}
+For the optimal rules using top sets and rankings respectively, the ratio of expected gains over random choice is
+\[
+             \sqrt{\frac{3k(M-k)}{M^2-1}}+o(1)
+\]
+uniformly in $k$ and $n$. A top half retains $\sqrt3/2+o(1)$. Every maximizing sequence of cutoffs has $k/M\to1/2$. With $l$ prescribed ordered tiers of relative sizes tending to $p_1,\ldots,p_l$, the limiting ratio is $\sqrt{1-\sum_j p_j^3}$, maximized by equal tiers.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:limit} separately to $s$ and its within-tier means. For tiers of integer sizes $b_j$ the squared loss in the point norm is $\sum_j b_j(b_j^2-1)/(12M(M+1)^2)$ by summing the squared deviations of consecutive integers. This gives both formulas. The maxima follow by strict concavity of $p(1-p)$ and strict convexity of $p^3$.
+\end{proof}
+
+Weber's formulas \cite{weber} give the same leading top-set expression when the slate is fixed and $n$ tends to infinity under ordinary independent utilities. Here $M$ grows and the rules use the structure of the packages. Ordinary Borda under full package relabeling has an exponentially small fraction of the optimal gain in this regime. Indeed its expected gain is at most $O(\alpha\sqrt{\log M/n})$ by \eqref{eq:trace} and the bounded-summand exponential moment bound for each candidate, followed by a union or soft maximum bound. Below we show $\alpha/\sqrt\beta$ decays exponentially in $d$. This bound applies to every fully equivariant ranking rule by optimality of Borda in that class.
+
+\newpage
+\subsection{Geometry of the averaging matrix}
+We prove Theorem~\ref{thm:limit} in three steps. Define $A=K/\sqrt\beta$ and $\epsilon=\max_{x,y}A(x,y)$. Its rows have Euclidean length one. There are constants $\delta,\rho<1$, depending only on $r_-,r_+$, such that
+\begin{equation}\label{eq:geom}
+ \epsilon\le\delta^d,\qquad
+ \sum_y A(x,y)A(x',y)\le \rho^{\operatorname{dist}(x,x')}.
+\end{equation}
+Here $\operatorname{dist}$ counts differing signs. Indeed $K(x,y)\ge K(x,x)\tau^{\operatorname{dist}(x,y)}$ for $\tau=(1-r_+)/(1+r_+)$, and the diagonal is maximal. Squaring and summing gives $\delta=(1+\tau^2)^{-1/2}$. Since $\alpha\le K(x,x)$, this proves the exponential bound above. In each cross product of rows of $K_i,K_l$, changing a matching coordinate to a differing one replaces a factor $(1+a_{ij}a_{lj})/2$ by $(1-a_{ij}a_{lj})/2$. Take $\rho=(1-r_-^2)/(1+r_-^2)$.
+
+\lab{First step, the Gaussian maximum.} For independent standard Gaussian coordinates $g_y$,
+\begin{equation}\label{eq:max}
+                    \E\max_x (Ag)_x\sim \sqrt{2\log M}.
+\end{equation}
+The upper bound follows from $\E\max_x X_x\le t^{-1}\log\sum_x\E e^{t X_x}$ at $t=\sqrt{2\log M}$. For the lower bound take a maximal set at pairwise distance at least $h=\lceil\sqrt d\rceil$. The balls of radius $h$ about these points cover the cube. Each has at most $\sum_{j\le h}\binom dj=\exp(o(d))$ members, so the set has $M^{1-o(1)}$ points.
+
+Off-diagonal covariances on this set are at most $\rho^h$. Gaussian comparison gives an expected maximum at least that of a common normal of variance $\rho^h$ plus independent normals of variance $1-\rho^h$. For completeness, interpolate linearly between their covariance matrices using independent Gaussian vectors with square-root weights. For the smooth maximum $f_t(u)=t^{-1}\log\sum_x e^{tu_x}$ the derivative of its expectation is half the covariance increment contracted with the expected Hessian, by Gaussian integration by parts. Diagonal increments vanish and mixed derivatives are nonpositive. Reducing the covariances therefore raises the maximum after taking $t\to\infty$. The independent normal maximum has the stated asymptotic by the normal tail bound, proving \eqref{eq:max}.
+
+\newpage
+\subsection{Replacing independent bounded scores by normals}
+\lab{Second step.} First draw points independently with replacement from the $M$ entries of $s$ for each voter and each package. Write $X_\ell$ for these independent centered draws, bounded by $B$, and $v_\ell=A(\cdot,y)/\sqrt n$ for the corresponding column, where $\ell=(i,y)$. Then
+\[
+                  \sum_\ell v_{\ell x}^2=1,\qquad
+                  \max_{\ell,x}|v_{\ell x}|\le\epsilon .
+\]
+Replace the $X_\ell$ by independent centered normals of the same variance. We show that the expected smooth maximum of $\sum_\ell v_\ell X_\ell$ changes by $O_B(t^2\epsilon)$ when $t\epsilon\le1$.
+
+Independently for each variable use the normal law with probability $u$ and the original law otherwise. Write $S$ for the sum and $S_{-\ell}$ for the sum omitting that variable. Differentiating in $u$ gives a sum over $\ell$ of the changes from replacing that variable alone, with the remaining variables drawn from the mixture. Conditional on $S_{-\ell}$ the Taylor terms through order two cancel.
+
+Put $p_x(w)=e^{tw_x}/\sum_y e^{tw_y}$. The third derivative of $f_t(w+zv_\ell)$ in $z$ is $t^2$ times the third central moment of $v_{\ell x}$ with probabilities $p_x(w+zv_\ell)$. Its absolute value is bounded by
+\[
+             2t^2\epsilon\, e^{2t\epsilon |z|}
+                       \sum_x p_x(w)v_{\ell x}^2 .
+\]
+Indeed the centered absolute value is at most $2\epsilon$, the variance is at most the second moment and the probabilities change by at most the indicated factor. The third absolute moments times $e^{2|X|}$ are bounded in both laws by a constant depending only on $B$. Taylor's remainder thus bounds the change for this variable by a constant times $t^2\epsilon\sum_x\E p_x(S_{-\ell})v_{\ell x}^2$.
+
+Conditional on $S_{-\ell}$ the mean of $p_x(S)$ is at least $c_B p_x(S_{-\ell})$ since the ratio is at least $e^{-2|X_\ell|}$ under either law. Consequently summing the bounds costs only a constant times $t^2\epsilon$ by the row-square identity. Integrate over $0\le u\le1$. Take $t=\log M$ for large $d$. The smooth maximum differs from the maximum by at most one, so \eqref{eq:max} gives the claimed result for independent draws, uniformly in $n$.
+
+\newpage
+\subsection{The dependence within a ranking}
+\lab{Third step.} The distribution of the random points is unchanged by sorting $s$. Couple each uniform permutation of the sorted points to an independent sample from those points using $M$ independent continuous uniform variables per voter. Use their relative order for the permutation and their quantile cells for the independent sample.
+
+Consider a threshold selecting the top $k$ positions. For voter $i$ the permutation marks exactly $k$ packages. The independent sample marks $N_i$ packages with $N_i$ binomial of parameters $M,k/M$. One set contains the other. Conditional on the counts, their difference is a uniform subset of size $l_i=|N_i-k|$ with one common sign. These subsets are independent across voters. Their conditional means add a common offset at every package since the rows of $A$ have the same sum. This offset has unconditional expectation zero.
+
+For one row $x$, after centering, the error is a sum over voters of samples without replacement from the entries of $A(x,\cdot)/\sqrt n$, with the indicated signs. The moment generating function of each sum is bounded by the one for sampling with replacement. Indeed the mean of products of $l_i$ distinct positive exponentials is at most the $l_i$th power of their arithmetic mean. This follows by averaging any pair of entries with fixed sum, which can only increase the elementary symmetric sum, then iterating to equality.
+
+The replacement draws, centered, have magnitude at most $2\epsilon/\sqrt n$ and total conditional variance at most $V=\sum_i l_i/(nM)$. The exponential moment bound for their sum at $|u|\le\sqrt n/(2\epsilon)$ is $\exp(Cu^2 V)$ by the second-order bound for $e^z$ on $[-1,1]$. Applying the maximum bound to both signs and optimizing $u$ in this range gives conditional expected maximum absolute centered error at most
+\[
+             C'\left(\sqrt{V\log(2M)}
+                      +\frac{\epsilon}{\sqrt n}\log(2M)\right).
+\]
+Since $\E l_i\le\sqrt M$, the expectation is $o(\sqrt{\log M})$. Any sorted point vector is a constant plus a positive sum of these thresholds with total weight at most $2B$. Thus coupling changes the expected maximum by $o(\sqrt{\log M})$. Undoing the normalization proves the first statement of Theorem~\ref{thm:limit}.
+
+\newpage
+\subsection{Evaluating a different scoring rule}
+For a winner maximizing $KZ_t$, its expected gain in the objective $KZ_s$, divided by $D$, is a subgradient at zero of
+\[
+                   h\longmapsto \E\max_x(KZ_{t+hs})(x)/D .
+\]
+The first conclusion of Theorem~\ref{thm:limit} approximates this convex function by $\norm{t+hs}_M$ with uniform error for $|h|\le1$. Taking left and right secants at a fixed small distance from zero and then sending that distance to zero proves the second conclusion. The norm has uniformly bounded second derivative near zero when $\norm t_M$ is bounded below and $\norm s_M$ is bounded above.
+
+\lab{What drives the limit.} The proof uses only a nonnegative matrix with equal row sums, equal row lengths and the two bounds \eqref{eq:geom}. More generally the first bound can be replaced by $\epsilon(\log M)^{3/2}\to0$. For the second, it suffices that some set of $M^{1-o(1)}$ normalized rows has maximum pairwise inner product $o(1)$. This gives the same result for other averaging mechanisms. At perfect perception the largest normalized entry is one. With no informative signals all normalized rows coincide. The uniform conclusion does not include either limit.
+
+\lab{Uniform scores or uniform utilities.} Posterior point vectors can depend on $M$. For independent continuous perceived utilities with bounded quantile function $Q$, the centered expected order statistics have squared norm tending to the variance of the underlying draw. To see this, draw a random rank by ranking one designated observation among $M$ independent observations. Its normalized ascending rank converges in probability to its uniform percentile. Evaluating $Q$ at this normalized rank predicts its value with mean squared error tending to zero by boundedness and almost everywhere continuity. The conditional expectation given rank does at least as well. For fixed tier proportions the same argument, or direct convergence of tier indicators, gives the variance of the within-tier means in the limit. Thus the ratio of gains is the ratio of standard deviations of the posterior utilities, provided the full-ranking variance has a positive limit.
+
+The many-issue approximation concerns expectations of gains over uniform random choice. It does not approximate the probability of selecting the same package as a perfectly informed observer.

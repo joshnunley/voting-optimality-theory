@@ -1,12 +1,13 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning
+.PHONY: check paper main companion hidden rankings memory learning tensor
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
 	$(PYTHON) -B checks/memory.py
 	$(PYTHON) -B checks/learning.py
+	$(PYTHON) -B checks/tensor.py
 	$(PYTHON) -B checks/reopening.py
 	$(PYTHON) -B checks/robust_rankings.py
 	$(PYTHON) -B checks/priorities.py
@@ -14,7 +15,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning
+paper: main companion hidden rankings memory learning tensor
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -47,3 +48,9 @@ learning: paper/learning.tex paper/experiments.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/learning.tex
 	cp tmp/pdfs/learning.pdf output/pdf/learning.pdf
+
+tensor: results/package-limits.csv paper/package_figure.py paper/tensor.tex paper/packages.tex paper/package_limit.tex paper/trait_order.tex paper/tensor_checks.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/package_figure.py
+	$(LATEX) paper/tensor.tex
+	cp tmp/pdfs/tensor.pdf output/pdf/tensor.pdf

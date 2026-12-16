@@ -2,6 +2,23 @@
 
 When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
+## [Optimal voting with interacting issues and unequal perception](output/pdf/tensor.pdf)
+
+[Theory](paper/tensor.tex) · [Package tallies](paper/packages.tex) · [Many-issue limit](paper/package_limit.tex) · [Shared landscapes](paper/trait_order.tex) · [Exact examples](results/package-exact.csv) · [Simulation](results/package-limits.csv)
+
+The paper connects the interaction tensor to the choice of a voting method. If a voter reads each binary issue correctly with probability $(1+r_i)/2$, independent errors multiply an effect of order $s$ by $r_i^s$. With a hidden assignment of abilities and an invariant law of reports, the optimal rule weights that effect by $m_s=n^{-1}\sum_i r_i^s$. A more general formula handles simultaneous errors about issues and personal circumstances. It gives the value of every fixed procedure, including procedures with memory.
+
+| Question | Result |
+|---|---|
+| Which continuous point systems attain the unrestricted optimum? | With full support on the stated coefficients and at least three voters, all optimal additive tallies give a common positive scale to each connected component of interacting effects, up to irrelevant offsets. With two voters the only extra freedom is on isolated issues. |
+| What is the value of knowing individual abilities? | For independent Gaussian coefficients the optimal gains use the moment vectors $(m_s)$ when identities are hidden and $(\sqrt{m_{2s}})$ when known. At a single order $k$ their ratio is exactly $m_k/\sqrt{m_{2k}}$ for every electorate size. |
+| What if the distribution of accuracy is unknown? | The optimum against all randomized procedures reduces to a convex optimization in the active orders. For two standard Gaussian main effects and an interaction the best guaranteed fraction of informed gain is about $0.95411/\sqrt n$ when any voter might be the only informed person. |
+| How should rankings and approvals be counted on packages? | Under exchangeable perceived package values, spread expected rank points or approval counts according to issue error probabilities. If all package names must be interchangeable, every such rule retains the same fraction of its own perfect-perception gain. |
+| How many alternatives should voters approve? | For independent uniform package values and issue correlations bounded away from zero and one, a top half is asymptotically best as issues grow. The optimal top-half ballot retains $\sqrt{3}/2$ of the ranking gain in the limit, uniformly over electorate sizes, including one voter. |
+| Which electorate can achieve higher welfare on every menu? | In the shared-trait model with observed proxies and a known landscape, a convex hull of signed moment vectors gives an exact test at every electorate size. Two alternatives suffice to test the comparison. |
+
+The models differ in the information available to the rule. A shared landscape with errors in personal traits fits the first and last results. Independent mistakes about issue orientation require the additional invariance in Section 2.
+
 ## [Learning a welfare landscape from repeated votes](output/pdf/learning.pdf)
 
 [Theory](paper/learning.tex) · [Experiments](paper/experiments.tex) · [Exact decoder](checks/learning.py) · [Designed agenda](results/learning-nk.csv) · [Random pairs](results/prefix-nk.csv) · [Certification times](results/random-memory-nk.csv)
@@ -95,7 +112,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The eleven core checks need only the standard library. Run all eleven with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twelve core checks need only the standard library. Run all twelve with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -103,6 +120,7 @@ python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
 python3 -B checks/memory.py
 python3 -B checks/learning.py
+python3 -B checks/tensor.py
 python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
@@ -115,7 +133,7 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All six PDFs are included. The landscape learning paper builds with `make learning`. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all six papers.
+All seven PDFs are included. The tensor paper builds with `make tensor`. The landscape learning paper builds with `make learning`. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all seven papers.
 
 ~~~sh
 python3 -m venv .venv
@@ -135,6 +153,7 @@ python -m pip install -r checks/requirements.txt
 python -B checks/check_voting.py
 python -B checks/check_nk.py
 python -B checks/check_alignment.py
+python -B checks/package_limits.py
 python -B checks/compare_voting.py
 python -B checks/electorate.py
 ~~~

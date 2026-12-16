@@ -1,0 +1,85 @@
+\newpage
+\section{Rankings, Approval and Score on packages}\label{sec:packages}
+Now take the whole cube of $M=2^d$ packages. Each voter perceives a table whose entries are exchangeable across all $M$ packages. Voters' tables are independent copies and we assume no ties. The issue errors may be heterogeneous within and across voters. There are no trait errors in this section. An equivalent construction starts with the exchangeable tables and undoes independent orientation errors conditional on a hidden assignment.
+
+For accuracy vector $a_i=(a_{ij})_j$ let $K_i$ be the transition matrix from a true package $x$ to its perceived label $y$. The relevant matrix with an unknown assignment is
+\begin{equation}\label{eq:kernel}
+                 K(x,y)=\frac1n\sum_i K_i(x,y)
+                 =\frac1n\sum_i\prod_{j=1}^d\frac{1+a_{ij}x_j y_j}{2}.
+\end{equation}
+Each row and column sums to one. The eigenvalue on $\chi_A$ is $q_A=n^{-1}\sum_i\prod_{j\in A}a_{ij}$. At a common accuracy per voter, $K(x,y)$ depends only on the number of issues on which $x,y$ disagree.
+
+\begin{theorem}[Optimal aggregation by spreading points]\label{thm:spread}
+For any electorate size, assign each package the following points from each voter.
+\begin{itemize}
+\item For cardinal reports use the perceived scores.
+\item For full rankings use the expected perceived score at the reported rank. With independent uniform $[0,1]$ entries these are Borda points up to a positive affine transformation.
+\item For a top-$k$ set of prescribed common size, use one point for membership and zero otherwise. This includes Plurality at $k=1$.
+\end{itemize}
+Let $S$ be the sum of the point vectors. Choose a maximizer of $KS$. This is optimal among all randomized rules with the indicated reports. For known assignments sum $K_iS_i$ instead, where $S_i$ is voter $i$'s vector.
+\end{theorem}
+\begin{proof}
+The conditional perceived utility is the given table, the expected order statistic, or a two-level score with the higher level on the approved set, by exchangeability. Within a format all voters use the same scale. Apply Theorem~\ref{thm:mixed} and the eigenvalue identity above. The ordering of the totals is unchanged by common positive scaling or individual additive constants.
+\end{proof}
+
+\newpage
+\subsection{What is lost by ignoring the structure of the packages?}
+Let $Z$ be the mean posterior perceived score in true units, centered across packages. Thus the posterior gain vector is $KZ$. Allow any group $G$ of package relabelings. A rule is $G$-equivariant if relabeling the reports relabels its winning lottery in the same way. Write $P_g$ for the permutation matrix of $g$ and define
+\[
+                K_G=\frac1{|G|}\sum_{g\in G} P_g^{-1} K P_g .
+\]
+
+\begin{theorem}[Optimality under a relabeling requirement]\label{thm:groups}
+Among all $G$-equivariant procedures, maximizing $K_G Z$ with uniform ties is optimal. The maximum expected gain is $\E\max_x (K_G Z)_x$. For the full permutation group, or any doubly transitive group, \emph{every} equivariant rule $\pi$ has gain
+\begin{equation}\label{eq:trace}
+                \gain_\pi(K)=\alpha\,\gain_\pi(I),
+       \qquad \alpha=\frac{\operatorname{tr}K-1}{M-1}
+            =\frac{n^{-1}\sum_i\prod_j(1+a_{ij})-1}{M-1}.
+\end{equation}
+Here $I$ means perfectly perceived orientations, with the same law of reported profiles.
+\end{theorem}
+\begin{proof}
+Relabeling the entire profile preserves its law. The point vector and the winning lottery transform by $P_g$. Thus replacing $K$ by each conjugate preserves the expected payoff of any equivariant procedure, and averaging preserves it as well. Since $K_G$ commutes with the group, uniform choice among maximizers is admissible. In the doubly transitive case the average has one diagonal value and one off-diagonal value. It preserves constants and has the original trace, giving the scalar in \eqref{eq:trace} on centered vectors.
+\end{proof}
+
+Consequently ordinary Borda for independent uniform utilities, ordinary fixed-size Approval and ordinary Score remain optimal among rules treating all package names symmetrically under their respective information constraints. Every comparison between such methods is preserved if $\alpha>0$. A procedure using which issues the packages share can perform better. The calculation also holds for any neutral profile law and equivariant $Z$ with posterior gain $KZ$.
+
+\newpage
+\subsection{How much structure may a rule use?}
+Partition the issues into blocks $D_1,\ldots,D_l$. Within each block, require symmetry under arbitrary permutations of its $2^{|D_j|}$ assignments, applied consistently at every setting of the other blocks. Take the product of these permutation groups. The full package symmetry of \eqref{eq:trace} is the one-block case. Separate binary coordinates allow the entire matrix $K$.
+
+\begin{corollary}[Intermediate ballots]\label{cor:blocks}
+For this group the optimal tally multiplies the coefficient on $A$ by
+\begin{equation}\label{eq:block}
+ q_A^{\rm block}=\frac1n\sum_i
+        \prod_{D:\,D\cap A\ne\emptyset}
+           \frac{\prod_{j\in D}(1+a_{ij})-1}{2^{|D|}-1}.
+\end{equation}
+Refining the partition weakly raises optimal welfare. If all issue accuracies are strictly between zero and one and $Z$ has full support in the centered subspace, every proper refinement gives a strict increase.
+\end{corollary}
+\begin{proof}
+Each $K_i$ is a tensor product. Averaging over independent block permutations factors for this voter and uses the trace formula on each block. A character is centered on precisely the blocks it meets. Average the resulting products over voters. Refinement reduces the symmetry requirements.
+
+For strictness, both matrices have positive eigenvalues on every nonconstant character. If the two maximal gains were equal, the coarser optimal rule would also maximize the refined objective almost surely. By Corollary~\ref{cor:equal} all ratios of nonconstant eigenvalues would be the same. The common trace forces that ratio to be one. But for issues $j,k$ separated by the refinement of a single block, the coarser eigenvalues on $\{j\}$ and $\{j,k\}$ agree while the latter refined eigenvalue is strictly smaller than the former. This is impossible.
+\end{proof}
+
+\lab{Example.} With three issues and the same $r$ for everyone, a rule treating the first two issues as a four-way choice gives each nonconstant term within that block the multiplier $(2r+r^2)/3$. Terms involving both blocks get this multiplier times $r$. A rule recognizing the two separate issues uses $r$ on their individual effects and $r^2$ on their joint term.
+
+\newpage
+\subsection{A converse for ranking and approval points}
+Consider one of the two ordinal formats of Theorem~\ref{thm:spread}. Let $\mathcal B$ denote its finite ballot alphabet. Assume that each report has positive probability, that the expected rank vector is nonconstant and that all $q_A$ are positive. Hold $K$ fixed across electorate sizes. For a single ballot $b$, let $w(b)$ denote its centered posterior point vector after applying $K$.
+
+\begin{theorem}[Uniqueness across electorate sizes]\label{thm:discrete}
+An anonymous tally summing arbitrary points $s(b,x)$ with uniform ties is optimal at every electorate size if and only if
+\[
+                      s(b,x)=g(b)+t\,w(b,x),\qquad t>0 .
+\]
+In particular an ordinary positional ranking method or ordinary approval count can attain the unrestricted optimum across all sizes only if $K$ is scalar on centered vectors. With common individual rates $a_i$ and at least two issues, this happens precisely when all rates belong to $\{0,1\}$.
+\end{theorem}
+\begin{proof}
+The vectors before applying $K$ are all permutations of a nonconstant centered vector. Their span contains every candidate difference by swapping two unequal entries. The invertible $K$ preserves this span. Their uniform average is zero. Thus near the strictly positive uniform vector of ballot frequencies we can realize every sufficiently small centered posterior total.
+
+For any packages $x,y$ there is consequently a relatively open set of positive frequencies where $x,y$ alone tie for the posterior maximum. The tally contrast must vanish there. Otherwise a small perturbation to a rational profile would give a strict reversal against a unique posterior winner. Every rational profile occurs at some electorate size. Regarding frequencies as positive counts without normalizing, the tie set contains a relatively open part of the hyperplane of the posterior contrast. Thus the linear tally contrast is proportional to the posterior contrast. The multiplier must be positive by the same strict comparison and the uniform tie convention.
+
+For any three packages, adding two contrasts gives the third. The two posterior contrasts are independent by the span argument. Thus the multipliers are common. Ordinary positional points are equivariant under arbitrary package permutations. For $w$ to be so, $K$ must commute on the spanning vectors with all permutations, forcing a scalar on their span. For scalar individual rates the conclusion follows by comparing $m_1$ and $m_2$.
+\end{proof}

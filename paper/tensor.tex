@@ -1,0 +1,284 @@
+\def\ManuscriptTitle{Optimal voting with interacting issues and unequal perception}
+\def\RunningTitle{Interactions and voter perception}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\modes}{\mathcal A}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Optimal voting with interacting issues\\and unequal perception\par}
+\vspace{6pt}
+\textbf{Abstract.}
+We study elections in which voters can misjudge their own circumstances or the effects of an issue. A tensor expansion identifies the mixed moments of accuracy determining every rule's welfare, at every electorate size. It yields a complete classification of continuous additive tallies under rich cardinal reports. Interactions force a common scale on exactly the linked groups of effects. In a Gaussian model we calculate the value of identifying individual abilities and construct a rule maximizing the worst fraction of the gain available with this information. For rankings and approvals over packages, the optimal rule spreads points according to a matrix of perception probabilities. We derive an exact cost of ignoring package structure and an efficiency formula for many issues uniform in the number of voters.
+
+\section{Which part of a ballot should be discounted?}
+A ballot on two binary issues reports scores on four packages. After removing its average, every such table has the form $ax+by+cxy$, with $x,y\in\signs$. Suppose that each voter independently reads each issue's orientation correctly with probability $(1+r_i)/2$. A reversal changes the sign of that issue's effect. It reverses the interaction only if exactly one issue is reversed.
+
+When the perceived tables reveal nothing about the assignment of abilities, the optimal tally in the model below maximizes
+\[
+             \bar a x+\bar b y+\frac{m_2}{m_1}\bar cxy ,
+ \qquad m_j=\frac1n\sum_{i=1}^n r_i^j,\qquad m_1>0 .
+\]
+The bars denote averages of the reported coefficients. If every voter has $r_i=1/2$, the interaction receives half weight. If half the voters have $r_i=1$ and half have $r_i=0$, it receives full weight. The same mean accuracy gives different winners. At $(\bar a,\bar b,\bar c)=(1,.7,-1)$ the first electorate should choose $(+,+)$ and the second $(+,-)$.
+
+\newpage
+\section{Two sources of error in a utility tensor}
+There are $n\ge1$ voters, $d$ binary issues $x$ and $p$ binary personal traits $t$. Write $\chi_A(x)=\prod_{j\in A}x_j$, including $\chi_\emptyset=1$. Voter $i$ has an integrable random utility table
+\[
+ F_i(x,t)=\sum_{A,B}c_{i,A,B}\chi_A(x)\chi_B(t).
+\]
+The true utility is $F_i(x,t_i)$. The objective is expected mean utility, or its gain relative to a fixed initial state. Reports can describe a whole table, a ranking, an approved set or comparisons on a smaller menu.
+
+\lab{Perception.} True traits are independent fair signs, independent of the tables and of initial public information. Each voter has a vector of issue accuracies $a_{ij}$ and trait accuracies $b_{ik}$ in $[0,1]$. The list of these vectors is given a uniformly random hidden assignment independent of all other inputs. Conditional on that assignment, take independent sign errors $e_{ij},f_{ik}$ with these respective means. Errors persist through time. The perceived table and proxy traits are
+\[
+            P_i(x,t)=F_i(e_i x,t),\qquad z_i=f_i t_i,
+\]
+with coordinatewise multiplication. The voter forecasts $P_i(x,z_i)$.
+
+\lab{What the ballots can reveal.} Assume the joint law of the tables and exogenous public information is invariant under each allowed combination of issue reversals. Thus $(P_i,z_i)_{i=1}^n$ and that information have the same law conditional on every error pattern and assignment. Reports, feasible choices and updates can use these perceived inputs and independent seeds. There is no additional feedback about actual welfare or errors.
+
+Two specializations clarify this assumption. With $a_{ij}=1$ there is no restriction on the dependence of the tables across voters. This includes the shared landscape $F_i=F$ in the split NK model \cite{nunley} with errors in personal applicability. With no trait errors, independent voter tables invariant under issue reversals allow errors in issue orientation. Independent symmetric coefficients or independent identically distributed package values give examples. Arbitrary individual reversals of a common landscape need not preserve its joint law.
+
+\newpage
+\section{The accuracy moments for all procedures}\label{sec:mixed}
+Define
+\[
+ Q_{AB}=\frac1n\sum_{i=1}^n\prod_{j\in A}a_{ij}\prod_{k\in B}b_{ik},
+ \qquad
+ Z_{AB}=\frac1n\sum_{i=1}^n \widehat P_{i,A,B}\chi_B(z_i),
+\]
+where a hat denotes a tensor coefficient. If one accuracy $a_i$ applies to all issues and $b_i$ to all traits, these are the mixed moments $\overline{a^{|A|}b^{|B|}}$. Define $W(x)=n^{-1}\sum_i F_i(x,t_i)$.
+
+\begin{theorem}[Moment reduction]\label{thm:mixed}
+Given all perceived inputs, the posterior mean of $W(x)$ is
+\begin{equation}\label{eq:posterior}
+                \sum_{A,B} Q_{AB} Z_{AB}\chi_A(x).
+\end{equation}
+For any fixed procedure $\pi$ the expected gain from $x_0$ to $x_T$ equals
+\[
+ J_\pi(Q)=\sum_{A\ne\emptyset,B} Q_{AB}
+       \E\big[ Z_{AB}(\chi_A(x_T)-\chi_A(x_0))\big].
+\]
+The bracketed coefficients are independent of the accuracy list. This holds for arbitrary finite histories, including adaptive agendas, memory restrictions and randomization. On a single ballot with information $H$, all optimal rules concentrate on maximizers of \eqref{eq:posterior} with $Z_{AB}$ replaced by $\E[Z_{AB}\mid H]$.
+\end{theorem}
+\begin{proof}
+Given perceived inputs the assignment and errors retain their prior joint law. Undoing the errors multiplies the reported contribution by $\chi_A(e_i)\chi_B(f_i)$. Its conditional mean is the product of the assigned accuracies, then $Q_{AB}$ after averaging the assignment. The entire path is fixed conditional on perceived inputs and the seeds. Subtract and integrate. Conditioning again on $H$ gives the final assertion by maximization of a linear function of the winning lottery.
+\end{proof}
+
+Only active terms enter. A table of arity $K+1$ contributes indices with $|A|+|B|\le K+1$. Each index with $A\ne\emptyset$ can matter even on its own. Give each voter a single such term with an independent fair sign coefficient. Choosing $\chi_A(x)$ to agree with $Z_{AB}$ yields gain $Q_{AB}\E|Z_{AB}|$ over uniform choice. This proves necessity for universal value comparisons across the allowed tables.
+
+\newpage
+\subsection{What the rule actually has to observe}
+For issue errors alone with one rate per voter, write $m_s=n^{-1}\sum_i a_i^s$. Let $P_i(x)$ now denote the reported package table. For complete cardinal reports the optimal rule averages the reports and then multiplies the coefficient on $A$ by $m_{|A|}$. With known assignments it instead multiplies each voter's coefficient by $a_i^{|A|}$ before averaging. Both rules maximize expected welfare among all maps from their respective information sets to lotteries. The same calculation applies to any menu extracted from the complete reports.
+
+If the reports are rankings, one first takes conditional expectations of the perceived scores given the available rankings. Section~\ref{sec:packages} gives a direct implementation. With trait errors the different $B$ contributions can be mixed in a single perceived coefficient. The posterior of each layer must then be computed from the specified observation model. The total reported score alone need not identify them.
+
+\lab{Example in a shared landscape.} Suppose the policy-dependent terms involve at most one trait and there are only trait errors with a common rate per voter. Let $F_0(x)$ be welfare averaged over fresh traits. If its contrasts are public, and the mean reported table is $\bar P(x)$, the optimal score up to a constant is
+\[
+                         (1-\bar b)F_0(x)+\bar b\,\bar P(x).
+\]
+Policy interactions of any order are allowed. With higher trait orders, letting $\bar P_s$ denote the part of the mean table of trait order $s$, the corresponding score is $\sum_s \overline{b^s}\,\E[\bar P_s(x)\mid H]$. Observation of the separate contributions makes the conditional expectations unnecessary.
+
+\lab{One simultaneous decision and a sequence of decisions.} Formula \eqref{eq:posterior} is a welfare function conditional on information. With all its inputs known in advance and a fixed future agenda of complete edits, maximize it over reachable states and write the chosen signs at their last opportunities. This is optimal for terminal welfare. When later reports can supply additional information, the value formula still holds for every procedure. Selecting a maximizer of the current score on every date need not maximize terminal welfare.
+
+\newpage
+\section{All optimal continuous point systems}\label{sec:rigid}
+Suppose the inputs to the tally are vectors $v_i\in\mathbb R^{\modes}$ on a set $\modes$ of nonempty issue subsets. The posterior objective, apart from constants and an overall scale, is
+\begin{equation}\label{eq:add}
+                   \sum_i\sum_{A\in\modes} v_{iA}\chi_A(x).
+\end{equation}
+For example, $v_{iA}=m_{|A|}\widehat P_{i,A}$ for hidden issue accuracies. Suppose the joint distribution has full support on the whole product of these vector spaces. A continuous point system awards package $x$ the score $\sum_i s_i(v_i,x)$ for arbitrary continuous functions $s_i$, choosing uniformly among maximizers. It may treat voters differently. We ask which such systems attain the unrestricted optimum.
+
+Assume first that every singleton belongs to $\modes$. Connect two issues if some term contains both. Call the connected components $C$. Every term belongs to one component.
+
+\begin{theorem}[Common scale within each component]\label{thm:rigid}
+For any fixed $n\ge3$ the optimal continuous point systems are exactly
+\begin{equation}\label{eq:rigid}
+ s_i(v_i,x)=g_i(v_i)+b_i(x)+
+         \sum_C t_C\sum_{A\subseteq C,\ A\in\modes} v_{iA}\chi_A(x),
+ \qquad t_C>0 ,
+\end{equation}
+where $\sum_i b_i(x)$ is constant in $x$. For $n=2$ this still holds on all components containing an interaction. On each isolated issue $j$ the two contributions may instead be
+\[
+          x_j f(v_{1,\{j\}}),\qquad -x_j f(-v_{2,\{j\}}),
+\]
+for any continuous strictly increasing $f$ with $f(0)=0$.
+\end{theorem}
+
+Thus a pair of interacting issues with both main effects has essentially a single optimal continuous tally, already with two voters. In the additive case different issues admit unrelated positive units. With just one voter, a point system need only choose posterior maximizers almost surely. Nonlinear increasing transformations of the whole posterior table then preserve the choice.
+
+\newpage
+\subsection{Proof by comparisons on the edges of the cube}
+Write $x^j$ for $x$ with sign $j$ reversed. Fix an oriented edge $(x,x^j)$ and put
+\[
+      L(v)=\sum_{A\ni j}v_A\chi_A(x),\qquad
+      D_i(v)=\tfrac12[s_i(v,x)-s_i(v,x^j)] .
+\]
+On a relatively open cone of totals $v=\sum_i v_i$ in $L(v)=0$, the two endpoints tie for best and strictly beat every other package. To see this, reward agreement with all the other signs by their singleton terms. Small perturbations within the hyperplane preserve the strict comparisons.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+On every profile with its total in this cone, both endpoints must be score maximizers. Indeed, perturb to either side to make one the unique posterior winner. A strict score defeat on that side persists on an open set of positive probability. Taking limits from both sides proves the assertion. In particular $\sum_iD_i(v_i)=0$ on the cone.
+
+For $n\ge3$, compare two arbitrary voters with inputs $u,v$ to the same voters with inputs $u+v,0$. A third voter can place the total at any chosen point in the cone. Subtracting the two equalities gives
+\[
+          D_i(u)+D_j(v)=D_i(u+v)+D_j(0).
+\]
+Consequently all $D_i-D_i(0)$ coincide and are additive. Continuity makes the common function linear. Vanishing of the total contrast on the cone forces $\sum_iD_i(0)=0$ and makes the common linear form a multiple of $L$.
+
+For $n=2$, take any $u,u'$ with $L(u)=L(u')$. There is a single input $v$ for the other voter putting both $u+v$ and $u'+v$ in the cone. Use a sufficiently large multiple of an interior point of the cone for $u+v$. Thus $D_i$ depends only on $L$. The tie equations again imply cancellation at zero and give the relation $f_2(t)=-f_1(-t)$ for the centered functions. Each is nondecreasing, since any two contrast inputs with a given nonzero sum can be combined with sufficiently large rewards for the other incumbent signs to isolate the two endpoints. A flat interval would tie the endpoints on an open set with a unique posterior winner. Uniform score ties would then lose welfare. The same argument forces the linear slopes for $n\ge3$ to be positive.
+
+\newpage
+It remains to relate different edges. Subtract $s_i(0,x)$ from each voter's scores. This does not change the winner since the sum of the subtracted terms is constant along every edge. Fix a voter, a corner $x$ and two issues $j,k$. Split the signed contributions $v_A\chi_A(x)$ into sums $a$ on terms containing $j$ alone of the two, $b$ on those containing $k$ alone and $c$ on those containing both.
+
+Compare the two paths around this square from $x$ to $(x^j)^k$. The centered edge functions obey
+\[
+       f_1(a+c)+f_2(b-c)=f_3(b+c)+f_4(a-c).
+\]
+Each vanishes at zero. The singleton terms make $a,b$ independently arbitrary. Setting $c=0$ gives $f_1=f_4$ and $f_2=f_3$. Thus parallel edges have the same function for a given orientation. If a common interaction exists, $c$ is also arbitrary. Then
+\[
+           f_1(a+c)-f_1(a-c)= f_3(b+c)-f_3(b-c)
+\]
+for all $a,b,c$. Increments depend only on length and are the same for both functions. Continuity gives linearity with a common slope. This holds across every connected component including an interaction. The relation between voters makes the slopes common across voters too.
+
+For each coordinate use edges oriented from plus to minus. The scores in the theorem have exactly the differences just obtained. Any remaining difference is independent of the package, since the cube is connected. Conversely the separated sums maximize independently on the components, and the two-voter transformation on an isolated issue preserves the sign of the sum. This proves sufficiency.
+\end{proof}
+
+\lab{Without singleton terms.} Represent each character by its incidence vector over the binary field. Choose a basis from the available characters. Their values act as independent binary coordinates since the incidence matrix has full row rank. Every other character is a product of these coordinates. On the distinct attainable feature vectors the theorem now applies verbatim. If several physical packages give the same feature vector, this version classifies tallies that score these packages identically.
+
+\newpage
+\subsection{Which moments actually change the winner?}
+Let the aggregate reported coefficients be $z_A$, with joint full support, and consider two positive sets of multipliers $u_A,w_A$. Suppose again that the singleton terms are present.
+
+\begin{corollary}[Equivalent calibrations]\label{cor:equal}
+The two objectives $\sum_A u_A z_A\chi_A(x)$ and $\sum_A w_A z_A\chi_A(x)$ have a common maximizing choice almost surely if and only if $u_A/w_A$ is constant within each component. This statement holds even for one voter.
+\end{corollary}
+\begin{proof}
+An exposed edge tie for the first objective must remain a tie for the second, by the two-sided argument above. Their edge contrasts are linear forms in $z$. Proportionality makes the ratios equal among all terms containing $j$, for each $j$. Overlaps propagate equality. Conversely the maximizations separate.
+\end{proof}
+
+For issue errors with scalar rates, raw Score is therefore optimal on a rich interacting model with singleton terms precisely when $m_s=m_1$ for every active order $s$, assuming $m_1>0$. As soon as some $s\ge2$ occurs, this holds exactly when every rate is zero or one, since $r^s\le r$ on $[0,1]$ with strict inequality in the interior. With no interactions any positive $m_1$ suffices. More generally, on a connected model the ratios $m_s/m_1$ at the active orders are a complete description of which calibration gives the same decisions.
+
+\lab{Visible identities.} Let the whole list of positive coefficient multipliers be known, with its assignment initially hidden. Suppose the reports have joint full support and reveal nothing about that assignment. Revealing it strictly improves expected welfare if any two voters have different multipliers on an active term. Indeed choose those voters' reported coefficients on that term with opposite signs and relative magnitudes so that exchanging the two assigned weights reverses the total. All other terms can be made small on an open set. The two assignments then require opposite values of the character. A single hidden-assignment choice cannot be optimal under both. If everybody has identical multipliers there is no information gain.
+
+The full-support assumptions concern the space of reports. With finite rankings one can instead use the set of possible profile counts, as in Section~\ref{sec:packages}.
+
+\newpage
+\section{What is it worth to know individual abilities?}\label{sec:gauss}
+Consider issue errors only. Let $a_i$ be the correlation of voter $i$ on every issue, $m_b=n^{-1}\sum_i a_i^b$, with $m_1>0$. Give every voter an independent centered Gaussian coefficient of variance $\sigma_A^2>0$ on each $A\in\modes$, independently across terms. Reports give the full perceived tables. Let $I$ be the set of active orders $|A|$. For $u\in\mathbb R^I$ define
+\[
+ \mathcal H(u)=\E\max_x\sum_{A\in\modes}\sigma_A u_{|A|} g_A\chi_A(x),
+ \qquad g_A\ \text{independent standard normals}.
+\]
+This is an expectation for just one random table. It is convex, homogeneous for positive scalars and invariant under coordinate sign changes. It is a norm, since a nonzero vector almost surely gives a nonconstant table with mean zero across packages.
+
+\begin{theorem}[Two moment formulas]\label{thm:gauss}
+For every $n$, the largest expected gains in mean welfare over uniform choice with hidden and revealed assignments are respectively
+\[
+  V_{\rm hidden}=\frac{\mathcal H((m_s)_{s\in I})}{\sqrt n},
+ \qquad
+  V_{\rm known}=\frac{\mathcal H((\sqrt{m_{2s}})_{s\in I})}{\sqrt n}.
+\]
+Thus at a single order $k$ the exact fraction retained by hiding identities is $m_k/\sqrt{m_{2k}}$. With several orders the corresponding fraction lies between the smallest and largest of these ratios.
+\end{theorem}
+\begin{proof}
+The perceived Gaussian table has the same law for every error pattern. In the hidden case the posterior coefficient is $m_{|A|}$ times the mean reported coefficient. In the known case it is the average of $a_i^{|A|}$ times each person's reported coefficient. Their respective variances are $\sigma_A^2m_{|A|}^2/n$ and $\sigma_A^2m_{2|A|}/n$. For every assignment they are independent across terms. The two maxima follow. A sign-invariant convex function is nondecreasing in each nonnegative coordinate by averaging its two signs. This proves the bounds.
+\end{proof}
+
+\newpage
+\subsection{A rule for a known lower bound on average accuracy}
+Fix $\mu\in(0,1]$. Suppose the only restriction on the list of abilities is $m_1\ge\mu$. For every $s\ge1$, Jensen's inequality gives $m_s\ge\mu^s$. The homogeneous population at $\mu$ attains all these lower bounds simultaneously.
+
+\begin{theorem}[Guaranteed expected gain]\label{thm:floor}
+Among all randomized procedures using the reported tables, the rule maximizing
+\[
+             \sum_A \mu^{|A|}\bar P_A\chi_A(x)
+\]
+maximizes the worst expected gain over this class of populations. Its guarantee is $\mathcal H((\mu^s)_{s\in I})/\sqrt n$. Here $\bar P_A$ is the mean reported coefficient.
+\end{theorem}
+\begin{proof}
+For this fixed rule, write $D_s$ for the expected contribution of the unscaled reported terms of order $s$ at its winner. The contribution is nonnegative. Remove that order and let $x_0$ maximize the remaining table using only the remaining coefficients. At the original winner the sum of order-$s$ terms must be at least its value at $x_0$, by adding the two optimality inequalities. The latter has expectation zero by independence and centering. The rule's true expected gain is therefore $\sum_s m_s D_s\ge\sum_s\mu^sD_s$. At the homogeneous population it attains the informed optimum, which bounds any guarantee.
+\end{proof}
+
+This proof works whenever the mean reported terms at each order have conditional expectation zero given the other orders and the posterior multipliers in Theorem~\ref{thm:mixed} apply. Gaussianity is needed only for the displayed expression using $\mathcal H$. It also proves that a rule calibrated to any positive vector of order weights earns weakly more when any of the true moments increase with the others held fixed.
+
+\lab{Dispersion.} At fixed mean accuracy, a mean-preserving spread of the list weakly increases all moments of positive integer order. In this model it weakly raises both optima in Theorem~\ref{thm:gauss}. The value for the hidden assignment in an additive landscape is unchanged. For known identities in that same landscape the factor is $\sqrt{\bar a^2+\Var(a)}$. No monotonicity assumption on a procedure's decision function was used to obtain Theorem~\ref{thm:floor}.
+
+\newpage
+\section{The largest guaranteed fraction of informed welfare}
+A second comparison asks for the fraction of the gain attainable by a rule that knows the individual accuracies. The answer now depends on relative, rather than absolute, performance in electorates with little information.
+
+Let $\mathcal D$ be a compact set of possible accuracy lists with positive means. The comparator observes the assignment as well as the reports. The competing rule receives the reports alone and knows $\mathcal D$. Keep the Gaussian setting of Section~\ref{sec:gauss}. Put
+\[
+      z(a)=\frac{(m_s(a))_{s\in I}}
+         {\mathcal H((\sqrt{m_{2s}(a)})_{s\in I})},\qquad
+      \mathcal Z=\operatorname{conv}\{z(a):a\in\mathcal D\}.
+\]
+
+\begin{theorem}[A single robust tally]\label{thm:robust}
+The best guaranteed ratio of expected gains is
+\[
+        \sup_\pi\inf_{a\in\mathcal D}\frac{J_\pi(a)}{V_{\rm known}(a)}
+                  =\min_{z\in\mathcal Z}\mathcal H(z).
+\]
+For any minimizer $z^*$, maximize $\sum_A z^*_{|A|}\bar P_A\chi_A(x)$ on each profile. This deterministic rule, with an arbitrary fixed choice among identical feature vectors, attains the guarantee. At most $|I|$ lists are needed to express an optimal $z^*$.
+\end{theorem}
+\begin{proof}
+For a rule let $d_s$ be $\sqrt n$ times its expected unscaled contribution of order $s$. Its ratio is $d\cdot z(a)$. The minimum is unchanged by convexification. At any $z$, maximization over all rules gives $\mathcal H(z)$ by pointwise maximization and Gaussian scaling. Thus the right side bounds performance from above.
+
+All coordinates of $z^*$ are positive. Distinct feature vectors have different payoffs almost surely, so $\mathcal H$ is differentiable there. Differentiation under the expectation follows from domination by a sum of absolute Gaussian coefficients. The proposed rule has $d=\nabla\mathcal H(z^*)$. Optimality on the convex set gives $d\cdot z\ge d\cdot z^*=\mathcal H(z^*)$ throughout. Since $d\ne0$, the active points lie in a hyperplane of dimension at most $|I|-1$. Carath\'eodory's theorem gives the support bound.
+\end{proof}
+
+\newpage
+\subsection{When anyone could be the only informed voter}
+Now allow every list except the all-zero list, so the mean has no positive floor. Write $s_0=\min I$ and $u(r)=(r^{s-s_0})_{s\in I}$, with the first coordinate always equal to one.
+
+\begin{corollary}[Exact dependence on electorate size]\label{cor:one}
+The best guaranteed fraction is
+\begin{equation}\label{eq:factor}
+ \frac{1}{\sqrt n}\min_{z\in\operatorname{conv}
+     \{u(r)/\mathcal H(u(r)):0\le r\le1\}}\mathcal H(z).
+\end{equation}
+A positive minimizing score vector works for every electorate size. The scalar factor after $1/\sqrt n$ is one for a single interaction order. With exactly two distinct orders, only the two endpoints of the displayed curve are needed.
+\end{corollary}
+\begin{proof}
+A population with just one positive rate $r$ gives $z(a)=u(r)/(\sqrt n\,\mathcal H(u(r)))$. Take the closure including $r=0$. The support argument of Theorem~\ref{thm:robust} still works. At a point with a zero coordinate, some distinct feature vectors may tie. Here a minimizer on the boundary can only be the normalized $u(0)$, which has norm one. If it minimizes, the whole normalized convex hull has norm one by convexity. In that case choose the strictly positive point from $r=1$ instead.
+
+For a general list let $v_i=(a_i^s)_{s\in I}$. The informed optimal gain is at most $n^{-1}\sum_i \mathcal H(v_i)$ by maximizing each voter's contribution separately. The proposed rule's gain is $(n\sqrt n)^{-1}\sum_i d\cdot v_i$ with $d$ as in the preceding proof. Each term satisfies the single-voter bound, proving \eqref{eq:factor}. For two orders $u(r)$ is a convex combination of $u(0),u(1)$. A nonnegative lower ratio on these endpoints extends to their combinations by convexity of $\mathcal H$.
+\end{proof}
+
+\lab{A qualification on the optimizing vector.} If the minimum in \eqref{eq:factor} is one, use the positive minimizer described in the proof. A rule optimized for the absolute floor in Theorem~\ref{thm:floor} faces a different benchmark. The smallest guaranteed gain in absolute units here would be zero.
+
+\newpage
+\subsection{An explicit robust rule for two issues}
+Take two independent standard Gaussian main effects and an independent standard Gaussian interaction per reported ballot. Use weights $(1,1,t)$ and write $H(t)=\mathcal H(1,t)$. An election is decided by
+\[
+           \underset{(x,y)\in\signs^2}{\arg\max}
+                \big\{\bar a x+\bar b y+t\bar cxy\big\}.
+\]
+Here $\bar a,\bar b,\bar c$ refer to the reported coefficients as on the opening page.
+
+Let $A,B,C$ be independent absolute standard normals. With probability one half the desired signs of all three terms are consistent. Otherwise one must give up the smallest term, at cost twice its magnitude. Consequently
+\[
+ H(t)=\sqrt{2/\pi}\,(2+t)-\E\min(A,B,tC).
+\]
+Writing $S(z)=\Pr(A>z)$, the last expectation is $\int_0^\infty S(z)^2 S(z/t)\,dz$ for $t>0$ and zero at $t=0$.
+
+A point on the line joining $(1,0)/H(0)$ to $(1,1)/H(1)$ has the form $(1,t)/[(1-t)H(0)+tH(1)]$. Corollary~\ref{cor:one} therefore reduces the optimization over all randomized voting procedures to
+\[
+    \min_{0\le t\le1}\ \frac{H(t)}{(1-t)H(0)+tH(1)}.
+\]
+The numerator is strictly convex on the interval. Indeed $\E\min(A,B,tC)$ is strictly concave since $\min(A,B)/C$ has positive probability in every open subinterval. The minimum ratio is positive, so two distinct minimizers would contradict strict convexity at their midpoint.
+
+Numerical integration gives $H(0)=1.59577$ and $H(1)=2.05875$. The minimizing interaction weight is approximately $0.37745$. Its worst relative gain is approximately $0.95411/\sqrt n$. The same weight applies at one voter and at one hundred. The factor $1/\sqrt n$ reflects uncertainty about \emph{which} person could be informed. The factor $0.95411$ reflects uncertainty about the relative accuracy of the main effects and interaction.
+
+\input{paper/packages}
+\input{paper/package_limit}
+\input{paper/trait_order}
+\input{paper/tensor_checks}
+\end{document}

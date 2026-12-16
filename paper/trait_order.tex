@@ -1,0 +1,94 @@
+\newpage
+\section{Comparing accuracy distributions on a shared landscape}\label{sec:traits}
+Return to the trait model. All voters have the same utility function $F(x,t)$, and differ in their true personal traits. There are no issue reversals. A rule knows the table and sees the proxy traits of each voter, or equivalently for the optimum below, their empirical character averages. This is a richer information set than a ranking of current packages.
+
+Fix a collection $\mathcal B$ of nonempty subsets of the $p$ traits. Allow arbitrary finite menus with
+\[
+ F(x,t)=c_x+\sum_{B\in\mathcal B}h_{xB}\chi_B(t),\qquad
+       T_B=n^{-1}\sum_i\chi_B(z_i).
+\]
+Every split NK table with up to $K$ traits per policy-dependent term has this form using $|B|\le K$ after removal of policy-independent terms. The class here allows arbitrary functions of the issues in its coefficients.
+
+Write $v_B=n^{-1}\sum_i\prod_{k\in B} b_{ik}$. For this accuracy array, the best expected welfare on a menu is
+\[
+                   V_n(v;F)=\E\max_x\{c_x+\sum_B h_{xB}v_BT_B\}.
+\]
+The law of $T$ is the same for every $v$. We compare this optimum with that for a second array $u$. The following result reduces the comparison over every menu to a single convex hull in the space of moments.
+
+\begin{theorem}[Universal comparison]\label{thm:order}
+For any fixed $n\ge1$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $V_n(v;F)\ge V_n(u;F)$ for every finite menu in this class.
+\item The inequality holds for every two-alternative menu.
+\item There is a random vector $E\in\signs^p$ such that
+\[
+                    u_B=v_B\,\E\chi_B(E)\qquad(B\in\mathcal B).
+\]
+\end{enumerate}
+Equivalently, $u$ belongs to the convex hull of $(v_B\chi_B(e))_B$ over $e\in\signs^p$. The test allows zero moments without taking ratios.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Suppose (iii) holds. Draw independent copies $E_i$ of $E$ independently of the proxies, and let $T'_B=n^{-1}\sum_i\chi_B(z_i E_i)$. The vector $T'$ has the same law as $T$, since each proxy vector is uniform on the cube. Moreover
+\[
+                   \E[v_BT'_B\mid (z_i)_i]=u_BT_B .
+\]
+Convexity of a maximum gives (i). This comparison can also be implemented directly. Starting from the $v$ information, multiply the observed proxies by these random signs and use an optimal rule for $u$ on the resulting reports. Conditional on the new proxies, the expected $v$ payoff equals the $u$ payoff there, by sign symmetry of the uniform input.
+
+Clearly (i) implies (ii). If (iii) fails, separation gives $h$ with
+\[
+           h\cdot u > c=\max_e \sum_B h_B v_B\chi_B(e).
+\]
+Offer the zero package and a package paying $\sum_B h_B\chi_B(t)-c$. Under $v$ the posterior payoff of the latter is never positive, since the posterior vector is an average of the displayed extreme points. Under $u$ it is strictly positive when all proxies are all plus, an event of positive probability for every finite $n$. This contradicts (ii).
+\end{proof}
+
+\subsection{Testing only the interaction orders}
+For scalar per-person rates and all sets of sizes $1,\ldots,L$, write $u_b,v_b$ for the common moments at size $b$, with $L\le p$. A randomly permuted error vector still witnesses (iii). Conditional on $l$ negative signs it then assigns those signs uniformly. Thus one need only find nonnegative $\theta_0,\ldots,\theta_p$ summing to one such that
+\[
+ u_b=v_b\sum_{l=0}^p\theta_l
+       \frac{\sum_{j=0}^b (-1)^j\binom lj\binom{p-l}{b-j}}
+            {\binom pb},
+             \qquad b=1,\ldots,L .
+\]
+These are $L$ equations with $p+1$ possible sign counts. At most $L+1$ counts are needed by convexity. For example a homogeneous population at rate $r>0$ dominates every list of rates bounded by $r$. Draw one rate $a$ uniformly from that list, then independent signs of mean $a/r$ conditional on $a$. At order one alone, comparing the two means is necessary and sufficient.
+
+\newpage
+\subsection{The largest possible difference in optimal welfare}
+Bound $|h_{xB}|\le w_B$ for fixed positive weights. Write $\norm z_w=\sum_B w_B|z_B|$. The maximum advantage of $u$ over $v$ across all finite menus is
+\[
+        \Delta_n(u,v)=\sup_F [V_n(u;F)-V_n(v;F)] .
+\]
+Let $U=(u_BT_B)_B$ and $V=(v_BT_B)_B$ stand for marginal distributions. They may be coupled in any way in the next formula.
+
+\begin{theorem}[Exact cost and large-electorate limit]\label{thm:gap}
+For any $n$,
+\begin{align}
+ \Delta_n(u,v)&=\min_{\text{couplings of }U,V}
+                   \E\norm{U-\E[V\mid U]}_w, \label{eq:couple}\\
+ s_n\sum_B w_B(u_B-v_B)_+
+ &\ \le\ \Delta_n(u,v)\
+ \le\ s_n\min_E\sum_B w_B |u_B-v_B\E\chi_B(E)|, \label{eq:sandwich}
+\end{align}
+where $s_n=\E|n^{-1}\sum_i \epsilon_i|$ for independent fair signs. The upper bound is exact at $n=1$, and both bounds agree for all $n$ when $u_B\ge v_B$ throughout. For fixed trait dimension and weights, uniformly over the moment arrays,
+\begin{equation}\label{eq:asymp}
+ \sqrt n\,\Delta_n(u,v)=
+        \sqrt{2/\pi}\sum_B w_B (u_B-v_B)_++o(1).
+\end{equation}
+\end{theorem}
+
+This comparison uses the possible menus as its unit of analysis. When $u_B\ge v_B$ at every order, the lower-bound menu allows a separate decision on each order and attains the maximum gap. For heterogeneous scalar accuracy with a fixed mean, a mean-preserving spread increases each higher moment. Its largest attainable improvement is therefore explicit at any population size. The largest possible loss in the opposite direction is $o(n^{-1/2})$ for fixed trait dimension. An individual menu can have a much smaller difference.
+
+\newpage
+\begin{proof}
+Every menu is a convex function $f(z)=\max_x(c_x+h_x\cdot z)$ with Lipschitz constant at most one for $\norm{\cdot}_w$. Jensen's inequality gives the upper bound in \eqref{eq:couple}. For equality, index the values of $U$ by $a$ with probabilities $p_a$, and of $V$ by $b$ with probabilities $q_b$. For a coupling $\gamma$ the right side before minimization is
+\[
+        \max_{|h_{aB}|\le w_B}
+            \left(\sum_a p_a h_a\cdot a-\sum_{a,b}\gamma_{ab} h_a\cdot b\right).
+\]
+Interchange minimum and maximum by finite-dimensional minimax. For fixed $h$, maximizing $\sum_{a,b}\gamma_{ab} h_a\cdot b$ has the transportation dual minimizing $\sum_a p_a l_a+\sum_b q_b r_b$ subject to $l_a+r_b\ge h_a\cdot b$. Take $f(z)=\max_a(h_a\cdot z-l_a)$. Then $f(a)\ge h_a\cdot a-l_a$ and $f(b)\le r_b$. This menu attains at least the dual gap, proving equality. This is a finite version of weak transport duality \cite{weak}.
+
+For the upper bound in \eqref{eq:sandwich}, apply the coupling of Theorem~\ref{thm:order} to any law of $E$. Conditioning first on the proxies and then on $U$ can only decrease the mean norm. Each $\E|T_B|=s_n$. At $n=1$ the distance in $\norm{\cdot}_w$ of $u$ from the convex hull in Theorem~\ref{thm:order} equals the upper bound. Every $U$ is a sign translation of $u$, and this translation preserves the norm and the hull. Every conditional mean of $V$ lies in the hull, proving the reverse inequality.
+
+For the lower bound use $f(z)=\sum_{B:u_B>v_B}w_B|z_B|$, realized by the menu of all sign choices. If $u\ge v$, deterministic all-positive $E$ gives equality. Finally $\sqrt n T$ converges to independent standard normals by orthogonality and the multivariate central limit theorem. Bounded second moments give convergence in mean transportation distance by truncation and finite partitions. Thus replacing $\sqrt n T$ by this Gaussian vector changes all normalized menu comparisons by $o(1)$ uniformly, since the moment multipliers lie in $[0,1]$. For independent Gaussian coordinates, increasing a single nonnegative scale raises every convex expectation by independent Gaussian addition. Increase $v$ to the coordinatewise maximum of $u,v$ and use the Lipschitz bound for the increase. This matches the absolute-value menu and proves \eqref{eq:asymp}.
+\end{proof}
