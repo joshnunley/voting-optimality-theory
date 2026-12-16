@@ -153,7 +153,7 @@ additive: paper/additive.tex
 	cp tmp/pdfs/additive.pdf output/pdf/additive.pdf
 
 .PHONY: additive-arxiv
-additive-arxiv: additive paper/package_additive.py notes/additive-checks.txt checks/additive.py checks/additive_counts.cpp results/additive.csv
+additive-arxiv: additive examples/four_ranks.py paper/package_additive.py notes/additive-checks.txt checks/additive.py checks/additive_counts.cpp results/additive.csv
 	$(PYTHON) -B checks/additive.py
 	$(PYTHON) -B paper/package_additive.py
 

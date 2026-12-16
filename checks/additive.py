@@ -534,9 +534,51 @@ def check_four_ranks():
     print("Four ranks, separation and finite lower bounds from 35 voters verified")
 
 
+def check_algorithm():
+    """Compare the actual sparse coefficients with full ranking completions.
+
+    Relabeling lets us fix one ballot at each size. Testing every pure winner
+    checks affine equality on the simplex. A mixed profile tests accumulation.
+    """
+    from pathlib import Path
+    from runpy import run_path
+
+    script = Path(__file__).resolve().parents[1] / "examples/four_ranks.py"
+    build = run_path(str(script))["coefficients"]
+    for m in range(2, 9):
+        names = tuple(range(m))
+        first = names[:4]
+        for profile in [[first], [first, names[::-1][:4], (names[1:] + names[:1])[:4]]]:
+            n, objective, constant, rows = build(names, iter(profile))
+            assert n == len(profile)
+            expected = [[0] * m for _ in names]
+            for ballot in profile:
+                choices = set(names) - set(ballot)
+                completions = [ballot + rest for rest in permutations(choices)]
+                for a, b in permutations(names, 2):
+                    expected[a][b] += max(
+                        (
+                            60 // (order.index(a) + 1)
+                            if order.index(a) < order.index(b)
+                            else 0
+                        )
+                        for order in completions
+                    )
+            for a, row in enumerate(rows):
+                for b in names:
+                    assert (
+                        12 * n + objective[b] + constant[a] + row.get(b, 0)
+                        == expected[a][b]
+                    )
+    print(
+        "Sparse four-rank program agrees with direct completions for 2 through 8 names"
+    )
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so that all assertions are active.")
+    check_algorithm()
     check_core()
     check_four_ranks()
     check_quintic()

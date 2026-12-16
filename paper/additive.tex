@@ -37,7 +37,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A voter who ranks one candidate above another may have a strong preference or only a slight one. How much social welfare can be lost when a voting rule sees only rankings? We study randomized rules that elect one winner when each voter's nonnegative utilities sum to at most one. Kahng and Kehne bounded the optimal worst-case loss in mean utility between $5/18$ and $11/27$. We determine its exact value, $0.2783015936\ldots$, the positive root of a quintic. The proof reduces the hardest elections to a game on three candidates and identifies the ballot frequencies near equality. Reporting the first four ranks preserves the sharp guarantee for arbitrarily many candidates. Three ranks incur loss at least $2/7$. Four ranks also preserve the exact worst-case loss at each fixed electorate size of at least 35 voters.
+The same ranking can reflect a slight preference or an overwhelming one. How much social welfare can be lost when voters report only rankings? Suppose each voter's nonnegative utilities sum to at most one. Kahng and Kehne bounded the optimal worst-case loss in mean utility between $5/18$ and $11/27$. We determine the sharp bound and give a polynomial-time voting rule that attains it using only each voter's first four ranks. Our rule extends their full-ranking algorithm, \textsc{AddOpt}. A single linear program computes a lottery with expected loss at most $0.2783015936\ldots$ for any number of voters and candidates. No randomized rule can guarantee a smaller uniform bound even with complete rankings. Every rule using only the first three ranks incurs loss at least $2/7$ on some election. Three-candidate elections approach the sharp bound arbitrarily closely. We characterize the ballot frequencies near equality and show that four ranks preserve the exact worst-case loss at every electorate size from 35 voters onward.
 
 \smallskip
 \noindent OpenAI Codex developed the proofs and drafted the manuscript. Section~\ref{sec:tools} describes its role and the computational checks.
@@ -74,7 +74,10 @@ The first equality shows that electing according to $z$ limits the loss to $32/1
 Can further changes to the proportions, or a larger set of candidates, force substantially more loss?
 
 \subsection{Results and approach}
-The sharp constant is $\gamma=0.2783015936\ldots$, only about $.000041$ above the ten-voter example. Theorem~\ref{thm:sharp} shows that with full rankings three candidates suffice to realize the worst case for every fixed electorate size. We also ask how far the ballots can be shortened before the universal guarantee deteriorates. The table takes the supremum over both electorate and candidate counts. The interval in the third row gives our bounds for the one remaining undetermined value.
+The ten-voter example is within $.000041$ of the sharp bound $\gamma=0.2783015936\ldots$. The rule attaining this bound asks for just the first four ranks, however large the field. It extends Kahng and Kehne's \textsc{AddOpt} to partial rankings. For each possible rival it computes the largest advantage that rival could have over the lottery, allowing every completion of the ballots. It then chooses winning probabilities that minimize the largest of these advantages.
+
+There are two levels of optimality. On each observed profile, the rule minimizes worst-case loss given those four ranks. Across all elections, its worst-case guarantee matches the best possible with complete rankings. Theorem~\ref{thm:sharp} establishes the second claim. The table shows how the guarantee changes with ballot length, taking the supremum over both voter and candidate counts.
+
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -98,7 +101,7 @@ The proof also describes all near-worst elections. Within $\varepsilon$ of the s
 \subsection{Related work}
 Caragiannis, Nath, Procaccia and Shah~\cite{cnps} study regret in implicit utilitarian voting, including the choice of subsets. In the single-winner setting the sharp universal deterministic loss is $1/2$. Kahng and Kehne~\cite{kk} study the unit-capped model used here. In their full version, Claim 3.2, Theorem 3.9 and Theorem 3.12 give the lower bound, the upper bound and the profile program, respectively. Their randomized scoring rule is asymptotically optimal within their scoring class. We use their program and determine its supremum over profiles, the question raised in their conclusion and in Chapter~3 of Kehne~\cite{kehne}. We divide total regret by the number of voters throughout.
 
-The normalization and the loss both matter. With unit-sum utilities and a \emph{ratio} objective, Ebadian et al.~\cite{ekps} obtain optimal distortion of order $\sqrt m$ for $m$ candidates. Under the additive objective studied here, the largest loss already occurs on three candidates. Work on truncation also considers how well short ballots approximate the winner or score of a specified rule~\cite{abl}. Here we optimize over all lotteries that can be chosen from the available reports, comparing their welfare with that of the best candidate under the hidden utilities.
+How many ranks suffice depends on the objective. With unit-sum utilities and a welfare \emph{ratio}, optimal randomized distortion has order $\sqrt m$ for $m$ candidates with full rankings~\cite{ekps} and order $\max\{\sqrt m,m/s\}$ with the first $s$ ranks~\cite{bhls}. Thus preserving the full-ranking order of growth requires at least order $\sqrt m$ ranks. For additive loss four ranks preserve the exact universal bound. A different question about truncation asks how well short ballots approximate the outcome of a specified rule~\cite{abl}.
 
 \section{The model and the main results}\label{sec:model}
 There are $n\ge1$ voters and $m\ge2$ candidates. Let $\Delta_m$ be the probability simplex on the candidates. Each voter $i$ has utilities $u_i(a)\ge0$ satisfying $\sum_a u_i(a)\le1$. A strict ranking lists candidates in weakly decreasing order of utility. A prefix reports its first $s$ places, or all $m$ if $s\ge m$. A utility profile is compatible with the reports $\sigma$ if each ballot has a completion in that order. No distributional assumption is made on the utilities or the rankings.
@@ -123,11 +126,11 @@ For every $n$ and $m\ge3$, $R_{n,m}=R_{n,3}$ and $0\le \gamma-R_{n,3}=O(n^{-2})$
 \[
                    R^{(4)}_{n,m}=R_{n,m}=R_{n,3}.
 \]
-The same statements hold if every voter's utilities must sum to exactly one.
+The four-rank rule in Section~\ref{sec:rule} guarantees loss at most $\gamma$ on every profile. The same statements hold if every voter's utilities must sum to exactly one.
 \end{theorem}
 The fixed-size qualification matters. With four voters and six candidates, four ranks can cost at least $11/40$, whereas full rankings cost at most $3/11$. Section~\ref{sec:finite} proves both statements. We give 35 as a sufficient threshold. Even above it, equality of the maxima allows truncation to increase the loss on particular profiles.
 
-\subsection{A game on rankings}\label{sec:game}
+\subsection{Computing the optimal lottery}\label{sec:game}
 Write $r_i(a)$ for the rank of $a$ on ballot $i$, starting at one. For a full profile define the regret matrix
 \begin{equation}\label{eq:regret}
  A_{ab}=\frac1n\sum_i\frac{\one_{\{r_i(a)<r_i(b)\}}}{r_i(a)}.
@@ -148,8 +151,40 @@ Fix a rival $a$ and a completed ranking. All candidates ranked above $a$ are wor
  u_i(a)-\sum_b p_b u_i(b)\le
                   \frac{\sum_{r_i(b)>r_i(a)}p_b}{r_i(a)}.
 \]
-Dividing one unit equally among the candidates through $a$ attains equality. If $a$ is unreported, placing it first among the omitted names maximizes this expression. That single completion works simultaneously for all columns in the row. Different rivals can require different completions, which is allowed since the two maxima over rivals and utilities commute. Now average over voters and use finite minimax. This argument also proves the unit-sum assertion. Strict utility gaps give the same supremum by mixing in arbitrarily small strictly decreasing allocations.
+Dividing one unit equally among the candidates through $a$ attains equality. If $a$ is unreported, placing it first among the omitted names maximizes this expression. That single completion works simultaneously for all columns in the row. Different rivals can require different completions, which is allowed since the two maxima over rivals and utilities commute. Now average over voters and use finite minimax. This extends the unit-sum reduction of Kahng and Kehne~\cite[Lemma~3.1]{kk} to prefixes. Strict utility gaps give the same supremum by mixing in arbitrarily small strictly decreasing allocations.
 \end{proof}
+
+\subsection{A voting rule using four ranks}\label{sec:rule}
+Each voter lists the first four names in order, or all names if fewer. For a rival in position $j$, take the probability that $p$ elects someone ranked lower and divide it by $j$. This gives the rival's largest possible advantage on that ballot. An unlisted rival could be fifth, so its largest advantage is one fifth of the probability on the \emph{other} unlisted names. These observations give the following implementation of Proposition~\ref{prop:game}.
+
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\hrule\medskip
+\textbf{Algorithm 1. Four-rank extension of \textsc{AddOpt}}
+\begin{enumerate}
+\item For ballot $i$ with listed set $T_i$, write $P_i(p)=1-\sum_{b\in T_i}p_b$ for the unlisted probability mass. For each rival $a$, form
+\[
+  L_{ia}(p)=
+   \begin{cases}
+    \displaystyle\frac{1-\sum_{b\in T_i:\,r_i(b)\le r_i(a)}p_b}{r_i(a)}
+          & a\in T_i,\\[6pt]
+    \displaystyle\frac{P_i(p)-p_a}{5} & a\notin T_i.
+   \end{cases}
+\]
+\item Minimize $t$ over $p\in\Delta_m$ and $t\in\mathbb R$ subject to
+$\frac1n\sum_i L_{ia}(p)\le t$ for each candidate $a$.
+\item Draw the winner from any minimizing lottery $p$. The optimal $t$ is its exact worst-case loss on the reported profile.
+\end{enumerate}
+\medskip\hrule
+\end{minipage}
+\end{center}
+
+\lab{Size of the program.} The program has $m$ winning probabilities and one extra variable. It admits a representation with $O(n+m)$ nonzero coefficients, even if many candidates never appear together. To see this, put $\beta_i=P_i(p)/5$ and $\bar\beta=n^{-1}\sum_i\beta_i$. Each constraint becomes
+\[
+ -\frac{p_a}{5}+\frac1n\sum_{i:\,a\in T_i}
+       \left(L_{ia}(p)-\beta_i+\frac{p_a}{5}\right)\le t-\bar\beta .
+\]
+Use $z=t-\bar\beta$ as the free variable and minimize $z+\bar\beta$. Each ballot adds terms to at most four rows. Each added term involves at most four listed names. The objective and the simplex constraint use at most $m$ probabilities. The coefficients are rational with polynomial encoding length, so a linear programming algorithm computes an optimal lottery in polynomial time. The \href{\repo/blob/main/examples/four_ranks.py}{reference implementation} uses this sparse form.
 
 \subsection{Two examples}
 \lab{A full profile close to the bound.} Consider 100 voters. Of these, 43 report $ACB$, 37 report $BCA$ and 20 report $CBA$, writing the favorite first. The regret matrix and optimal lotteries are
@@ -265,7 +300,7 @@ To five decimal places the three distributions are
  p_*   & (.35668,.34627,.29705) \quad\text{winning probabilities of } A,B,C.
 \end{array}
 \]
-The difference between $\gamma$ and $5/18$ is about $.000524$ per voter.
+The difference between $\gamma$ and $5/18$ is about $.000524$ per voter. No finite, equally weighted profile has optimal loss exactly $\gamma$. Its linear program has rational data and hence a rational value. By the rational root theorem, a rational root of~\eqref{eq:root} would have denominator dividing five, impossible in the displayed interval.
 
 \subsection{Approaching the maximum with whole voters}
 The preceding construction gives the lower bound even when more candidates run. Append every extra name below the three. Against the displayed rival lottery, an extra name as winner costs at least $1/3$ on every ballot. This extends the lower bound to every $m\ge3$. The following rate of approximation will be useful for equal-weight electorates.
@@ -468,7 +503,7 @@ Voters & Worst loss & Decimal & One maximizing count vector\\
 \end{table}
 
 \subsection{Full rankings with one, two or four voters}
-With one voter choose the favorite. With two voters choose each favorite with probability $1/2$. When the favorites differ, a rival who is one of them costs at most $1/2$ on that voter's ballot and zero on the other. Any other rival costs at most $1/4$ on each. The worst loss is $1/4$, attained by opposing rankings on two names with all other names below them. For two candidates at any $n$, the product of the two vote shares gives the profile value, hence $R_{n,2}=\lfloor n^2/4\rfloor/n^2$.
+With one voter choose the favorite. With two voters choose each favorite with probability $1/2$. When the favorites differ, a rival who is one of them costs at most $1/2$ on that voter's ballot and zero on the other. Any other rival costs at most $1/4$ on each. The worst loss is $1/4$, attained by opposing rankings on two names with all other names below them. For two candidates the optimal lottery uses the vote shares~\cite[Claim~3.4]{kk}. The profile value is their product, hence $R_{n,2}=\lfloor n^2/4\rfloor/n^2$.
 
 For four voters the count vector $(1,0,1,0,1,1)$ gives $3/11$, with rival weights $(4,4,3)/11$ and winning probabilities $(3,3,5)/11$. Appendix~\ref{sec:four} proves the upper bound for arbitrary candidate counts. This concludes the proof of $R_{n,m}=R_{n,3}$ for all $n$ and $m\ge3$.
 
@@ -605,14 +640,17 @@ The auxiliary game has fixed dimension, independent of both voter and candidate 
 \section{Scope and computation}\label{sec:tools}
 The unit budget is substantive. A voter equally pleased by five candidates can assign at most one fifth of a unit to each. A bound of one on each utility separately would allow all five to receive one. The reciprocal-rank argument depends on the total budget. The model also assumes that reported orders agree with utilities. The guarantees describe expected loss under the winner lottery in the worst compatible election. A claim about typical welfare would require additional information about preferences.
 
-\lab{Reproducibility.} The finite calculations in the proofs use rational arithmetic. The ancillary files include the code and the table of finite profiles. The \href{\code}{Python checker} implements the coefficient and quadratic tests, the bounds for finite electorates, and the four-voter enumeration. It requires only the standard library. The separate \href{\repo/blob/main/checks/additive_counts.cpp}{C++ enumeration} computes \href{\repo/blob/main/results/additive.csv}{maximizing profiles through 100 voters}. The stated inequalities use exact values or enclosing rational endpoints. Numerical approximations are included for interpretation.
+\lab{Reproducibility.} The finite calculations in the proofs use rational arithmetic. The ancillary files include the code and the table of finite profiles. The \href{\code}{Python checker} implements the coefficient and quadratic tests, the bounds for finite electorates, and the four-voter enumeration. It requires only the standard library. The optional numerical implementation of Algorithm~1 uses SciPy. The separate \href{\repo/blob/main/checks/additive_counts.cpp}{C++ enumeration} computes \href{\repo/blob/main/results/additive.csv}{maximizing profiles through 100 voters}. The stated inequalities use exact values or enclosing rational endpoints. Numerical approximations are included for interpretation.
 
-\lab{AI contribution and verification.} Joshua Nunley posed the broader question of optimizing over classes of voting methods and directed the research. OpenAI Codex identified the additive-distortion problem in the literature, developed the mathematical arguments, wrote and ran the verification programs, and generated the text of this manuscript. The calculations check specified algebraic identities and finite cases. They do not constitute a formal verification of the proofs. This draft has not undergone independent mathematical review.
+\lab{AI contribution and verification.} Joshua Nunley posed the broader question of optimizing over classes of voting methods and directed the research. OpenAI Codex identified the additive-distortion problem in the literature, developed the mathematical arguments, wrote and ran the verification programs, and generated the text of this manuscript. The calculations check specified algebraic identities and finite cases. They do not constitute a formal verification of the proofs. A separate Codex session reviewed the draft without the preceding research discussion. Independent human verification of the proofs remains outstanding.
 
 \begin{thebibliography}{9}
 \bibitem{abl} M. Ayadi, N. Ben Amor and J. Lang (2020).
 \href{https://arxiv.org/abs/2002.06009}{Approximating voting rules from truncated ballots}.
 \emph{Multi-Agent Systems and Agreement Technologies}, LNCS 12520, 279--298.
+\bibitem{bhls} A. Borodin, D. Halpern, M. Latifian and N. Shah (2022).
+\href{https://www.ijcai.org/proceedings/2022/17}{Distortion in voting with top-$t$ preferences}.
+\emph{Proceedings of the 31st International Joint Conference on Artificial Intelligence}, 116--122.
 \bibitem{cnps} I. Caragiannis, S. Nath, A. D. Procaccia and N. Shah (2017).
 \href{https://procaccia.info/wp-content/uploads/2017/01/implicit.pdf}{Subset selection via implicit utilitarian voting}.
 \emph{Journal of Artificial Intelligence Research} 58, 123--152.

@@ -103,17 +103,18 @@ The voters may submit any rankings. What matters here is how large the utility d
 
 ## [Four ranks suffice for optimal additive distortion](output/pdf/additive.pdf)
 
-[Standalone source archive](output/arxiv/additive.zip) · [LaTeX](paper/additive.tex) · [Reproduction guide](notes/additive-checks.txt) · [Rational certificates](checks/additive.py) · [Finite enumeration](checks/additive_counts.cpp) · [Worst profiles through 100 voters](results/additive.csv)
+[Standalone source archive](output/arxiv/additive.zip) · [Voting algorithm](examples/four_ranks.py) · [LaTeX](paper/additive.tex) · [Reproduction guide](notes/additive-checks.txt) · [Rational certificates](checks/additive.py) · [Finite enumeration](checks/additive_counts.cpp) · [Worst profiles through 100 voters](results/additive.csv)
 
 Each voter has at most one unit of nonnegative utility to distribute among candidates in the order of the reported ranking. The rule observes only rankings. Its loss is the difference between the highest mean utility and that of its lottery. [Kahng and Kehne](https://ansonkahng.com/docs/papers/highstakesvoting.pdf) gave the optimal lottery program on each profile and asked for the sharp worst-case guarantee between $5/18$ and $11/27$.
 
+* **Computing the lottery.** Algorithm 1 extends AddOpt to ballots reporting just the first four ranks. It minimizes worst-case loss on each such profile. One linear program with $O(n+m)$ nonzero coefficients attains the best universal guarantee available from full rankings. Run `python3 examples/four_ranks.py` with SciPy for two examples.
 * **Any number of voters and candidates.** The sharp universal loss is $0.27830159364469009\ldots$, the positive root of $5x^5+42x^4+5348x^3+93960x^2-1728x-6912=0$. Four ranks suffice for this universal guarantee. The ten-voter example in §1 already forces $32/115$, exactly $1/2070$ above the previous lower bound.
 * **Shorter ballots.** The sharp bounds are $1/2$ with one rank and $1/3$ with two. The three-rank value lies between $2/7$ and $15/52$, a gap of $1/364$. Its supremum over all sizes reduces to a game on 23 rival weights.
 * **At each electorate size.** With full rankings the worst value is the same for every candidate count from three onward. For every electorate of at least 35 voters, four ranks preserve this exact finite-size maximum. With four voters they can cost $11/40$ against $3/11$ with full rankings. The cutoff 35 is sufficient. Its sharpness is open.
 * **Which names matter.** Whenever the optimal loss on a full profile reaches $18/65$, exactly three names appear in the first two places on more than one eighth of the ballots each. A three-by-three matrix on those names, using their original ranks, gives the unique optimal lottery. The result allows arbitrary voter weights.
 * **Near equality.** With full rankings or four reported places, loss within $\varepsilon$ of the universal bound forces all but $O(\varepsilon)$ of the ballots to begin with one of three ordered pairs. Their frequencies lie within $O(\sqrt{\varepsilon})$ of proportions that round to 43.26%, 37.26% and 19.48%.
 
-The standalone draft describes the role of OpenAI Codex in developing the proofs, code and manuscript. The finite checks are reproducible. Independent mathematical review remains outstanding. Run `make additive-arxiv` to build the paper, check the calculations and package the source with ancillary files.
+The standalone draft describes the role of OpenAI Codex in developing the proofs, code and manuscript. The finite checks are reproducible. A separate Codex session reviewed the manuscript. Independent human verification remains outstanding. Run `make additive-arxiv` to build the paper, check the calculations and package the source with ancillary files.
 
 ## [What does voting by similarity select?](output/pdf/representatives.pdf)
 

@@ -23,10 +23,25 @@ range and enumerates every six-count vector for 3 through 10 voters.
 Run both commands above to reproduce the full enumeration. The table uses
 one maximizing vector per size, in the order ABC, ACB, BAC, BCA, CAB, CBA.
 
+Running the voting rule
+-----------------------
+
+    python3 examples/four_ranks.py
+
+This optional demonstration requires SciPy with the HiGHS solver. The
+ten-voter example gives probabilities (8,8,7)/23 and loss 32/115. The
+six-candidate example gives equal winning probabilities on A,B,C,D and
+loss 11/40. The function four_ranks(candidates, ballots) accepts any
+candidate list and an iterable of ordered top-four lists. It returns one
+minimizing lottery and its worst compatible loss to solver precision.
+The exact checks above do not require SciPy.
+
 Guide to the proof calculations
 -------------------------------
 
 Section 1 and Section 2
+    check_algorithm compares the sparse coefficients in the reference
+    implementation with direct completions for two through eight names.
     check_examples checks the ten- and hundred-voter lotteries and the
     three-place example. The latter enumerates completions for each rival.
 

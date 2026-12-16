@@ -6,6 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     "main.tex": "paper/additive.tex",
+    "anc/examples/four_ranks.py": "examples/four_ranks.py",
     "anc/README.txt": "notes/additive-checks.txt",
     "anc/checks/additive.py": "checks/additive.py",
     "anc/checks/additive_counts.cpp": "checks/additive_counts.cpp",
