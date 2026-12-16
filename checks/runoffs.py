@@ -321,14 +321,23 @@ def resample(s, num=2000):
             y = bins[:, :, 1].sum(1)
             flips = bins[:, 0, 1] + bins[:, 2, 0]
             individual = np.sqrt(np.mean((flips + 0.25 * same) / n))
-            split, w, _, bound = context(n, high, same, y)
-            rows.append([individual, split, bound - w, split - w])
+            split, w, strict, bound = context(n, high, same, y)
+            broad = rms(np.maximum(0, np.abs(y / n - 0.5) - (n - same) / (2 * n)))
+            rows.append(
+                [individual, split, bound - w, split - w, broad - w, strict - w]
+            )
         if len(rows) == len(codes):
             values.append(rows)
     b = np.array(values)
     if len(codes) == 1:
         for variable, series in zip(
-            ("bound_minus_context", "split_minus_context"), b[:, 0, 2:].T
+            (
+                "bound_minus_context",
+                "split_minus_context",
+                "broad_minus_context",
+                "strict_minus_context",
+            ),
+            b[:, 0, 2:].T,
         ):
             yield {
                 "metric": variable,

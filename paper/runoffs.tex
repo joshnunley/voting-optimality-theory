@@ -106,6 +106,33 @@ The two candidates received equal approval status on average $58.7\%$ and $59.1\
 \lab{Picking the winner.} All three forecasts $u,s,v$ made four errors in 2017 and five in 2022, scoring a predicted tie as half an error. Correcting the size of a lead leaves this comparison unchanged.
 
 \newpage
+\subsection{Sensitivity to respondents and candidates}
+How much does the particular weight matter? Among all answered pairs, using $v$ instead of $s$ reduces error by only $0.92$ points in 2017 and $0.30$ in 2022. The two formulas agree when there are no ties. Where many voters gave the same grade, the weight determines how much of the strict majority we predict among them.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Year & Comparison with $v$ & Pairs improved & Resample range & Omit one name\\
+\midrule
+2017 & Equal division & 40/55 & $[5.23,6.33]$ & $[3.38,8.14]$\\
+     & Best table & 40/55 & $[5.06,6.20]$ & $[3.13,8.12]$\\
+     & Any strict predictions &31/55 & $[1.51,2.80]$ & $[-1.21,4.55]$\\
+     & Strict reports alone &38/55 & $[0.78,1.10]$ & $[0.24,2.26]$\\
+\midrule
+2022 & Equal division &51/66 & $[4.07,9.36]$ & $[6.71,8.13]$\\
+     & Best table &51/66 & $[3.65,9.23]$ & $[6.48,7.99]$\\
+     & Any strict predictions &39/66 & $[0.33,6.19]$ & $[3.01,4.65]$\\
+     & Strict reports alone &41/66 & $[-0.03,1.66]$ & $[-0.25,0.75]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Sensitivity check.} Positive numbers mean lower root mean squared share error with $v$, in percentage points. Columns show the number of individual pairs with strictly lower absolute error, the central 95\% range from participant resampling, and the smallest and largest improvements after removing every pair involving one name. These last checks were added after the main comparison.}
+
+The advantage over the best probability table persists after every single-name deletion. A broader benchmark is sensitive to the candidate field. Removing all pairs involving Marine Le Pen in 2017 lowers the attainable error with arbitrary strict predictions to $7.00$ points, below the $8.21$ of $v$. This is the one reversal of that comparison in the deletion checks. It uses the actual runoff shares to choose the individual predictions.
+
+In 2022 omitting pairs involving Philippe Poutou favors $s$ over $v$. The resampling range for their difference across all pairs also includes zero. Even the advantage over arbitrary strict predictions has a range including zero when the 2022 sample is restricted to eight responses per person, $[-2.00,4.69]$. The more consistent finding concerns the gain over dividing ties evenly.
+
+\newpage
 \section{Forecasting choices by different people}\label{sec:separate}
 One might predict the reported runoff shares well partly because the same people supply both measurements. As an additional test we use \emph{every} Approval form outside the paired grade samples, including people who never answered the runoff questions. For each pair we now use the same $20{,}076$ Approval ballots in 2017 and $1{,}379$ in 2022. The targets are the $88{,}593$ and $6{,}652$ answers given by the paired grade groups, with no participant key in common within a year. These targets participated in the development of the formula. The comparison checks dependence on who answered the pair.
 

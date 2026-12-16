@@ -9,8 +9,12 @@ year,levels,sample,people,metric,valid,low,high
 2017,4,complete,4615,group_zero_minus_negative,2000,0.00865151643039,0.0149375532647
 2017,2,new_approval_main,19948,bound_minus_context,2000,0.0505980706639,0.0620276271455
 2017,2,new_approval_main,19948,split_minus_context,2000,0.0523164163159,0.0633339057127
+2017,2,new_approval_main,19948,broad_minus_context,2000,0.0151288527311,0.0279940636367
+2017,2,new_approval_main,19948,strict_minus_context,2000,0.00784289138483,0.0110019313519
 2017,2,new_approval_eight,9765,bound_minus_context,2000,0.0423891065364,0.0574832310656
 2017,2,new_approval_eight,9765,split_minus_context,2000,0.0437978264543,0.0581533608724
+2017,2,new_approval_eight,9765,broad_minus_context,2000,0.00876154820015,0.0247455368335
+2017,2,new_approval_eight,9765,strict_minus_context,2000,0.0104220843673,0.0144617657989
 2022,3,main,469,individual_zero_minus_negative,2000,-0.0127693979551,0.00355397629464
 2022,3,main,469,group_zero_minus_negative,2000,0.00201852561167,0.0157002857906
 2022,3,complete,358,individual_zero_minus_negative,2000,-0.0131720053745,0.00374945234798
@@ -21,5 +25,9 @@ year,levels,sample,people,metric,valid,low,high
 2022,4,complete,338,group_zero_minus_negative,2000,-0.00363157920525,0.0153574929322
 2022,2,new_approval_main,1368,bound_minus_context,2000,0.0365475373537,0.0923005022496
 2022,2,new_approval_main,1368,split_minus_context,2000,0.040721459524,0.0936146609852
+2022,2,new_approval_main,1368,broad_minus_context,2000,0.00327806438845,0.061883456842
+2022,2,new_approval_main,1368,strict_minus_context,2000,-0.000258341217153,0.0166408976428
 2022,2,new_approval_eight,898,bound_minus_context,2000,0.0146402379964,0.0773979562696
 2022,2,new_approval_eight,898,split_minus_context,2000,0.0193901186645,0.0793834702499
+2022,2,new_approval_eight,898,broad_minus_context,2000,-0.0199646940958,0.0468818155711
+2022,2,new_approval_eight,898,strict_minus_context,2000,0.00476729300783,0.0226177552542

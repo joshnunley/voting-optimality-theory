@@ -84,6 +84,35 @@ def scale(rows, separate=False):
     return [sqrt(mean(list(c))) for c in zip(*err)]
 
 
+def deletion_checks(data, year, pairs):
+    """Each deletion removes only pairs involving that candidate."""
+    for field in ("split", "only_strict", "bound", "broad"):
+        wins = sum(r["context"] < r[field] for r in pairs)
+        gaps = []
+        for c in range(1, max(int(row["second"]) for row in data) + 1):
+            keep = [
+                p
+                for row, p in zip(data, pairs)
+                if str(c) not in (row["first"], row["second"])
+            ]
+            first = mean([p[field] for p in keep])
+            second = mean([p["context"] for p in keep])
+            gaps.append(100 * (sqrt(first) - sqrt(second)))
+        if field == "bound":
+            assert min(gaps) > 0
+        print(
+            year,
+            field,
+            "pairs improved",
+            wins,
+            "deletion range",
+            round(min(gaps), 3),
+            round(max(gaps), 3),
+            "exceptions",
+            [i + 1 for i, g in enumerate(gaps) if g <= 0],
+        )
+
+
 def verify():
     def key(r):
         return tuple(r[k] for k in KEYS)
@@ -127,6 +156,7 @@ def verify():
         if label == "approval":
             assert agg["context"] < agg["broad"]
             if sample.endswith("main"):
+                deletion_checks(data, yr, pairs)
                 print(yr, "Approval", *[round(100 * x, 3) for x in scale(data)])
         losses[k] = agg
     for mode, expected in [("main", [2, 1, 3, 2]), ("complete", [2, 2, 4, 2])]:
