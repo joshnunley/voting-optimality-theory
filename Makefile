@@ -75,7 +75,7 @@ completion: paper/completion.tex paper/style.tex
 	$(LATEX) paper/completion.tex
 	cp tmp/pdfs/completion.pdf output/pdf/completion.pdf
 
-perception: paper/perception.tex paper/singular.tex paper/strata.tex paper/flag_expansion.tex paper/style.tex
+perception: paper/perception.tex paper/boundary.tex paper/singular.tex paper/strata.tex paper/flag_expansion.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/perception.tex
 	cp tmp/pdfs/perception.pdf output/pdf/perception.pdf

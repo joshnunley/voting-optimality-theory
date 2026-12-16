@@ -1,0 +1,260 @@
+% Included from perception.tex
+\newpage
+\section{When prior favorites can be inferred}\label{sec:core}
+An electorate may divide into types that favor different candidates even before they vote. In this case the answer to a simple geometric question determines whether one can approach informed welfare at the usual sampling rate.
+
+For each type keep the probability vector $p_u$, the vector $v_u$ of prior means and the three covariance arrays $S_u,D_u,A_u$ of Section~\ref{sec:moments}, now using $g_u(Y)-v_u$ in place of $g_u(Y)$. Let $\Theta$ denote the compact convex hull of
+\[
+                  \theta_u=(p_u,v_u,S_u,D_u,A_u).
+\]
+Assume bounded conditional means and compactness of the type tuples. All ballot supports are allowed. Coordinates $p,v,S,D,A$ denote the corresponding averages. Write $W(v)=\arg\max_x v_x$.
+
+\begin{theorem}[An affine comparison among possible winners]\label{thm:core}
+The following statements are equivalent.
+\begin{enumerate}
+\item For either informed benchmark the worst regret of some sequence of unassisted procedures tends to zero.
+\item For each $p$, the sets $W(v)$ at all $\theta\in\Theta_p$ have a common member.
+\item There is a fixed nonempty subset $E$ of the alternatives containing a winner at every $\theta$, and affine functions $a_x$ of $p$ for $x\in E$ such that
+\[
+                       v_x-v_y=a_x(p)-a_y(p),\qquad x,y\in E .
+\]
+\end{enumerate}
+When these hold, an additive tally maximizing $a_x(C/n)$ over $E$ has regret $O(n^{-1/2})$ against both benchmarks uniformly over all lists. One can take $E$ to consist of all options that are prior winners anywhere on the relative interior of $\Theta$.
+\end{theorem}
+
+An affine extension to the whole count space is understood. Its constant can be divided over voters. There may be alternatives tied for first only at the boundary. They can still matter in close elections.
+
+\newpage
+\subsection{Why the same point system applies throughout}
+\begin{proof}
+Proposition~\ref{prop:orderone} proves the first equivalence. The third condition implies the second by maximizing the affine scores at each $p$.
+
+Assume the second and take a relative interior point of $\Theta$. For any feasible linear direction in the affine hull that keeps $p$ fixed, both signs of a small displacement are available. All alternatives tied at the maximum must have the same derivative in this direction. Otherwise the largest derivative wins the tie on one side and the smallest wins on the other, making a common winner impossible. Thus the contrast of any two tied winners vanishes on the kernel of the $p$ projection of the direction space. It factors through this projection, giving an affine function of $p$ on the entire hull.
+
+Join any two relative interior points by their segment. The finitely many affine prior means along the segment have an upper envelope made of intervals. Successive winning alternatives tie where those intervals meet. Including ties at the endpoints, adding the corresponding contrasts proves the same factorization for any two options in $E$. Fix one as the zero score. Every boundary point has some winner in $E$ by approximation from the relative interior and finiteness.
+
+Finally, use a uniform Lipschitz constant for the affine functions. The true prior gap of an empirical winner in $E$ is at most $C_1\norm{C/n-p}$. Its expectation is $O(n^{-1/2})$. The mean of the individual posterior vectors differs from $v$ in expected norm by the same order, giving the claim against both benchmarks.
+\end{proof}
+
+For two alternatives that each strictly win somewhere, the prior utility difference must therefore be affine in expected ballot frequencies whenever vanishing regret is possible. This is an implication of the information requirement. The prior means of individual types need not agree. We next compute the best leading constant, including the effect of options that win only at boundary points.
+
+\newpage
+\section{The exact experiment at a change of winner}\label{sec:localgame}
+Assume Theorem~\ref{thm:core}'s conditions. At each fixed $p$ consider all $\theta\in\Theta_p$, and for each such $\theta$ take every direction
+\begin{equation}\label{eq:ray}
+          (b,w)=t(p'-p,v'-v),\qquad
+               \theta'\in\Theta,\quad 0\le t<\infty .
+\end{equation}
+This is a direction of change of expected ballot frequencies and prior means produced by changing the electorate. The scale $t$ need not be bounded. The list and identity benchmarks will be handled separately.
+
+Let $(Z,L)$ be a centered jointly Gaussian vector with covariance
+\[
+                  \begin{pmatrix}S&D^\top\\D&A\end{pmatrix}.
+\]
+Set $L_{\rm list}=DS^+ Z$ and $L_{\rm id}=L$. Write $L_*$ for the benchmark in use. For $x\in W(v)$ define
+\[
+       h_x=\max_{j\in W(v)} w_j-w_x,\qquad
+       H_*=\E\max_{j\in W(v)}\{(L_*)_j-h_j\}.
+\]
+Use $h_x=+\infty$ for the remaining actions. A local rule $\delta$ observes $b+Z$ and chooses a lottery among the $a$ alternatives. Its risk is
+\begin{equation}\label{eq:localrisk}
+       H_*+\E\sum_x\delta_x(b+Z)(h_x-L_x).
+\end{equation}
+An infinite gap costs zero if the action has probability zero. Let $G_*(p)$ be the infimum, over measurable rules, of the supremum of \eqref{eq:localrisk} over the stated parameters at $p$.
+
+\begin{theorem}[All prior ties and ballot supports]\label{thm:boundary}
+For either benchmark the following limit exists and equals
+\begin{equation}\label{eq:allboundary}
+  \lim_{n\to\infty}\sqrt n\inf_{\pi\in\Pi_n}\sup_{u_1,\ldots,u_n}
+                     (V_n^*-J_n(\pi))=\sup_{p\in\calP}G_*(p).
+\end{equation}
+The right side is finite. The local problems use only the convex set of the five moment arrays. They admit finite-prior approximations with arbitrarily small smooth shifts of the ballot mean as described below.
+\end{theorem}
+
+\newpage
+\subsection{Reading the local game}
+As before, counts can omit any symbol. For an analysis at $p$ omit one occurring with positive mean there. Changing the coding effects an invertible affine transformation on probabilities and an invertible linear transformation on their differences.
+
+For $\theta$ fixed, small movements toward $\theta'$ leave at least one member of $E\cap W(v)$ optimal. Indeed an alternative outside $W(v)$ has a fixed positive gap at $\theta$ and $E$ always contains a winner. Thus $\max_{W(v)} w$ is attained in $E\cap W(v)$. For $x,y$ there the directional contrast is
+\[
+                        w_x-w_y=(a_x-a_y)_{\rm lin}(b),
+\]
+where the subscript denotes the linear part. The set $E\cap W(v)$ depends only on $p$. Maximizing these linear parts on $b+Z$ within the set costs at most a constant times $\norm Z$ in prior gap. Hence the local values are uniformly bounded. When all prior means agree the local experiment has every alternative tied and no $w$ contrast. In that case Section~\ref{sec:robust} evaluates the limit directly and supplies the simpler tally.
+
+\lab{A finite-prior version.} For a fixed $p$ draw an independent $P^\circ$ on a small full-dimensional region relative to the affine hull of $\calP$. It has a smooth compactly supported density there and is uniformly positive on all globally possible symbols. Such a law can be obtained from mixtures of finitely many types with smoothly distributed weights on a simplex spanning the affine hull, adding a fixed positive proportion of a mixture covering every symbol. We fix the realizing weights as functions of the draw. When $\calP$ is a singleton take its point mass. For $\lambda>0$ let $G_{*,\lambda}(p)$ use the observation
+\begin{equation}\label{eq:jitter}
+                     Y=b+Z+\lambda(P^\circ-p)
+\end{equation}
+with unchanged payoffs. Then uniformly
+\begin{equation}\label{eq:jittercost}
+               G_*(p)\le G_{*,\lambda}(p)\le G_*(p)+C\lambda .
+\end{equation}
+The first inequality follows by simulation. For the second, the sum of the original direction and $\lambda(P^\circ-p,v^\circ-v)$ is again of form \eqref{eq:ray} by convexity. Conditional on the draw, using an original rule there changes each finite gap and the benchmark by at most $C\lambda$. Infinite gaps are unchanged.
+
+\newpage
+\subsection{Common densities even with different ballot supports}
+Let $T$ be the span of differences of attainable probabilities. At this anchor put
+\[
+                \mathcal H=T+\operatorname{range}\Sigma(p)
+                           =T+\operatorname{range} S .
+\]
+The second equality holds for every $\theta\in\Theta_p$ since $\Sigma(p)-S$ is a covariance of type probabilities with range in $T$ and both summands are positive semidefinite. The observation \eqref{eq:jitter} lies in $\mathcal H$. Its law and its signed first moments with $L$ have densities on that space. At fixed $p,\lambda$ with $b=0$ the densities vary continuously in $L^1$ over $\Theta_p$.
+
+Indeed write $(Z,L)$ as the joint covariance square root times a standard normal vector. The map from these coordinates and the smooth shift coordinates to $\mathcal H$ is onto. In a neighborhood of any given matrix retain an invertible minor. Adjoining the unused coordinates makes the map square and invertible. The pushforwards of an integrable density under nearby invertible linear maps converge in $L^1$, first by change of variables for continuous compactly supported functions and then by approximation. This also applies to the signed densities obtained by multiplying by coordinates of $L$, whose coefficients vary continuously with the square root. Integrating out unused coordinates proves the claim. Consequently translations of size at most $\kappa$ change any of these densities by at most $\omega_{p,\lambda}(\kappa)$ in $L^1$, with $\omega_{p,\lambda}(\kappa)\to0$ as $\kappa\downarrow0$. This remains true after arbitrary translations $b$.
+
+For the shifted game take finite sets of parameter points and replace each infinite gap in the rule's cost by a finite positive penalty $B$. Their minimax values have supremum $G_{*,\lambda}(p)$ over the sets and penalties. Indeed the simplex-valued measurable lotteries on $\mathcal H$ are weak-star compact in $L^\infty$ and all the truncated risks are continuous linear functionals plus constants. The finite intersection property and increasing $B$ prove equality. For each finite game, minimax equates the value with the largest Bayes risk over priors on its points. Under a given prior the best decision minimizes the mixture of the cost densities at each observation. The same reasoning is valid on the zero-dimensional space with unit point mass.
+
+\newpage
+\subsection{The informed value along an arbitrary sequence}
+Write $\theta_n=(p_n,v_n,S_n,D_n,A_n)$ for an actual list. Define
+\[
+       Z_n=(C-np_n)/\sqrt n,\qquad
+       L_n=\frac{1}{\sqrt n}\sum_i(g_{u_i}(Y_i)-v_{u_i}),
+       \qquad d_{nx}=\sqrt n(\max_j v_{nj}-v_{nx}).
+\]
+The risk against a count procedure has the exact expression
+\begin{equation}\label{eq:prelimit}
+  H_{*,n}+\E\sum_x \pi_x(C)(d_{nx}-L_{nx}),\qquad
+  H_{*,n}=\sqrt n(V_n^*-\max_j v_{nj}).
+\end{equation}
+Here and throughout this proof risk means regret multiplied by $\sqrt n$. If $\theta_n\to\theta$ and the gaps converge in $[0,\infty]$, then
+\begin{equation}\label{eq:offset}
+          H_{*,n}\longrightarrow \E\max_x((L_*)_x-\lim_n d_{nx}).
+\end{equation}
+In particular one may use the Gaussian benchmark at the limiting covariance with the actual gaps up to $o(1)$, by subsequences. The same statement holds with the current covariances by continuity of the weighted regressions in Section~\ref{sec:zeros}.
+
+For the identity benchmark this follows from the joint central limit theorem for $(Z_n,L_n)$ and the uniform second moment bound. Remove alternatives with divergent gaps first. Even with identities their contribution to the maximum above an alternative with zero gap is bounded by $C/d_{nx}$ by the second moment bound. One may pass to a subsequence fixing a zero-gap alternative.
+
+For the list benchmark the same removal bound holds by conditional Jensen. With the remaining bounded offsets, use the component disclosure in Section~\ref{sec:zeros} on the centered scores. The conditional score means removed in that proof still have negligible normalized sum. On each retained count cell the signed score array now has the extra term $-d_{nx}$ times the cell probability. The ordinary cell probabilities have the same $L^1$ normal approximation used for the signed array, obtained by omitting the first-moment factor in the Fourier proof. The conditional edge bounds there are unchanged. Thus bounded offsets give the asserted upper limit. Continuous lotteries approximating maximization of $DS^+Z$ minus the offsets give the lower limit by joint convergence. This proves \eqref{eq:offset}.
+
+\newpage
+\section{Why rare reports cannot improve the bound}\label{sec:rare}
+We prove the lower bound in Theorem~\ref{thm:boundary}. Fix $p,\lambda$ and finitely many points of the shifted game, with finite penalty $B$ outside the tied alternatives. We realize this comparison by a random choice of fixed type lists, with cost error at most $C\lambda+o(1)$. The random choice only supplies a lower bound for the worst deterministic list.
+
+For each point represent $\theta$ and $\theta'$ by fixed finite mixtures of types, using convexity in finite dimension. Form three groups before permuting the voters.
+\begin{enumerate}
+\item For $\lfloor t\sqrt n\rfloor$ positions draw types independently from the mixture for $\theta'$.
+\item For $\lfloor\lambda\sqrt n\rfloor$ positions draw types independently from the mixture realizing $P^\circ$, conditionally on this common draw.
+\item In the remaining positions use the mixture for $\theta$ in fixed proportions rounded to integer counts with bounded error.
+\end{enumerate}
+The first two groups have fluctuations of order $n^{1/4}$ in their totals of bounded variables. In particular $\theta_n\to\theta$ in probability and
+\[
+             \sqrt n(v_n-v)
+                  =w+\lambda(v^\circ-v)+o_{L^1}(1).
+\]
+The centered normalized posterior fluctuations from these groups vanish in $L^2$. In \eqref{eq:prelimit} the prior gaps on $W(v)$ therefore differ from $h$ by at most $C\lambda+o(1)$ in expected absolute value. Outside $W(v)$ the gaps exceed $B$ eventually, even for the most extreme choices of types in these groups. By \eqref{eq:offset}, the Gaussian comparison and the Lipschitz property of the maximum, the informed term is at least $H_*-C\lambda-o(1)$ in expectation. These constants multiplying $\lambda$ depend only on the bound on conditional scores.
+
+What remains is to control the observations of an arbitrary procedure. Weak convergence of the normalized counts to $Y$ would allow the possibility of information in a smaller fluctuation. We show that this smaller fluctuation has a common conditional law that can be simulated from $Y$ itself.
+
+\newpage
+\subsection{The two scales of the counts}
+Write $P_{\parallel},P_\perp$ for the orthogonal projections onto $\mathcal H$ and its orthogonal complement in the count coordinates. Add an independent uniform jitter $J$ on the unit cube centered at zero. The original counts are recovered by rounding. With $Z'_n=(C+J-np)/\sqrt n$ observe the invertible recoding
+\[
+           (P_{\parallel} Z'_n,\ n^{1/4}P_\perp Z'_n).
+\]
+Conditional on $P^\circ$, let $R$ be an independent centered normal vector with covariance
+\[
+                          t\Sigma(p')+\lambda\Sigma(P^\circ).
+\]
+Then this recoding converges in total variation to
+\begin{equation}\label{eq:twoscales}
+                           (Y,\ P_\perp R).
+\end{equation}
+The first moment measures weighted by the centered posterior fluctuation of the third group converge in $L^1$ to those weighted by $L$.
+
+\lab{Gaussian replacement.} Conditional on $P^\circ$ the second group votes independently with a common strictly positive symbol law, bounded away from zero on its support of possible draws. Its jittered total can be replaced in total variation by a normal with matching unjittered mean and covariance by the ordinary local estimate. This holds uniformly since its size tends to infinity and all probabilities have a common lower bound. In original count units its smallest standard deviation is at least $c n^{1/4}$. Adding any bounded translation now costs $O(n^{-1/4})$ in total variation by integration of the normal derivative. The bound also holds for first moments weighted by the independent third group, whose normalized scores have bounded first absolute moments.
+
+Thus one may add independent bounded jitters to the counts of each remaining group of identically distributed reports. For the first group use the unconditional ballot law $p'$ within that group. For the third group separate its finitely many types. Each subvector is encoded on its own support, dropping one symbol there and using the known total to reconstruct it. Deterministic groups need no jitter. For every growing group the ordinary local approximation in these coordinates gives independent Gaussian replacements. Third-group scores are linear in the centered counts within each type. Adding the jitters changes these normalized scores by $O(n^{-1/2})$. For the corresponding signed approximations truncate the scores at a large norm before using total variation and remove the truncation by the uniform second moment bound.
+
+\newpage
+\subsection{The smaller fluctuation has no extra information}
+The normally replaced counts in $\sqrt n$ units have the representation
+\[
+                  Y+n^{-1/4}R
+\]
+up to errors from integer rounding of the three group sizes and type counts. To justify dropping these errors, couple the third-group Gaussians by the same standard normals. Changing a positive type proportion by $O(n^{-1/2})$ relative changes its normalized centered contribution by $O(n^{-1/2})$ in root mean square. The deterministic mean errors are $O(n^{-1/2})$. Both translations are negligible compared with the second group's standard deviation of order $n^{-1/4}$ on this scale. Its covariance and that of the sum of the first two Gaussian noises, after rescaling to the smaller scale, converge to the specified ones with a common lower eigenvalue bound from the second group. The same argument holds with the bounded-second-moment weights by truncation. This proves the replacement in total variation including the signed arrays.
+
+By the density argument of Section~\ref{sec:localgame}, $(Y,R)$ has a joint density on $\mathcal H\times\mathbb R^d$, also with the first-moment weight. Indeed the extra Gaussian has a conditional density with positive definite covariance. The shear $(Y,R)\mapsto(Y+n^{-1/4}P_{\parallel}R,R)$ converges to the identity in $L^1$ on these densities. Projecting the second coordinate proves \eqref{eq:twoscales}.
+
+Finally any vector in $\mathcal H^\perp$ is supported on the symbols absent at $p$, since we omitted a positive symbol. It annihilates $T$ and hence all attainable probability vectors, including $p'$ and $P^\circ$. The rank-one terms of the two multinomial covariances vanish on projection. On the absent symbols $Y$ agrees exactly with $t p'+\lambda P^\circ$. Consequently
+\[
+             \Cov(P_\perp R\mid P^\circ)=P_\perp\diag(Y)P_\perp .
+\]
+This matrix is determined by $Y$. Even conditional on $Y,L,P^\circ$ the residual is centered Gaussian with this covariance. Any procedure using \eqref{eq:twoscales} can therefore be simulated from $Y$, for all points simultaneously. Bounded truncated penalties and the signed convergence transfer the finite game lower bound to every sequence of count rules. Taking all finite games, then $\lambda\downarrow0$ in \eqref{eq:jittercost}, proves the lower half of \eqref{eq:allboundary}.
+
+\newpage
+\section{A procedure for all the local comparisons}\label{sec:localupper}
+The converse must handle gaps that diverge on the $\sqrt n$ scale. A small probability of electing an option far below the best can then be costly. We use the affine comparison of Theorem~\ref{thm:core} to limit this risk without losing the local guarantee.
+
+Fix $p$ and $\lambda>0$. Choose a measurable lottery $\delta$ with maximum shifted risk within $\epsilon>0$ of $G_{*,\lambda}(p)$. At this anchor put
+\[
+      b_n=\sqrt n(p_n-p),\qquad z=P_{\parallel}(C-np)/\sqrt n .
+\]
+Start with the lottery obtained by applying $\delta$ at
+\[
+              z+\lambda(P^\circ-p)+\eta G,
+\]
+where $G$ is an independent standard normal on $\mathcal H$ and $\eta>0$. Integrate over both independent additions and write $\pi^0_x(z)$ for the resulting probabilities. They are bounded and Lipschitz at fixed $\eta$.
+
+For $v'$ put $\Delta_x(v')=\max_j v'_j-v'_x$. Compute
+\begin{equation}\label{eq:safescore}
+        B_n(z,x)=\max_{\theta'\in\Theta}
+             \frac{\sqrt n\,\Delta_x(v')}{1+\norm{\sqrt n(p'-p)-z}} .
+\end{equation}
+Remove the mass of actions for which $B_n(z,x)>M$. Give all removed mass to a maximizer in $E$ of $a_x(p+z/\sqrt n)$. This replacement has scaled prior gap at most $C_1\norm{z-b_n}$ on the true list. All functions here are measurable, since the maximum in \eqref{eq:safescore} is over a fixed compact set of continuous functions.
+
+We show that for suitable fixed $\eta,M$ this procedure is within a prescribed small error of the local bound along all sequences $p_n\to p$. It is enough to consider subsequences on which $\theta_n\to\theta\in\Theta_p$. In the local experiment use this $\theta$, take $\theta'=\theta_n$ and $t=\sqrt n$. Its $b$ is $b_n$ and on $W(v)$ its gaps $h_x$ are exactly $d_{nx}$ for all sufficiently large $n$. Indeed only members of $W(v)$ can maximize $v_n$ eventually.
+
+\newpage
+\subsection{Comparing probabilities and centered payoffs}
+For this sequence, denote by $P_x$ the probability of action $x$ under $\delta$ on \eqref{eq:jitter} with $b=b_n$ and limiting $\theta$. For the unmodified rule, uniformly in the translations $b_n$,
+\begin{align}
+   |\E\pi^0_x(z)-P_x|&\le o_n(1)+\xi(\eta),\nonumber\\
+   |\E[\pi^0_x(z)L_{nx}]-\E[\delta_x(Y)L_x]|
+                            &\le o_n(1)+\xi(\eta),\label{eq:smoothed}
+\end{align}
+where $\xi(\eta)\to0$ as $\eta\downarrow0$ for the given $p,\lambda$, uniformly on its fiber. First use joint convergence of $(Z_n,L_n)$ with the fixed Lipschitz smoothed functions, whose bounds are unchanged by translation. Truncating $L_n$ gives uniform bounded Lipschitz tests with tails controlled by second moments. Then remove the extra Gaussian from the limiting experiment by the common $L^1$ translation bound. By \eqref{eq:offset} the informed term differs from $H_*$ at these parameters by $o(1)$, including when some more of the gaps diverge.
+
+\lab{Bounding removal probability.} Fix $K>0$. The event $\norm{z-b_n}>K$ has probability at most $C/K^2$. Else if $x$ is removed then $B_n(b_n,x)>M/(1+K)$ by the triangle inequality. For any such $x$ choose a witnessing $\theta'$ and put
+\[
+        q=\frac{\kappa}{1+\sqrt n\norm{p'-p_n}},\qquad
+        \widetilde\theta=(1-q)\theta_n+q\theta',\qquad 0<\kappa<1 .
+\]
+The local game with the same $\theta$ and direction $\sqrt n(\widetilde\theta-\theta)$ shifts the observation mean by at most $\kappa$ relative to the preceding local game. If $x\notin W(v)$ then $P_x=0$ already. Otherwise the new directional gap satisfies
+\begin{equation}\label{eq:redirect}
+                 \widetilde h_x
+                    \ge\kappa\big(M/(1+K)-C_2\big).
+\end{equation}
+
+\newpage
+\subsection{Why a large possible loss is detectable}
+To prove \eqref{eq:redirect} take $j\in E$ maximizing $v_n$, so $j\in W(v)$ for large $n$. Its gap at $v'$ is at most $C_2\norm{p'-p_n}$ by affine comparison. Hence
+\[
+ \widetilde h_x\ge
+ \sqrt n\left((1-q)(v_{nj}-v_{nx})+
+                   q(v'_j-v'_x)\right)
+ \ge q\sqrt n\big(\Delta_x(v')-C_2\norm{p'-p_n}\big).
+\]
+This gives the claim. Since the local rule has bounded risk and the expected absolute centered terms are bounded, its probability of choosing $x$ in this modified game is at most a constant divided by the positive lower bound in \eqref{eq:redirect}. Translating back gives
+\[
+       P_x\le \omega_{p,\lambda}(\kappa)
+             +\frac{C_3}{\kappa(M/(1+K)-C_2)} .
+\]
+Thus the total expected removed probability can be made arbitrarily small. Use \eqref{eq:smoothed} and sum over the finitely many actions, first choosing $K$ large, then $\kappa$ small, $M$ large, and finally $\eta$ small. By Cauchy--Schwarz its contribution to changes in the centered payoff and to the cost of the replacement is bounded by a constant times the square root of this expected mass.
+
+\lab{The retained probabilities.} If $d_{nx}>M(1+K')$, the action can retain original mass only when $\norm{z-b_n}>K'$, by inserting $\theta_n$ into \eqref{eq:safescore}. On that event the retained prior cost summed over these actions is at most $M(1+\norm{z-b_n})$. Its expectation is uniformly small for $K'$ sufficiently large after $M$ is fixed. For all other actions, their retained prior cost is bounded above by
+\[
+              \sum_{x\in W(v)} h_x P_x
+               + a M(1+K')\{o_n(1)+\xi(\eta)\}.
+\]
+Indeed all actions of bounded gap lie in $W(v)$ eventually and removal only decreases their prior cost. Choose $\eta$ last, small enough for this estimate as well. Together with \eqref{eq:smoothed} this proves the desired upper comparison along every sequence approaching the anchor.
+
+\newpage
+\subsection{Selecting the comparison from the ballots}
+The estimates just proved imply that the fixed procedure for each anchor, with its parameters chosen to the desired tolerance, works for all sufficiently large $n$ in some neighborhood of the anchor. Otherwise a contradicting sequence would approach the anchor, with a further subsequence of converging moment tuples. Cover $\calP$ by finitely many balls of half the working radii. Take a uniformly random pilot of $\lfloor n^{1/3}\rfloor$ voters and project its empirical ballot law to $\calP$. Choose a covering ball containing the estimate. Run its procedure on the other voters, using their actual sample size. This is an unassisted randomized voting rule.
+
+The probability that the remaining list lies outside the chosen working neighborhood is $o(n^{-1/2})$ uniformly. For each symbol condition on the unordered type list of the pilot and apply Hoeffding's bound to its independent reports. For its type probabilities the corresponding concentration follows using the bounded-difference martingale for a random permutation. In detail expose the pilot positions successively. Changing one revealed type under a coupling that exchanges it with a remaining type changes the conditional expectation of the pilot sum by at most two. The martingale bounded-difference inequality thus gives exponential decay in the pilot size for any fixed tolerance. The remaining mean changes by $O(n^{-2/3})$. A finite set of working radii suffices.
+
+The pilot affects scaled regret by $o(1)$. For an upper bound on the original benchmark one may tell it the types of all pilot positions. The remaining assignment is still uniform, and independence makes the pilot irrelevant to the remaining welfare calculation given that disclosure. Dropping the pilot changes the mean payoff by $O(n^{-2/3})$ for any procedure in expectation, using the uniform bound on conditional means. This argument also handles the benchmark with known identities. On the exceptional event of choosing a wrong neighborhood use the bounded conditional scores and its exponentially small probability.
+
+The resulting upper limit is at most $\sup_p G_{*,\lambda}(p)$ plus an arbitrarily small tolerance. Send $\lambda$ to zero by \eqref{eq:jittercost}. Together with the lower bound this proves Theorem~\ref{thm:boundary}. \hfill$\square$
