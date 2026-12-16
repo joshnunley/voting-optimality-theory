@@ -1,0 +1,29 @@
+\section{A simulation with interacting public decisions}
+Does the short question still help when a proposal's effect depends on other proposals? We use the \href{https://github.com/joshnunley/voting-optimization/tree/7051bac757991c46e6ea64d8293fe24fd3530917}{original split NK generator} of the rugged-landscape study \cite{nunley}. One common function maps 25 policy bits and 25 personal traits to fitness. Each of 50 local payoff tables reads its own bit and $K$ others. A fraction $\alpha$ of dependencies, with stochastic rounding, crosses between policy and personal traits. Entries are independent uniform draws on $[-1,1]$. People share a random starting policy and have independent fair traits.
+
+In each trial, 100 people face one ballot on six uniformly sampled policy bits. The other 19 policies stay fixed. Each voter knows their entire payoff table on the 64 feasible packages. Define their direction and strength by the sign and absolute value of
+\[
+      d_{ij}=\frac{1}{64}\sum_{x\in\{-1,1\}^6} x_j U_i(x).
+\]
+This is half the average effect of switching issue $j$ from minus to plus, averaging equally over the other five. This reporting convention gives the same directions to every tally. It is a behavioral assumption when preferences depend on other decisions. All methods are evaluated using the full realized utility of the selected package, including interactions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrcrr@{}}
+\toprule
+& & Majority & \multicolumn{3}{c}{Increment over majority}\\
+\cmidrule(l){4-6}
+$K$ & $\alpha$ & gain & Three marks (SE) & Three tiers & Full ranking \\
+\midrule
+1 & 0.5 & 2.083 & 0.1521 (0.0092) & 0.1652 & 0.1693 \\
+1 & 1.0 & 1.693 & 0.1951 (0.0083) & 0.2077 & 0.2113 \\
+3 & 0.5 & 1.969 & 0.0377 (0.0058) & 0.0375 & 0.0468 \\
+3 & 1.0 & 2.134 & 0.0353 (0.0062) & 0.0418 & 0.0409 \\
+5 & 0.5 & 1.632 & 0.0261 (0.0061) & 0.0277 & 0.0317 \\
+5 & 1.0 & 2.443 & 0.0128 (0.0106) & 0.0182 & 0.0161 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Mean raw fitness per citizen, summed over the six decisions as one package. Majority gain is measured against a uniformly drawn package. The other columns give paired differences from majority using the fixed weights in Section~\ref{sec:example}. Each row averages 1,000 landscapes. Parentheses give pointwise paired standard errors across landscapes. Aggregate issue ties are averaged over independent fair coins. \href{\repo/blob/main/results/priority-nk.csv}{Full results and standard errors}.\par}
+
+Three marks improved the sample mean in all six settings. The strongest evidence came from low interaction orders. At $K=5,\alpha=1$ the estimate is only about 1.2 standard errors above zero. In that setting the experiment leaves the direction uncertain. The rankings of the more detailed formats also vary across settings. This experiment supports testing the short ballot where effects are close to additive. It does not establish that any of the tested formats is optimal on the interacting landscapes.

@@ -1,0 +1,258 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.09in,top=1.07in,bottom=1.04in,headheight=23pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{sea}{HTML}{006757}
+\definecolor{slate}{HTML}{425C71}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={How much should a ballot ask? Choosing priorities across public decisions},
+pdfauthor={Voting Optimality Theory project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate} Voting optimality theory}
+\fancyhead[R]{\sffamily\small\color{slate} Priority ballots}
+\fancyfoot[L]{\sffamily\small\color{slate} Working paper 01\quad / \quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{sea}\thesection}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{}{0pt}{}
+\titlespacing{\section}{0pt}{9pt}{6pt}
+\titlespacing{\subsection}{0pt}{8pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlist{leftmargin=*,topsep=2pt,itemsep=3pt,parsep=0pt}
+\newtheoremstyle{research}{6pt}{3pt}{\normalfont}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{research}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\repo}{https://github.com/joshnunley/voting-optimality-theory}
+\raggedbottom
+\begin{document}
+{\sffamily\color{sea}\bfseries\small WORKING PAPER 01\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}How much should a ballot ask?\par}
+{\sffamily\large\color{slate}Choosing priorities across public decisions\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A referendum can ask voters which way they would vote on each proposal and which decisions matter most to them. How much does the second question add? For independent voters facing exchangeable issues with additive stakes and symmetric directions, we optimize both the priority question and the tally. With a fixed number of possible symmetric priority messages of one format, a welfare optimum sorts each voter's stakes into groups of fixed sizes. The tally uses the average stake in each group. This reduces a search over randomized communication and voting rules to a finite search over group sizes. We give a calibration guarantee, a one-election incentive result and a rule for policies that can be revised.
+
+\section{A decision for a ballot designer}
+Imagine six small public projects, each separately funded, that can be accepted or rejected independently. A resident may favor three and oppose three. Separate majorities treat a daily user's strongest concern and a neighbor's slight preference alike. A second question can distinguish them. For example, \emph{which three decisions would have the largest effect on you, whichever side you support?} Everyone receives the same number of marks.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{tmp/pdfs/priority.pdf}
+\end{center}
+\vspace{-6pt}
+{\small\lab{Figure 1.} Expected improvement over six separate majority votes, as a fraction of the improvement from fully ordering the six stakes. The model uses 100 voters, independent uniform stakes and independent fair directions. Reply counts exclude the six yes/no responses. They measure the size of the answer set, not time or difficulty. Section~\ref{sec:example} gives the calculation.\par}
+
+With three marks, the model recovers $78.7\%$ of the full ranking's extra value. Two issues in each of three ordered groups recover $92.1\%$. Neither percentage measures growth in total welfare. A pilot can test whether the extra information justifies the time voters spend providing it. Section~7 compares the same fixed ballots in 6,000 simulated elections with varying policy interactions.
+
+\newpage
+\section{The welfare value of a ballot}\label{sec:model}
+There are $n$ voters and $d$ binary decisions. Write $x_j\in\{-1,1\}$ for the outcome of issue $j$. All $2^d$ packages are feasible. Differences in utility are measured in a common unit, with equal standing for each citizen. The welfare criterion is the expected average of
+\[
+             U_i(x)=c_i+\sum_{j=1}^{d}Y_{ij}x_j .
+\]
+Thus $2|Y_{ij}|$ is the absolute utility difference between the two outcomes, all else equal. This criterion requires an explicit choice of scale. It applies most directly when consequences can be compared across people, for instance in a common measure of time saved.
+
+Voter $i$ has private information $S_i$. The vectors $(S_i,Y_i)$ are independent and identically distributed across people. Write
+\[
+       \E[Y_{ij}\mid S_i]=\epsilon_{ij}D_{ij},\qquad
+       \epsilon_{ij}\in\{-1,1\},\quad D_{ij}\ge0.
+\]
+The sign is the preferred direction given available information. The magnitude $D_{ij}$ is the expected stake in that direction. We assume finite first moments. The signs are independent fair draws, independent of the vector of magnitudes. Each person's magnitudes are exchangeable across issues. They need not be independent. Randomly order ties without using the signs.
+
+\subsection{What information does the ballot collect?}
+The voter reports all preferred directions. Separately, a message $Z_i$ describes priorities using only the magnitudes and independent private randomization. Every voter uses the same reporting rule. The tally may use the full profile and randomize over all packages. The designer can specify both the reporting rule and the tally. Section~\ref{sec:incentives} addresses incentives for the proposed implementation.
+
+\begin{proposition}[Optimal tally for a given question]\label{prop:tally}
+Write $w_j(z)=\E[D_{ij}\mid Z_i=z]$. For each issue choose the sign of
+\[
+             T_j=\sum_{i=1}^n \epsilon_{ij} w_j(Z_i).
+\]
+Any tie choice is optimal. The expected gain per issue over decisions made by independent fair coins is
+\begin{equation}
+       G=\frac{1}{nd}\sum_{j=1}^d \E|T_j| .\label{eq:value}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Condition on all ballots. Independence across voters and separation of signs from magnitudes make the conditional expected coefficient of $x_j$ in average welfare exactly $T_j/n$. Its largest possible contribution is $|T_j|/n$. The package of maximizing signs attains all these upper bounds simultaneously. Take expectations and subtract the zero expected contribution of a fair coin.
+\end{proof}
+
+\lab{Imperfect forecasts.} Suppose true effects are independent and centered. A voter observes each effect correctly with independent probability $r_i$ and otherwise sees a fresh draw from the same prior. A voter who knows this positive rate rescales each perceived effect by $r_i$ to obtain its posterior mean. The ordering of issues survives that scaling. If the rate is hidden and independent of perceptions, its mean suffices.
+
+\newpage
+\section{Choosing the priority question}\label{sec:design}
+Treat the issues symmetrically. Permuting issue names must permute the probabilities of all corresponding replies. Formally, the permutation group on $d$ issues acts on a finite set of replies $\mathcal Z$, and the conditional law of $Z$ given $\sigma D$ is the law of $\sigma Z$ given $D$, for each permutation $\sigma$. Require the action on replies to be \emph{transitive}. Any reply can be turned into any other by renaming issues. For example, all choices of three issues out of six have this property. A ballot that also lets people choose how many marks to use raises a separate design question.
+
+A \emph{tier ballot} is specified by positive integers $b_1,\ldots,b_t$ summing to $d$. It groups the largest $b_1$ stakes together, the next $b_2$ together, and so on. Order within groups is unreported. Let $D_{[r]}$ be the $r$th largest stake and $I_a$ the consecutive ranks in group $a$. The number of possible replies and the weight per issue in group $a$ are
+\begin{equation}
+ N(b)=\frac{d!}{\prod_{a=1}^t b_a!},
+ \qquad
+ w_a^*=\frac{1}{b_a}\sum_{r\in I_a}\E D_{[r]} .\label{eq:tier}
+\end{equation}
+\begin{theorem}[Optimal ballot under a reply limit]\label{thm:tier}
+For any $n,d$ and any limit $B\ge1$ on the number of priority replies, there is a welfare optimum among all symmetric, transitive priority questions and all tallies that uses a tier ballot with $N(b)\le B$ and the weights in \eqref{eq:tier}. For a fixed group size sequence and nonincreasing conditional mean weights, placing the strongest stakes in the highest groups is optimal.
+\end{theorem}
+\begin{proof}
+Take an admissible question. By exchangeability and symmetry, its replies are uniform and the posterior weight vectors are permutations of a common vector $w$ sorted in decreasing order. Let $b_a$ count the multiplicities of its distinct levels. Every permutation of $w$ occurs, so $N(b)\le|\mathcal Z|$. The corresponding tier ballot fits the budget and has the stated weights by exchangeability.
+
+At the end of any group, say rank $k$, the sum of the largest $k$ posterior means is the expected total stake of the $k$ issues identified by the reply. In each realization this total is at most the sum of the $k$ largest actual stakes. Thus
+\[
+        \sum_{r\le k}w_r\ \le\ \sum_{r\le k} w_r^*,
+\]
+where $w^*$ repeats each tier weight once per slot. The total sums agree. Between group boundaries both partial sums interpolate linearly, so the inequality holds at every rank.
+
+For a fixed issue, hold the other voters' signed sum $s$ fixed. A new voter's weight is a uniform coordinate of its vector, with independent fair sign. Averaging the two signs yields $\max(|s|,w_r)$ at coordinate $r$. Summing the excesses above $|s|$ gives $\max_{0\le k\le d}\{\sum_{r\le k}w_r-k|s|\}$, which can only increase under the displayed inequalities. Replace one voter at a time and sum \eqref{eq:value} across issues. This also proves the fixed-group assertion, using the specified group boundaries even if some weights coincide.
+\end{proof}
+\lab{Design implication.} A designer need only examine the $2^{d-1}$ ways to put breaks between consecutive ranks and discard those that exceed the reply limit. The reduction allows noisy randomized questions and nonlinear tallies in the comparison. The restriction to one format rules out an additional message about a person's overall level of concern.
+
+\newpage
+\section{How many priorities should voters mark?}\label{sec:example}
+For any tier sizes, the expected gain can be computed from a single issue. Independently for each voter, draw a group $A_i$ with probability $b_a/d$ for group $a$, and a fair sign $\epsilon_i$. Then
+\[
+             G(b)=\frac{1}{n}\E\left|\sum_{i=1}^{n}\epsilon_i w_{A_i}^*\right|.
+\]
+The formula accommodates different strengths across people drawn from the common population. With one group, $G_0$ is the gain from separate majorities. Refining a group cannot reduce welfare under an optimal tally, since a tally may ignore the refinement.
+
+\subsection{Six decisions and 100 voters}
+Take independent uniform $[0,1]$ stakes, so $\E D_{[r]}=(d+1-r)/(d+1)$ by uniform order statistics. Each entry below is computed by convolving the one-voter signed weight distribution $100$ times using integer counts. The tally weights are rescaled by a common factor within each row. Aggregate ties may be resolved by fair coins.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Request & Replies & Weights & $G(b)$ & $(G(b)-G_0)/G_0$\\
+\midrule
+Directions only & 1 & 1 & 0.03979 & 0.00\%\\
+Mark one & 6 & 2, 1 & 0.04188 & 5.25\%\\
+Mark two & 15 & 11, 5 & 0.04305 & 8.18\%\\
+Mark three & 20 & 5, 2 & 0.04343 & 9.13\%\\
+Three ordered pairs & 90 & 11, 7, 3 & 0.04405 & 10.68\%\\
+Order all six & 720 & 6, 5, 4, 3, 2, 1 & 0.04441 & 11.61\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Exact enumeration reported to the precision shown. The last column compares two gains over random choice. The figure divides each such percentage by the percentage for a full ranking.\par}
+For the three-mark ballot, the top three expected stakes average $5/7$ and the bottom three average $2/7$. Hence each marked direction counts five and each other direction counts two. Every voter allocates exactly 21 weight units. Of all $2^{6-1}=32$ ordered group sizes, the three-mark ballot maximizes $G$ subject to at most 20 replies. Theorem~\ref{thm:tier} extends this comparison to the entire stated class of messages and tallies. The table shows selected designs. A limit on replies differs from a limit on groups or on voter effort.
+
+\subsection{Two decisions and a familiar ranking rule}
+For two issues a strict ranking of the four packages identifies the preferred signs and which issue is stronger. Suppose the stakes have no ties, $\mu=\E D_1>0$, and put $g=\E|D_1-D_2|/(2\mu)$. The expected high and low stakes are $\mu(1+g)$ and $\mu(1-g)$. Scoring each voter's packages by the sum of the two signed weights gives, after rescaling,
+\[
+        \left(1,\ \frac{1+g}{2},\ \frac{1-g}{2},\ 0\right).
+\]
+Uniform independent stakes yield $g=1/3$ and Borda scores proportional to $(3,2,1,0)$. The simpler ballot asks for the same information with two yes/no questions and one priority mark.
+
+\newpage
+\section{Designing and calibrating a ballot}\label{sec:incentives}
+\begin{corollary}[Balanced groups under uniform stakes]
+For a fixed number of groups and independent uniform stakes, group sizes differing by at most one maximize the leading large-electorate welfare gain. For two groups, marking about half the issues is optimal in this sense.
+\end{corollary}
+\begin{proof}
+With $d$ fixed, the central limit theorem and bounded second moments of the normalized sums give
+\[
+   \lim_{n\to\infty}\sqrt n\,G(b)
+       =\sqrt{\frac{2}{\pi}}\left(\frac{1}{d}\sum_a b_a(w_a^*)^2\right)^{1/2}.
+\]
+Averaging consecutive rank weights, spaced $1/(d+1)$ apart, reduces their sum of squares by $\sum_a (b_a^3-b_a)/(12(d+1)^2)$. Transfer one slot from a group to another at least two slots smaller. The loss strictly decreases. Iterating proves the result.
+\end{proof}
+The same limit suggests how to adapt the design to a pilot survey. Estimate the mean strength at each rank. For a fixed number of groups, partition the ordered means into consecutive intervals to minimize their total within-group squared deviations. If a few issues routinely dominate a person's stakes, smaller groups near the top may work better. For a finite electorate, evaluate $G$ directly.
+
+\begin{proposition}[Sincere participation in one election]
+With fair tie breaking, reporting each preferred direction and placing the strongest stakes first is a symmetric Bayesian Nash equilibrium for any common nonnegative, nonincreasing tier weights.
+\end{proposition}
+\begin{proof}
+Given sincere behavior by others, their weighted margin on each issue has the same symmetric distribution independent of the voter's private information. Reporting the preferred direction weakly improves its chance of winning. This chance $p(w)$ is nondecreasing in the assigned weight $w$. Assigning a larger weight $w$ to the stronger of two stakes $D\ge D'$ instead of weight $w'\le w$ gives a utility advantage $2(D-D')[p(w)-p(w')]$. Successive swaps prove optimality. This argument is interim and uses symmetry of the other votes.
+\end{proof}
+
+\begin{proposition}[Cost of estimated weights]\label{prop:sample}
+For a fixed design let weights $\widehat w$ be fitted independently of the electorate. Conditional on these weights, the expected loss per issue is at most
+\[
+           \frac{2}{\sqrt n}\left(\sum_a (b_a/d)(\widehat w_a-w_a^*)^2\right)^{1/2}.
+\]
+If $N$ independent pilot participants supply true calibrated stakes in $[0,H]$, using their sample means of within-tier averages gives unconditional loss at most $H/\sqrt{nN}$.
+\end{proposition}
+\begin{proof}
+Choosing the sign of an estimated margin instead of the true conditional margin $T$ costs at most twice the absolute error divided by $n$. Independent fair signs cancel cross terms in the error's second moment. Apply Cauchy--Schwarz. Each participant's within-tier average has variance at most $H^2/4$. Average over the pilot and apply Jensen's inequality.
+\end{proof}
+
+\newpage
+\section{When public decisions can be revised}
+An annual vote might reopen transport schedules while leaving a building plan fixed for a decade. A welfare comparison should account for how long each choice lasts. The following rule permits correlated preferences, unequal stakes, unequal forecast accuracy and arbitrary information arriving over time.
+
+Let dates be $1,\ldots,T$. At each date a publicly specified set of programs can be revised, with a separate finite choice set for each. A program can itself be a package of interacting policies. All combinations across programs must be feasible. An action stays in force until the program is next reopened. At date $s$ the welfare contribution of program $j$ using action $a$ is the integrable random variable $U_{sj}(a)$, with discount weights included. Contributions add across dates and programs.
+
+The ballot and information process and the schedule are exogenous to the actions, though they may be correlated with each other and with the payoffs. Rules have full recall of the allowed information $\mathcal H_t$. Define $\tau_j(t)$ as the next reopening of $j$ after $t$, or $T+1$ if none occurs. The next reopening need not be known when voting.
+
+\begin{theorem}[Value until the next revision]\label{thm:revision}
+On each editable program $j$ choose a maximizer of
+\begin{equation}
+      Q_{tj}(a)=\E\!\left[\sum_{s=t}^{\tau_j(t)-1}U_{sj}(a)
+                      \,\middle|\,\mathcal H_t\right].\label{eq:revision}
+\end{equation}
+This is optimal among all history-dependent randomized rules with the given information. For any such rule the exact expected loss is the expected sum, over revision opportunities, of $\max_a Q_{tj}(a)-Q_{tj}(a_{tj})$.
+\end{theorem}
+\begin{proof}
+For each program, partition the dates into its initial unalterable interval and the successive intervals in which each vote governs. The first contributes equally to all rules. Condition every other interval's contribution on the information at its beginning. Since choices cannot affect later information, future feasible actions or the schedule, all rules face the same exogenous process. Each interval contributes its conditional value in expectation. Maximizing separately attains all upper bounds and subtracting establishes the loss formula.
+\end{proof}
+
+\lab{When a simple tally suffices.} With persistent stakes and duration independent of stakes given current information, \eqref{eq:revision} reduces to expected discounted duration times the current posterior payoff. The tally in Proposition~\ref{prop:tally} then applies whenever current ballots summarize all relevant evidence. If the same people vote again on overlapping issues, earlier comparisons can sharpen the estimate.
+
+\lab{Which records help?} For a binary interval payoff $xD$, let $m$ be the posterior mean of $D$ under a short record and $m'$ the mean with additional history. The expected gain from retaining that history is $\E|m'|-\E|m|\ge0$ by conditional Jensen. It is strictly positive exactly when, on a set of short records of positive probability, the fuller assessment can have either strict sign. This gives a measurable criterion for the value of additional information before accounting for privacy costs.
+
+\newpage
+\input{paper/interactions}
+\newpage
+\section{What to test before adoption}
+\lab{An example of ballot language.} For each measure, mark yes or no. Then mark exactly three measures whose outcomes matter most to you. You can mark a measure whether you support or oppose it. On each measure a marked vote counts five and an unmarked vote counts two. The larger total wins, with ties decided by a fair draw. The \href{\repo/tree/main/examples}{worked example} illustrates this benchmark with five fictional voters.
+
+\lab{Start with the decision.} Select measures that can be funded independently. Ask for directions on all measures and compare a short priority question with a longer ranking in a pilot. Record response time, completion and how often the priority tally changes an outcome. A common budget or effects shared between programs call for evaluating feasible packages jointly.
+
+\lab{Check the objective.} Establish a defensible unit of consequence and compare the priority estimates with independent outcome evidence. A stated intensity can measure conviction without accurately forecasting a consequence. Estimate the group averages on one sample and evaluate the chosen procedure on another. Proposition~\ref{prop:sample} addresses random estimation error for a fixed ballot. It does not correct systematic errors in the welfare measure. Report impacts for relevant groups alongside the mean. Equal numbers of marks alone do not ensure equitable outcomes.
+
+\lab{Check the case for symmetry.} Large differences in expected vote margins, common shocks or strong voting blocs can invalidate the exchangeability or independence assumptions. The general principle of choosing the feasible action with the greatest posterior expected welfare still applies for a single vote. Estimate that expectation using the joint profile when voter reports are correlated. In a repeated process, check whether current choices change what people learn or which programs will be available next.
+
+\lab{Check interactions.} Suppose ballots remain as modeled but true mean welfare adds a residual $R(x)$ to the additive benchmark. The additive rule loses at most $\E[\max_x R(x)-\min_x R(x)]$ relative to the best tally of those same ballots. Its expected additive advantage is nonnegative, and the residual difference on any realization is at most its range. When interactions also change reports, a fresh ballot model is needed. The companion experiments use a split NK landscape to test comparisons of existing rules under such interactions \cite{nunley}.
+
+\subsection{Relation to earlier work}
+Casella and Gelman \cite{casella} analyze bonus votes in referenda, including noncumulative votes and weights based on order statistics. Hortala-Vallve \cite{hortala} studies allocation of voting power across decisions. Boutilier et al.\ \cite{boutilier} connect expected utilitarian welfare with scoring rules. Lang and Xia \cite{lang} study sequential decisions over multiple issues. The question here is which symmetric priority message to request at a given reply limit, jointly optimizing the message and the tally for a finite electorate. The revision result isolates when the tally can be used repeatedly. The one-election equilibrium does not imply sincere behavior across repeated elections.
+
+\subsection{Conclusion}
+A ballot designer can estimate the average stakes associated with each priority rank, group nearby ranks, and compare the resulting decisions against separate majorities. The six-issue example makes a three-mark ballot a concrete candidate for a pilot. How much the question is worth in practice depends on the accuracy of the reported priorities, the alternatives a community can jointly afford and the duration of its decisions.
+
+\newpage
+\section*{Replication and research status}
+\lab{Working draft.} This paper is part of the \href{\repo}{Voting Optimality Theory project}. AI tools assisted the mathematical derivations, implementation and writing. The draft awaits independent review. It makes no claim of publication priority. The numerical examples are model calculations, with no human-subject data.
+
+\lab{Replicate the ballot model.} From the repository root, run \texttt{python3 -B checks/priorities.py}. The program lists every ordered partition of the number of issues for $d=2,4,6$ with $n=5,100$. It writes \href{\repo/blob/main/results/priority-ballots.csv}{the full result table}. Weights there are in units of $1/[2(d+1)]$. Only common scaling within a ballot row is immaterial for decisions.
+
+For a rank interval from $l$ to $h$ in decreasing order, the integer weight is $2(d+1)-l-h$. Start with one way to obtain margin zero. For each successive voter and tier $a$, add the previous count at margin $s$ times $b_a$ to both $s+w_a$ and $s-w_a$, using integer weights. The resulting counts sum to $(2d)^n$. Multiply the mean absolute integer margin by $1/[2(d+1)n]$ to recover $G$. The graph shows $(G-G_0)/(G_{\rm rank}-G_0)$, where the denominator uses a full order of issue stakes.
+
+\lab{Checks.} The program independently enumerates 139,328 three-voter profiles for two and three issues across all tier sizes. It compares the tally with every feasible package and checks the aggregate against the margin calculation. It also checks 74 ordered posterior weight vectors in small examples. These checks complement the proofs. The exact arithmetic ends before decimal reporting. The large-electorate column uses the limiting formula.
+
+\lab{Additional materials.} A \href{\repo/blob/main/notes/ordinal-optimality.md}{companion note} develops the two-issue case, including unknown dispersion and linked ballot history. A \href{\repo/blob/main/notes/accuracy-tests.md}{second note} describes how to evaluate a fixed voting rule across populations with different forecast accuracy. The split NK simulations in that note compare Score and Borda. For the six-issue experiment run \texttt{checks/priority\_nk.py} with the external generator as described in the \href{\repo}{repository guide}. The checker compares the reduced calculation with every original package payoff on the first three draws in each setting, up to a constant for each voter.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{casella} A. Casella and A. Gelman (2008).
+\href{https://econ.columbia.edu/wp-content/uploads/sites/18/2017/10/referenda.jpube_.pdf}{A simple scheme to improve the efficiency of referenda}.
+\emph{Journal of Public Economics} 92, 2240--2261. See especially Section 7.1.2.
+\bibitem{hortala} R. Hortala-Vallve (2012).
+\href{https://doi.org/10.1177/0951629811432658}{Qualitative voting}. \emph{Journal of Theoretical Politics}.
+\bibitem{boutilier} C. Boutilier, I. Caragiannis, S. Haber, T. Lu, A. D. Procaccia and O. Sheffet (2015).
+\href{https://www.sciencedirect.com/science/article/pii/S0004370215000892}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
+\bibitem{lang} J. Lang and L. Xia (2009).
+\href{https://www.lamsade.dauphine.fr/~lang/papers/lang-xia09.pdf}{Sequential composition of voting rules in multi-issue domains}. \emph{Mathematical Social Sciences} 57, 304--324.
+\bibitem{nunley} J. Nunley (2026).
+\href{https://arxiv.org/abs/2606.02813}{Democracy on rugged landscapes: Phase transitions in optimal voting rules}. arXiv:2606.02813.
+\end{thebibliography}
+\endgroup
+\end{document}
