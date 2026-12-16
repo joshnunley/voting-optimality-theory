@@ -17,7 +17,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 | Can ties reveal how far apart voters rate their choices? | Tied rankings obtained by hiding numerical ratings. | [Rating gaps from tied ranks](output/pdf/ties.pdf), §§2–5 |
 | Can changing the count undo a change in grade labels? | Matched grade ballots, evaluated against separately elicited ratings. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
 | What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
-| How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7–9 |
+| How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Optimal additive distortion](output/pdf/additive.pdf), §§1–2, 6–7 |
 | What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
 | When is any assignment of points exactly optimal? | Each group's ballot distribution is given up to a common relabeling of the candidates. | [All sizes and all point systems](output/pdf/scoring.pdf), §§3–5 and 8 |
 | What if each voter can have a completely different distribution? | Reports are independent. The rule knows an accuracy floor and the utility scale of a report. | [Binary choices](output/pdf/majority.pdf), [finite menus](output/pdf/menus.pdf), [growing menus](output/pdf/slates.pdf) and [sharp finite bounds](output/pdf/unanimity.pdf) |
@@ -101,16 +101,19 @@ The voters may submit any rankings. What matters here is how large the utility d
 * **Differences among voters.** With arbitrary attenuation of a common curve the sharp loss becomes $\sqrt{2}-1$. With several curves, the worst loss over all sizes depends only on the share and floor of a majority group. It reaches $1/2$ when no group holds a majority. A linear program gives an optimal rule on each profile.
 * **Partial ballots.** On 203,896 ballots from twelve American Psychological Association elections in [PrefLib](https://preflib.github.io/PrefLib-Jekyll/dataset/00028), the average minimum regret under a common unattenuated curve is 0.00166 with omissions tied last and 0.12104 when all completions are possible. These numbers quantify uncertainty under two interpretations of the same ballots.
 
-## [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf)
+## [Four ranks suffice for optimal additive distortion](output/pdf/additive.pdf)
 
-[Proofs](paper/additive.tex) · [Rational certificates](checks/additive.py) · [Finite enumeration](checks/additive_counts.cpp) · [Worst profiles through 100 voters](results/additive.csv)
+[Standalone source archive](output/arxiv/additive.zip) · [LaTeX](paper/additive.tex) · [Reproduction guide](notes/additive-checks.txt) · [Rational certificates](checks/additive.py) · [Finite enumeration](checks/additive_counts.cpp) · [Worst profiles through 100 voters](results/additive.csv)
 
 Each voter has at most one unit of nonnegative utility to distribute among candidates in the order of the reported ranking. The rule observes only rankings. Its loss is the difference between the highest mean utility and that of its lottery. [Kahng and Kehne](https://ansonkahng.com/docs/papers/highstakesvoting.pdf) gave the optimal lottery program on each profile and asked for the sharp worst-case guarantee between $5/18$ and $11/27$.
 
-* **Any number of voters and candidates.** The sharp universal loss is $0.27830159364469009\ldots$, the positive root of $5x^5+42x^4+5348x^3+93960x^2-1728x-6912=0$. Reporting four ranks suffices for this guarantee.
+* **Any number of voters and candidates.** The sharp universal loss is $0.27830159364469009\ldots$, the positive root of $5x^5+42x^4+5348x^3+93960x^2-1728x-6912=0$. Four ranks suffice for this universal guarantee. The ten-voter example in §1 already forces $32/115$, exactly $1/2070$ above the previous lower bound.
 * **Shorter ballots.** The sharp bounds are $1/2$ with one rank and $1/3$ with two. The three-rank value lies between $2/7$ and $15/52$, a gap of $1/364$. Its supremum over all sizes reduces to a game on 23 rival weights.
-* **At each electorate size.** With full rankings the worst value is the same for every candidate count from three onward. For 100 voters the exact value is $1161/4172$, attained by blocs of 43, 37 and 20 voters.
+* **At each electorate size.** With full rankings the worst value is the same for every candidate count from three onward. For every electorate of at least 35 voters, four ranks preserve this exact finite-size maximum. With four voters they can cost $11/40$ against $3/11$ with full rankings. The cutoff 35 is sufficient. Its sharpness is open.
 * **Which names matter.** Whenever the optimal loss on a full profile reaches $18/65$, exactly three names appear in the first two places on more than one eighth of the ballots each. A three-by-three matrix on those names, using their original ranks, gives the unique optimal lottery. The result allows arbitrary voter weights.
+* **Near equality.** With full rankings or four reported places, loss within $\varepsilon$ of the universal bound forces all but $O(\varepsilon)$ of the ballots to begin with one of three ordered pairs. Their frequencies lie within $O(\sqrt{\varepsilon})$ of proportions that round to 43.26%, 37.26% and 19.48%.
+
+The standalone draft describes the role of OpenAI Codex in developing the proofs, code and manuscript. The finite checks are reproducible. Independent mathematical review remains outstanding. Run `make additive-arxiv` to build the paper, check the calculations and package the source with ancillary files.
 
 ## [What does voting by similarity select?](output/pdf/representatives.pdf)
 
@@ -418,7 +421,7 @@ All twenty-seven PDFs are included. Build any one with its make target, or use t
 | [What ties reveal about the strength of a preference](output/pdf/ties.pdf) | `make ties` |
 | [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf) | `make grades` |
 | [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf) | `make calibration` |
-| [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf) | `make additive` |
+| [Four ranks suffice for optimal additive distortion](output/pdf/additive.pdf) | `make additive` |
 | [What does voting by similarity select?](output/pdf/representatives.pdf) | `make representatives` |
 | [How much of an earlier vote should be remembered?](output/pdf/records.pdf) | `make records` |
 | [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf) | `make unanimity` |

@@ -147,10 +147,15 @@ representatives: paper/representatives.tex paper/style.tex results/representativ
 	$(LATEX) paper/representatives.tex
 	cp tmp/pdfs/representatives.pdf output/pdf/representatives.pdf
 
-additive: paper/additive.tex paper/style.tex results/additive.csv
+additive: paper/additive.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/additive.tex
 	cp tmp/pdfs/additive.pdf output/pdf/additive.pdf
+
+.PHONY: additive-arxiv
+additive-arxiv: additive paper/package_additive.py notes/additive-checks.txt checks/additive.py checks/additive_counts.cpp results/additive.csv
+	$(PYTHON) -B checks/additive.py
+	$(PYTHON) -B paper/package_additive.py
 
 calibration: paper/calibration.tex paper/finite_ranks.tex paper/style.tex paper/calibration_figure.py results/calibration.csv results/rank-data.csv
 	mkdir -p tmp/pdfs output/pdf

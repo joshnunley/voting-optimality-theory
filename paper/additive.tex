@@ -1,126 +1,202 @@
-\def\ManuscriptTitle{Four ranks suffice for sharp additive distortion}
-\def\RunningTitle{Sharp additive distortion}
-\def\ManuscriptSeries{Voting optimality theory}
-\input{paper/style}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,top=1in,bottom=1.06in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{link}{HTML}{005B68}
+\usepackage[colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link,
+  pdftitle={Four ranks suffice for optimal additive distortion},
+  pdfauthor={Joshua Nunley},pdfkeywords={social choice, additive distortion, minimax regret, top-k voting}]{hyperref}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\adj}{\operatorname{adj}}
 \newcommand{\val}{\operatorname{val}}
-\newcommand{\Reg}{\mathcal R}
-\newcommand{\code}{\repo/blob/main/checks/additive.py}
 \newcommand{\loss}{\rho}
-\newcommand{\mc}{\mathcal C}
+\newcommand{\lab}[1]{\par\smallskip\noindent\textbf{#1}}
+\newcommand{\repo}{https://github.com/joshnunley/voting-optimality-theory}
+\newcommand{\code}{\repo/blob/main/checks/additive.py}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
-\linespread{1.10}
+\setlist{leftmargin=*,topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.6pt plus 0.5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Four ranks suffice for optimal additive distortion}
+\fancyhead[R]{\small Joshua Nunley}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\allowdisplaybreaks[1]
+\title{\vspace{-3em}\LARGE\bfseries Four ranks suffice for optimal additive distortion}
+\author{Joshua Nunley}
+\date{\small December 2026\vspace{-1em}}
 \begin{document}
-{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
-\vspace{4pt}
-{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Four ranks suffice for sharp additive distortion\par}
-\vspace{5pt}
-{\sffamily\large\color{slate}A three-candidate reduction for ranked elections with bounded total utility\par}
-\vspace{6pt}
-\textbf{Abstract.}
-Each voter ranks the candidates and has at most one unit of nonnegative utility to distribute among them. How much mean utility can be lost by choosing a winner from the rankings alone? Over all randomized rules the sharp worst-case loss is $0.2783015936\ldots$, the positive root of an explicit quintic. This determines the constant in the question of Kahng and Kehne. For every fixed number of voters, three candidates suffice to realize the worst loss under full rankings. Whenever the optimal loss on a profile is at least $18/65$, exactly three candidates appear in the top two places on more than one eighth of the ballots each. A three-by-three matrix gives the unique optimal lottery. The sharp bound is $1/3$ with two reported ranks, between $2/7$ and $15/52$ with three, and unchanged from full rankings with four.
+\maketitle
+\begin{abstract}
+A voter who ranks one candidate above another may have a strong preference or only a slight one. How much social welfare can be lost when a voting rule sees only rankings? We study randomized rules that elect one winner when each voter's nonnegative utilities sum to at most one. Kahng and Kehne bounded the optimal worst-case loss in mean utility between $5/18$ and $11/27$. We determine its exact value, $0.2783015936\ldots$, the positive root of a quintic. The proof reduces the hardest elections to a game on three candidates and identifies the ballot frequencies near equality. Reporting the first four ranks preserves the sharp guarantee for arbitrarily many candidates. Three ranks incur loss at least $2/7$. Four ranks also preserve the exact worst-case loss at each fixed electorate size of at least 35 voters.
 
-\section{One election with 100 voters}
-Consider three candidates and the following complete rankings.
+\smallskip
+\noindent OpenAI Codex developed the proofs and drafted the manuscript. Section~\ref{sec:tools} describes its role and the computational checks.
+\end{abstract}
+
+\section{Introduction}
+Suppose a voter ranks $A$ above $B$ above $C$. The utilities $(.99,.01,0)$ and $(.51,.49,0)$ both explain that ballot. Choosing $B$ over $A$ costs the voter $.98$ in the first case and $.02$ in the second. In a close election, differences in how strongly voters feel can determine which candidate would give the electorate the highest mean utility.
+
+How well can a voting rule do without that information? One way to answer is to compare the best candidate's mean utility with the expected mean utility of the winner. The largest such difference over compatible utilities is the rule's \emph{additive distortion} on that election. Allowing a lottery over winners lets the rule hedge against several ways of assigning intensities to the same rankings.
+
+Kahng and Kehne~\cite{kk} ask this question when each voter has at most one unit of nonnegative utility to distribute across candidates. Their algorithm, \textsc{AddOpt}, finds the lottery of smallest additive distortion for any given profile. Their open question asks how large this minimum can be over \emph{all} profiles. A three-candidate cycle with equally sized blocs forces a loss of $5/18$ per voter. Their Best-or-Bust rule guarantees at most $11/27$.
+
+\subsection{A ten-voter example}
+The symmetric cycle comes close to the answer. Consider these rankings, written from best to worst, and their regret matrix $M$.
+\[
+\begin{array}{c|rrrr}
+ \text{Order}&ACB&BCA&CAB&CBA\\ \hline
+ \text{Voters}&4&4&1&1
+\end{array}
+\qquad
+ M=\frac1{20}\begin{pmatrix}0&9&8\\9&0&8\\8&8&0\end{pmatrix}.
+\]
+Entry $M_{ab}$ is the largest mean advantage of rival $a$ over winner $b$. For example, $A$ can gain one unit over $B$ from each of the four $ACB$ ballots and half a unit from the $CAB$ ballot. This gives $M_{AB}=.45$. For a fixed rival, the same utilities attain all entries of its row simultaneously, as shown in Proposition~\ref{prop:game}.
+
+Let $z=(8,8,7)^\top/23$. Direct multiplication gives
+\[
+                     Mz=\tfrac{32}{115}\one,\qquad
+                     z^\top M=\tfrac{32}{115}\one^\top.
+\]
+The first equality shows that electing according to $z$ limits the loss to $32/115$ against every rival. The second shows that any lottery loses at least that much against some rival, since the weighted average of its row payoffs is $32/115$. Hence the optimal loss here is
+\[
+                     \frac{32}{115}=\frac5{18}+\frac1{2070}.
+\]
+Can further changes to the proportions, or a larger set of candidates, force substantially more loss?
+
+\subsection{Results and approach}
+The sharp constant is $\gamma=0.2783015936\ldots$, only about $.000041$ above the ten-voter example. Theorem~\ref{thm:sharp} shows that with full rankings three candidates suffice to realize the worst case for every fixed electorate size. We also ask how far the ballots can be shortened before the universal guarantee deteriorates. The table takes the supremum over both electorate and candidate counts. The interval in the third row gives our bounds for the one remaining undetermined value.
 \begin{center}
-\begin{tabular}{rrr}
+\begin{tabular}{@{}lll@{}}
 \toprule
-$A\succ C\succ B$ & $B\succ C\succ A$ & $C\succ B\succ A$\\
+Information on each ballot & Optimal worst-case loss & Approximation \\
 \midrule
-43 voters & 37 voters & 20 voters\\
+First choice & $1/2$ & $0.50000$ \\
+First two & $1/3$ & $0.33333$ \\
+First three & $[2/7,15/52]$ & $[0.28571,0.28846]$ \\
+First four or more & $\gamma$ & $0.27830$ \\
+Full ranking & $\gamma$ & $0.27830$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Voters may care almost exclusively about their first choice. They may instead divide the value almost equally between their first two. The best lottery against all compatible allocations gives $A,B,C$ probabilities $(368,358,317)/1043$. Its worst loss per voter is $1161/4172$. No ranked election of 100 voters, with any number of candidates, forces a larger loss.
+The distinction between three candidates and four positions is essential. If every ranking is known, we can prove that the hardest elections concentrate on three names. When only three positions are known, the identities of the next candidates can themselves be a source of regret. Section~\ref{sec:model} gives a five-candidate example.
 
-The distinction between a lottery and a deterministic choice matters even here. Electing $A$ loses as much as $.47$, and either $B$ or $C$ can lose $.43$. Randomization reduces the guarantee to about $.27828$.
+The upper bound starts from the dual of \textsc{AddOpt}. Fix the weights on the rival candidates. Finite minimax then allows us to exchange the choice of a profile with the choice of a winner lottery. This leaves a single task. For each vector of rival weights, find one lottery that bounds the weighted loss on \emph{every individual ballot}. A candidate ranked $j$th can receive at most $1/j$ of the voter's utility budget. We exploit this decay to handle all but one case with a simple threshold on the weights. In the remaining case, three rivals have comparable weights. We solve their game exactly and show that its solution withstands the insertion of other candidates, even with four-place ballots.
 
-\newpage
-\section{The question and the results}
-There are $n$ voters and $m$ candidates. The ranks on a ballot are strict, beginning with rank one. Utilities are weakly decreasing along the ballot and satisfy
+The proof also describes all near-worst elections. Within $\varepsilon$ of the sharp loss, all but $O(\varepsilon)$ of the ballots start with one of three ordered pairs, up to relabeling. Their frequencies are within $O(\sqrt{\varepsilon})$ of fixed proportions whose rounded values are $43.26\%$, $37.26\%$ and $19.48\%$. The constants are independent of the number of candidates.
+
+
+\subsection{Related work}
+Caragiannis, Nath, Procaccia and Shah~\cite{cnps} study regret in implicit utilitarian voting, including the choice of subsets. In the single-winner setting the sharp universal deterministic loss is $1/2$. Kahng and Kehne~\cite{kk} study the unit-capped model used here. In their full version, Claim 3.2, Theorem 3.9 and Theorem 3.12 give the lower bound, the upper bound and the profile program, respectively. Their randomized scoring rule is asymptotically optimal within their scoring class. We use their program and determine its supremum over profiles, the question raised in their conclusion and in Chapter~3 of Kehne~\cite{kehne}. We divide total regret by the number of voters throughout.
+
+The normalization and the loss both matter. With unit-sum utilities and a \emph{ratio} objective, Ebadian et al.~\cite{ekps} obtain optimal distortion of order $\sqrt m$ for $m$ candidates. Under the additive objective studied here, the largest loss already occurs on three candidates. Work on truncation also considers how well short ballots approximate the winner or score of a specified rule~\cite{abl}. Here we optimize over all lotteries that can be chosen from the available reports, comparing their welfare with that of the best candidate under the hidden utilities.
+
+\section{The model and the main results}\label{sec:model}
+There are $n\ge1$ voters and $m\ge2$ candidates. Let $\Delta_m$ be the probability simplex on the candidates. Each voter $i$ has utilities $u_i(a)\ge0$ satisfying $\sum_a u_i(a)\le1$. A strict ranking lists candidates in weakly decreasing order of utility. A prefix reports its first $s$ places, or all $m$ if $s\ge m$. A utility profile is compatible with the reports $\sigma$ if each ballot has a completion in that order. No distributional assumption is made on the utilities or the rankings.
+
+Write $W(a)=n^{-1}\sum_i u_i(a)$. For a randomized rule choosing the lottery $p\in\Delta_m$, the loss is $\max_a W(a)-\sum_b p_b W(b)$. Only the choice of winner is randomized. The adversary chooses utilities knowing the lottery, before its draw. Define
 \[
-                   u_i(a)\ge0,\qquad \sum_a u_i(a)\le1 .
+ \loss(\sigma)=\min_{p\in\Delta_m}\max_{u\ \mathrm{compatible\ with}\ \sigma}
+      \max_a\bigg(W(a)-\sum_b p_bW(b)\bigg).
 \]
-Under a lottery $p$ the regret is the highest mean utility of a candidate minus the expected mean utility of the winner. On a profile $\sigma$ define
-\[
- \loss(\sigma)=\min_{p\in\Delta_m}\ \max_{u\ \text{compatible}}\,
-            \max_a \frac1n\sum_i\left[u_i(a)-\sum_b p_b u_i(b)\right].
-\]
-Let $R_{n,m}$ be its maximum over full profiles. A rule can choose a separate lottery on every profile. Thus $R_{n,m}$ is the minimax value over \emph{all} randomized voting rules. For a prefix ballot maximize over all completions as well.
+A rule can choose a lottery separately for every profile, so the largest $\loss(\sigma)$ is exactly the minimax loss over all randomized rules. Denote this maximum by $R_{n,m}$ for full rankings and $R^{(s)}_{n,m}$ for prefixes. Put $C_s=\sup_{n,m} R^{(s)}_{n,m}$. A rule can discard information, so $R^{(s)}_{n,m}$ is nonincreasing in $s$.
 
-\begin{theorem}[Sharp loss]\label{thm:sharp}
-Let $C=0.27830159364469009\ldots$ be the positive root of
+\begin{theorem}[Sharp additive distortion]\label{thm:sharp}
+Let $\gamma=0.27830159364469009\ldots$ be the unique positive root of
 \begin{equation}\label{eq:root}
-             5C^5+42C^4+5348C^3+93960C^2-1728C-6912=0.
+ 5\gamma^5+42\gamma^4+5348\gamma^3+93960\gamma^2-1728\gamma-6912=0.
 \end{equation}
-\begin{enumerate}
-\item With full rankings, $R_{n,m}=R_{n,3}$ for every $m\ge3$ and every $n$. Moreover $0\le C-R_{n,3}=O(n^{-2})$.
-\item With just the first four places, or all candidates if fewer, the best worst-case guarantee over all sizes is still $C$. With three places the loss can reach at least $2/7$.
-\end{enumerate}
-Both results also hold when every voter must allocate exactly one unit.
+Then
+\[
+ \sup_{n,m}R_{n,m}=C_4=\gamma, \qquad C_3\ge 2/7>\gamma.
+\]
+For every $n$ and $m\ge3$, $R_{n,m}=R_{n,3}$ and $0\le \gamma-R_{n,3}=O(n^{-2})$. For $n\ge35$ and $m\ge3$,
+\[
+                   R^{(4)}_{n,m}=R_{n,m}=R_{n,3}.
+\]
+The same statements hold if every voter's utilities must sum to exactly one.
 \end{theorem}
+The fixed-size qualification matters. With four voters and six candidates, four ranks can cost at least $11/40$, whereas full rankings cost at most $3/11$. Section~\ref{sec:finite} proves both statements. We give 35 as a sufficient threshold. Even above it, equality of the maxima allows truncation to increase the loss on particular profiles.
 
-Kahng and Kehne \cite{kk} gave bounds of $5/18$ and $11/27$ in these units, posed the problem of closing the gap and gave the optimal linear program on each full profile. We use their program. The problem here is how large its value can be, and how much of a ranking one needs to retain that guarantee. Four places suffice for the universal constant. The assertion about each fixed $n$ uses full rankings.
-
-\newpage
-\subsection{Three candidates in every difficult election}
-Write $r_i(a)$ for the rank of $a$ on ballot $i$. Define the regret matrix
+\subsection{A game on rankings}\label{sec:game}
+Write $r_i(a)$ for the rank of $a$ on ballot $i$, starting at one. For a full profile define the regret matrix
 \begin{equation}\label{eq:regret}
-                    A_{ab}=\frac1n\sum_i
-             \frac{\one_{\{r_i(a)<r_i(b)\}}}{r_i(a)}.
+ A_{ab}=\frac1n\sum_i\frac{\one_{\{r_i(a)<r_i(b)\}}}{r_i(a)}.
 \end{equation}
-The diagonal is zero. A row is an alternative against which a lottery is compared, a column a possible winner.
+Row $a$ is a rival against which the winner is evaluated, and column $b$ is a possible winner. For prefixes retain the same contribution when the row name is reported, counting every unreported name as lower. An unreported row contributes zero against reported names and $1/(s+1)$ against each \emph{other} unreported name. The diagonal is always zero.
 
-\begin{theorem}[Structure on an observed profile]\label{thm:structure}
-Suppose $\loss(\sigma)\ge h=18/65$ with full rankings. Form $S$ of the candidates who occur in the first two places on strictly more than $1/8$ of the ballots each. Then $|S|=3$. Let $B=A_{SS}$, using the \emph{original} rank denominators. The unique optimal lottery and its loss are
-\[
-        p_S=\frac{\adj(B)\one}{\one^\top\adj(B)\one},\qquad
-        p_{S^c}=0,\qquad
-        \loss(\sigma)=\frac{\det B}{\one^\top\adj(B)\one}.
-\]
-All three probabilities are positive. The result also holds for arbitrary nonnegative voter weights summing to one, with frequencies and averages weighted accordingly.
-\end{theorem}
-
-In the example on page one,
-\[
-         A=\frac1{200}\begin{pmatrix}0&86&86\\94&0&74\\77&83&0\end{pmatrix}.
-\]
-The proposed lottery equalizes the rows. The rival lottery $(3679,3569,3182)/10430$ gives the same entry in every column. This verifies optimality on that profile. The comparison with all other profiles uses the finite formula in Section~\ref{sec:finite}.
-
-The threshold is a sufficient condition near the worst case. It does not imply that three names suffice in every election. For instance, with all permutations equally frequent every off-diagonal entry of $A$ has the same positive value. Minimizing the largest row payoff then requires the uniform lottery on all candidates.
-
-\newpage
-\section{The game on rankings}\label{sec:game}
-For a fixed rival $a$ and voter $i$, all candidates above $a$ have utility at least $u_i(a)$, and $u_i(a)\le 1/r_i(a)$. Thus
+\begin{proposition}[Profile program, extending Kahng and Kehne {\cite{kk}}]\label{prop:game}
+For either information format the optimal loss is the value of the matrix game
+\begin{equation}\label{eq:game}
+ \loss(\sigma)=\val(A)=\min_{p\in\Delta_m}\max_{q\in\Delta_m}q^\top A p
+              =\max_{q\in\Delta_m}\min_{p\in\Delta_m}q^\top A p .
+\end{equation}
+In particular, the voting rule minimizes $t$ subject to $Ap\le t\one$ and $p\in\Delta_m$.
+\end{proposition}
+\begin{proof}
+Fix a rival $a$ and a completed ranking. All candidates ranked above $a$ are worth at least $u_i(a)$ to voter $i$, and $u_i(a)\le 1/r_i(a)$. Hence
 \[
  u_i(a)-\sum_b p_b u_i(b)\le
                   \frac{\sum_{r_i(b)>r_i(a)}p_b}{r_i(a)}.
 \]
-Equality holds by dividing one unit equally among the candidates through $a$. Consequently the profile value in \cite[Theorem 3.12]{kk} is
-\begin{equation}\label{eq:game}
-        \loss(\sigma)=\val(A)=\min_p\max_q q^\top A p
-                          =\max_q\min_p q^\top A p .
+Dividing one unit equally among the candidates through $a$ attains equality. If $a$ is unreported, placing it first among the omitted names maximizes this expression. That single completion works simultaneously for all columns in the row. Different rivals can require different completions, which is allowed since the two maxima over rivals and utilities commute. Now average over voters and use finite minimax. This argument also proves the unit-sum assertion. Strict utility gaps give the same supremum by mixing in arbitrarily small strictly decreasing allocations.
+\end{proof}
+
+\subsection{Two examples}
+\lab{A full profile close to the bound.} Consider 100 voters. Of these, 43 report $ACB$, 37 report $BCA$ and 20 report $CBA$, writing the favorite first. The regret matrix and optimal lotteries are
+\[
+ A=\frac1{200}\begin{pmatrix}0&86&86\\94&0&74\\77&83&0\end{pmatrix},\qquad
+ p=\frac1{1043}\begin{pmatrix}368\\358\\317\end{pmatrix},\qquad
+ q=\frac1{10430}\begin{pmatrix}3679\\3569\\3182\end{pmatrix}.
+\]
+For instance, electing $A$ can lose $.47$ to $B$. The 37 voters ranking $B$ first can each put their unit on $B$, the 20 ranking $B$ second can split theirs between $C$ and $B$, and the other 43 can value all three equally. The worst losses from electing $B$ and $C$ are both $.43$. The displayed $p$ equalizes the three rows and $q$ equalizes the columns, giving the common value $1161/4172\simeq .278284$. Section~\ref{sec:finite} explains how to check that this is the worst possible value for 100 voters.
+
+\lab{Three places can cost more.} Take five names $A,B,C,D,E$. The three equally frequent prefixes are
+\[
+                   ADE,\qquad BDE,\qquad CDE .
+\]
+Use the rival lottery $(2,2,2,1,0)/7$ on these five names. Each of the first three names heads one ballot and is omitted on two. Fix one of them as winner. Each of the latter ballots contributes
+\[
+                       2/7+1/14+1/14=3/7
+\]
+against that winner, including the possibility of placing the other omitted name fourth. The average is $2/7$. Against $D$ the average is also $2/7$, and against $E$ it is $5/14$. Thus the loss is at least $2/7>\gamma$. The lottery $(2,2,2,1,0)/7$ itself attains this lower bound. Each of the first four rows pays $2/7$ against it and the last row pays $4/21$.
+
+\subsection{From all profiles to one ballot}\label{sec:one}
+Fix the candidate set and let $M(\pi)$ denote the matrix for one ballot $\pi$, full or truncated. Put $L_\pi(q,p)=q^\top M(\pi)p$. On a full ranking, index both vectors in the order of the ballot. Then
+\[
+                     L_\pi(q,p)=\sum_{i=1}^m \frac{q_i}{i}\sum_{j>i}p_j .
+\]
+For a prefix, use these terms through position $s$ and add
+\begin{equation}\label{eq:omitted}
+       \frac1{s+1}\sum_{i\in U} q_i\sum_{j\in U\setminus\{i\}}p_j ,
 \end{equation}
-Here $q$ is a lottery on rivals. For an observed prefix of length $s<m$, place an unlisted rival first among the omitted names. In the ballot contribution to~\eqref{eq:regret} use $1/(s+1)$ for each ordered pair of distinct unlisted names. All other entries are unchanged. These formulas also give the supremum if strict utility gaps are required, by arbitrarily small mixtures with strictly decreasing allocations.
+where $U$ is the unreported set.
 
-\lab{One ballot at a time.} Hold $q$ fixed and write $q_i,p_i$ for coordinates in the order of a ballot. On a full ranking the payoff is
+\begin{lemma}[One-ballot reduction]\label{lem:single}
+For either format, the supremum of $\loss$ over finite electorates on a fixed candidate set is
 \[
-                     L(q,p)=\sum_{i=1}^m \frac{q_i}{i}\sum_{j>i}p_j .
+                    \max_q\min_p\max_\pi L_\pi(q,p).
 \]
-To bound the worst value over profiles, it suffices to give a response $p(q)$ bounding $L$ for \emph{every} order. The response in the proof need not be an election rule. The election itself solves~\eqref{eq:game} given the observed profile.
+\end{lemma}
+\begin{proof}
+Allow arbitrary distributions $\mu$ on ballots. Rational frequencies are dense, and the game value is continuous in the matrix entries, so the supremum is unchanged. By~\eqref{eq:game} maximize jointly over $\mu$ and $q$. For fixed $q$ the payoff $\sum_\pi\mu_\pi L_\pi(q,p)$ is bilinear in $\mu,p$. Interchanging their maximum and minimum by finite minimax gives the result.
+\end{proof}
+The lemma separates two different uses of a lottery. A response $p(q)$ that bounds every ballot is a tool for proving a universal guarantee. The election rule itself takes the observed matrix as input and solves Proposition~\ref{prop:game}. It never has to guess $q$.
 
-Indeed if arbitrary voting weights are allowed, the largest value is exactly
-\[
-              \max_q\min_p\max_{\text{single ballot}} L(q,p).
-\]
-First maximize jointly over $q$ and the distribution of ballots. For fixed $q$ apply finite minimax to the distribution and $p$. Rational ballot frequencies approximate every distribution, so this is also the supremum over finite populations.
+\lab{Organization of the proof.}
+Section~\ref{sec:core} solves the game when three rivals carry comparable weights and constructs a matching lower bound. Section~\ref{sec:reduce} gives two estimates that extend the solution to any number of candidates. We isolate their finite arithmetic in Appendices~\ref{sec:aff} and~\ref{sec:extra}. Section~\ref{sec:structure} then derives the structure of near-worst profiles. The fixed-electorate and short-ballot results follow in Sections~\ref{sec:finite} and~\ref{sec:short}.
 
-\lab{Proof outline.} We solve a game with three rivals, then show why larger games reduce to it. The reduction also bounds the frequency with which other candidates can intervene. This extra estimate yields the finite-electorate statement.
-
-\newpage
 \section{The three-rival game}\label{sec:core}
-Suppose $q=(a,b,c)$ with $a\ge b\ge c\ge .22$. Use $A,B,C'$ as the corresponding candidate names. Consider just the orders $AC'B,BC'A,C'BA$. With the lottery coordinates in name order, the three payoffs are the entries of $Xp$ where
+Suppose $q=(a,b,c)$ with $a\ge b\ge c\ge .22$. Use $A,B,C$ as the corresponding candidate names. Consider just the orders $ACB,BCA,CBA$. With the lottery coordinates in name order, the three payoffs are the entries of $Xp$ where
 \[
  X=\begin{pmatrix}
    0&a+c/2&a\\
@@ -128,6 +204,8 @@ Suppose $q=(a,b,c)$ with $a\ge b\ge c\ge .22$. Use $A,B,C'$ as the corresponding
    c+b/2&c&0
  \end{pmatrix}.
 \]
+Here the rows are \emph{ballots}, while the rows of $A$ in~\eqref{eq:regret} are rivals. For example, on $ACB$ electing $B$ incurs one unit against $A$ and half a unit against $C$, giving the entry $a+c/2$. The three chosen rows will suffice because once a first choice is fixed, the two possible orders of the remaining names can be compared explicitly.
+
 Put $x=\adj(X)\one$, $y=\adj(X)^\top\one$, $Z=\sum_i x_i=\sum_i y_i$ and $D=\det X$.
 
 \begin{lemma}\label{lem:core}
@@ -145,13 +223,13 @@ All entries of $y$ are positive. So are $x_1$ and $x_3$, using $2a(1-a)\le1/2<3c
      x_1 b-x_2 a=(a-b)((a+b)c-ab)/2,\qquad
      x_2 c-x_3 b=(b-c)x_1/2 .
 \]
-The right sides are nonnegative since $ab/(a+b)\le(1-c)/4<c$. Thus $x_1/a\ge x_2/b\ge x_3/c>0$. Given any first name, the larger of the two possible payoffs puts the larger remaining ratio last. These are exactly the choices in $X$, allowing ties. Now $Xx=D\one$ and $y^\top X=D\one^\top$ give both bounds.
+The right sides are nonnegative since $ab/(a+b)\le(1-c)/4<c$. Thus $x_1/a\ge x_2/b\ge x_3/c>0$. With the first name fixed, the only varying term is $q_jp_k/2$ for second name $j$ and last name $k$. It is larger when the larger remaining ratio is last. These are exactly the choices in $X$, allowing ties. Now $Xx=D\one$ and $y^\top X=D\one^\top$ give both bounds.
 \end{proof}
 
-\newpage
 \subsection{Why the constant is algebraic}
+The symmetric case $a=b=c$ gives $5/18$. Allowing unequal weights introduces two parameters. At the optimum, a quadratic in one of them and then a quartic in the other must each have a double root. These two tangencies determine the constant.
 \begin{lemma}\label{lem:root}
-The maximum of $D/Z$ on the preceding triangle is the number $C$ in~\eqref{eq:root}. It has a unique maximizing triple.
+The maximum of $D/Z$ on the preceding triangle is the number $\gamma$ in~\eqref{eq:root}. It has a unique maximizing triple.
 \end{lemma}
 \begin{proof}
 Use $u=a-b$, $v=b-c$. The triangle is $u,v\ge0$, $u+2v\le .34$. Expand
@@ -173,43 +251,389 @@ At the required maximum $w$, the quartic therefore has a double root. Its discri
 The polynomial in parentheses has just one positive root by Descartes' rule of signs. This proves the value and uniqueness. The \href{\code}{exact checks} verify the discriminant and bracket this root in an interval of length $10^{-17}$.
 \end{proof}
 
-The rival probabilities are approximately $(.34936,.34133,.30931)$. The three orders receive frequencies $(.43260,.37256,.19484)$, and the optimal election probabilities are $(.35668,.34627,.29705)$. The difference between $C$ and $5/18$ is about $.000524$ per voter.
+Write $q_*$ for the maximizing triple, $p_*=x/Z$ and $\mu_*=y/Z$ evaluated there. For explicit bounds, the polynomial in~\eqref{eq:root} changes sign between $.27830159364469009$ and $.27830159364469010$. Substitution in $H_\gamma'$ brackets the maximizing $u$ between $.008$ and $.0081$. The vertex
+\[
+             v_\gamma(u)=\frac{10u^2+3u\gamma-8u+9\gamma-2}{2(7-u)}
+\]
+then lies between $.0319$ and $.0321$. In particular the first two coordinates of $\mu_*$ lie in $(.43,.44)$ and $(.37,.38)$, respectively.
 
-\newpage
+To five decimal places the three distributions are
+\[
+\begin{array}{ll}
+ q_*   & (.34936,.34133,.30931) \quad\text{rival weights on } A,B,C,\\
+ \mu_* & (.43260,.37256,.19484) \quad\text{frequencies of } ACB,BCA,CBA,\\
+ p_*   & (.35668,.34627,.29705) \quad\text{winning probabilities of } A,B,C.
+\end{array}
+\]
+The difference between $\gamma$ and $5/18$ is about $.000524$ per voter.
+
 \subsection{Approaching the maximum with whole voters}
 The preceding construction gives the lower bound even when more candidates run. Append every extra name below the three. Against the displayed rival lottery, an extra name as winner costs at least $1/3$ on every ballot. This extends the lower bound to every $m\ge3$. The following rate of approximation will be useful for equal-weight electorates.
 
 \begin{proposition}\label{prop:round}
-For each $n$ there is a profile on three names whose value is at least $C-O(n^{-2})$.
+For each $n$ there is a profile on three names whose value is at least $\gamma-O(n^{-2})$.
 \end{proposition}
 \begin{proof}
-Write $q_*,p_*,\mu_*$ for the maximizing rival lottery, response and distribution on the three orders of Lemma~\ref{lem:core}. Let $A(\mu)$ be the ordinary regret matrix of a distribution $\mu$ on these orders. Then
+Let $A(\mu)$ be the ordinary regret matrix of a distribution $\mu$ on these orders. Then
 \[
-            q_*^\top A(\mu_*)=C\one^\top,\qquad
-            A(\mu_*)p_*=C\one .
+            q_*^\top A(\mu_*)=\gamma\one^\top,\qquad
+            A(\mu_*)p_*=\gamma\one .
 \]
 The first equality follows from $y^\top X=D\one^\top$. For the second, differentiate $\mu(q)^\top X(q)p(q)=D/Z$ at the interior maximum. The terms differentiating the lotteries vanish by the equalities for $X$ and the constant sums of probabilities. The remaining derivative in any direction $d$ of sum zero is $d^\top A(\mu_*)p_*$. Hence all entries are equal.
 
-All off-diagonal entries of $A(\mu_*)$ are positive, so its determinant is positive. In a neighborhood, solving the two equalizing systems and normalizing gives positive probabilities, smooth in $\mu$, and the value $V(\mu)$ is smooth. Its derivative along a change of frequencies of sum zero vanishes, since all three orders have payoff $C$ against $q_*,p_*$. Rounding the three frequencies to multiples of $1/n$ with sum one changes each by at most $1/n$. Taylor's theorem gives the claim.
+All off-diagonal entries of $A(\mu_*)$ are positive, so its determinant is positive. In a neighborhood, solving the two equalizing systems and normalizing gives positive probabilities, smooth in $\mu$, and the value $V(\mu)$ is smooth. Its derivative along a change of frequencies of sum zero vanishes, since all three orders have payoff $\gamma$ against $q_*,p_*$. Rounding the three frequencies to multiples of $1/n$ with sum one changes each by at most $1/n$. Taylor's theorem gives the claim.
 \end{proof}
 
 The concentration on three orders is also forced at equality in the three-name game. At $q_*$ both ratio comparisons in Lemma~\ref{lem:core} are strict. All omitted orders give strictly smaller payoffs against $p_*$. To reach the value, the mixture over the other three must equalize the columns since $p_*$ is positive. The invertibility of $X$ then gives precisely $\mu_*$.
 
-\newpage
-\section{A response that isolates three rivals}\label{sec:aff}
-The next step concerns arbitrary $m$. A first response to a rival lottery $q$ subtracts the same amount from every weight, discards negative values and rescales. The role of this response is to identify the only case that needs the exact three-name game.
+\section{Why three rivals suffice}\label{sec:reduce}
+For a full ranking set $h=18/65$. For a ballot reporting four places set $h_4=.27821$. In both cases the threshold is strictly below $\gamma$. All finite decimals in inequalities denote exact rationals.
 
-Fix $\lambda=3/25$. Choose $s>0$ with $\sum_i(sq_i-\lambda)_+=1$, and write
+\subsection{The first response}
+A useful way to suppress small rival weights is to subtract a common amount after rescaling. Take $\lambda=3/25$, and choose $\tau>0$ so that
+\begin{equation}\label{eq:first}
+             p_i=(\tau q_i-\lambda)_+,\qquad \sum_i p_i=1.
+\end{equation}
+Such a $\tau$ exists and is unique since the sum is continuous and strictly increasing once positive. Call the candidates with $p_i>0$ active and denote their set by $S$. With $t_i=\tau q_i-p_i$ we have
 \[
-     p_i=(sq_i-\lambda)_+,\qquad t_i=sq_i-p_i,\qquad
-     q_i=\frac{p_i+t_i}{1+\sum_jt_j}.
+ q_i=\frac{p_i+t_i}{1+\sum_jt_j},\qquad
+ t_i=\lambda\quad(i\in S),\qquad 0\le t_i\le\lambda\quad(i\notin S).
 \]
-Call the set $S=\{i:p_i>0\}$ active. Its members have $t_i=\lambda$, the rest have $0\le t_i\le\lambda$. All these coordinates follow their names when the ballot is reordered.
+If many rivals survive the threshold, their weights have to be spread thinly. If only one or two survive, the response concentrates on them. To quantify both effects, fix the $t_i$. Each ballot now gives a quadratic in the probabilities $p_i$, and each survivor adds $\lambda$ to the denominator. The choice $\lambda=3/25$ keeps the quadratic bounds for both formats below $\gamma$ except in the same three-name case.
 
 \begin{lemma}[Localization]\label{lem:loc}
-If any full order has $L(q,p)\ge h$, then $|S|=3$. After normalization to sum one, each of the three active rival weights lies between $.22$ and $.44$. Relative to the same normalizer, every remaining weight is at most $3/34$.
+If the first response has payoff at least $h$ on some full ranking or at least $h_4$ on some four-place ballot, then $|S|=3$. Dividing all rival weights by $\sum_{i\in S}q_i$, each active weight is in $(.22,.44)$ and each other weight is at most $T=3/34$.
+\end{lemma}
+The calculation in Appendix~\ref{sec:aff} uses the negative squares obtained by expressing the quadratic in successive tail sums. The only case that can reach the threshold has three positive coordinates. For four-place ballots the closest competing case has two reported and two omitted positive coordinates. Its bound is $34741/124875< h_4$.
+
+\subsection{The second response}
+In the exceptional case of Lemma~\ref{lem:loc}, order the active names by decreasing rival weights and normalize those weights to $(a,b,c)$. Use the three-name lottery $x/Z$ of Lemma~\ref{lem:core} on $S$, with zero elsewhere. The original rival distribution $q$ remains in the payoff. Call a candidate outside $S$ an outsider.
+
+\begin{lemma}[Insertion of other candidates]\label{lem:outside}
+The second response bounds $L_\pi(q,p)$ by $\gamma$ on every full ranking and every four-place ballot. With full rankings the bound improves to $.244$ if the first candidate is an outsider and $.267$ if the first outsider is second. With four places the bound is at most $.274$ whenever an outsider occurs in the first two places.
 \end{lemma}
 \begin{proof}
+Suppose the first two names are active. Their contributions, in units where the active rival weights sum to one, give exactly the three-name payoff, since the last active name has no response mass below it. Every outsider has coefficient at most $\max_i p_i/3$ in those units. By Lemma~\ref{lem:core}, $p_1$ is largest, $x_1\le 1/4$ and $Z\ge .56\cdot3/4$. Thus this coefficient is below $\gamma$. Restoring the denominator gives a weighted average of quantities at most $\gamma$.
+
+For the other ballots, inserting an outsider early reduces the contributions of the active names below it. Appendix~\ref{sec:extra} checks the resulting inequalities by expanding cubics in three nonnegative variables. Only the first four positions require separate consideration, as every later coefficient is at most $1/5$.
+\end{proof}
+
+\lab{Universal bound.} For every $q$, the first response either bounds all ballots by the applicable threshold or allows the second response. Lemma~\ref{lem:single} gives the upper bound $\gamma$ in both formats. Proposition~\ref{prop:round} supplies the matching supremum, and the five-candidate example in Section~\ref{sec:model} proves that three positions cannot attain it.
+
+\section{Elections close to the worst case}\label{sec:structure}
+The preceding argument locates three candidates using an optimal rival distribution. The next result identifies them directly from the ballots. All results in this section allow arbitrary nonnegative voter weights summing to one, with ballot frequencies and averages taken with those weights.
+
+\begin{theorem}[Identifying the optimal lottery]\label{thm:structure}
+Suppose $\loss(\sigma)\ge h$ with full rankings or $\loss(\sigma)\ge h_4$ with four reported ranks. Exactly three names occur in the first two places on strictly more than $1/8$ of the ballots each. Let $S$ be these names and $B=A_{SS}$, using the original matrix entries. The unique optimal lottery is positive on $S$, zero elsewhere, and satisfies
+\[
+        p_S=\frac{\adj(B)\one}{\one^\top\adj(B)\one},\qquad
+        \loss(\sigma)=\frac{\det B}{\one^\top\adj(B)\one}.
+\]
+\end{theorem}
+The threshold is important. With all permutations equally frequent, every off-diagonal entry of $A$ has the same positive value. The unique optimum then gives every candidate equal probability.
+
+\subsection{The frequency of early outsiders}
+Take an optimal rival distribution $q$ in~\eqref{eq:game}. The first response has average payoff at least $\loss(\sigma)$, so Lemma~\ref{lem:loc} identifies three active names. Let $f_1$ be the fraction of ballots starting with an outsider and $f_2$ the fraction starting with an active name followed by an outsider. Write $f=f_1+f_2$ and $\varepsilon=\gamma-\loss(\sigma)$. Applying Lemma~\ref{lem:outside} to the second response gives
+\begin{align}
+ (\gamma-.244)f_1+(\gamma-.267)f_2&\le\varepsilon &&\text{(full rankings)},\label{eq:freq}\\
+ (\gamma-.274)f&\le\varepsilon &&\text{(four ranks)}.\label{eq:freq4}
+\end{align}
+Thus $f<1/8$ for full rankings, and $f<.022$ for four ranks.
+
+\lab{Bounding the outside rows.} For any lottery supported on the three names with probabilities at most $.73$, the row payoff of every outsider is at most
+\begin{equation}\label{eq:outrow}
+               f_1+\tfrac12 f_2+\tfrac{.73}{3}(1-f_1-f_2)<h .
+\end{equation}
+On a ballot beginning with two active names, at most one active name can be below the outsider. On the other two classes use the reciprocal of the earliest possible rank. For full rankings, check the two intercepts of~\eqref{eq:freq} with $\varepsilon=\gamma-h$ and the origin. For four places use $f<.022$.
+
+\lab{A useful cap.} Let $B=A_{SS}$. Restricting the defender in this three-by-three game to probabilities at most $.73$ leaves its value at most $\max\{\val(B),.27\}$. Otherwise take a saddle point of the constrained game. The cap must bind, since an interior point relative to the cap can move toward any better unrestricted strategy. The row corresponding to a probability of $.73$ pays at most $.27$. The maximizing distribution therefore uses at most two rivals.
+
+For any such distribution, playing the same probabilities costs at most their product on every order. If one exceeds $.73$, place $.73$ on that name and $.27$ on the other. Either ordering then costs at most $.27$, also when the second rival has zero weight. If both are unreported, the two directed terms have coefficient $1/5$ each, so the same bounds hold. This contradicts the assumed value.
+
+\lab{Projection.} Delete all outsiders and close the gaps in the ranks. On four-place ballots, first complete the unreported active names in uniformly random order. Let $\bar A$ be the average matrix of the resulting three-name profile. Then $\bar A\ge B$ entrywise. This is immediate for a reported rival. With two active names omitted, their mutual entries after projection are $1/4$ in each direction. With three omitted they are $5/12$. Both dominate $1/5$. On any ballot whose first two names are active, projection leaves the entire three-by-three submatrix unchanged.
+
+\subsection{Solving the observed profile}
+\begin{proof}[Proof of Theorem~\ref{thm:structure}]
+If $\val(B)<\loss(\sigma)$, the cap argument gives a lottery on $S$ paying strictly less than $\loss(\sigma)$ on every active row. By~\eqref{eq:outrow} this lottery also pays strictly less on every outside row, a contradiction. Thus $\val(B)\ge\loss(\sigma)$.
+
+For the reverse inequality, take an optimal rival lottery for $B$. Projection gives $\bar A\ge B$. This same rival lottery thus guarantees at least $h$ in the projected profile. Applying Lemma~\ref{lem:loc} on those three names shows that each rival probability exceeds $.22$.
+
+On every original ballot with two active names first, an outsider as winner pays at least $.22+.22/2$ against this rival lottery. Hence every outside column pays at least
+\[
+               (1-f_1-f_2)\cdot .33>\tfrac78\cdot.33>\gamma .
+\]
+The projected game has value at most $\gamma$ by Lemma~\ref{lem:single}, hence so does $B$. It follows that the rival lottery guarantees $\val(B)$ in the full game, and every optimal response has zero weight outside $S$.
+
+\lab{Uniqueness.} In any three-name game of this form with value $V>1/4$, every optimal rival lottery is positive by the two-rival product bound above. An extreme optimal rival lottery $q'$ must equalize all three columns. Indeed the linear program in the two free probabilities and the value requires three independent active constraints at a vertex. The matrix $B$ is invertible. Otherwise take a nonzero left null vector. A small perturbation of $q'$ along it, followed by normalization, improves the positive value if the vector has nonzero sum. If the sum is zero, move until a coordinate vanishes, also impossible.
+
+Thus $q'^\top B=V\one^\top$, and any optimal $p$ satisfies $Bp=V\one$ by positivity of $q'$. This gives the adjugate formulas and uniqueness. If $p_j=0$, the row vector $e_j^\top B^{-1}$ has sum zero. Moving $q'$ in that direction until a probability vanishes preserves the column lower bounds, again impossible.
+
+Finally, each active row pays at least $h$. Whenever the first two names are active and that row's name is absent from them, it pays zero against $p$. Thus each active name appears in the first two places on a fraction at least $h-f_1-f_2>1/8$. All outsiders fall below that threshold. This identifies $S$ directly from the ballots.
+\end{proof}
+
+\subsection{Stability of the three ballot frequencies}
+Write $\mu_*$ for the distribution on $ACB,BCA,CBA$ obtained in Section~\ref{sec:core}. The first two places determine the projected order on each of these ballots. The next result gives a quantitative converse to the construction of $\mu_*$.
+
+\begin{theorem}[Stability]\label{thm:stab}
+For either full or four-place ballots with sufficiently small $\varepsilon=\gamma-\loss(\sigma)$, three names can be labeled $A,B,C$ so that the mass $\eta$ of ballots starting with none of $AC,BC,CB$ is $O(\varepsilon)$. The conditional frequency vector $z$ of those three pairs on the remaining ballots satisfies
+\[
+                       \|z-\mu_*\|=O(\sqrt{\varepsilon}).
+\]
+Conversely, for any such labeling with $\eta$ and $\|z-\mu_*\|$ sufficiently small,
+\[
+              \gamma-\loss(\sigma)=O\big(\eta+\|z-\mu_*\|^2\big).
+\]
+All constants are independent of the candidate and voter counts.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:structure} and sort its three names by their optimal rival probabilities $q'$ in $B$. These probabilities exceed $.22$. The lottery $p(q')=x/Z$ bounds each projected ballot by $F(q')=D/Z$ from Lemma~\ref{lem:core}. Since $\bar A\ge B$,
+\[
+             \gamma-\varepsilon\ \le\ q'^\top\bar A p(q')\ \le\ F(q')\ \le\ \gamma .
+\]
+In the coordinates $u,v$ of Lemma~\ref{lem:root}, put $v_\gamma(u)$ equal to the vertex of the quadratic in $v$ there. Completing the square gives
+\[
+   36Z(\gamma-F)=(7-u)(v-v_\gamma(u))^2-\frac{9H_\gamma(u)}{4(7-u)} .
+\]
+The quartic $H_\gamma$ has maximum zero, and its second derivative is bounded above by a negative constant on $[0,.34]$. The vertex function has bounded derivative. Hence $q'=q_*+O(\sqrt{\varepsilon})$.
+
+At $q_*$ the three orders outside $ACB,BCA,CBA$ have strictly smaller payoff against $p(q_*)$ by the strict ratio comparisons in Lemma~\ref{lem:core}. By continuity this gap is bounded below by a positive constant near $q_*$. Their total projected mass is therefore $O(\varepsilon)$. Together with~\eqref{eq:freq} or~\eqref{eq:freq4} this proves the assertion on $\eta$.
+
+Each column of $q'^\top\bar A$ is at least $\gamma-\varepsilon$. Their average under $p(q')$ is at most $\gamma$, and the three averaging weights are bounded away from zero near $q_*$. Thus each column is $\gamma+O(\varepsilon)$. Removing the exceptional ballots and conditioning changes each by $O(\eta)$, so
+\[
+                        z^\top X(q')=\gamma\one^\top+O(\varepsilon).
+\]
+The matrix $X(q_*)$ is invertible and $\mu_*^\top X(q_*)=\gamma\one^\top$. Smoothness of the inverse gives the claimed bound on $z$.
+
+Conversely the three-name game on the three specified orders has value $\gamma-O(\|z-\mu_*\|^2)$ by the argument of Proposition~\ref{prop:round}. Its rival lottery stays above $.22$ in each coordinate locally. On every retained ballot any outside winner therefore costs at least $.33$ against this lottery. Restoring the exceptional ballots reduces the guaranteed payoff by at most $\eta$, since every payoff is nonnegative and at most one.
+\end{proof}
+
+In particular the weighted profiles attaining $\gamma$ are precisely those with the indicated three initial pairs in proportions $\mu_*$, up to relabeling. Positions below the first two may be filled arbitrarily. For equal-weight voters a maximizing full profile has $\varepsilon=O(n^{-2})$, so the number of exceptional ballots is $O(1/n)$ and eventually zero. Each of the three counts then differs from its limiting proportion times $n$ by only $O(1)$.
+
+\section{Every finite electorate size}\label{sec:finite}
+Projecting onto three names means removing all others from every ballot and closing the gaps in ranks. This differs from taking the submatrix in Theorem~\ref{thm:structure}, where those gaps remain in the denominators.
+
+\begin{corollary}\label{cor:finite}
+For $n=3$ or $n\ge5$ and any $m\ge3$, a full profile is worst possible exactly when there is a fixed set of three candidates containing the first two names on every ballot and their projected profile is worst possible on three names.
+\end{corollary}
+\begin{proof}
+As shown below, $R_{n,3}\ge h$ at these sizes. Appending extra names at the bottom cannot reduce the value, since each new column dominates every old column on the original rows. Thus $R_{n,m}\ge R_{n,3}$. For a maximizing profile apply Theorem~\ref{thm:structure}. Projection can only increase the entries of $B$, proving the reverse inequality. It strictly increases at least one entry if any outsider appears in the first two places, since at least one active name with another active name below it then moves up. A strict increase is impossible at equality. Multiply by the positive optimal rival lottery of $B$ on the left and the positive optimal response of the projected game on the right. The former guarantees the original value. The latter bounds the increased payoff by that same value.
+
+Conversely, suppose each ballot begins with two of the three names and the projected game is worst possible. Then $B$ equals its projected matrix. The projected optimal rival lottery has weights above $.22$ by Lemma~\ref{lem:loc}. It gives a payoff above $\gamma$ against every outside column. This proves the reverse implication.
+\end{proof}
+
+\lab{A finite formula.} For $n\ge3$ enumerate the $\binom{n+5}{5}$ nonnegative count vectors of sum $n$ on three names. Use the six orders $ABC,ACB,BAC,BCA,CAB,CBA$. For each matrix $A$ put
+\[
+               y=\adj(A)^\top\one,\qquad Z=\one^\top y .
+\]
+Keep $\det(A)/Z$ if $Z\ne0$ and $y/Z$ is a probability vector. Every retained number is a lower bound from a rival lottery equalizing all columns. The largest is exact since at values above $1/4$ the uniqueness argument gives such a lottery. The four-voter example below also exceeds $1/4$.
+
+\subsection{Integer profiles close to the bound}
+For multiples of three use equal numbers of $ABC,BCA,CAB$ to obtain $5/18$. Let $k=(1,0,0,1,1,0)$ be one such cycle. For the other two residue classes use
+\[
+ \begin{array}{ll}
+     n=5+3t:& (2,0,1,0,0,2)+tk,\\
+     n=7+3t:& (2,1,0,2,0,2)+tk,\qquad t=0,1,\ldots .
+ \end{array}
+\]
+For these profiles let $M=nA$, $y=\adj(M)^\top\one$ and $Z=\one^\top y$. The entries of $4y$ are $7t^2\one$ plus respectively
+\[
+ (20t+16,19t+16,22t+20)^\top,\quad
+ (31t+36,28t+30,30t+36)^\top .
+\]
+Direct expansion gives
+\[
+   520(\det M-hnZ)=
+    \begin{cases}
+      t(7t^2+32t+44),& n=5+3t,\\
+      7t^3+46t^2+96t+36,& n=7+3t .
+    \end{cases}
+\]
+The lottery $y/Z$ therefore guarantees at least $h$. This completes the lower bounds used in Corollary~\ref{cor:finite}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrl}
+\toprule
+Voters & Worst loss & Decimal & One maximizing count vector\\
+\midrule
+ 3 & $5/18$ & $.277778$ & $(0,1,1,0,0,1)$\\
+ 4 & $3/11$ & $.272727$ & $(1,1,0,1,0,1)$\\
+ 5 & $18/65$ & $.276923$ & $(0,2,0,2,0,1)$\\
+ 7 & $33/119$ & $.277311$ & $(1,2,0,2,0,2)$\\
+10 & $32/115$ & $.278261$ & $(0,4,0,4,1,1)$\\
+20 & $32/115$ & $.278261$ & $(0,8,0,8,2,2)$\\
+100 & $1161/4172$ & $.278284$ & $(0,43,0,37,0,20)$\\
+\bottomrule
+\end{tabular}
+\caption{Worst full-ranking profiles with any $m\ge3$. The counts refer to $ABC$, $ACB$, $BAC$, $BCA$, $CAB$ and $CBA$ in that order. The \href{\repo/blob/main/checks/additive_counts.cpp}{enumeration} sorts first-choice counts by relabeling the candidates. The \href{\repo/blob/main/results/additive.csv}{complete table} gives exact fractions through 100 voters.}
+\end{table}
+
+\subsection{Full rankings with one, two or four voters}
+With one voter choose the favorite. With two voters choose each favorite with probability $1/2$. When the favorites differ, a rival who is one of them costs at most $1/2$ on that voter's ballot and zero on the other. Any other rival costs at most $1/4$ on each. The worst loss is $1/4$, attained by opposing rankings on two names with all other names below them. For two candidates at any $n$, the product of the two vote shares gives the profile value, hence $R_{n,2}=\lfloor n^2/4\rfloor/n^2$.
+
+For four voters the count vector $(1,0,1,0,1,1)$ gives $3/11$, with rival weights $(4,4,3)/11$ and winning probabilities $(3,3,5)/11$. Appendix~\ref{sec:four} proves the upper bound for arbitrary candidate counts. This concludes the proof of $R_{n,m}=R_{n,3}$ for all $n$ and $m\ge3$.
+
+\subsection{When do four ranks preserve the finite maximum?}
+Consider the four prefixes on six candidates given by
+\[
+             ABEF,\qquad BCEF,\qquad CDEF,\qquad DAEF .
+\]
+Both players use the uniform lottery on $A,B,C,D$. Each of these four rows and columns has average payoff
+\[
+          \tfrac14\left(\tfrac34+\tfrac14+\tfrac1{20}+\tfrac1{20}\right)
+             =\tfrac{11}{40}.
+\]
+The remaining two columns pay $3/8$ each, and the remaining rows pay $1/6$ and $1/8$. Thus the value is $11/40>3/11$. This gap results from uncertainty about the two unreported names on each ballot.
+
+For larger electorates the key comparison is between the $O(n^{-2})$ cost of rounding a three-name profile and the cost of even one ballot with an outsider in the first two positions.
+
+\begin{lemma}\label{lem:finitegap}
+For $n\ge35$,
+\[
+             R_{n,3}>h_4,\qquad n(\gamma-R_{n,3})<.0043<\gamma-.274 .
+\]
+\end{lemma}
+\begin{proof}
+We first give a uniform rounding estimate for $n\ge256$. Let $a,b,c$ with $c=1-a-b$ be the frequencies of the orders $ACB,BCA,CBA$, respectively. The matrix in~\eqref{eq:regret} is
+\[
+ M=\begin{pmatrix}
+ 0 & a & a\\
+ b+c/2 & 0 & b\\
+ c+b/2 & c+a/2 & 0
+ \end{pmatrix}.
+\]
+In particular the second-place contributions of $C$ come from $BCA$ against $A$ and from $ACB$ against $B$. Put $y=\adj(M)^\top\one$, $Z=\one^\top y$ and $D=\det M$. Then
+\begin{align*}
+ 4y&=(a^2-ab-3a+2,\ 2a(2-a-2b),\ 4ab)^\top,\\
+ 4Z&=2+ac,\\
+ 4D&=a(a^2-3ab-3a-4b^2+4b+2).
+\end{align*}
+On $[.42,.45]\times[.36,.39]$, all coordinates of $y$ are positive and $Z>1/2$. The rival lottery $y/Z$ guarantees $D/Z$. The function $G=\gamma Z-D$ is therefore nonnegative. It vanishes at the first two coordinates of $\mu_*$, which lie in $(.43,.44)\times(.37,.38)$ by Lemma~\ref{lem:root}. Hence its gradient vanishes there. The Hessian is
+\[
+ \nabla^2 G=
+ \begin{pmatrix}(3-3a+3b-\gamma)/2&(6a+8b-\gamma-4)/4\\
+ (6a+8b-\gamma-4)/4&2a\end{pmatrix}.
+\]
+The sum of the absolute values of the four entries is less than $4$ throughout the rectangle. Round the first two coordinates independently to the nearest multiples of $1/n$. Each changes by at most $1/(2n)$ and stays in the rectangle. Taylor's theorem gives $G\le 1/(2n^2)$, hence $\gamma-D/Z\le1/n^2$. This proves both inequalities for $n\ge256$.
+
+For $35\le n<256$ it suffices to exhibit one feasible rival lottery at each size. Here is the complete finite check. Put $u=\lfloor .4326 n\rfloor$ and $v=\lfloor .3726 n\rfloor$. Form the six counts
+\[
+ (j,i-j,0,l,k,n-i-l-k),\quad
+ i-u,l-v\in\{-1,0,1,2\},\quad j\in\{0,1\},\quad k\in\{0,1,2\}.
+\]
+Apply the finite formula above to each vector. At every size at least one retained value $V$ satisfies $V>h_4$ and $n(.27830159364469010-V)<.0043$. The test uses at most $96$ count vectors per size and is implemented in \texttt{check\_four\_ranks}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:sharp}]
+Take a maximizing four-place profile with $n\ge35$ and $m\ge3$. Its value is at least $R_{n,3}$ by monotonicity and the full-ranking result. By Lemma~\ref{lem:finitegap} its value exceeds $h_4$, so Theorem~\ref{thm:structure} applies. By~\eqref{eq:freq4}, $nf<1$, so no outsider occurs in the first two positions. Consequently $B$ is the matrix of the three-name profile determined by those two positions on every ballot. That profile has exactly $n$ voters and value at most $R_{n,3}$. Since the original value is $\val(B)$, equality follows. In particular, for these sizes the maximizing four-place profiles are precisely the truncations of maximizing full profiles.
+\end{proof}
+
+\section{Shorter ballots}\label{sec:short}
+Recall that $C_s$ takes the supremum over both electorate and candidate counts. We may assume $m$ arbitrarily large. Indeed, when extending the candidate set we can keep all old reports, filling any unused prefix positions with new names. Against any rival lottery on the original names, each new column costs at least as much as every original column.
+
+\begin{theorem}[Length of the ballot]\label{thm:short}
+The universal guarantees are
+\[
+          C_1=\tfrac12,\qquad C_2=\tfrac13,\qquad
+          \tfrac27\le C_3\le\tfrac{15}{52},\qquad
+          C_s=\gamma\quad(s\ge4).
+\]
+The supremum $C_3$ is unchanged if the election has exactly 46 candidates, and an optimization over just 23 rival weights determines it.
+\end{theorem}
+
+\lab{A general lower bound and the first-choice case.} For every $s$ take all ordered prefixes equally often. Against uniform rival weights a fixed column pays at least $(1-s/m)(m-s-1)/(m(s+1))$ from unlisted pairs alone, tending to $1/(s+1)$. For $s=1$ use $p=q$ in the single-ballot game of Section~\ref{sec:one}. If the reported name has rival weight $x$, the payoff is bounded by $x(1-x)+(1-x)^2/2\le1/2$. This recovers the favorite-only bound in \cite{kk}.
+
+\subsection{A response for two places}
+An explicit response in the single-ballot game gives the matching upper bound even for two places. Choose $a$ so the following coordinates sum to one.
+\begin{equation}\label{eq:two}
+             p_i=\max\{q_i/2,\ 2q_i-a\}.
+\end{equation}
+The sum decreases continuously from two to one half as $a$ increases from zero to two and is strictly decreasing while above one half. Write $H$ for the indices using the second expression, $k=|H|$ and $r=\sum_{i\in H}q_i$. Normalization gives $ka=(3r-1)/2$ with $k\ge1$.
+
+The response satisfies
+\[
+ I=q^\top p\ge 2r^2/k-ar=(r^2+r)/(2k)\ge a,
+\]
+by Cauchy--Schwarz and $(1-r)^2\ge0$. For a ballot reporting two names in order, write $x,y$ for their rival weights and $P,Q$ for their response weights. Including the term for unlisted pairs gives
+\begin{align*}
+ 3L&=3x(1-P)+\tfrac32 y(1-P-Q)\\
+   &\qquad +(1-x-y)(1-P-Q)-I+xP+yQ,\\
+ 1-3L&=(I-a)+(P-2x+a)+(Q-y/2)+(x+y/2)(P-Q).
+\end{align*}
+The first three terms in the last line are nonnegative. When $x\ge y$ the last one is also nonnegative. Otherwise the middle two sum to at least $3(y-x)/2$ by using $P\ge x/2$ and $Q\ge2y-a$. The last term costs at most this much, since $Q-P\le2(y-x)$ and $x+y/2\le3/4$ for $x<y$, $x+y\le1$. Thus $L\le1/3$ for every ballot. As with four places, the actual voting rule uses the profile program.
+
+\subsection{The remaining interval for three places}
+The five-candidate example of Section~\ref{sec:model} gives $2/7$. To obtain the upper bound repeat~\eqref{eq:tail} with $\lambda=1/9$, $g\le3$ and $1/4$ in place of $1/5$ for the omitted term. The same face calculations give the following exact maxima over all $1\le\ell\le8$.
+\[
+\begin{array}{c|cccc}
+  g&0&1&2&3\\ \hline
+  \text{maximum}&7/32&147/520&15/52&19321/67392
+\end{array}
+\]
+For $\ell\ge8$, incrementing $\ell$ increases the numerator by at most $1/(4\cdot8\cdot9)+\lambda/4<15\lambda/52$. For $\ell=0$ and $g\ge1$ the maximum is bounded by the case $g-1,\ell=1$, since a single final name contributes nothing. This leaves a gap of $1/364$ for three places. Monotonicity in $s$ and Theorem~\ref{thm:sharp} give the result for $s\ge4$.
+
+\subsection{A fixed number of names suffices}
+Let $r=23$. Consider the following auxiliary game on $r$ names. Both $q,p$ are supported on these names, but a prefix may include blank positions occupied by distinct additional names of zero weight. Put
+\[
+       J=\max_{q\in\Delta_r}\min_{p\in\Delta_r}\max_{\text{prefix}} L(q,p).
+\]
+We prove $C_3=J$. In particular $J\ge2/7$ by using the five-name example with additional zero weights.
+
+\lab{Upper bound.} Sort $q$ in decreasing order and write it as a mixture of uniform lotteries $u_j$ on the first $j$ names, with mixing weights $j(q_j-q_{j+1})$, using $q_{m+1}=0$. Assume $m\ge r$. For the part with $j\le r$, normalize that part and use an optimal response in the auxiliary game. If its mass is zero use any lottery on the first $r$ names. Against $u_j$ with $j>r$, any such response pays at most
+\[
+   \frac{j-1}{4j}+\frac1j
+     \left[(1-\tfrac14)+(\tfrac12-\tfrac14)+(\tfrac13-\tfrac14)\right]
+          =\frac14+\frac{5}{6j}<\frac27 .
+\]
+Indeed each selected name is among the first $j$. Its own term vanishes and only three rivals can cost more than $1/4$ per unit. Combining the bounds proves $C_3\le J$.
+
+\lab{How many blanks are needed?} Move blanks to the end, which cannot hurt the maximizing player. With at most one name reported so far, let $U$ be the unreported set among the $r$ names. A name $a\in U$ can be inserted in the next place $h\le2$ without reducing the payoff. The change is
+\[
+  (1/h-1/4)q_a\sum_{b\in U\setminus\{a\}}p_b
+       -\tfrac14 p_a\sum_{b\in U\setminus\{a\}}q_b .
+\]
+Its sum over $a\in U$ is nonnegative. Hence the maximizing player needs at most one blank, in last place. This reduction holds for every $p$, before taking the minimum.
+
+\lab{Lower bound.} Fix a maximizing $q$ in the auxiliary game. By finite minimax there is a distribution of these reduced prefixes giving at least $J$ against every original column. Introduce $r$ additional names. Whenever the last place is blank, fill it uniformly from the additional names. The first $r$ column payoffs are unchanged.
+
+For one prefix let $z$ be the payoff against an unlisted additional name. Against an original name $i$ the payoff is at most $z-q_i/4$. The selected name never contributes its own weight, and rivals below it cannot increase the column. Averaging over the $r$ original names therefore gives at most $z-1/(4r)$.
+
+Against any fixed additional name the expected payoff is at least $z-1/(4r)$, since the chance it fills a blank is at most $1/r$ and a third-place blank costs at most the omitted rival mass times $1/4$. Consequently each additional column gives at least the average of the original columns after mixing over prefixes. This guarantees $J$ against every column on $2r=46$ names. Approximation of the ballot distribution by rational frequencies finishes the proof of Theorem~\ref{thm:short}.
+
+\subsection{What remains to be determined}
+The auxiliary game has fixed dimension, independent of both voter and candidate counts. For each fixed rival vector its inner optimization is a linear program with at most $23\cdot22\cdot22$ prefix constraints. It remains open whether a ballot distribution forces a value above $2/7$. The larger value $15/52$ comes from optimizing a bound on one particular family of responses.
+
+\section{Scope and computation}\label{sec:tools}
+The unit budget is substantive. A voter equally pleased by five candidates can assign at most one fifth of a unit to each. A bound of one on each utility separately would allow all five to receive one. The reciprocal-rank argument depends on the total budget. The model also assumes that reported orders agree with utilities. The guarantees describe expected loss under the winner lottery in the worst compatible election. A claim about typical welfare would require additional information about preferences.
+
+\lab{Reproducibility.} The finite calculations in the proofs use rational arithmetic. The ancillary files include the code and the table of finite profiles. The \href{\code}{Python checker} implements the coefficient and quadratic tests, the bounds for finite electorates, and the four-voter enumeration. It requires only the standard library. The separate \href{\repo/blob/main/checks/additive_counts.cpp}{C++ enumeration} computes \href{\repo/blob/main/results/additive.csv}{maximizing profiles through 100 voters}. The stated inequalities use exact values or enclosing rational endpoints. Numerical approximations are included for interpretation.
+
+\lab{AI contribution and verification.} Joshua Nunley posed the broader question of optimizing over classes of voting methods and directed the research. OpenAI Codex identified the additive-distortion problem in the literature, developed the mathematical arguments, wrote and ran the verification programs, and generated the text of this manuscript. The calculations check specified algebraic identities and finite cases. They do not constitute a formal verification of the proofs. This draft has not undergone independent mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{abl} M. Ayadi, N. Ben Amor and J. Lang (2020).
+\href{https://arxiv.org/abs/2002.06009}{Approximating voting rules from truncated ballots}.
+\emph{Multi-Agent Systems and Agreement Technologies}, LNCS 12520, 279--298.
+\bibitem{cnps} I. Caragiannis, S. Nath, A. D. Procaccia and N. Shah (2017).
+\href{https://procaccia.info/wp-content/uploads/2017/01/implicit.pdf}{Subset selection via implicit utilitarian voting}.
+\emph{Journal of Artificial Intelligence Research} 58, 123--152.
+\bibitem{ekps} S. Ebadian, A. Kahng, D. Peters and N. Shah (2022).
+\href{https://doi.org/10.1145/3490486.3538339}{Optimized distortion and proportional fairness in voting}.
+\emph{Proceedings of the 23rd ACM Conference on Economics and Computation}, 563--600.
+\bibitem{kk} A. Kahng and G. Kehne (2022).
+\href{https://doi.org/10.1609/aaai.v36i5.20443}{Worst-case voting when the stakes are high}.
+\emph{Proceedings of the AAAI Conference on Artificial Intelligence} 36(5), 5100--5107.
+\href{https://ansonkahng.com/docs/papers/highstakesvoting.pdf}{Full version}.
+\bibitem{kehne} G. Kehne (2023).
+\href{https://gregorykehne.com/assets/papers/thesis.pdf}{\emph{Algorithms for Voting and Group Selection}}.
+Ph.D. dissertation, Harvard University, Chapter 3.
+\end{thebibliography}
+
+\appendix
+
+\section{Calculations for the first response}\label{sec:aff}
+We prove Lemma~\ref{lem:loc}, using the response~\eqref{eq:first}. Throughout the calculation $p$ is held fixed while inactive $t_i$ vary over $[0,\lambda]$. The active $t_i$ are fixed at $\lambda$, so the response to each resulting $q$ is still $p$.
+\subsection{Full rankings}
+
 For any fixed order, a maximum over the inactive $t_i$ occurs at endpoints since the ratio is linear fractional in each. Delete names with $p_i=t_i=0$. This can only improve the payoff by reducing denominators of later terms. For the $d$ remaining positions write $R_i=\sum_{j\ge i}p_j$. The quantity to bound is
 \[
        F_d(p)=\frac{Q+\lambda\sum_{i=2}^d R_i/(i-1)}{1+d\lambda},
@@ -222,7 +646,6 @@ where $R_{d+1}=0$. The identity $2p_i R_{i+1}=R_i^2-R_{i+1}^2-p_i^2$ gives
 \]
 In particular the optimization on each simplex is strictly concave.
 
-\newpage
 Equating the first derivatives on the simplex gives the following maxima.
 \begin{center}
 \begin{tabular}{rrr}
@@ -254,162 +677,84 @@ Only $d=3$ remains. Fixing the indicated coordinate at $z$ and maximizing over t
 \end{array}
 \]
 Each is less than $h$ outside $.22<(z+\lambda)/(1+3\lambda)<.44$, including the endpoints. Thus all three positions are active, giving the required interval. Each other normalized rival weight is at most $\lambda/(1+3\lambda)=3/34$.
-\end{proof}
+\subsection{Four-place ballots}
+Now suppose four ranks are observed, with $m>4$. The payoff for the unlisted names $U$ is
+\[
+                  \frac15\sum_{i\in U} q_i\sum_{j\in U\setminus\{i\}}p_j .
+\]
+It is added to the usual terms for ranks one through four. Use the first response~\eqref{eq:first}. As before, maximize over the endpoints for inactive weights. An inactive name in $U$ contributes at most $1/5$ per unit of its weight, so one can set that weight to zero when testing a bound above $1/5$. Move zero-weight reported names to the end of the prefix, preserving the order of the others and keeping $U$ fixed. This can only increase the payoff.
 
-The proof only uses $\lambda$ as an auxiliary constant. The choice $3/25$ lets the same response work in the analysis of four reported ranks below.
+There are now $g\le4$ retained names in the prefix, each with $t_i=\lambda$. Let $\ell$ be the number of active omitted names, of total response mass $P$. When $\ell=0$ we have just $F_g$. Otherwise the payoff is bounded by
+\begin{equation}\label{eq:tail}
+      \frac{\displaystyle\sum_{i=1}^g(p_i+\lambda)
+             (1-p_1-\cdots-p_i)/i+
+             \frac15\left[(1-1/\ell)P^2+\lambda(\ell-1)P\right]}
+           {1+\lambda(g+\ell)} .
+\end{equation}
+Indeed the sum of squares of the $\ell$ masses is at least $P^2/\ell$. The variables $p_1,\ldots,p_g,P$ are nonnegative and sum to one.
 
-\newpage
-\section{What can the remaining candidates change?}\label{sec:extra}
-Once three names are identified by Lemma~\ref{lem:loc}, call the remaining names outsiders. Normalize the active rival weights to $(a,b,c)$ in decreasing order. Replace the first response by the lottery $p=x/Z$ of Lemma~\ref{lem:core} on these three names, zero elsewhere. Retain the \emph{original} $q$ in the payoff.
+For $\ell\ge5$, increasing $\ell$ by one increases the numerator by at most $1/150+\lambda/5<h_4\lambda$. It suffices to check $\ell\le5$ for a bound of $h_4$. The maxima below are rounded up to five decimal places. The marked case is the three-position quadratic $F_3$. The entry rounded up to $.27821$ is strictly smaller than $h_4$, since its exact value is $34741/124875$.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$g\backslash\ell$ & 1&2&3&4&5\\
+\midrule
+0 & .00000 & .10000 & .13334 & .15000 & .16000\\
+1 & .25291 & .26731 & .26590 & .26119 & .25586\\
+2 & $F_3$ & .27821 & .27334 & .26815 & .26336\\
+3 & .27452 & .27175 & .26987 & .26683 & .26298\\
+4 & .26351 & .26345 & .26414 & .26226 & .25924\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\begin{lemma}[Early outsiders]\label{lem:outside}
-On every full ballot $L(q,p)\le C$. The bound improves to $.244$ when an outsider is first, and $.267$ when the first outsider is second.
-\end{lemma}
+For completeness the \href{\code}{check} takes each nonempty subset of coordinates as the support. Write the numerator as $p^\top H p/2+d^\top p$ on the simplex, appending $P$ as the last coordinate. In the first sum use $\sum_{j>i}p_j$ for the remaining mass. On each support solve $Hp+d=\mu\one$ and $\sum p_i=1$, restricted to that support. Keep nonnegative solutions and take the largest value over all supports. A singular consistent system has a line of stationary solutions with constant value, so its maximum also occurs on a smaller face. This justifies skipping singular systems.
 
-The estimate will distinguish a three-name game hidden within a larger election from a game where several rival weights are merely small. We give the finite polynomial checks explicitly. They involve only three real variables, fewer than ten orders of insertion and no search over electorates.
+If the payoff reaches $h_4$, the only possibilities are $g=3,\ell=0$ and $g=2,\ell=1$. In both, $F_3$ applies and the same coordinate bounds show that all three names are active. The case $m\le4$ already follows from the full-ranking calculation. This proves Lemma~\ref{lem:loc}.
 
-\begin{proof}
-In units where the active rival weights sum to one, let $T=3/34$. Each outsider has weight between zero and $T$. As before, it suffices to check endpoints, restoring the denominator $1+\sum_{\rm out}t'_i$ for the extra weights $t'_i$ in these units. An outsider in position $i$ adds at most $t'_i/i$ to the numerator. Thus for any bound at least $1/5$ we can discard all outsiders at positions five and later, since deleting them improves the active terms. Those at position four contribute at most $t'_4/4$. We handle this one position separately.
+\section{Checking early outsiders}\label{sec:extra}
+We complete Lemma~\ref{lem:outside}. Recall the normalization in that lemma. The active rival weights $(a,b,c)$ sum to one, every outsider weight lies in $[0,T]$ with $T=3/34$, and $p$ is $x/Z$ on the three active names. The denominator for the original payoff includes the factor one plus the sum of outsider weights.
 
-Among the first three places, delete names of zero weight, moving later entries forward. If the first name is an outsider its weight can be raised to $T$, since the coefficient of its weight in the numerator is one. If the first outsider is second and has weight zero, we can move any later positive outsider weight into this place and delete its old occurrence. This increases its coefficient. If there is none, retain the zero at position two to preserve the estimate. Equivalently one can first discard all outsiders beyond the third position, then make these reductions.
+\subsection{Why four positions suffice for this calculation}
+For full orders, an outsider in position five or later contributes at most $1/5$ per unit of weight. To test a bound above $1/5$ we may set these weights to zero and delete those names, moving any later active names forward. More explicitly, subtract the proposed bound times the denominator from the numerator. The deleted terms have nonpositive net contribution, and the retained terms can only increase. For four-place ballots the same argument sets all omitted outsider weights to zero, leaving the omitted active names in place.
 
-With no remaining outsider use Lemma~\ref{lem:core}. For the other cases the following calculation bounds the payoff before restoring any contribution from position four.
+For a four-place ballot with at most one active name omitted, the resulting payoff agrees with a full completion that puts that name first among those omitted. It remains to check full orders with an early outsider and four-place ballots with at most one active name \emph{reported}. In all cases the numerator minus the proposed bound times the denominator is affine in each remaining outsider weight. Thus we only need weights $0,T$.
 
-\newpage
-\subsection{A certificate on a triangle}
-For a permutation of the three names and a set $I\subseteq\{1,2,3\}$, insert outsiders at exactly the positions in $I$. Write $r_j$ for the resulting list of rival weights using $T$ on $I$, and $z_j$ for the entries of $x$ in the same order with zeros inserted. To test an upper bound $b_0$ form
+\subsection{A coefficient certificate}
+Fix a permutation of the three active names. Encode the first four places by a word on $\{A,0,T\}$, where $A$ uses the next active name in the permutation and the other symbols are outsider weights. Pad a short full order by zeros. In the full case append unused active names in permutation order. In the truncated case let $U$ consist of those unused names.
+
+Write $r_j$ for the rival weight in position $j$ and $z_j$ for the corresponding entry of $x$, zero on outsiders. Let $k$ count the symbols $T$. For a proposed bound $b_0$, compute
 \begin{equation}\label{eq:cubic}
-       G=\sum_j\frac{r_j}{j}\sum_{k>j}z_k
-                    -b_0(1+T|I|)Z .
+ G=\sum_{j}\frac{r_j}{j}\left(Z-\sum_{i\le j}z_i\right)
+  +\frac15\sum_{i\in U}q'_i\sum_{j\in U\setminus\{i\}}x_j
+  -b_0(1+kT)Z ,
 \end{equation}
-The degree is at most three. Use the triangle with vertices
+where $q'=(a,b,c)$. The first sum includes appended names for a full ranking, in which case $U$ is empty. For a prefix it runs only through the four reported places.
+
+This is a polynomial of degree at most three. Use barycentric coordinates $s_1,s_2,s_3$ for the triangle with vertices
 \[
-       (1/3,1/3,1/3),\quad (.56,.22,.22),\quad (.39,.39,.22).
+      (1/3,1/3,1/3),\qquad (.56,.22,.22),\qquad (.39,.39,.22).
 \]
-Write $(a,b,c)$ as their convex combination with coordinates $s_1,s_2,s_3$. Homogenize $G$ to degree three by multiplying each term of degree $j$ by $(s_1+s_2+s_3)^{3-j}$. Multiply once more by $(s_1+s_2+s_3)^4$. The largest coefficient, over all monomials and all six permutations, is negative in each row.
+The triangle contains every sorted triple with $c\ge .22$. Homogenize to degree $d$ by multiplying each term of degree $j$ by $(s_1+s_2+s_3)^{d-j}$. The largest coefficient in each case, across all words, all six permutations and all monomials, is as follows.
 \begin{center}\small
-\begin{tabular}{lrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-$I$ & $b_0$ & Largest coefficient\\
+Words & Forms & $b_0$ & $d$ & Largest coefficient\\
 \midrule
-$\{1\}$ & $.240$ & $-231/21250$\\
-$\{1,2\}$ & $.240$ & $-1681/80000$\\
-$\{1,3\}$ & $.240$ & $-20979/1360000$\\
-$\{1,2,3\}$ & $.240$ & $-69311/2656250$\\
-$\{2\}$ & $.267$ & $-1733/1836000$\\
-$\{2,3\}$ & $.267$ & $-77/10200$\\
-$\{3\}$ & $.2783$ & $-46739/6120000$\\
+Full, position 1 outside &324& $.244$& 3 & $-43731/3400000$\\
+Full, $A$ then outsider &108& $.267$& 5 & $-15569/22950000$\\
+Prefix, at most one $A$ &288& $.274$& 4 & $-2427/6800000$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The $\{2\}$ check with weight zero in place of $T$ is also strictly negative. Since the variables are nonnegative and sum to one, these signs prove $G<0$. The \href{\code}{verification} reconstructs each cubic from its values on the ten integer triples of sum three, using exact rational arithmetic.
+For example, there are $2\cdot3^3$ words in the first row and $2^4+4\cdot2^3$ in the third. To reproduce the table one can expand~\eqref{eq:cubic} directly. Equivalently, for each integer triple $e\ge0$ with $\sum e_i=3$, evaluate $27G$ at barycentric coordinates $e/3$. Solve the ten linear equations for the ten coefficients of the homogeneous cubic, using monomials $s^\alpha$ of total degree three evaluated at $e$. Multiply by $(s_1+s_2+s_3)^{d-3}$ and take the largest coefficient. All entries use rational arithmetic. Negativity proves the desired inequalities because the coordinates are nonnegative and sum to one.
 
-Restoring position four can increase $.240$ to at most $(.240+T/4)/(1+T)<.244$. All other bounds already exceed $1/4$. This proves the lemma.
-\end{proof}
+\clearpage
+\section{The full-ranking bound with four voters}\label{sec:four}
 
-\newpage
-\subsection{From a bound on each order to a bound on frequencies}
-The universal full-ranking upper bound now follows. For any $q$, the response of Lemma~\ref{lem:loc} either bounds every order by $h<C$ or leads to the response of Lemma~\ref{lem:outside}. Equation~\eqref{eq:game} proves the claim.
-
-Now take a profile with value at least $h$ and an optimal $q$ for that profile. Lemma~\ref{lem:loc} supplies three active names. Let $f_1$ be the fraction of ballots starting with an outsider and $f_2$ the fraction with an active name first and an outsider second. The second response gives
-\begin{equation}\label{eq:freq}
-            (C-.244)f_1+(C-.267)f_2\le C-h .
-\end{equation}
-In particular $f_1+f_2<1/8$. In the following argument all averages may use arbitrary voter weights.
-
-\lab{What an outsider can claim.} For any lottery supported on the three names with probabilities at most $.73$, the row payoff of every outsider is at most
-\begin{equation}\label{eq:outrow}
-               f_1+\tfrac12 f_2+\tfrac{.73}{3}(1-f_1-f_2)<h .
-\end{equation}
-On a ballot beginning with two active names, at most one active name can be below the outsider. On the other two classes use the reciprocal of the earliest possible rank. The strict inequality follows by checking the two intercepts of~\eqref{eq:freq} and the origin.
-
-\lab{A useful cap.} Let $B=A_{SS}$. Restricting the defender in this three-by-three game to probabilities at most $.73$ leaves its value at most $\max\{\val(B),.27\}$. Otherwise take a saddle point of the constrained game. The cap must bind, since an interior point relative to the cap can move toward any better unrestricted strategy. The row corresponding to a probability of $.73$ pays at most $.27$. The maximizing distribution therefore uses at most two rivals.
-
-For any such distribution, playing the same probabilities costs at most their product on every order. If one exceeds $.73$, place $.73$ on that name and $.27$ on the other. Either ordering then costs at most $.27$, also when the second rival has zero weight. This contradicts the assumed value.
-
-\newpage
-\subsection{Solving the observed profile}
-\begin{proof}[Proof of Theorem~\ref{thm:structure}]
-By~\eqref{eq:outrow} and the cap argument, $\val(B)\ge\loss(\sigma)$. Conversely, take an optimal rival lottery for $B$. Removing all outsiders from all ballots only increases the entries of $B$. This same rival lottery thus guarantees at least $h$ in the projected profile. Applying Lemma~\ref{lem:loc} on those three names shows that each rival probability exceeds $.22$.
-
-On every original ballot with two active names first, an outsider as winner pays at least $.22+.22/2$ against this rival lottery. Hence every outside column pays at least
-\[
-               (1-f_1-f_2)\cdot .33>\tfrac78\cdot.33>C .
-\]
-The projected game has value at most $C$, hence so does $B$. It follows that the rival lottery guarantees $\val(B)$ in the full game, and every optimal response has zero weight outside $S$.
-
-\lab{Uniqueness.} In any three-name game of this form with value $V>1/4$, every optimal rival lottery is positive by the two-rival product bound above. An extreme optimal rival lottery $q'$ must equalize all three columns. Indeed the linear program in the two free probabilities and the value requires three independent active constraints at a vertex. The matrix $B$ is invertible. Otherwise take a nonzero left null vector. A small perturbation of $q'$ along it, followed by normalization, improves the positive value if the vector has nonzero sum. If the sum is zero, move until a coordinate vanishes, also impossible.
-
-Thus $q'^\top B=V\one^\top$, and any optimal $p$ satisfies $Bp=V\one$ by positivity of $q'$. This gives the adjugate formulas and uniqueness. If $p_j=0$, the row vector $e_j^\top B^{-1}$ has sum zero. Moving $q'$ in that direction until a probability vanishes preserves the column lower bounds, again impossible.
-
-Finally, each active row pays at least $h$. Whenever the first two names are active and that row's name is absent from them, it pays zero against $p$. Thus each active name appears in the first two places on a fraction at least $h-f_1-f_2>1/8$. All outsiders fall below that threshold. This identifies $S$ directly from the ballots.
-\end{proof}
-
-\newpage
-\section{Every finite electorate size}\label{sec:finite}
-Projecting onto three names means removing all others from every ballot and closing the gaps in ranks. This differs from taking the submatrix in Theorem~\ref{thm:structure}, where those gaps remain in the denominators.
-
-\begin{corollary}\label{cor:finite}
-For $n=3$ or $n\ge5$ and any $m\ge3$, a full profile is worst possible exactly when three names fill the top two places on every ballot and their projected profile is worst possible on three names.
-\end{corollary}
-\begin{proof}
-As shown below, $R_{n,3}\ge h$ at these sizes. Appending extra names at the bottom shows $R_{n,m}\ge R_{n,3}$. For a maximizing profile apply Theorem~\ref{thm:structure}. Projection can only increase the entries of $B$, proving the reverse inequality. It strictly increases at least one entry if any outsider appears in the first two places, since at least one active name with another active name below it then moves up. A strict increase is impossible at equality. Multiply by the positive optimal rival lottery of $B$ on the left and the positive optimal response of the projected game on the right. The former guarantees the original value, the latter bounds the increased payoff by the same value.
-
-Conversely, suppose each ballot begins with two of the three names and the projected game is worst possible. Then $B$ equals its projected matrix. The projected optimal rival lottery has weights above $.22$ by Lemma~\ref{lem:loc}. It gives a payoff above $C$ against every outside column. This proves the reverse implication.
-\end{proof}
-
-\lab{A finite formula.} For $n\ge3$ enumerate the $\binom{n+5}{5}$ nonnegative count vectors of sum $n$ on three names. Use the six orders $ABC,ACB,BAC,BCA,CAB,CBA$. For each matrix $A$ put
-\[
-               y=\adj(A)^\top\one,\qquad Z=\one^\top y .
-\]
-Keep $\det(A)/Z$ if $Z\ne0$ and $y/Z$ is a probability vector. Every retained number is a lower bound from a rival lottery equalizing all columns. The largest is exact since at values above $1/4$ the uniqueness argument gives such a lottery. The four-voter example below also exceeds $1/4$.
-
-\newpage
-\subsection{Integer profiles close to the bound}
-For multiples of three use equal numbers of $ABC,BCA,CAB$ to obtain $5/18$. Let $k=(1,0,0,1,1,0)$ be one such cycle. For the other two residue classes use
-\[
- \begin{array}{ll}
-     n=5+3t:& (2,0,1,0,0,2)+tk,\\
-     n=7+3t:& (2,1,0,2,0,2)+tk,\qquad t=0,1,\ldots .
- \end{array}
-\]
-For these profiles let $M=nA$, $y=\adj(M)^\top\one$ and $Z=\one^\top y$. The entries of $4y$ are $7t^2\one$ plus respectively
-\[
- (20t+16,19t+16,22t+20)^\top,\quad
- (31t+36,28t+30,30t+36)^\top .
-\]
-Direct expansion gives
-\[
-   520(\det M-hnZ)=
-    \begin{cases}
-      t(7t^2+32t+44),& n=5+3t,\\
-      7t^3+46t^2+96t+36,& n=7+3t .
-    \end{cases}
-\]
-The lottery $y/Z$ therefore guarantees at least $h$. This completes the lower bounds used in Corollary~\ref{cor:finite}.
-
-\begin{center}\small
-\begin{tabular}{rrrl}
-\toprule
-Voters & Worst loss & Decimal & One maximizing count vector\\
-\midrule
- 3 & $5/18$ & $.277778$ & $(0,1,1,0,0,1)$\\
- 4 & $3/11$ & $.272727$ & $(1,1,0,1,0,1)$\\
- 5 & $18/65$ & $.276923$ & $(0,2,0,2,0,1)$\\
- 7 & $33/119$ & $.277311$ & $(1,2,0,2,0,2)$\\
-10 & $32/115$ & $.278261$ & $(0,4,0,4,1,1)$\\
-20 & $32/115$ & $.278261$ & $(0,8,0,8,2,2)$\\
-100 & $1161/4172$ & $.278284$ & $(0,43,0,37,0,20)$\\
-\bottomrule
-\end{tabular}
-\end{center}
-{\small\lab{Table 1.} Full rankings with any $m\ge3$. The \href{\repo/blob/main/checks/additive_counts.cpp}{enumeration} sorts first-choice counts by relabeling the candidates. The \href{\repo/blob/main/results/additive.csv}{complete table} gives exact fractions through 100 voters.}
-
-\newpage
-\subsection{The four-voter case}
 For $n=4$ the count vector $(1,0,1,0,1,1)$ gives $3/11$ with rival weights $(4,4,3)/11$ and election probabilities $(3,3,5)/11$. We show that four voters cannot force more with any number of candidates. The only enumeration of profiles needed in this step has $2600$ entries.
 
-Suppose a profile had value greater than $3/11$. Take an optimal rival lottery and the first response of Section~\ref{sec:aff}. The number $k$ of active candidates must be three or four. Indeed $\max F_d<3/11$ for $d\notin\{3,4\}$, and with a zero coordinate the maximum for $d=3,4$ is below $.27$.
+Suppose a profile had value greater than $3/11$. Take an optimal rival lottery and the first response of Appendix~\ref{sec:aff}. The number $k$ of active candidates must be three or four. Indeed $\max F_d<3/11$ for $d\notin\{3,4\}$, and with a zero coordinate the maximum for $d=3,4$ is below $.27$.
 
 \lab{Counting early outsiders.} The following bounds concern the first response. They follow by the same quadratic maximizations.
 \begin{center}
@@ -425,7 +770,6 @@ $k$ & Any order & Outsider in first two & Outsider first\\
 
 To check the third column, keep the first outsider at its original place $j=1$ or $2$. At $j=1$ raise $t_1$ to $\lambda$. At $j=2$ maximize at either endpoint. If $t_2=0$ and another outsider has positive weight, move that weight here and delete the other occurrence. Otherwise the zero at position two can be retained. After deleting other zero positions the cases with a positive weight at $j$ use $F_d$ with $p_j=0$ and $d\ge k+1$. For $d=4$, the maxima with a zero at $1$ or $2$ are $2019/9250$ and $10833/40700$ respectively. For $d\ge5$ the unrestricted bounds suffice. The one retained zero with $t_2=0$ uses $d=k+1$, omitting its $\lambda$ in both numerator and denominator. The maxima are $489/1870$ and $1311/5180$ for $k=3,4$ respectively.
 
-\newpage
 For the last column with $k=3$ discard outsiders in position four and later when testing the bound $1/4$. If one or two positive outsiders remain, the first coordinate of $F_4$ or $F_5$ is zero, giving a maximum below $.22$. In the only remaining case the first three positions are outsiders. Each active term is then at most $2/5$ of its contribution with the outsiders removed. Even using $1661/5950$ for that order, the payoff is at most
 \[
              \frac{(2/5)(1661/5950)+(3/34)(1+1/2+1/3)}
@@ -444,165 +788,4 @@ Fix the first ballot by relabeling and enumerate the remaining three as a multis
 \end{enumerate}
 All cases are accepted, contradicting a value greater than $3/11$.
 
-With one voter choose their favorite. With two voters choose each favorite with probability $1/2$. When favorites differ, a rival who is one of them costs at most $1/2$ on that voter's ballot and zero on the other. Any other rival costs at most $1/4$ on each. The worst loss is $1/4$, attained by opposing rankings on two names with all others below them. For two candidates at any $n$ the value is $\lfloor n^2/4\rfloor/n^2$ by the product of the two vote shares \cite{kk}.
-
-\newpage
-\section{How many ranks must be reported?}\label{sec:trunc}
-The preceding use of first and second places concerns a profile with high regret under full rankings. A procedure observing \emph{only} those places also faces uncertainty about the identities of nearby rivals.
-
-\lab{Three places can cost more.} Take five names $A,B,C',D,E$. The three equally frequent prefixes are
-\[
-                   ADE,\qquad BDE,\qquad C'DE .
-\]
-Use the rival lottery $(2,2,2,1,0)/7$ on these five names. For a winner from the first three, that name wins the first position on one ballot and is omitted on two. Each of the latter ballots contributes
-\[
-                       2/7+1/14+1/14=3/7
-\]
-against that winner, including the possibility of placing the other omitted name fourth. The average is $2/7$. Against $D$ the average is also $2/7$, and against $E$ it is $5/14$. Thus the loss is at least $2/7>C$. The lottery $(2,2,2,1,0)/7$ itself attains this lower bound. Each of the first four rows pays $2/7$ against it and the last row pays $4/21$.
-
-\lab{The first response on four places.} Now suppose four ranks are observed, with $m>4$. The payoff for the unlisted names $U$ is
-\[
-                  \frac15\sum_{i\in U} q_i\sum_{j\in U\setminus\{i\}}p_j .
-\]
-It is added to the usual terms for ranks one through four. Use Section~\ref{sec:aff}'s response. As before, maximize over the endpoints for inactive weights. An inactive name in $U$ contributes at most $1/5$ per unit of its weight, so one can set that weight to zero when testing a bound above $1/5$. Move zero-weight reported names to the end of the prefix, preserving the order of the others and keeping $U$ fixed. This can only increase the payoff.
-
-\newpage
-\subsection{Bounding the omitted part}
-There are now $g\le4$ retained names in the prefix, each with $t_i=\lambda$. Let $\ell$ be the number of active omitted names, of total response mass $P$. When $\ell=0$ we have just $F_g$. Otherwise the payoff is bounded by
-\begin{equation}\label{eq:tail}
-      \frac{\displaystyle\sum_{i=1}^g(p_i+\lambda)
-             (1-p_1-\cdots-p_i)/i+
-             \frac15\left[(1-1/\ell)P^2+\lambda(\ell-1)P\right]}
-           {1+\lambda(g+\ell)} .
-\end{equation}
-Indeed the sum of squares of the $\ell$ masses is at least $P^2/\ell$. The variables $p_1,\ldots,p_g,P$ are nonnegative and sum to one.
-
-For $\ell\ge5$, increasing $\ell$ by one increases the numerator by at most $1/150+\lambda/5<.2783\lambda$. It suffices to check $\ell\le5$ for a bound of $.2783$. The maxima below are rounded up to five decimal places. The marked case is the three-position quadratic of Section~\ref{sec:aff}.
-\begin{center}\small
-\begin{tabular}{rrrrrr}
-\toprule
-$g\backslash\ell$ & 1&2&3&4&5\\
-\midrule
-0 & .00000 & .10000 & .13334 & .15000 & .16000\\
-1 & .25291 & .26731 & .26590 & .26119 & .25586\\
-2 & $F_3$ & .27821 & .27334 & .26815 & .26336\\
-3 & .27452 & .27175 & .26987 & .26683 & .26298\\
-4 & .26351 & .26345 & .26414 & .26226 & .25924\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-For completeness the \href{\code}{check} takes each nonempty subset of coordinates as the support. Write the numerator as $p^\top H p/2+d^\top p$ on the simplex, appending $P$ as the last coordinate. In the first sum use $\sum_{j>i}p_j$ for the remaining mass. On each support solve $Hp+d=\mu\one$ and $\sum p_i=1$, restricted to that support. Keep nonnegative solutions and take the largest value over all supports. A singular consistent system has a line of stationary solutions with constant value, so its maximum also occurs on a smaller face. This justifies skipping singular systems.
-
-\newpage
-\subsection{Using the three-name response}
-If the first response fails to bound every prefix by $C$, only $F_3$ in the preceding analysis can be responsible. As in Lemma~\ref{lem:loc}, this implies exactly three active names with normalized weights between $.22$ and $.44$. Use Lemma~\ref{lem:core}'s response on these names.
-
-If at most one active name is omitted, set the omitted outsider weights to zero when testing the bound $C>1/5$. With their weights removed the full and truncated payoffs agree on any completion. Lemma~\ref{lem:outside} applies since the active proportions and relative weight bounds are unchanged.
-
-When two or three active names are omitted, repeat the cubic check~\eqref{eq:cubic} with the following explicit ranges. Retain $g=0$ or $1$ active names in the prefix. For each permutation of the three names take its first $g$ entries and insert $s$ outsiders of weight $T=3/34$ in any positions, $0\le s\le4-g$. Zero-weight places come last in the prefix. In~\eqref{eq:cubic} use the usual terms for each of the first $g+s$ positions, counting all omitted response mass below them. Replace the terms for the omitted active set $U'$ by
-\[
-                        \frac15\sum_{i\in U'}q'_i
-                                  \sum_{j\in U'\setminus\{i\}} x_j ,
-\]
-where $q'=(a,b,c)$. Use $b_0=.2783$ and $1+sT$ as the denominator factor. The same coefficient test gives strict negativity in all cases. Thus the second response bounds every prefix by $C$.
-
-Together with the three-name lower bound and Proposition~\ref{prop:round}, this proves Theorem~\ref{thm:sharp}. For a rule using four positions, construct the profile matrix by the completion formula in Section~\ref{sec:game} and solve the same linear program~\eqref{eq:game}. No input about the distribution of preferences is required.
-
-\newpage
-\section{One, two and three reported places}\label{sec:short}
-Let $C_s$ be the supremum of the optimal loss over all numbers of voters and candidates when each ballot reports its first $s$ names or all names if fewer. We can always append names below every reported name. Such a new column does at least as badly against the original rival lottery as any original column. Thus for the supremum we may take arbitrarily large candidate counts.
-
-\begin{theorem}[Length of the ballot]\label{thm:short}
-The universal guarantees are
-\[
-          C_1=\tfrac12,\qquad C_2=\tfrac13,\qquad
-          \tfrac27\le C_3\le\tfrac{15}{52},\qquad
-          C_s=C\quad(s\ge4).
-\]
-The value $C_3$ is already the supremum on 46 candidates, and an optimization over just 23 rival weights determines it.
-\end{theorem}
-
-\lab{One place.} For every $s$ take all ordered prefixes equally often. Against uniform rival weights a fixed column pays at least $(1-s/m)(m-s-1)/(m(s+1))$ from unlisted pairs alone, tending to $1/(s+1)$. For $s=1$ use $p=q$ in the single-ballot game of Section~\ref{sec:game}. If the reported name has rival weight $x$, the payoff is bounded by $x(1-x)+(1-x)^2/2\le1/2$. This recovers the favorite-only bound in \cite{kk}.
-
-\subsection{A response for two places}
-An explicit response in the single-ballot game gives the matching upper bound even for two places. Choose $a$ so the following coordinates sum to one.
-\begin{equation}\label{eq:two}
-             p_i=\max\{q_i/2,\ 2q_i-a\}.
-\end{equation}
-The sum decreases continuously from two to one half as $a$ increases from zero to two and is strictly decreasing while above one half. Write $H$ for the indices using the second expression, $k=|H|$ and $r=\sum_{i\in H}q_i$. Normalization gives $ka=(3r-1)/2$ with $k\ge1$.
-
-\newpage
-The response satisfies
-\[
- I=q^\top p\ge 2r^2/k-ar=(r^2+r)/(2k)\ge a,
-\]
-by Cauchy--Schwarz and $(1-r)^2\ge0$. For a ballot reporting two names in order, write $x,y$ for their rival weights and $P,Q$ for their response weights. Including the term for unlisted pairs gives
-\begin{align*}
- 3L&=3x(1-P)+\tfrac32 y(1-P-Q)\\
-   &\qquad +(1-x-y)(1-P-Q)-I+xP+yQ,\\
- 1-3L&=(I-a)+(P-2x+a)+(Q-y/2)+(x+y/2)(P-Q).
-\end{align*}
-The first three terms in the last line are nonnegative. When $x\ge y$ the last one is also nonnegative. Otherwise the middle two sum to at least $3(y-x)/2$ by using $P\ge x/2$ and $Q\ge2y-a$. The last term costs at most this much, since $Q-P\le2(y-x)$ and $x+y/2\le3/4$ for $x<y$, $x+y\le1$. Thus $L\le1/3$ for every ballot. As with four places, the actual voting rule uses the profile program.
-
-\subsection{The remaining interval for three places}
-The example of Section~\ref{sec:trunc} gives $2/7$. To obtain the upper bound repeat~\eqref{eq:tail} with $\lambda=1/9$, $g\le3$ and $1/4$ in place of $1/5$ for the omitted term. The same face calculations give the following exact maxima over all $1\le\ell\le8$.
-\[
-\begin{array}{c|cccc}
-  g&0&1&2&3\\ \hline
-  \text{maximum}&7/32&147/520&15/52&19321/67392
-\end{array}
-\]
-For $\ell\ge8$, incrementing $\ell$ increases the numerator by at most $1/(4\cdot8\cdot9)+\lambda/4<15\lambda/52$. For $\ell=0$ and $g\ge1$ the maximum is bounded by the case $g-1,\ell=1$, since a single final name contributes nothing. This leaves a gap of $1/364$ for three places. Monotonicity in $s$ and Theorem~\ref{thm:sharp} give the result for $s\ge4$.
-
-\newpage
-\subsection{A fixed number of names suffices}
-Let $r=23$. Consider the following auxiliary game on $r$ names. Both $q,p$ are supported on these names, but a prefix may include blank positions occupied by distinct additional names of zero weight. Put
-\[
-       J=\max_{q\in\Delta_r}\min_{p\in\Delta_r}\max_{\text{prefix}} L(q,p).
-\]
-We prove $C_3=J$. In particular $J\ge2/7$ by using the five-name example with additional zero weights.
-
-\lab{Upper bound.} Sort $q$ in decreasing order and write it as a mixture of uniform lotteries $u_j$ on the first $j$ names, with mixing weights $j(q_j-q_{j+1})$, using $q_{m+1}=0$. Assume $m\ge r$. For the part with $j\le r$, normalize that part and use an optimal response in the auxiliary game. If its mass is zero use any lottery on the first $r$ names. Against $u_j$ with $j>r$, any such response pays at most
-\[
-   \frac{j-1}{4j}+\frac1j
-     \left[(1-\tfrac14)+(\tfrac12-\tfrac14)+(\tfrac13-\tfrac14)\right]
-          =\frac14+\frac{5}{6j}<\frac27 .
-\]
-Indeed each selected name is among the first $j$. Its own term vanishes and only three rivals can cost more than $1/4$ per unit. Combining the bounds proves $C_3\le J$.
-
-\lab{How many blanks are needed?} Move blanks to the end, which cannot hurt the maximizing player. With at most one name reported so far, let $U$ be the unreported set among the $r$ names. A name $a\in U$ can be inserted in the next place $h\le2$ without reducing the payoff. The change is
-\[
-  (1/h-1/4)q_a\sum_{b\in U\setminus\{a\}}p_b
-       -\tfrac14 p_a\sum_{b\in U\setminus\{a\}}q_b .
-\]
-Its sum over $a\in U$ is nonnegative. Hence the maximizing player needs at most one blank, in last place. This reduction holds for every $p$, before taking the minimum.
-
-\newpage
-\lab{Lower bound.} Fix a maximizing $q$ in the auxiliary game. By finite minimax there is a distribution of these reduced prefixes giving at least $J$ against every original column. Introduce $r$ additional names. Whenever the last place is blank, fill it uniformly from the additional names. The first $r$ column payoffs are unchanged.
-
-For one prefix let $z$ be the payoff against an unlisted additional name. Against an original name $i$ the payoff is at most $z-q_i/4$. The selected name never contributes its own weight, and rivals below it cannot increase the column. Averaging over the $r$ original names therefore gives at most $z-1/(4r)$.
-
-Against any fixed additional name the expected payoff is at least $z-1/(4r)$, since the chance it fills a blank is at most $1/r$ and a third-place blank costs at most the omitted rival mass times $1/4$. Consequently each additional column gives at least the average of the original columns after mixing over prefixes. This guarantees $J$ against every column on $2r=46$ names. Approximation of the ballot distribution by rational frequencies finishes the proof of Theorem~\ref{thm:short}.
-
-\subsection{What remains to be determined}
-The 23-name game is compact and independent of the electorate and menu sizes. For each fixed rival vector its inner optimization is a linear program with at most $23\cdot22\cdot22$ prefix constraints. The outer maximization is still substantive. The upper bound $15/52$ comes from a particular family of responses. Its attainment in the quadratic bound does not establish that an election can force that loss.
-
-\newpage
-\section{Interpretation and reproduction}
-\lab{What the constant measures.} With utility at most one in total, placing value $t$ on someone ranked $j$th requires at least $jt$ of the budget. This is why ranks enter~\eqref{eq:regret} through their reciprocals. The restriction can be substantial. A voter equally pleased by five candidates can give each at most one fifth of a unit. A bound on the range of each voter's utilities would allow all five to receive one. The constant $C$ concerns the total budget.
-
-The number bounds absolute loss in these units across all profiles. Estimating typical loss would require a distribution on profiles and utilities. The step from $5/18$ to $C$ is small. The substantial change to the known interval comes from bringing the upper bound down from $11/27$. The reduction to three names describes the profiles responsible for the guarantee.
-
-\lab{Related work.} Caragiannis et al.~\cite{cnps} study regret for selecting subsets under implicit utilities. Kahng and Kehne~\cite{kk} analyze the single-winner additive objective, including deterministic and randomized scoring procedures, favorite-only mechanisms and the profile optimum. The present analysis uses their unit-capped model and resolves the bounds they give for unrestricted randomized voting. The number of ranks in a ballot is distinct from the number of positions receiving positive points in a scoring rule. Here the election may use the entire pattern of four reported names on each ballot.
-
-\lab{Exact verification.} The \href{\code}{rational checks} cover the discriminant, the quadratic maximizations, all polynomial coefficients for the outsider comparisons, the frequency inequalities, the finite lower bounds and the four-voter enumeration. They use the Python standard library. The separate \href{\repo/blob/main/checks/additive_counts.cpp}{C++ program} evaluates the formula through 100 voters with integer arithmetic. The proofs use no floating-point searches.
-
-{\small
-\begin{thebibliography}{9}
-\bibitem{cnps} I. Caragiannis, S. Nath, A. D. Procaccia and N. Shah (2017).
-\href{https://procaccia.info/wp-content/uploads/2017/01/implicit.pdf}{Subset selection via implicit utilitarian voting}. \emph{Journal of Artificial Intelligence Research} 58, 123--152.
-\bibitem{kk} A. Kahng and G. Kehne (2022).
-\href{https://ansonkahng.com/docs/papers/highstakesvoting.pdf}{Worst-case voting when the stakes are high}. \emph{Proceedings of the AAAI Conference on Artificial Intelligence}. See also \href{https://gregorykehne.com/assets/papers/thesis.pdf}{Kehne's dissertation}, Chapter 3.
-\end{thebibliography}}
 \end{document}

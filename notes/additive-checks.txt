@@ -1,0 +1,57 @@
+Four ranks suffice for optimal additive distortion
+Joshua Nunley
+
+Reproducing the calculations
+----------------------------
+
+Run the commands from the anc directory of the extracted source archive
+or the root of the voting-optimality-theory repository.
+
+    python3 -B checks/additive.py
+
+The checker needs Python 3.9 or newer and only the standard library.
+Use normal Python execution with assertions enabled. A failed assertion
+or missing finite witness stops the program. No external solver is used.
+
+    c++ -O3 -std=c++17 checks/additive_counts.cpp -o additive_counts
+    ./additive_counts > reproduced.csv
+    cmp results/additive.csv reproduced.csv
+
+The C++ program recomputes all 98 maxima for 3 through 100 voters. The
+Python checker verifies the recorded lower-bound witnesses for the full
+range and enumerates every six-count vector for 3 through 10 voters.
+Run both commands above to reproduce the full enumeration. The table uses
+one maximizing vector per size, in the order ABC, ACB, BAC, BCA, CAB, CBA.
+
+Guide to the proof calculations
+-------------------------------
+
+Section 1 and Section 2
+    check_examples checks the ten- and hundred-voter lotteries and the
+    three-place example. The latter enumerates completions for each rival.
+
+Section 3
+    check_core verifies the identities for the three-rival game, elimination
+    of the second coordinate and derivative signs. check_quintic verifies
+    the quartic discriminant identity and encloses the positive root.
+
+Sections 4 and 5, Appendices A and B
+    check_quadratics enumerates stationary points on faces of the simplexes.
+    check_cubics reconstructs all homogeneous coefficients by interpolation.
+    The three rows of Appendix B contain 324, 108 and 288 forms, respectively.
+    check_fractions and check_four_ranks verify the frequency bounds.
+
+Section 6 and Appendix C
+    check_families verifies the two polynomial families of finite profiles.
+    check_four_ranks verifies the four-voter separation, witnesses from 35
+    through 255 voters and constants for the rounding bound above that range.
+    check_four checks the 2,600 reduced four-voter cases.
+
+Section 7
+    check_short_ballots checks the three-rank quadratic bounds. Its checks
+    on two ranks are examples. The general two-rank argument is algebraic
+    and is given in full in the text.
+
+These computations address the finite calculations and selected identities.
+The reductions to those cases are mathematical arguments in the paper.
+The programs and manuscript were developed using OpenAI Codex.
