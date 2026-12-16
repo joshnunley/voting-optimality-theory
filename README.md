@@ -15,7 +15,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 | Can ties reveal how far apart voters rate their choices? | Tied rankings obtained by hiding numerical ratings. | [Rating gaps from tied ranks](output/pdf/ties.pdf), §§2–5 |
 | Can changing the count undo a change in grade labels? | Matched experimental ballots and a separate rating for each candidate. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
 | What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
-| How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7 and 8 |
+| How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7–9 |
 | What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
 | When is any assignment of points exactly optimal? | Each group's ballot distribution is given up to a common relabeling of the candidates. | [All sizes and all point systems](output/pdf/scoring.pdf), §§3–5 and 8 |
 | What if each voter can have a completely different distribution? | Reports are independent. The rule knows an accuracy floor and the utility scale of a report. | [Binary choices](output/pdf/majority.pdf), [finite menus](output/pdf/menus.pdf), [growing menus](output/pdf/slates.pdf) and [sharp finite bounds](output/pdf/unanimity.pdf) |
@@ -105,7 +105,8 @@ The voters may submit any rankings. What matters here is how large the utility d
 
 Each voter has at most one unit of nonnegative utility to distribute among candidates in the order of the reported ranking. The rule observes only rankings. Its loss is the difference between the highest mean utility and that of its lottery. [Kahng and Kehne](https://ansonkahng.com/docs/papers/highstakesvoting.pdf) gave the optimal lottery program on each profile and asked for the sharp worst-case guarantee between $5/18$ and $11/27$.
 
-* **Any number of voters and candidates.** The sharp universal loss is $0.27830159364469009\ldots$, the positive root of $5x^5+42x^4+5348x^3+93960x^2-1728x-6912=0$. Reporting four ranks suffices for this guarantee. Three can force a loss of $2/7$.
+* **Any number of voters and candidates.** The sharp universal loss is $0.27830159364469009\ldots$, the positive root of $5x^5+42x^4+5348x^3+93960x^2-1728x-6912=0$. Reporting four ranks suffices for this guarantee.
+* **Shorter ballots.** The sharp bounds are $1/2$ with one rank and $1/3$ with two. The three-rank value lies between $2/7$ and $15/52$, a gap of $1/364$. Its supremum over all sizes reduces to a game on 23 rival weights.
 * **At each electorate size.** With full rankings the worst value is the same for every candidate count from three onward. For 100 voters the exact value is $1161/4172$, attained by blocs of 43, 37 and 20 voters.
 * **Which names matter.** Whenever the optimal loss on a full profile reaches $18/65$, exactly three names appear in the first two places on more than one eighth of the ballots each. A three-by-three matrix on those names, using their original ranks, gives the unique optimal lottery. The result allows arbitrary voter weights.
 

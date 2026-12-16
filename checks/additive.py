@@ -98,15 +98,13 @@ def affine(m, zero=None, missing=False):
     )
 
 
-def top_four(g, ell):
-    if not ell:
-        return affine(g)
+def prefix_bound(g, ell, rate=RATE, places=4):
     n = g + 1
     hess = [[F(int(i != j), 1 + min(i, j)) for i in range(n)] for j in range(n)]
-    linear = [sum(RATE / (j + 1) for j in range(i)) for i in range(n)]
-    hess[-1][-1] = F(2 * (ell - 1), 5 * ell)
-    linear[-1] += RATE * (ell - 1) / 5
-    return quadratic_max(hess, linear, range(n)) / (1 + RATE * (g + ell))
+    linear = [sum(rate / (j + 1) for j in range(i)) for i in range(n)]
+    hess[-1][-1] = F(2 * (ell - 1), (1 + places) * ell)
+    linear[-1] += rate * (ell - 1) / (1 + places)
+    return quadratic_max(hess, linear, range(n)) / (1 + rate * (g + ell))
 
 
 def check_quadratics():
@@ -130,7 +128,7 @@ def check_quadratics():
     for g in range(5):
         row = []
         for ell in range(1, 6):
-            val = top_four(g, ell)
+            val = prefix_bound(g, ell)
             if g == 2 and ell == 1:
                 assert val == first[2]
             else:
@@ -138,6 +136,48 @@ def check_quadratics():
             row.append(val)
         print("Top four, g =", g, *row)
     assert F(1, 150) + RATE / 5 < F(2783, 10000) * RATE
+
+
+def check_short_ballots():
+    rate = F(1, 9)
+    maxima = [
+        max(prefix_bound(g, ell, rate, 3) for ell in range(1, 9)) for g in range(4)
+    ]
+    assert maxima == [F(7, 32), F(147, 520), F(15, 52), F(19321, 67392)]
+    assert F(1, 4 * 8 * 9) + rate / 4 < rate * max(maxima)
+    assert max(maxima) - F(2, 7) == F(1, 364)
+    assert F(1, 4) + F(5, 6 * 24) < F(2, 7)
+    print("Three ranks, row maxima", maxima)
+    # Two places. Test all choices of displayed weights with uniform tails.
+    for d in range(1, 13):
+        for i, j, k in compositions(d, 3):
+            for size in range(1, 6):
+                q = [F(i, d), F(j, d)] + [F(k, d * size)] * size
+                # The largest feasible threshold over every active prefix.
+                levels = sorted(q, reverse=True)
+                a = max(
+                    (3 * sum(levels[:r]) - 1) / (2 * r) for r in range(1, len(q) + 1)
+                )
+                p = [max(z / 2, 2 * z - a) for z in q]
+                assert sum(p) == 1
+                inner = dot(q, p)
+                assert inner >= a
+                x, y = q[:2]
+                u, v = p[:2]
+                loss = (
+                    x * (1 - u)
+                    + y * (1 - u - v) / 2
+                    + sum(t * (1 - u - v - b) for t, b in zip(q[2:], p[2:])) / 3
+                )
+                assert (
+                    1 - 3 * loss
+                    == (inner - a)
+                    + (u - 2 * x + a)
+                    + (v - y / 2)
+                    + (x + y / 2) * (u - v)
+                    >= 0
+                )
+    print("Two ranks, threshold and residual identities verified")
 
 
 def core_weights(q):
@@ -385,6 +425,7 @@ def check_examples():
 if __name__ == "__main__":
     check_quintic()
     check_quadratics()
+    check_short_ballots()
     check_cubics()
     check_fractions()
     check_families()

@@ -19,7 +19,7 @@
 {\sffamily\large\color{slate}A three-candidate reduction for ranked elections with bounded total utility\par}
 \vspace{6pt}
 \textbf{Abstract.}
-Each voter ranks the candidates and has at most one unit of nonnegative utility to distribute among them. How much mean utility can be lost by choosing a winner from the rankings alone? Over all randomized rules the sharp worst-case loss is $0.2783015936\ldots$, the positive root of an explicit quintic. This determines the constant in the question of Kahng and Kehne. For every fixed number of voters, three candidates suffice to realize the worst loss under full rankings. Whenever the optimal loss on a profile is at least $18/65$, exactly three candidates appear in the top two places on more than one eighth of the ballots each. A three-by-three matrix gives the unique optimal lottery. Four reported ranks suffice for the sharp universal bound. Three do not.
+Each voter ranks the candidates and has at most one unit of nonnegative utility to distribute among them. How much mean utility can be lost by choosing a winner from the rankings alone? Over all randomized rules the sharp worst-case loss is $0.2783015936\ldots$, the positive root of an explicit quintic. This determines the constant in the question of Kahng and Kehne. For every fixed number of voters, three candidates suffice to realize the worst loss under full rankings. Whenever the optimal loss on a profile is at least $18/65$, exactly three candidates appear in the top two places on more than one eighth of the ballots each. A three-by-three matrix gives the unique optimal lottery. The sharp bound is $1/3$ with two reported ranks, between $2/7$ and $15/52$ with three, and unchanged from full rankings with four.
 
 \section{One election with 100 voters}
 Consider three candidates and the following complete rankings.
@@ -508,6 +508,85 @@ When two or three active names are omitted, repeat the cubic check~\eqref{eq:cub
 where $q'=(a,b,c)$. Use $b_0=.2783$ and $1+sT$ as the denominator factor. The same coefficient test gives strict negativity in all cases. Thus the second response bounds every prefix by $C$.
 
 Together with the three-name lower bound and Proposition~\ref{prop:round}, this proves Theorem~\ref{thm:sharp}. For a rule using four positions, construct the profile matrix by the completion formula in Section~\ref{sec:game} and solve the same linear program~\eqref{eq:game}. No input about the distribution of preferences is required.
+
+\newpage
+\section{One, two and three reported places}\label{sec:short}
+Let $C_s$ be the supremum of the optimal loss over all numbers of voters and candidates when each ballot reports its first $s$ names or all names if fewer. We can always append names below every reported name. Such a new column does at least as badly against the original rival lottery as any original column. Thus for the supremum we may take arbitrarily large candidate counts.
+
+\begin{theorem}[Length of the ballot]\label{thm:short}
+The universal guarantees are
+\[
+          C_1=\tfrac12,\qquad C_2=\tfrac13,\qquad
+          \tfrac27\le C_3\le\tfrac{15}{52},\qquad
+          C_s=C\quad(s\ge4).
+\]
+The value $C_3$ is already the supremum on 46 candidates, and an optimization over just 23 rival weights determines it.
+\end{theorem}
+
+\lab{One place.} For every $s$ take all ordered prefixes equally often. Against uniform rival weights a fixed column pays at least $(1-s/m)(m-s-1)/(m(s+1))$ from unlisted pairs alone, tending to $1/(s+1)$. For $s=1$ use $p=q$ in the single-ballot game of Section~\ref{sec:game}. If the reported name has rival weight $x$, the payoff is bounded by $x(1-x)+(1-x)^2/2\le1/2$. This recovers the favorite-only bound in \cite{kk}.
+
+\subsection{A response for two places}
+An explicit response in the single-ballot game gives the matching upper bound even for two places. Choose $a$ so the following coordinates sum to one.
+\begin{equation}\label{eq:two}
+             p_i=\max\{q_i/2,\ 2q_i-a\}.
+\end{equation}
+The sum decreases continuously from two to one half as $a$ increases from zero to two and is strictly decreasing while above one half. Write $H$ for the indices using the second expression, $k=|H|$ and $r=\sum_{i\in H}q_i$. Normalization gives $ka=(3r-1)/2$ with $k\ge1$.
+
+\newpage
+The response satisfies
+\[
+ I=q^\top p\ge 2r^2/k-ar=(r^2+r)/(2k)\ge a,
+\]
+by Cauchy--Schwarz and $(1-r)^2\ge0$. For a ballot reporting two names in order, write $x,y$ for their rival weights and $P,Q$ for their response weights. Including the term for unlisted pairs gives
+\begin{align*}
+ 3L&=3x(1-P)+\tfrac32 y(1-P-Q)\\
+   &\qquad +(1-x-y)(1-P-Q)-I+xP+yQ,\\
+ 1-3L&=(I-a)+(P-2x+a)+(Q-y/2)+(x+y/2)(P-Q).
+\end{align*}
+The first three terms in the last line are nonnegative. When $x\ge y$ the last one is also nonnegative. Otherwise the middle two sum to at least $3(y-x)/2$ by using $P\ge x/2$ and $Q\ge2y-a$. The last term costs at most this much, since $Q-P\le2(y-x)$ and $x+y/2\le3/4$ for $x<y$, $x+y\le1$. Thus $L\le1/3$ for every ballot. As with four places, the actual voting rule uses the profile program.
+
+\subsection{The remaining interval for three places}
+The example of Section~\ref{sec:trunc} gives $2/7$. To obtain the upper bound repeat~\eqref{eq:tail} with $\lambda=1/9$, $g\le3$ and $1/4$ in place of $1/5$ for the omitted term. The same face calculations give the following exact maxima over all $1\le\ell\le8$.
+\[
+\begin{array}{c|cccc}
+  g&0&1&2&3\\ \hline
+  \text{maximum}&7/32&147/520&15/52&19321/67392
+\end{array}
+\]
+For $\ell\ge8$, incrementing $\ell$ increases the numerator by at most $1/(4\cdot8\cdot9)+\lambda/4<15\lambda/52$. For $\ell=0$ and $g\ge1$ the maximum is bounded by the case $g-1,\ell=1$, since a single final name contributes nothing. This leaves a gap of $1/364$ for three places. Monotonicity in $s$ and Theorem~\ref{thm:sharp} give the result for $s\ge4$.
+
+\newpage
+\subsection{A fixed number of names suffices}
+Let $r=23$. Consider the following auxiliary game on $r$ names. Both $q,p$ are supported on these names, but a prefix may include blank positions occupied by distinct additional names of zero weight. Put
+\[
+       J=\max_{q\in\Delta_r}\min_{p\in\Delta_r}\max_{\text{prefix}} L(q,p).
+\]
+We prove $C_3=J$. In particular $J\ge2/7$ by using the five-name example with additional zero weights.
+
+\lab{Upper bound.} Sort $q$ in decreasing order and write it as a mixture of uniform lotteries $u_j$ on the first $j$ names, with mixing weights $j(q_j-q_{j+1})$, using $q_{m+1}=0$. Assume $m\ge r$. For the part with $j\le r$, normalize that part and use an optimal response in the auxiliary game. If its mass is zero use any lottery on the first $r$ names. Against $u_j$ with $j>r$, any such response pays at most
+\[
+   \frac{j-1}{4j}+\frac1j
+     \left[(1-\tfrac14)+(\tfrac12-\tfrac14)+(\tfrac13-\tfrac14)\right]
+          =\frac14+\frac{5}{6j}<\frac27 .
+\]
+Indeed each selected name is among the first $j$. Its own term vanishes and only three rivals can cost more than $1/4$ per unit. Combining the bounds proves $C_3\le J$.
+
+\lab{How many blanks are needed?} Move blanks to the end, which cannot hurt the maximizing player. With at most one name reported so far, let $U$ be the unreported set among the $r$ names. A name $a\in U$ can be inserted in the next place $h\le2$ without reducing the payoff. The change is
+\[
+  (1/h-1/4)q_a\sum_{b\in U\setminus\{a\}}p_b
+       -\tfrac14 p_a\sum_{b\in U\setminus\{a\}}q_b .
+\]
+Its sum over $a\in U$ is nonnegative. Hence the maximizing player needs at most one blank, in last place. This reduction holds for every $p$, before taking the minimum.
+
+\newpage
+\lab{Lower bound.} Fix a maximizing $q$ in the auxiliary game. By finite minimax there is a distribution of these reduced prefixes giving at least $J$ against every original column. Introduce $r$ additional names. Whenever the last place is blank, fill it uniformly from the additional names. The first $r$ column payoffs are unchanged.
+
+For one prefix let $z$ be the payoff against an unlisted additional name. Against an original name $i$ the payoff is at most $z-q_i/4$. The selected name never contributes its own weight, and rivals below it cannot increase the column. Averaging over the $r$ original names therefore gives at most $z-1/(4r)$.
+
+Against any fixed additional name the expected payoff is at least $z-1/(4r)$, since the chance it fills a blank is at most $1/r$ and a third-place blank costs at most the omitted rival mass times $1/4$. Consequently each additional column gives at least the average of the original columns after mixing over prefixes. This guarantees $J$ against every column on $2r=46$ names. Approximation of the ballot distribution by rational frequencies finishes the proof of Theorem~\ref{thm:short}.
+
+\subsection{What remains to be determined}
+The 23-name game is compact and independent of the electorate and menu sizes. For each fixed rival vector its inner optimization is a linear program with at most $23\cdot22\cdot22$ prefix constraints. The outer maximization is still substantive. The upper bound $15/52$ comes from a particular family of responses. Its attainment in the quadratic bound does not establish that an election can force that loss.
 
 \newpage
 \section{Interpretation and reproduction}
