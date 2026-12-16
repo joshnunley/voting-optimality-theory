@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties plurality
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties plurality runoffs
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/additive.py
@@ -9,6 +9,7 @@ check:
 	$(PYTHON) -B checks/grade_certificates.py
 	$(PYTHON) -B checks/tie_summary.py
 	$(PYTHON) -B checks/plurality.py
+	$(PYTHON) -B checks/runoff_counts.py
 	$(PYTHON) -B checks/identity.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
@@ -34,7 +35,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties plurality
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties plurality runoffs
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -174,3 +175,9 @@ plurality: paper/plurality.tex paper/style.tex paper/plurality_figure.py paper/c
 	$(PYTHON) -B paper/plurality_figure.py
 	$(LATEX) paper/plurality.tex
 	cp tmp/pdfs/plurality.pdf output/pdf/plurality.pdf
+
+runoffs: paper/runoffs.tex paper/style.tex paper/runoff_figure.py paper/calibration_figure.py results/runoffs-pairs.csv
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/runoff_figure.py
+	$(LATEX) paper/runoffs.tex
+	cp tmp/pdfs/runoffs.pdf output/pdf/runoffs.pdf

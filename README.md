@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| How would voters who approved both candidates or neither divide in a runoff? | Approval ballots and separate hypothetical runoff answers. | [Equal grades and runoff choices](output/pdf/runoffs.pdf), §§3–6 |
 | When can a sample match a count of every observable ballot? | A known fraction of support is unobserved. Voters report one name or divide a unit among candidates. | [Plurality and unobserved support](output/pdf/plurality.pdf), §§2–5 and 8 |
 | Can ties reveal how far apart voters rate their choices? | Tied rankings obtained by hiding numerical ratings. | [Rating gaps from tied ranks](output/pdf/ties.pdf), §§2–5 |
 | Can changing the count undo a change in grade labels? | Matched experimental ballots and a separate rating for each candidate. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
@@ -30,6 +31,18 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [What equal grades conceal about a runoff](output/pdf/runoffs.pdf)
+
+[Paper source](paper/runoffs.tex) · [Grade comparison plan](https://github.com/joshnunley/voting-optimality-theory/blob/ec68165/notes/runoff-validation.md) · [Approval test plan](https://github.com/joshnunley/voting-optimality-theory/blob/12a6d4b/notes/approval-validation.md) · [Pair counts](results/runoffs-pairs.csv) · [Analysis](checks/runoffs.py) · [Exact checks](checks/runoff_counts.py)
+
+Participants in the [2017](https://doi.org/10.5281/zenodo.1199545) and [2022](https://doi.org/10.5281/zenodo.10568799) online *Voter Autrement* experiments gave grades and chose between pairs of candidates in hypothetical second rounds. We used paired grade ballots to develop a forecast and tested it on Approval ballots from 21,316 other participant records.
+
+* **Runoff shares.** Among voters approving both names or neither, predict a split three quarters of the way from even to the division among voters approving just one. Root mean squared error of the overall share fell from 16.0 to 10.2 percentage points in 2017 and from 19.9 to 12.4 in 2022. The forecast beats even the best possible assignment of probabilities to strict reports if every tie must be split equally.
+* **Different people.** In an additional check the Approval ballots predicted choices from other participants to within 10.3 and 12.5 points of root mean squared error. Ignoring tied ballots entirely came close and did slightly better in 2022 in this comparison. The fixed adjustment never changes a predicted majority.
+* **Different targets.** With paired grade ballots, the scale starting at −1 had lower error on shares, while the zero-based scale made fewer mistakes on winning sides in all four main groups. The winner comparison is sensitive to omitted grades. The archive covers voluntary participants and these two candidate fields.
+
+The [aggregate results](results/runoffs-summary.csv), [additional forecasts](results/runoffs-secondary.csv), [resampling](results/runoffs-bootstrap.csv) and [separate respondent groups](results/runoffs-transfer.csv) can be regenerated with `python -B checks/runoffs.py tmp/fra` using the two online archives linked under [Grade scales and group size](#how-group-size-changes-the-accuracy-of-a-voting-scale). The source databases use [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and their contents [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
 
 ## [When does a finite sample of ballots suffice?](output/pdf/plurality.pdf)
 
@@ -344,7 +357,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The thirty-one core checks need only the standard library. Run all thirty-one with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The thirty-two core checks need only the standard library. Run all thirty-two with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -354,6 +367,7 @@ python3 -B checks/grade_moments.py
 python3 -B checks/grade_certificates.py
 python3 -B checks/tie_summary.py
 python3 -B checks/plurality.py
+python3 -B checks/runoff_counts.py
 python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
@@ -392,10 +406,11 @@ tmp/additive_counts > results/additive.csv
 
 ### Building the papers
 
-All twenty-six PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-seven PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [What equal grades conceal about a runoff](output/pdf/runoffs.pdf) | `make runoffs` |
 | [When does a finite sample of ballots suffice?](output/pdf/plurality.pdf) | `make plurality` |
 | [What ties reveal about the strength of a preference](output/pdf/ties.pdf) | `make ties` |
 | [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf) | `make grades` |

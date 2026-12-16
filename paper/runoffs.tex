@@ -1,0 +1,283 @@
+\def\ManuscriptTitle{What equal grades conceal about a runoff}
+\def\RunningTitle{Equal grades and runoff choices}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\linespread{1.10}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}What equal grades conceal about a runoff\par}
+\vspace{6pt}
+\textbf{Abstract.} When voters approve both candidates or neither, how would they divide in a runoff? In two French experiments, those who distinguished the candidates often predicted how the rest would vote. We developed a forecast on paired grade ballots and tested it on Approval ballots from $21{,}316$ other participant records. Compared with dividing ties equally, the root mean squared error of the predicted runoff shares fell from $16.0$ to $10.2$ percentage points in 2017 and from $19.9$ to $12.4$ in 2022. Even a procedure allowed to know the answers and assign any individual probabilities on strict comparisons could not match those errors if required to divide ties equally. The forecast leaves every predicted majority unchanged.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/runoff-approval.pdf}
+\end{center}
+{\small\lab{Figure 1.} Each point is one candidate pair, oriented by file order. The horizontal coordinate is the fraction approving the first candidate among voters who approved exactly one. The vertical coordinate is the fraction choosing that candidate in a separate runoff question among voters who approved both or neither. The orange line divides these voters equally. The green line moves three quarters of the way from an even split to the division on the horizontal axis.}
+
+\newpage
+\section{Two groups of voters answer one question}
+In the 2017 online \emph{Voter Autrement} experiment, $2{,}655$ respondents in our Approval sample answered a question about a hypothetical runoff between Jean-Luc Mélenchon and Philippe Poutou. Of those who approved exactly one, $1{,}006$ approved Mélenchon and $118$ approved Poutou. The other $1{,}531$ gave both candidates the same approval status.
+
+A ballot that distinguishes the candidates suggests a choice. An equal report gives us no way to distinguish them for that person if we treat the names symmetrically. Splitting these reports equally predicts $66.7\%$ for Mélenchon. Yet among the voters who did not distinguish the candidates, $1{,}219$ of $1{,}531$ chose Mélenchon in the runoff question. Across all $2{,}655$ responses he received $84.5\%$. Applying the green line in Figure 1 to the tied voters predicts $83.8\%$ overall.
+
+\subsection{The forecast}
+For a given candidate pair, call a comparison \emph{strict} when the voter gave one name a higher grade. Let $t$ be the fraction of equal grades and $s$ the fraction giving the first candidate the higher grade among strict comparisons. With no strict comparisons put $s=1/2$. The equal division forecast $u$ and the forecast $v$ using the group are
+\begin{align}
+ u&=(1-t)s+t/2,\\
+ v&=(1-t)s+t\left[\tfrac12+\tfrac34(s-\tfrac12)\right]
+       =\tfrac14 u+\tfrac34 s.\label{eq:context}
+\end{align}
+Both give the same predicted winner as $s$, including ties. They differ only in the size of the predicted majority. In particular, on Approval the sign is the sign of the difference in total approvals.
+
+The coefficient $3/4$ is a rounded empirical choice. We examined both years of paired grade ballots before selecting it. We then fixed the forecast and the principal comparison before evaluating Approval on disjoint participant records. We also report $s$ itself, which uses only the strict comparisons and involves no fitted weight.
+
+\newpage
+\section{The two experiments}
+In the online experiments alongside the 2017 and 2022 French presidential elections \cite{va17,va22}, participants could grade candidates, submit a ranking, rate candidates on a slider, and answer questions asking how they would vote in particular second rounds. The comparison screen offered up to eight pairs. The documentation describes random assignment of pairs subject to every candidate appearing once or twice. Respondents could stop early, skip questions and revisit earlier forms.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Year & Ballots & People & Answers & Pairs & Answers per pair\\
+\midrule
+2017 & Both three-grade forms &6,455&43,662&55&571--927\\
+     & Both four-grade forms &6,677&44,931&55&533--943\\
+     & Approval test &19,948&133,018&55&1,663--2,797\\
+\midrule
+2022 & Both three-grade forms &469&3,460&66&34--66\\
+     & Both four-grade forms &441&3,192&66&30--68\\
+     & Approval test &1,368&9,970&66&92--183\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} People are distinct participant keys within year and sample. Answers are distinct pairs per person. The 2017 experiment had eleven candidates and the 2022 experiment twelve.}
+
+\lab{Analysis sequence.} The \href{\repo/blob/ec68165/notes/runoff-validation.md}{first plan} compared the two grade scales of each length after an analysis of the sliders \cite{grades}. The second, \href{\repo/blob/12a6d4b/notes/approval-validation.md}{recorded after that comparison}, tested~\eqref{eq:context} on Approval. We excluded from this test every key with a pair of same-length grade forms. Both steps used previously downloaded archives. The questions, candidate fields and years were shared. The separation tests transfer across records and ballots within the two experiments.
+
+\lab{Target.} For each unordered pair we compare the forecast with the share choosing the first name among respondents who answered that pair. We compute the square root of the equally weighted mean of the squared errors over pairs. The same respondents' ballots supply the inputs for that pair, except in the separate-group analysis in Section~\ref{sec:separate}. All figures concern stated choices in voluntary experiments. Submission of an answer can itself depend on the preference.
+
+\newpage
+\section{What could any individual forecast achieve?}
+Suppose a procedure assigns each individual a probability of choosing the first candidate and averages these probabilities. Each prediction uses only that voter's ballot and treats candidate names symmetrically. Swapping two equal grades leaves the ballot unchanged, so the prediction has to be one half. With $t$ the tie fraction, every such forecast lies in
+\begin{equation}\label{eq:broad}
+                         [t/2,\ 1-t/2].
+\end{equation}
+We allow an even stronger competitor. It can see the actual runoff choices and assign probabilities anywhere in $[0,1]$ on strict comparisons, subject only to the half assignment on ties. Every point in~\eqref{eq:broad} is then attainable. Its minimum error for a pair is the distance of the observed share from that interval.
+
+\begin{theorem}[Probability tables for a pair of grades]\label{thm:bound}
+For any number of grades let $f_{ab}$ be the fraction giving grades $a$ and $b$ to the two names. A probability table $P$ uses only these two grades and satisfies $P_{ab}+P_{ba}=1$. Its exact range of predicted shares over all such tables is
+\[
+  \left[\tfrac12-L,\tfrac12+L\right],
+       \qquad L=\tfrac12\sum_{a>b}|f_{ab}-f_{ba}|.
+\]
+If an entirely different table may be fitted for each candidate pair, the minimum mean squared error is the average of the squared distances to these intervals.
+\end{theorem}
+\begin{proof}
+The predicted share differs from one half by
+$\sum_{a>b}(f_{ab}-f_{ba})(P_{ab}-1/2)$. Each factor $P_{ab}-1/2$ ranges independently over $[-1/2,1/2]$, yielding the interval. Project each target onto its interval.
+\end{proof}
+
+On Approval $L=|u-1/2|$. The comparison lets a table predict a lower grade over a higher one and gives it every observed answer in advance. The broader interval~\eqref{eq:broad} allows more freedom still. Neither bound restricts a procedure combining different people's reports, because swapping names on one person's ballot can leave the others' reports of a preference intact.
+
+\newpage
+\section{How much do other ballots tell us?}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{All answered pairs}&\multicolumn{2}{c}{Eight comparisons}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Forecast or lowest attainable error &2017&2022&2017&2022\\
+\midrule
+Divide ties equally, $u$ &16.04&19.87&15.40&19.39\\
+Best table for each pair &15.90&19.68&15.32&19.10\\
+Any probabilities on strict reports &12.40&16.38&11.96&15.64\\
+Use only strict reports, $s$ &11.13&12.73&11.38&14.37\\
+Use the group split, $v$ &\textbf{10.22}&\textbf{12.42}&\textbf{10.18}&\textbf{13.56}\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Root mean squared error in percentage points of runoff share from Approval. The last two columns use the $9{,}765$ and $898$ respondents with eight distinct answers and every candidate appearing once or twice.}
+
+The two candidates received equal approval status on average $58.7\%$ and $59.1\%$ of the time. In 43 of 55 pairs in 2017 and 46 of 66 in 2022 the actual share fell outside even the broader interval~\eqref{eq:broad}. Resampling participants as blocks 2,000 times, the central 95\% ranges of the advantage of $v$ over the best two-grade tables were $5.06$--$6.20$ points and $3.65$--$9.23$ points. The ranges with eight comparisons were $4.24$--$5.75$ and $1.46$--$7.74$. These describe sensitivity to participant composition, with the same candidates throughout.
+
+\lab{Among tied reports alone.} The strict and tied groups favored the same name in 47 and 59 pairs respectively. Estimating the runoff split of just the tied group by the green line in Figure 1 reduced its error from $25.47$ to $13.50$ points and from $29.61$ to $16.51$. On individual choices, predicting one or zero on strict reports and using the green line for ties reduced root mean squared error on the probability scale from $0.391$ to $0.357$ and from $0.392$ to $0.342$. Each tied voter's prediction uses only other respondents' strict reports.
+
+\lab{Picking the winner.} All three forecasts $u,s,v$ made four errors in 2017 and five in 2022, scoring a predicted tie as half an error. Correcting the size of a lead leaves this comparison unchanged.
+
+\newpage
+\section{Forecasting choices by different people}\label{sec:separate}
+One might predict the reported runoff shares well partly because the same people supply both measurements. As an additional test we use \emph{every} Approval form outside the paired grade samples, including people who never answered the runoff questions. For each pair we now use the same $20{,}076$ Approval ballots in 2017 and $1{,}379$ in 2022. The targets are the $88{,}593$ and $6{,}652$ answers given by the paired grade groups, with no participant key in common within a year. These targets participated in the development of the formula. The comparison checks dependence on who answered the pair.
+
+\subsection{What do approval totals alone tell us?}
+If $a,b$ are the approval rates of the two names, a simple forecast gives the first a share $a/(a+b)$. Another uses the share approving just the first among those approving exactly one under independence of the two marks,
+\[
+              s_0=\frac{a(1-b)}{a(1-b)+b(1-a)} .
+\]
+Since $u=(1+a-b)/2$, we can also use $(u+3s_0)/4$ with totals alone. These denominators are positive throughout. These additional comparisons were selected after examining the principal results.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Same respondents}&\multicolumn{2}{c}{Different respondents}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Forecast &2017&2022&2017&2022\\
+\midrule
+Divide ties equally, $u$ &16.04&19.87&17.30&20.86\\
+Share of approvals &11.15&13.08&11.35&13.07\\
+Independent marks, $s_0$ &11.80&12.87&11.57&12.92\\
+$(u+3s_0)/4$ &10.95&12.93&11.07&13.30\\
+Strict comparisons, $s$&11.13&12.73&11.13&12.15\\
+$(u+3s)/4$ &10.22&12.42&10.33&12.49\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 3.} Root mean squared error in percentage points. Only the last two forecasts require the joint distribution of the two marks.}
+
+Most of the improvement over equal division can be obtained with the totals alone. Using the observed joint distribution in place of independence in the weighted average adds $0.5$ to $0.8$ points of accuracy. With different respondents in 2022, using the strict comparisons alone does slightly better still.
+
+\newpage
+\section{The comparison on graded ballots}
+The original question concerned two ballots of the same length. One offers $0,1,2$ and the other $-1,0,1$. The four-grade versions add a top grade of $3$ or $2$ respectively. We take differences of the reported grades only to determine their signs. Translating a fixed set of reports down by one would leave every prediction unchanged.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrcrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Individual}&\multicolumn{2}{c}{Runoff share}&\multicolumn{2}{c}{Wrong side}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Year & Grades & $-1$ & $0$ & $-1$ & $0$ & $-1$ & $0$\\
+\midrule
+2017 & 3 &0.3328&0.3320&10.51&11.92&3&2\\
+     & 4 &0.3108&0.3112&8.27&9.82&2&0\\
+2022 & 3 &0.3259&0.3215&13.22&14.19&4.5&3.5\\
+     & 4 &0.3135&0.3120&10.04&11.01&1&0.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 4.} Forecast the higher grade and divide ties equally. Columns indicate the lowest grade offered. Individual errors use the probability scale. Errors in aggregate shares use percentage points. The last columns count errors in predicting the more popular name, with half for ties.}
+
+The scale starting at $-1$ recovers shares more closely in all four comparisons. The scale starting at $0$ makes fewer errors about the leading name in all four. The counts of such errors are small. Among respondents who graded every candidate on both ballots, the comparison of shares persists, while the winner comparison ties in one case and reverses in another.
+
+On the same four main samples the central 95\% resampling ranges for the advantage in share prediction of starting at $-1$ were $[1.17,1.63]$, $[1.29,1.80]$, $[0.20,1.57]$ and $[-0.03,1.75]$ points. Every corresponding range for the difference in individual error includes zero. This contrast in precision matters when comparing individuals and groups.
+
+\newpage
+\subsection{What cancels when responses are averaged?}
+For a pair let $e$ be the individual forecast minus the binary runoff answer. It has magnitude $1/2$ for a tie, $1$ for an outright reversal and zero otherwise. Let $A$ be the average over pairs of the pair-specific mean $e^2$, and $B$ the average of the squared pair-specific mean $e$. For a uniformly chosen pair and $n$ independent draws from its empirical distribution of respondents, the expected squared error of the average is
+\[
+                         \frac{A+(n-1)B}{n}.
+\]
+Indeed coincident indices contribute the first moment of the squared residual and distinct indices contribute the square of its mean. Sampling without replacement within each pair replaces the squared mean in $B$ by the average product for distinct respondents,
+\[
+             \frac{(\sum_i e_i)^2-\sum_i e_i^2}{N(N-1)},
+\]
+using its own response count $N$. This also removes the diagonal sampling term under independent sampling from a common law.
+
+The first sizes at which starting at $-1$ is more accurate, and remains so, are $2,1,3,2$ in the order of Table 4. After excluding omitted grades they are $2,2,4,2$. These results hold with either sampling convention through its applicable sizes. A single linear comparison in $n$ proves each statement using the \href{\repo/blob/main/results/runoffs-pairs.csv}{integer totals}.
+
+\lab{Source of the aggregate error.} Decompose $e$ into its parts on ties and strict comparisons. On the four paired groups the root mean square of the mean contribution from ties ranges from $8.06$ to $13.97$ points across the eight ballots. For strict comparisons the range is $0.44$ to $2.36$. On Approval the corresponding contributions are $16.01$ and $0.27$ points in 2017 and $19.78$ and $0.62$ in 2022. These components need not be orthogonal. Strict reversals are much less important to the mean than the divisions concealed by ties.
+
+\lab{Separate ratings.} Where both sliders were filled, predicting the higher slider value and dividing equal ratings evenly gave share errors of $5.98,5.79,9.30,8.64$ points. In 2017 only about three quarters of the paired answers had both ratings. Using this subset changes the sample.
+
+\newpage
+\subsection{How far does the same calculation transfer?}
+We explored~\eqref{eq:context} first in the four paired groups. In each, the weight on $s$ minimizing squared error in the average $(1-\lambda)u+\lambda s$ was between $0.69$ and $0.80$ across the two ballots. The next table includes all other grade samples meeting the recorded size requirements, alongside the groups used to develop the forecast.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{4}{c}{2017}&\multicolumn{4}{c}{2022}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Grades & Lowest & $u$ & Table & $s$ & $v$ & $u$ & Table & $s$ & $v$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Development groups}}\\
+3 & $-1$&10.51&10.18&5.82&5.25&13.22&12.37&9.06&8.55\\
+3 & $0$ &11.92&11.32&7.78&7.41&14.19&13.78&9.57&9.06\\
+4 & $-1$&8.27&7.71&6.03&5.36&10.04&8.97&6.76&5.90\\
+4 & $0$ &9.82&8.97&6.99&6.54&11.01&9.77&7.81&6.99\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Additional grade forms outside those groups}}\\
+3 & $-1$&8.88&8.55&5.58&4.53&12.69&10.98&11.64&10.67\\
+4 & $-1$&7.46&6.81&5.10&4.34&10.76&9.73&7.75&7.03\\
+4 & $0$ &9.76&8.93&6.12&5.95&12.42&10.61&10.29&9.79\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 5.} Share errors in percentage points. Table denotes the lowest error attainable by a separate table of individual probabilities for each pair. The additional forms can overlap with the Approval test. Fewer than 250 respondents per year were available for the remaining three-grade form.}
+
+Forecast $v$ improves on the best pair-specific table in all fourteen comparisons. The stronger comparison against~\eqref{eq:broad} does not always hold on these ballots. For instance with four grades starting at zero in the 2017 development group that bound is $5.93$, below $6.54$.
+
+Fitting a single symmetric table per ballot to 2017 \emph{individual} answers gives another instructive comparison. For each unequal pair of grades we estimated how often the higher grade was chosen. Applied to the four corresponding 2022 ballots in row order, this slightly improves individual error in all four and increases share error in all four, to $14.05$, $14.66$, $10.91$ and $11.55$ points.
+
+\newpage
+\section{When is it optimal to use others' preferences?}
+The empirical comparison above requires no model of a true preference. A separate question is when a rule like~\eqref{eq:context} would be optimal in a population. We give a finite-sample answer under a common direction of support and different degrees of agreement with it.
+
+For one pair, code a choice of the first name by $+1$ and the other by $-1$. The rule observes which voters gave strict grades and, for them, the signs $X_i$ of the comparisons. It wants to predict the realized weighted sum $\sum_i w_iY_i$ of the subsequent choices, with nonnegative weights summing to one. The loss is squared error. A share is obtained by adding one to the signed sum and dividing by two.
+
+\begin{enumerate}
+\item Draw the sets $S$ of strict and $T$ of tied reports from a known distribution independent of the unknown balance $\theta\in[-1,1]$. Either set may be fixed. Given the sets, strict signs are independent with mean $\theta$.
+\item Given the reports and $\theta$, the subsequent choices are independent signs with means $\rho_i X_i$ on $S$ and $\lambda_i\theta$ on $T$. The known constants $\rho_i,\lambda_i\in[0,1]$ may depend on the sets. Thus strict comparisons can reverse. A tied voter can follow the prevailing tendency fully, partly or not at all.
+\end{enumerate}
+
+These assumptions restrict the relationship between groups. If equal reports instead hide a systematic preference for the other side, the procedure can amplify an error. A particularly sharp instance occurred in 2022 for Éric Zemmour and Marine Le Pen. Of 101 Approval respondents answering this pair, 96 gave equal reports. Among the five who distinguished them, three approved Zemmour. Among the 96 who did not, just eight chose him. Equation~\eqref{eq:context} predicts $57.6\%$ against $10.9\%$ observed. The direction of a split among five people can be a poor guide to the rest.
+
+\subsection{The information in a strict comparison}
+Write $k=|S|$, $L=\sum_{i\in T}w_i\lambda_i$ and $B=\sum_{i\in T} w_i^2\lambda_i^2$. For $c\ge0$ define
+\[
+  Z_c=\sum_{i\in S} w_i\rho_i X_i
+          + L\frac{\sum_{i\in S}X_i}{k+c}.
+\]
+Use zero for the fraction at $k=0$ or $c=\infty$.
+
+\newpage
+\begin{theorem}[Optimal prediction of realized choices]\label{thm:prediction}
+Over all functions of the observed sets and signs, a minimax prediction is $Z_c$. To choose $c$ put
+\[
+ D(c)=\E\left[L^2\frac{c^2-k}{(k+c)^2}-B\right],
+\]
+with the ratio defined as one at $k=0$ or $c=\infty$. Use $c=0$ if $D(0)\ge0$. Otherwise use any root of $D(c)=0$, allowing infinity.
+\end{theorem}
+\begin{proof}
+Conditional on $S,T$ and the strict signs, the target variance is $V-B\theta^2$, where
+\[
+ V=\sum_{i\in S}w_i^2(1-\rho_i^2)+\sum_{i\in T} w_i^2 .
+\]
+Averaging the squared error of the conditional mean prediction over the strict signs adds $L^2[k(1-\theta^2)+c^2\theta^2]/(k+c)^2$. Thus the unconditional risk is
+\[
+         \E[V+L^2 k/(k+c)^2]+D(c)\theta^2,
+\]
+with the term containing $k$ set to zero for $k=0$ or $c=\infty$. Each ratio in $D$ is nondecreasing by differentiation. The endpoint $D(\infty)=\E[L^2-B]\ge0$ guarantees the prescribed choice.
+
+For a finite positive root, put the symmetric beta prior with parameters $c/2,c/2$ on $(1+\theta)/2$. The posterior mean of $\theta$ is $\sum_{i\in S}X_i/(k+c)$. Hence $Z_c$ is the posterior mean of the target. Its risk is constant and equals the Bayes lower bound. At $c=\infty$ with $D(\infty)=0$, use the point prior at $\theta=0$. At $c=0$ with $D(0)\ge0$, equal prior masses at $\theta=\pm1$ make $Z_0$ optimal on the support of the data. Its risk is largest at those endpoints. These arguments also cover randomized procedures.
+\end{proof}
+
+For fixed sets, equal weights and one common positive $\lambda$ on $r>0$ ties, the factor $a=k/(k+c)$ on the strict average solves $(1-a)^2=a^2/k+1/r$ when $k>0$. For $r=1$ the minimax factor is zero. With many strict reports and many ties it approaches one. With reliable strict reports and $\lambda=3/4$, the large-group forecast then takes the form~\eqref{eq:context}. The experiments did not establish these parameters or assumptions.
+
+\newpage
+\section{Interpretation and reproducibility}
+Inferring majority relations from incomplete reports has long been known to depend on the model of the missing comparisons \cite{reconstruction}. Approval followed by a runoff has also been studied as a voting procedure \cite{approval}. Having both the original grades and separate runoff answers lets us measure the discrepancies within the same exercise. The bound in Section 3 isolates the cost of treating each tied comparison symmetrically on its own. Theorem~\ref{thm:prediction} adapts the beta-prior method for minimax prediction \cite{prediction} to a realized tally with differing links between reports and choices.
+
+The largest empirical gain comes from allowing the direction of preferences on other ballots to inform the division of ties. Simpler aggregate formulas come close. The evidence is weaker for the specific coefficient $3/4$, and the comparisons give no reason to expect a change of winner from adjusting it between zero and one. The spread of observed choices in Figure 1 also leaves substantial variation across pairs unexplained.
+
+\lab{Records.} We matched candidate names to ballot headers and anonymous keys within year. The released 2017 runoff file has one row per comparison despite the wider format described in its appendix. We kept the first response in file order in three repeated participant-pair records in 2017. None repeated in 2022. All recorded comparisons had distinct names. We treated an omitted grade as the bottom grade as described in the experiment. A sensitivity check required every grade on both matched forms. A second required all eight distinct comparisons and the stated appearance restrictions.
+
+\lab{Code and data.} The \href{\repo/blob/main/checks/runoffs.py}{analysis} reads the two online archives from the \href{https://theo.delemazure.fr/datasets/}{Voting Experiments Library}, verifying their hashes. See the original sources and companion articles \cite{va17,va22}. The databases use the \href{https://opendatacommons.org/licenses/odbl/1-0/}{Open Database License 1.0} and their contents the \href{https://opendatacommons.org/licenses/dbcl/1-0/}{Database Contents License 1.0}. A \href{\repo/blob/main/checks/runoff_counts.py}{separate verification} uses only aggregate counts. For example, the number of tied comparisons and strict reversals gives the sum of individual squared errors, and the counts of each side's lead and reported wins give the mean error.
+
+Resampling keeps a participant's collection of pairs and answers together and recomputes the bounds. Each pair has equal weight. The intervals describe variation under resampling of these records, conditional on the experiments and candidates. They do not address selection into the experiments, multiple participation, or generalization to other elections.
+
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{va17} S. Bouveret, R. Blanch, A. Baujard, F. Durand, H. Igersheim, J. Lang, A. Laruelle, J.-F. Laslier, I. Lebon and V. Merlin (July 2018).
+\href{https://doi.org/10.5281/zenodo.1199545}{Voter Autrement 2017 -- Online Experiment}. Dataset and companion article, Zenodo.
+\bibitem{va22} T. Delemazure and S. Bouveret (January 2024).
+\href{https://doi.org/10.5281/zenodo.10568799}{Voter Autrement 2022 -- The Online Experiment (Un Autre Vote)}. Dataset and companion article, Zenodo. \href{https://doi.org/10.5281/zenodo.10998451}{Updated release}.
+\bibitem{grades} Voting optimality theory (2026).
+\href{\repo/blob/main/output/pdf/grades.pdf}{How group size changes the accuracy of a voting scale}. Research draft.
+\bibitem{reconstruction} M. Regenwetter, B. Grofman and A. A. J. Marley (2002).
+\href{https://doi.org/10.1016/S0165-4896(02)00022-7}{On the model dependence of majority preference relations reconstructed from ballot or survey data}. \emph{Mathematical Social Sciences} 43, 451--466.
+\bibitem{approval} T. Delemazure, J. Lang, J.-F. Laslier and M. R. Sanver (2022).
+\href{https://www.ijcai.org/proceedings/2022/0033.pdf}{Approval with runoff}. \emph{Proceedings of IJCAI}.
+\bibitem{prediction} A. Jokiel-Rokita (1998).
+\href{https://matwbn.icm.edu.pl/ksiazki/zm/zm25/zm2532.pdf}{Minimax prediction for the multinomial and multivariate hypergeometric distributions}. \emph{Applicationes Mathematicae} 25, 271--283.
+\end{thebibliography}
+\end{document}
