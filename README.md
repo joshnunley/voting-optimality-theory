@@ -40,11 +40,12 @@ Suppose the ballot laws in one or more observable groups are given up to the sam
 
 ## [When should a voting method add the ballots?](output/pdf/feasible.pdf)
 
-[Proofs](paper/feasible.tex) · [Interaction tests](checks/feasible.py) · [Counts](results/feasible.csv) · [Graph simulations](checks/graph_scores.py) · [Welfare gains](results/graph-scores.csv)
+[Proofs](paper/feasible.tex) · [Interaction tests](checks/feasible.py) · [Counts](results/feasible.csv) · [Graph simulations](checks/graph_scores.py) · [Welfare gains](results/graph-scores.csv) · [Accuracy floors](checks/accuracy_floor.py) · [Regret estimates](results/accuracy-floor.csv)
 
 * **Testing all point systems.** Suppose the posterior utility vector depends on the average report. Under full support and regularity at a complete tie, one linear tally computed at that tie tests whether any additive scores can approach the unrestricted optimum. The scores may depend on each voter's entire ballot and vary across voters.
 * **Approval, ranking and cardinal ballots.** With a common tendency and symmetric baselines tilted by the reported points, adding the points maximizes expected welfare and minimizes worst regret on every orbit. Examples include Approval with voter-specific logistic thresholds and electing the top $k$ members of a committee.
 * **Interacting issues.** With a shared favorite, Gaussian individual variation and hidden personal accuracy, an exact geometric test classifies the voting problems where Score is optimal over all methods. On pair interactions with common calibration below one, each edge must belong to at most one cycle. Resolve an inconsistent cycle by reversing its weakest comparison. For arbitrary interaction supports a posterior rule uses the mean reports and a single matrix of accuracy moments, even with uncertainty about the electorate.
+* **Unknown calibration.** Suppose every interaction has the same unknown average multiplier in $[c,1]$, for fixed $c<1$. The posterior rule computed at $c$ is exactly minimax for all sufficiently weak and all sufficiently strong signals, including all sufficiently large electorates at fixed strength and noise. For intermediate signals a one-dimensional optimization gives the rule.
 
 ## [Voting with many alternatives](output/pdf/slates.pdf)
 
@@ -326,6 +327,7 @@ python -B checks/majority.py
 python -B checks/menu_games.py
 python -B checks/slate_scores.py
 python -B checks/graph_scores.py
+python -B checks/accuracy_floor.py
 python -B checks/rounded.py
 python -B checks/records.py
 python -B checks/agendas.py

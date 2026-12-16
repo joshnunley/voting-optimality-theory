@@ -17,7 +17,7 @@
 {\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}When should a voting method\\add the ballots?\par}
 \vspace{6pt}
 \textbf{Abstract.}
-We study elections in which feasible decisions combine interacting features. A general test compares all additive point systems to the best unrestricted method. When the posterior objective is a smooth function of the mean report near a complete tie, one linear tally suffices to test the entire class. Under full support, failure of this tally implies a positive welfare gap for all additive systems, even with different nonlinear scoring functions for different voters. A geometric condition gives exact positive results for independent ballots with common tendencies and unequal perception. In a model with a shared favorite and personal utility variation we characterize the interaction tensors for which adding reported scores is optimal. For pairwise products of binary issues, every edge of the interaction graph must lie on at most one simple cycle. On those graphs the optimal tally can be implemented by resolving each inconsistent cycle at its weakest comparison. On every graph a posterior calculation supplies the unrestricted optimum.
+When can adding points from individual ballots attain optimal welfare on interacting issues? Under full support and regularity at a complete tie, one linear tally tests the entire class of additive methods. If it fails, even nonlinear scores that vary across voters have a strictly positive welfare gap. With a shared favorite and Gaussian personal variation we characterize the interaction tensors for which adding reported scores is optimal. For pairwise products with common imperfect calibration, each edge must lie on at most one simple cycle. Resolve each inconsistent cycle at its weakest comparison. On every graph a posterior calculation supplies the unrestricted optimum. When a common calibration is unknown, its lowest possible value gives the exact minimax rule at sufficiently weak and sufficiently strong signals.
 
 \section{A cycle of comparisons}
 Three issues have settings $u_1,u_2,u_3\in\signs$. Suppose voters give points for agreement or disagreement on each pair. The three products $u_1u_2,u_2u_3,u_3u_1$ must multiply to one. If the total scores favor disagreement on all three pairs, the electorate must give up at least one of its three preferred comparisons. A natural solution gives up the weakest. Why should this use all the information about the voters' true interests?
@@ -366,6 +366,96 @@ Finally $H$ is convex. Replacing a list by a uniform mixture of lists homogeneou
 
 
 \newpage
+\section{When the lowest accuracy gives the exact rule}\label{sec:floor}
+There is a regime in which the robust calculation needs no optimization over mixtures. Suppose $D=m I_d$ with $m$ unknown in $[c,1]$, for fixed $0\le c<1$. For example, take interactions all of order $j$ with arbitrary personal rates above $r$. Then $m$ is their average $j$th power and $c=r^j$. The graph and all other features can be arbitrary subject to~\eqref{eq:features}.
+
+Measure utility in units of $\sigma/\sqrt n$. Put $a=b\sqrt n/\sigma$, $U=\sqrt n T/\sigma=a\theta+Z$ with $Z$ standard normal, and $B_a=\E[\theta\mid U]$. Let $x_m$ maximize
+\[
+                   (mU+(1-m)a B_a)\cdot x .
+\]
+Write $W=\E h(Z)$, let $\Delta$ be the shortest Euclidean distance between distinct feasible vectors and let $K$ count the neighbors at that distance from each vector. This count is constant by transitivity. Write $\Phi$ for the standard normal distribution function.
+
+\begin{theorem}[Two ranges of exact minimax optimality]\label{thm:floor}
+For every fixed interaction family and floor $c$, the rule $x_c$ is minimax over the entire interval of accuracies and all favorites for all sufficiently small positive $a$ and all sufficiently large $a$. In these ranges the worst accuracy for this rule is exactly $c$. The minimax regret in the stated units satisfies
+\[
+ \begin{array}{ll}
+ a\to0,\ c=0 & ad\,(1+o(1)),\\
+ a\to0,\ c>0 & \displaystyle\frac{W(1-c)^2}{2c}a^2(1+o(1)),\\[3pt]
+ a\to\infty & \displaystyle (1-c)a\frac{\Delta^2}{2}K\Phi(-a\Delta/2)(1+o(1)).
+ \end{array}
+\]
+\end{theorem}
+
+With fixed positive $b,\sigma$ the last conclusion applies to all sufficiently large electorates. The procedure computes the posterior for the lowest possible calibration even if every voter could be perfectly accurate. In the intermediate range Theorem~\ref{thm:robust} still gives the exact one-variable optimization.
+
+\newpage
+\subsection{Weak common preferences}
+\begin{proof}
+Write $J_m(x)$ for the expected value of a rule at calibration $m$ under the uniform favorite and $R_m(x)=H_m-J_m(x)$ for its regret, where
+\[
+            H_m=\E h(a\theta+mZ),\qquad F_m=J_m(x_m).
+\]
+All values here are rescaled. For our equivariant rules regret is the same at every favorite. Regret is convex in $m$ for a fixed rule. It therefore suffices to prove $R_1(x_c)=o(R_c(x_c))$ in both limits. Then the value at $c$ supplies a matching lower bound against every procedure.
+
+For small $a$, the finite exponential average defining $B_a$ and the identity covariance of $\theta$ give
+\[
+                  B_a=aU+O(a^2\norm U^2).
+\]
+The second derivatives with respect to $aU$ are uniformly bounded because the support is finite. Coupling via fixed $\theta,Z$ gives $x_m\to\arg\max_x Z\cdot x$ almost surely for every fixed $m$, including zero. In particular $F_0=W a^2+o(a^2)$, while $H_0=ad$. Since $x_0$ maximizes $B_a\cdot x$,
+\[
+      0\le U\cdot(x_1-x_0)
+           \le C a\norm U^2\,\mathbf1_{\{x_1\ne x_0\}} .
+\]
+Dominated convergence gives $R_1(x_0)=o(a)$.
+
+For $c>0$, optimality at $c$ yields
+\[
+ c R_1(x_c)\le (1-c)a\E[B_a\cdot(x_c-x_1)]=o(a^2).
+\]
+Also $J_0(x_c)=W a^2+o(a^2)$, so $F_c=cH_1+(1-c)W a^2+o(a^2)$. For any fixed $m>0$,
+\[
+                   H_m=mW+\frac{W}{2m}a^2+o(a^2).
+\]
+Indeed shift the Gaussian density in $\E h(Z+t\theta)$, $t=a/m$. The linear term vanishes after averaging over $\theta$ and the second derivative at zero is $\E[h(Z)(\norm Z^2-d)]=W$ by differentiating $\E h(s Z)=sW$ at $s=1$ in the density. Gaussian tails justify both derivatives. Subtracting $F_c$ gives the claimed coefficient.
+
+\newpage
+\subsection{Strong common preferences}
+Put $\delta=\Delta^2/2$ and $P_a=K\Phi(-a\Delta/2)$. First we prove
+\[
+               R_0(x_0)\sim R_0(x_1)\sim a\delta P_a .
+\]
+The leader $x_1$ is the nearest center to $U/a$. Given $\theta$, a rival at distance $l$ beats it with probability $\Phi(-al/2)$, costing $al^2/2$ if selected. Summation proves the upper bound because more distant rivals have exponentially smaller probabilities.
+
+For the lower bound take disjoint small balls around the midpoints of all unordered closest pairs in the space of $U/a$. At such a midpoint both endpoints are strictly closer than any third vector, by the minimum distance and the triangle inequality. The midpoints are therefore distinct. For each pair, the contributions from its two possible favorites to the risk on its ball are at least $a\delta/|\calX|$ times the integral of the smaller of the two conditional densities there. Indeed at least one of the two choices of favorite incurs cost at least $a\delta$ for every decision.
+
+The integral over all space is $2\Phi(-a\Delta/2)$ by splitting on the bisector. The part outside the ball is exponentially smaller. On either wrong halfspace outside this ball the distance to the relevant center is bounded below by a constant strictly larger than $\Delta/2$. Summing over $|\calX|K/2$ pairs proves the assertion.
+
+Moreover $0\le H_m-ad\le H_1-ad=o(aP_a)$ for $0\le m\le1$. The first inequalities follow from convexity and zero-mean noise. For the last, bound the expected excess by the sum over rivals of
+\[
+                  l\,\E(G-al/2)_+,\qquad G\sim N(0,1).
+\]
+For $t>0$, $\E(G-t)_+\le\Phi(-t)/t$ by integrating the tail and bounding $\Phi(-t-v)\le e^{-tv}\Phi(-t)$ for $v\ge0$.
+
+\newpage
+\subsection{The cost of using the floor at perfect accuracy}
+For any fixed $c<1$, the bounds
+\[
+       cH_1+(1-c)J_0(x_1)\le F_c\le cH_1+(1-c)F_0
+\]
+now give $R_c(x_c)\sim (1-c)a\delta P_a$. If $c>0$, then
+\[
+                  c R_1(x_c)\le(1-c)(F_0-J_0(x_1))=o(aP_a).
+\]
+It remains to check the perfect-accuracy cost of $x_0$ itself.
+
+Let $p$ be the posterior probability of $x_1$, the most likely favorite. If $p>1/2$ each sign of $B_a$ agrees with $x_1$, so $x_0=x_1$. On disagreement the conditional regret of $x_0$ at zero is at least $a\delta/2$, as the favorite differs from $x_0$ with probability at least $1/2$. Thus disagreement has probability $O(P_a)$.
+
+Inside each midpoint ball chosen sufficiently small, the conditional probability outside its two endpoints is $O(\exp(-\gamma a^2))$ for some $\gamma>0$ by the strict distance gap. The more probable endpoint beats every third vector in posterior expected utility for large $a$. Indeed against a distribution supported on just the pair, its expected squared distance is at most $\Delta^2/2$, while every third vector has expected squared distance at least $\Delta^2$. Maximizing the expected dot product is equivalent to minimizing this distance. Hence if $x_0\ne x_1$ in the ball, the two are the endpoints. Both probabilities are then at least $1/3$ for large $a$ since $p\le1/2$. Their log ratio equals $a U\cdot(x_1-x_0)$, giving an $O(P_a/a)$ bound on the contribution to $R_1(x_0)$.
+
+Outside all balls, the compact part of the closed $\Delta/2$ neighborhood of each center left after removing the balls has that center strictly nearest. The same is true with a uniform gap on increasing the radius slightly. In this region the posterior mass of the nearest center tends uniformly to one. Disagreement thus requires $\norm Z>a(\Delta/2+\epsilon)$ for some $\epsilon>0$. Even after weighting by $2\sqrt d\,\norm U$ the Gaussian tail is $o(aP_a)$. This proves the last comparison and the theorem.
+\end{proof}
+
+\newpage
 \section{What changes when two cycles overlap?}
 Fix a reference issue at $+1$ and write the other three signs as $(u,v,w)$. Two triangles sharing the first edge have features
 \[
@@ -393,8 +483,28 @@ Complete graph on five vertices & 1,343 & 424.2 & 15.2\\
 The first two gains vanish identically. Theorem~\ref{thm:walsh} guarantees positive expected gains in the last two cases. It gives no uniform lower bound on their size as the parameters change.
 
 \newpage
+\lab{Checking the two signal limits.} For the triangles sharing an edge, $d=5$, $\Delta=\sqrt{8}$ and $K=2$. The \href{\repo/blob/main/checks/accuracy_floor.py}{calculation} fixes one favorite by symmetry and estimates $W$ by $3.3032$ from a million independent standard normal draws. The table compares the regret of $x_c$ at $m=c$ with the leading terms of Theorem~\ref{thm:floor}. Each row uses $600{,}000$ draws per signal level, shared across floors. The standard errors refer to simulated regret.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Signal $a$ & Floor $c$ & Simulated & Std.\ error & Leading term\\
+\midrule
+.01 & 0 & .049684 & .000029 & .050000\\
+.01 & .5 & $8.464\cdot10^{-5}$ & $1.46\cdot10^{-6}$ & $8.258\cdot10^{-5}$\\
+4 & 0 & $2.481\cdot10^{-7}$ & $1.71\cdot10^{-9}$ & $2.467\cdot10^{-7}$\\
+4 & .5 & $1.204\cdot10^{-7}$ & $8.41\cdot10^{-10}$ & $1.233\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $a\ge2$ the simulation uses importance sampling to see errors even when the centers are far apart. Select a uniformly random feasible vector $y$ and shift the standard normal noise by $a(y-\theta)/2$. The proposal for $U$ is a mixture centered at the midpoints, including the true center. Multiply each realized regret by the density of the original observation divided by the density of this mixture.
+
+The \href{\repo/blob/main/results/accuracy-floor.csv}{complete results} include the perfect-accuracy regret of the same procedure. At $a=2$ the simulated regret at the zero floor is still $28\%$ above the strong-signal approximation. The accuracy of the leading term and exact optimality of the rule are separate questions.
+
+\newpage
 \subsection{Calculations and scope}
-The \href{\repo/blob/main/checks/graph_scores.py}{simulation} also considers two and thirty-two voters and the full scalar segment of possible accuracy matrices. In all twelve graph and size combinations the empirical objective in~\eqref{eq:mixture} was maximized at the all-zero end to a resolution of $2^{-18}$ in the mixture weight. This observation concerns the \href{\repo/blob/main/results/graph-scores.csv}{finite samples}. The theorem gives a one-dimensional optimization for the population problem.
+The \href{\repo/blob/main/checks/graph_scores.py}{simulation} also considers two and thirty-two voters and the full scalar segment of possible accuracy matrices. In all twelve graph and size combinations the empirical objective in~\eqref{eq:mixture} was maximized at the all-zero end to a resolution of $2^{-18}$ in the mixture weight. This observation concerns the \href{\repo/blob/main/results/graph-scores.csv}{finite samples}. Theorem~\ref{thm:floor} gives the exact endpoint in the two limiting regimes, without specifying where those regimes begin.
 
 A separate \href{\repo/blob/main/checks/feasible.py}{integer calculation} compared the half-intersection test, equality of minimal flip sizes on components and the four lists in Corollary~\ref{cor:four}. They gave identical answers on all $32{,}902$ nonempty interaction families through four issues and all $33{,}861$ nonempty simple graphs through six vertices. The graph answers also agreed with direct counting of cycles. The \href{\repo/blob/main/results/feasible.csv}{counts by size} include disconnected graphs and isolated vertices.
 
