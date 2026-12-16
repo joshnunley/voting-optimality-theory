@@ -4,6 +4,14 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [When should a voting method add the ballots?](output/pdf/feasible.pdf)
+
+[Proofs](paper/feasible.tex) · [Interaction tests](checks/feasible.py) · [Counts](results/feasible.csv) · [Graph simulations](checks/graph_scores.py) · [Welfare gains](results/graph-scores.csv)
+
+* **Testing all point systems.** Suppose the posterior utility vector depends on the average report. Under full support and regularity at a complete tie, one linear tally computed at that tie tests whether any additive scores can approach the unrestricted optimum. The scores may depend on each voter's entire ballot and vary across voters.
+* **Approval, ranking and cardinal ballots.** With a common tendency and symmetric baselines tilted by the reported points, adding the points maximizes expected welfare and minimizes worst regret on every orbit. Examples include Approval with voter-specific logistic thresholds and electing the top $k$ members of a committee.
+* **Interacting issues.** With a shared favorite, Gaussian individual variation and hidden personal accuracy, an exact geometric test classifies the voting problems where Score is optimal over all methods. On pair interactions with common calibration below one, each edge must belong to at most one cycle. Resolve an inconsistent cycle by reversing its weakest comparison. For arbitrary interaction supports a posterior rule uses the mean reports and a single matrix of accuracy moments, even with uncertainty about the electorate.
+
 ## [Voting with many alternatives](output/pdf/slates.pdf)
 
 [Proofs](paper/slates.tex) · [Design checks](checks/slates.py) · [Borda curves](results/slates.csv) · [Continuous scores](checks/slate_scores.py) · [Perturbation tests](results/slate-scores.csv)
@@ -201,7 +209,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The eighteen core checks need only the standard library. Run all eighteen with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-one core checks need only the standard library. Run all twenty-one with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -214,6 +222,9 @@ python3 -B checks/links.py
 python3 -B checks/shared.py
 python3 -B checks/hidden_types.py
 python3 -B checks/approval_certificate.py
+python3 -B checks/two_approvals.py
+python3 -B checks/slates.py
+python3 -B checks/feasible.py
 python3 -B checks/flags.py
 python3 -B checks/flag_moments.py
 python3 -B checks/reopening.py
@@ -228,10 +239,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All fifteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All sixteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [When should a voting method add the ballots?](output/pdf/feasible.pdf) | `make feasible` |
 | [Voting with many alternatives](output/pdf/slates.pdf) | `make slates` |
 | [Optimal voting on finite menus](output/pdf/menus.pdf) | `make menus` |
 | [Majority with unequal perception](output/pdf/majority.pdf) | `make majority` |
@@ -272,6 +284,7 @@ python -B checks/completion.py
 python -B checks/majority.py
 python -B checks/menu_games.py
 python -B checks/slate_scores.py
+python -B checks/graph_scores.py
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py

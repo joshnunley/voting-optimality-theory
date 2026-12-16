@@ -1,0 +1,411 @@
+\def\ManuscriptTitle{When should a voting method add the ballots?}
+\def\RunningTitle{Adding ballots under feasibility constraints}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\signs}{\{-1,1\}}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}When should a voting method\\add the ballots?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+We study elections in which feasible decisions combine interacting features. A general test compares all additive point systems to the best unrestricted method. When the posterior objective is a smooth function of the mean report near a complete tie, one linear tally suffices to test the entire class. Under full support, failure of this tally implies a positive welfare gap for all additive systems, even with different nonlinear scoring functions for different voters. A geometric condition gives exact positive results for independent ballots with common tendencies and unequal perception. In a model with a shared favorite and personal utility variation we characterize the interaction tensors for which adding reported scores is optimal. For pairwise products of binary issues, every edge of the interaction graph must lie on at most one simple cycle. On those graphs the optimal tally can be implemented by resolving each inconsistent cycle at its weakest comparison. On every graph a posterior calculation supplies the unrestricted optimum.
+
+\section{A cycle of comparisons}
+Three issues have settings $u_1,u_2,u_3\in\signs$. Suppose voters give points for agreement or disagreement on each pair. The three products $u_1u_2,u_2u_3,u_3u_1$ must multiply to one. If the total scores favor disagreement on all three pairs, the electorate must give up at least one of its three preferred comparisons. A natural solution gives up the weakest. Why should this use all the information about the voters' true interests?
+
+\subsection{Two reasons a ballot can be informative}
+A voter who reports a strong preference for agreement on one pair can reveal something about two quantities. One is that person's own utility. The other is a component of utility common to the electorate. Inference about the second can change how to interpret all the other reports. In the model below, a cycle of any length permits the simple solution just described. Two cycles may even share a vertex. When they share an edge, one can gain by computing the posterior common component before choosing which comparisons to give up.
+
+The distinction between inferring a state and maximizing expected utility is familiar in statistical accounts of voting \cite{pivato}. Here a common state partly predicts a vector of individual utilities. A decision is evaluated by the average utility of the actual people in the election. Their reported preferences can differ even if they all perceive their own interests perfectly.
+
+The paper gives three results.
+\begin{enumerate}
+\item A local test for optimality of the entire class of additive methods applies to general finite sets of feasible feature vectors. It uses the derivative of posterior utility at one profile of complete indifference.
+\item A symmetry condition on the edges of a polytope gives simultaneous optimality over families of distributions. For example, it gives exact Approval voting with arbitrary voter-specific thresholds in a logistic model.
+\item In a model with Gaussian personal variation, the symmetry condition is necessary as well. With interaction tensors it leads to a classification by the available products of issue signs and the moments of perceptual accuracy.
+\end{enumerate}
+
+\newpage
+\lab{Feasible decisions.} Identify a decision with its feature vector $x$ in a finite set $\calX\subset\mathbb R^d$. Throughout the paper, the members of $\calX$ are distinct vertices of their convex hull. Decisions giving exactly the same features may be identified. For a vector $v$ the corresponding utility is $v\cdot x$, up to any term independent of the decision. We call $x,y$ neighbors when their segment is an edge of this convex hull.
+
+\section{A single test for all additive methods}\label{sec:test}
+Voter $i$ reports $Y_i\in\mathbb R^d$. Assume $n\ge2$ and that the joint law has an everywhere positive continuous density. Suppose that given the entire profile, posterior expected mean utility, up to a common offset, is
+\[
+                   A(T)\cdot x,\qquad T=\frac1n\sum_iY_i .
+\]
+Assume integrability, continuity of $A$, and almost sure uniqueness of its winning vertex. Suppose $A(0)=0$ and $A$ is differentiable at zero with invertible derivative $C$. A complete tie at another point can be translated to zero.
+
+An additive procedure gives $x$ the score
+\[
+                        \sum_i s_i(Y_i,x)
+\]
+for arbitrary finite measurable functions $s_i$ and takes a uniform lottery on the maximizers. Allow initial randomization over such procedures independently of the profile. This includes different scoring functions for different voters, nonlinear transformations of each ballot and arbitrary dependence of one voter's scores on that person's whole report.
+
+\begin{theorem}[The linear test]\label{thm:test}
+The best unrestricted expected welfare can be approached arbitrarily closely by additive procedures if and only if the linear tally
+\[
+                         (CT)\cdot x
+\]
+attains it. If this tally fails, some $\varepsilon>0$ bounds the welfare loss of every additive procedure from below.
+\end{theorem}
+
+The condition is global despite the local origin of $C$. One computes the rule from the derivative and asks whether it selects the posterior optimum almost surely. Uniform tie breaking keeps the scoring rule responsible for the choice. A separate rule allowed to inspect the entire profile on a tie could implement any method by assigning equal scores everywhere.
+
+\subsection{An obstruction to separation gives a quantitative gap}
+For each $x$ let $U_x$ be the open set of totals $T$ for which $x$ is the unique posterior winner. Each such set comes arbitrarily close to zero. Indeed any direction $v$ with $Cv$ strictly exposing $x$ gives $tv\in U_x$ for all sufficiently small $t>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+Suppose first that for two different vertices the convex hulls of $U_x$ and $U_y$ intersect. Then there exist two finite lists of equal length with
+\[
+      t_j\in U_x,\quad u_j\in U_y,\qquad
+                        \sum_{j=1}^k t_j=\sum_{j=1}^k u_j .
+\]
+Represent a point in the intersection by two finite convex combinations. Approximate their weights by rational weights summing to one. The resulting difference can be removed by translating one entire list by an arbitrarily small vector, by openness. Repeat entries using a common denominator.
+
+\newpage
+Construct $2k$ profiles using just two varying voters. Choose $b_1=0$ and set
+\[
+             a_j=nt_j-b_j,\qquad b_{j+1}=b_j+n(u_j-t_j).
+\]
+The list closes with $b_{k+1}=b_1$. The profiles beginning $(a_j,b_j)$ with all other entries zero have mean $t_j$. Those beginning $(a_j,b_{j+1})$ have mean $u_j$. Each voter supplies the same multiset of reports to both collections. Thus the total score difference of $x$ over $y$, summed over either collection, must be the same. It cannot be strictly positive in every first profile and strictly negative in every second profile. This is a cancellation argument in the sense of additive measurement \cite{wakker}.
+
+\subsection{From a finite comparison to positive probability}
+Perturb each indexed ballot by independent uniform noise in a small ball, using the same perturbation at both occurrences of that ballot. For each other voter one perturbed value can be used on all profiles. Continuity and finiteness allow balls small enough that each prescribed winner beats every other option by at least some $\gamma>0$. The cancellation argument holds for every realization. At least one profile must have conditional expected loss at least $\gamma/2$, since a weak score defeat precludes more than half probability on the unique optimum.
+
+Each of the $2k$ resulting profile laws has bounded density on a compact set, hence is bounded above by $B$ times the true law for some finite common $B$. Integrating gives loss at least $\gamma/(4kB)$ under the true law. The bound survives initial randomization over additive procedures.
+
+\lab{Separation identifies the tally.} It remains to consider the case of disjoint convex hulls for every neighboring pair. Their separating hyperplane passes through zero, since zero is in both closures. Orient its linear form $L$ toward $x$. It is nonnegative on every direction $v$ where $Cv$ strictly exposes $x$, and nonpositive for $y$. The edge is exposed by a relatively open subset of the hyperplane
+\[
+                       (Cv)\cdot(x-y)=0.
+\]
+Each point there is approached by strict directions of both kinds. Thus $L$ vanishes throughout this subset, and is a positive multiple of the displayed form.
+
+Consequently whenever $T\in U_x$, $x$ beats or ties all neighbors under $CT$. A linear objective with no improving edge at a vertex has a global maximum there, since the cone of feasible directions is generated by incident edges. Linear ties have probability zero by invertibility and the density assumption. The linear tally is optimal, and it is itself additive.
+\end{proof}
+
+\newpage
+\section{A symmetry giving an optimal tally}\label{sec:symm}
+For an edge direction $e=x-y$ write
+\[
+                 R_e z=z-2\frac{z\cdot e}{e\cdot e}e .
+\]
+Suppose that for every edge this orthogonal reflection permutes $\calX$. We give a condition on ballot distributions permitting an exact welfare comparison. No density or large-electorate assumption from Section~\ref{sec:test} is needed.
+
+Take a finite group $\calG$ of orthogonal symmetries of $\calX$ that contains these reflections. The environment has a parameter $\theta$ in the orbit $\{\gamma\theta_0:\gamma\in\calG\}$. Let the data include a tally $T$ transforming in the same way as $\theta$. Conditional on $\theta$, the data have likelihood proportional to
+\begin{equation}\label{eq:likelihood}
+                    \exp(\kappa\theta\cdot T),\qquad \kappa\ge0,
+\end{equation}
+with a common invariant reference measure and hence a common normalizer on the orbit. Suppose the expected welfare given the data and $\theta$ is, up to an offset,
+\begin{equation}\label{eq:effect}
+                      (aT+B(\theta))\cdot x,\qquad a\ge0 ,
+\end{equation}
+where $B$ is equivariant and $(e\cdot\theta)(e\cdot B(\theta))\ge0$ on every edge. If $e\cdot\theta=0$ then equivariance itself gives $e\cdot B(\theta)=0$.
+
+\begin{theorem}[Optimality on every orbit]\label{thm:orbit}
+Choose uniformly among feasible maximizers of $T\cdot x$. This rule maximizes expected welfare averaged uniformly over the orbit. It minimizes worst regret against the benchmark knowing $\theta$ and the data. Both conclusions hold simultaneously for every such orbit and every $n\ge1$. The rule needs none of the parameters $a,B,\kappa,\theta_0$.
+\end{theorem}
+
+\subsection{How reflections order the comparisons}
+\begin{proof}
+Use the uniform prior on the orbit. For each edge $e$ pair each possible $\theta$ with $R_e\theta$. Their contributions to the numerator of the posterior mean of $e\cdot B(\theta)$ add to
+\[
+       (e\cdot B(\theta))
+       \left[\exp(\kappa\theta\cdot T)
+                  -\exp(\kappa R_e\theta\cdot T)\right].
+\]
+This is nonnegative when $e\cdot T\ge0$ and zero on equality. The direct term $aT$ has the same property. Thus on every edge an increase in reported score weakly improves posterior welfare, and ties stay ties.
+
+From any vertex there is a path of increasing reported score to the maximizing face. That face has a connected edge graph on which posterior welfare is constant. Hence every reported maximizer is a posterior maximizer. The uniform choice is equivariant and has constant regret on the orbit. The average lower bound is therefore also a worst-case lower bound, attained by the rule.
+\end{proof}
+
+Any mixture of the orbit experiments with the same observable tally retains the welfare comparison. Likewise, taking the supremum over any collection of these orbits preserves minimax regret. In particular one may leave unspecified the strength of common tendencies and the distribution of personal accuracies. The comparison requires the alignment in~\eqref{eq:likelihood}--\eqref{eq:effect} for each experiment.
+
+\lab{Other benchmarks.} For the minimax claim it suffices that the benchmark's ex ante welfare advantage over a fixed invariant reference choice be constant within each orbit. It can have additional information, such as a voter's identity and accuracy, provided the experiment including this information respects the same symmetries. The uniform-prior comparison of procedures is unaffected by the benchmark.
+
+\subsection{Independent voters with a common tendency}
+For each voter choose an invariant baseline distribution $\nu_i$ of reported vectors. Allow a distinct distribution for each person. Tilt it to
+\begin{equation}\label{eq:tilt}
+         dP_{i,\theta}(y)=
+             \frac{\exp(\eta\,\theta\cdot y)}{Z_i(\theta)}d\nu_i(y)
+\end{equation}
+with $\eta\ge0$ and finite normalizers and first moments. Voters are conditionally independent. Given a voter's type and report, that person's true utility coefficients have expectation
+\[
+                 r_iY_i+(1-r_i)\mu_i(\theta),
+           \qquad \mu_i(\theta)=\E_{i,\theta}Y_i .
+\]
+Assign any fixed list of rates in $[0,1]$ by a uniform permutation independent of the baseline distributions and reports. Thus different voting habits can be observable, while the assignment of personal accuracy remains hidden. The common-rate model needs no permutation.
+
+For $T=\sum_iY_i/n$ this gives $\kappa=n\eta$, $a=\bar r$, and $B=(1-\bar r)\sum_i\mu_i/n$. The function $\mu_i$ is equivariant. To check alignment, pair $y$ and $R_e y$ under $\nu_i$. The same difference of exponentials as in the proof shows $e\cdot\mu_i(\theta)\ge0$ whenever $e\cdot\theta\ge0$. Thus ordinary addition maximizes expected welfare on every orbit and minimizes worst regret even if the baseline distributions, orbit and list of rates are unknown.
+
+With known unequal positive rates the same argument permits weights. Replace $\eta$ in voter $i$'s tilt by $\eta r_i$. The likelihood and direct term then both use $T=\sum_i r_iY_i/n$, while $B=\sum_i(1-r_i)\mu_i/n$ is still aligned. The weighted conclusion here uses the stated relation between the likelihood and the rates.
+
+\subsection{What the rule counts}
+For choosing one of $M$ names take $\calX$ to be the standard coordinate vectors. Edge reflections are transpositions. With the group of all permutations, Theorem~\ref{thm:orbit} gives the following examples.
+\begin{itemize}
+\item \textbf{Approval.} Let voter $i$'s baseline marks be independent with common log odds $-c_i$. After tilting, approval of $j$ has log odds $\eta\theta_j-c_i$. Ordinary approval counts are optimal simultaneously for all fixed lists of finite thresholds $c_i$. The same result holds for arbitrary symmetric baselines, which can fix the number of approvals separately for each voter.
+\item \textbf{Rankings.} Use a uniform baseline on rankings and let $Y_{ij}$ be the specified points at the rank of $j$. The probability of a ranking is then proportional to the exponential of its point-weighted total of the $\theta_j$. Adding these rank points is optimal. Borda, Plurality and Veto are special cases with their respective welfare scales and tilt laws. Repeated point values may be supplemented by a uniform ordering within equal points.
+\item \textbf{Scores.} Any exchangeable distribution on $[0,1]^M$ can supply the baseline for a voter. The resulting ballot is counted by ordinary Score.
+\end{itemize}
+
+For a committee of exactly $k$ members take indicator vectors of size $k$ and additive utility over members. Two such vectors form an edge exactly when they exchange one member. Indeed a multiple exchange splits into two nonempty exchanges giving a second decomposition of the midpoint, while a single exchange can be isolated by fixing every other coordinate. The reflections again exchange names. Choosing the $k$ highest totals with uniform ties is optimal under the same ballot hypotheses.
+
+These are sufficient distributional conditions. With arbitrary laws on approval sets the full profile of co-approvals can improve on the totals even for a single winner \cite{menus}.
+
+\newpage
+\section{A shared favorite and personal utility variation}\label{sec:common}
+We next give an experiment in which the edge symmetry has a converse. Suppose $\calX$ spans $\mathbb R^d$, its vertices have equal norm and their mean is zero. Let the unknown favorite $\theta$ be a member of $\calX$. A voter reports
+\begin{equation}\label{eq:signal}
+                  Y_i=b\theta+\sigma Z_i,\qquad
+                    Z_i\sim N(0,I_d)
+\end{equation}
+independently given $\theta$, with $b,\sigma>0$. Individual interests can differ arbitrarily in a realization. Given the type and reports and $\theta$, the conditional mean of voter $i$'s true utility coefficients is
+\[
+               b\theta+D_i(Y_i-b\theta).
+\]
+Here $D_i$ is diagonal with entries in $[0,1]$. The assignment of a fixed list of such matrices is uniform and hidden. The reports carry no information about this assignment. For example, the individual deviations can be read correctly with personal probability $r_i$, and otherwise replaced by an independent draw, giving $D_i=r_i I_d$.
+
+Put $D=\sum_iD_i/n$ and $T=\sum_iY_i/n$. With a uniform prior on $\theta$ define
+\begin{align}
+       \kappa&=nb/\sigma^2,\qquad
+       B(T)=\frac{\sum_{z\in\calX}z\exp(\kappa z\cdot T)}
+                       {\sum_{z\in\calX}\exp(\kappa z\cdot T)},\label{eq:mean}\\
+       A(T)&=DT+b(I_d-D)B(T).\label{eq:direction}
+\end{align}
+The Gaussian likelihood gives~\eqref{eq:mean} by equal norms. Averaging first over the hidden assignment and then over $\theta$ gives~\eqref{eq:direction}. Thus maximizing $A(T)\cdot x$ is optimal over all methods. Whenever the experiment has a transitive group of orthogonal symmetries of $\calX$ commuting with $D$, the rule also minimizes worst regret over the favorite against a benchmark told $\theta$ and the list. Use the same averaging argument as in Theorem~\ref{thm:orbit}.
+
+\subsection{The geometric characterization}
+\begin{theorem}[Edge reflections]\label{thm:reflection}
+Suppose $D=mI_d$ with $0\le m<1$ and $n\ge2$. Under the uniform prior on $\theta$ in~\eqref{eq:signal}, the following are equivalent.
+\begin{enumerate}
+\item Additive point systems can approach optimal expected welfare.
+\item Choosing a maximizer of $T\cdot x$ attains optimal expected welfare.
+\item Reflection in the hyperplane perpendicular to each edge direction permutes $\calX$.
+\end{enumerate}
+When a transitive group acts on $\calX$ by orthogonal transformations, the same equivalence holds for minimax regret over $\theta$. For $m=1$, adding the scores is always optimal.
+\end{theorem}
+
+\newpage
+\begin{proof}
+The group generated by the reflections in the third condition is finite since it acts on a finite spanning set. It acts transitively since each edge reflection exchanges the endpoints by equal norms, and the edge graph is connected. Theorem~\ref{thm:orbit} applies with $a=m$ and common term $b(1-m)\theta$. This proves the second assertion and hence the first.
+
+For the converse, at zero the mean~\eqref{eq:mean} vanishes and the derivative of the posterior direction is
+\[
+         C=m I_d+b\kappa(1-m)\Cov_{\rm unif}(\theta).
+\]
+This is positive definite by centering and spanning. For any nonzero difference $e$ of vertices, the directional derivative of $e\cdot A(T)$ along $e$ is
+$m\norm e^2+b\kappa(1-m)\Var(e\cdot\theta\mid T)>0$.
+Thus ties have probability zero. By Theorem~\ref{thm:test} the first condition implies that $CT$ gives an optimal tally.
+\subsection{From a linear tally to a reflection}
+Whenever $v$ strictly exposes a vertex $x$, $B(tv)\to x$ as $t\to\infty$. If $m>0$, $A(tv)/t\to mv$. If $m=0$, $A(tv)\to bx$, which strictly exposes $x$ by equal norms. Thus for large $t$ the true posterior optimum is $x$ throughout a neighborhood of $tv$. The linear tally must include $x$ among its maximizers at $v$, since a strict defeat persists on an open set. Hence the ordinary tally agrees with the linear one almost surely.
+
+Fix an edge $x,y$ and write $e=x-y$. On the relatively open part of $e^\perp$ where the ordinary tally exposes exactly this edge, both vertices must maximize posterior welfare. Approach from the two sides and use continuity. Consequently
+\begin{equation}\label{eq:exp}
+                 \sum_{z\in\calX} (e\cdot z)\exp(\kappa T\cdot z)=0
+\end{equation}
+on that set. Group the summands by projection onto $e^\perp$. Distinct projections give linearly independent exponentials there. Indeed restrict to a short line segment in a direction giving distinct slopes and differentiate up to one less than the number of groups. The resulting Vandermonde matrix is invertible. With just one projection the assertion is immediate.
+
+It follows that in every group the sum of $e\cdot z$ is zero. A line parallel to $e$ meets the sphere of vertex norms in at most two points, exchanged by $R_e$. A singleton must therefore lie on the reflecting hyperplane, and a pair is exchanged. This proves the third assertion. For the minimax version the unrestricted posterior rule has constant regret by transitivity. Any loss in uniform average relative to this rule is a lower bound on the increase of worst regret.
+\end{proof}
+
+\newpage
+\section{Which interaction tensors permit addition?}\label{sec:walsh}
+For $p$ binary issues, choose any nonempty family of distinct nonempty subsets $S_1,\ldots,S_d$. Take
+\begin{equation}\label{eq:features}
+       x_j=\prod_{l\in S_j}u_l,\qquad u_l\in\signs ,
+       \qquad \calX=\{x(u):u\in\signs^p\}.
+\end{equation}
+Thus the coordinates of a utility vector multiply the active Walsh products. Several underlying packages may give the same features. They are equivalent here. The attainable feature vectors form a group under coordinatewise multiplication. In particular sign changes by a member of $\calX$ are transitive on this set. The uniform distribution on $\calX$ has mean zero and covariance $I_d$, by orthogonality of distinct nonconstant products. All members are vertices since each strictly maximizes its own inner product.
+
+\lab{Perception of interactions.} In~\eqref{eq:signal} suppose that in forming the true personal deviation from $b\theta$ one reverses the orientation of each issue independently with mean sign $r_i$ for voter $i$. This multiplies the deviation on feature $j$ by a random sign of mean $r_i^{|S_j|}$. Hence
+\[
+              D_{jj}=m_{|S_j|},\qquad
+              m_s=\frac1n\sum_i r_i^s .
+\]
+Only the personal deviations are reversed in this construction. The common tendency is unchanged. One can also use correlated errors or issue-specific accuracies, replacing the powers by the expected products of the corresponding signs. We allow general $D$ in the stated diagonal range.
+
+\lab{Minimal changes.} A flip is the set of positions with sign $-1$ in a member of $\calX$. Call a nonempty flip minimal if it contains no smaller nonempty flip. Join two feature positions if they occur in a common minimal flip. Call the resulting connected parts components, including isolated positions.
+
+\subsection{A finite test on the interaction pattern}
+\begin{theorem}[Optimal voting on a constrained tensor]\label{thm:walsh}
+Under~\eqref{eq:signal} and~\eqref{eq:features}, for every $n\ge2$, ordinary Score over the feasible packages is optimal precisely under the following two conditions.
+\begin{enumerate}
+\item The numbers $D_{jj}$ are constant on each component.
+\item In each component with this common number below one, for every minimal flip $F$ and every attainable flip $L$,
+\begin{equation}\label{eq:half}
+                  |L\cap F|\in\{0,|F|/2,|F|\}.
+\end{equation}
+\end{enumerate}
+If either condition fails, the unrestricted rule~\eqref{eq:direction} has a strictly positive advantage over the whole class of additive methods. Both conclusions hold for uniform expected welfare and for minimax regret over the unknown favorite.
+\end{theorem}
+
+The conditions require only the incidence vectors of the issue subsets and the average perception products. They allow different calibration on components optimized separately. In the power model, if any rate is strictly between zero and one, then $m_s$ is strictly decreasing in $s$. In this case each component must consist of one interaction order for addition to be optimal. If the only rates are zero and one, all positive orders have the same moment.
+
+\lab{Implementing a passing rule.} Compute the average reported utility tensor and maximize it on the feasible packages. No knowledge of the list of rates, common strength $b$ or noise scale $\sigma$ is needed for this decision. If the conditions hold throughout a family of these parameters, it is optimal on every orbit separately. In particular it is minimax over their union for comparison with a rule told the parameters and the favorite.
+
+\subsection{Proof of the tensor test}
+\begin{proof}
+The neighbors of the all-positive vertex are exactly the minimal flips. A nonminimal flip splits into two nonempty disjoint flips by taking a proper subflip and its symmetric difference with the original. The midpoint of the two original endpoints is also the midpoint of the two split vertices, ruling out an edge. Conversely reward every position outside a minimal flip for having positive sign. Exactly the original pair maximizes the result. Translation by any sign vector in $\calX$ proves the corresponding assertion at every vertex.
+
+At zero the derivative of the posterior direction is now
+\[
+                     C=D+b\kappa(I_d-D),
+\]
+a positive diagonal matrix. To check uniqueness, fix $e=x-y\ne0$. If $h=(I_d-D)e\ne0$, the derivative of $e\cdot A(T)$ along $h$ is
+\[
+                (De)\cdot h+b\kappa \Var(h\cdot\theta\mid T)>0 .
+\]
+The first term is nonnegative and the second is positive by full span and positive posterior masses. If $h=0$ the comparison is linear. Ties again have probability zero.
+
+Suppose additive systems approach optimality. Theorem~\ref{thm:test} gives the tally $CT$. If $Cv$ strictly exposes $x$, then $x$ must be a posterior maximizer all along the ray $tv$, $t>0$, by continuity and full support. Divide by $t$ and let $t$ grow. The vertex $x$ must maximize $(Dv)\cdot x$ as well, allowing ties. Thus on the relatively open cone of $v$ where $Cv$ exposes an edge with difference $e$, both endpoints maximize the latter score by limits from the two sides. In particular $De$ is proportional to $Ce$, including the possible zero vector.
+
+\subsection{The geometry of a minimal change}
+The ratio $s/(s+b\kappa(1-s))$ is strictly increasing on $[0,1]$. Proportionality therefore makes $D_{jj}$ constant on the support of $e$. These supports are exactly the minimal flips. This proves the first condition, including for components containing a zero weight.
+
+Now $Ce$ is a positive multiple of $e$ on every edge. Thus the tangent tally selects the same maximizing vertices as $T$. On an exposed tie for an edge with common weight below one, the posterior comparison implies~\eqref{eq:exp} just as in the proof of Theorem~\ref{thm:reflection}. Hence $R_e$ permutes $\calX$ for this edge.
+
+Take the edge from the positive vertex flipping $F$. Its reflection subtracts twice the mean sign on $F$ from every coordinate in $F$, leaving all others unchanged. On a constant restriction this reverses all those signs, an attainable operation. On a balanced restriction it does nothing. If both signs occur with unequal multiplicity, at least one coordinate leaves $\signs$. Thus invariance is exactly~\eqref{eq:half}. Translation handles every edge of this support.
+
+Conversely, on every edge with weight below one the reflection pairing shows that the posterior mean $B(T)$ agrees weakly with the reported comparison and preserves ties. Since the weight is constant on the edge, so does $A(T)$. On an edge with weight one, $A(T)$ has the reported comparison itself. The connected-face argument proves optimality. Translation is transitive and commutes with the diagonal matrix, giving the minimax comparison. The strict gap follows from Theorem~\ref{thm:test}.
+\end{proof}
+
+\newpage
+\section{Classifying the permitted interactions}\label{sec:classify}
+The geometric condition~\eqref{eq:half} has a short description using the binary vectors of issue membership. Write $g_j\in\mathbb F_2^p$ for the incidence vector of $S_j$. A flip consists of exactly those $j$ with $h^\top g_j=1$ for some $h\in\mathbb F_2^p$.
+
+\begin{corollary}[Four possible components]\label{cor:four}
+On a component the following are equivalent.
+\begin{enumerate}
+\item The half-intersection condition~\eqref{eq:half} holds.
+\item All minimal flips within it have the same size.
+\item After an invertible change of binary basis in the span, the columns in the component have one of these forms.
+\begin{itemize}
+\item One nonzero vector.
+\item A minimally dependent set, equivalently a basis and its sum.
+\item All nonzero vectors of the span.
+\item All vectors satisfying one fixed nonzero linear equation with right side one.
+\end{itemize}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Two intersecting distinct minimal flips cannot contain one another, so by the first condition their intersection is half of each. Propagation gives the second condition.
+
+For the next step use Murty's classification of equicardinal binary matroids \cite{murty,oxley}. In its dual form, a simple connected binary matroid whose cocircuits have the same cardinality is a coloop, a circuit, a binary projective geometry or a binary affine geometry. We explain the translation and check the converse directly.
+
+\subsection{The translation to binary vectors}
+The columns define a simple binary matroid since they are distinct and nonzero. Cocircuits are the inclusion-minimal nonempty supports in its binary row space. Indeed the zero columns of a functional on the configuration form its intersection with a hyperplane, and a maximal proper such intersection spans a hyperplane of the column span. Components are equivalently obtained by connecting elements of common cocircuits. To see the decomposition directly, every nonempty flip splits into disjoint minimal flips by successive subtraction. The row space thus splits across exactly the parts generated by their supports. In a basis adapted to the split the columns in distinct parts lie in independent coordinate spaces. This also shows that feasible signs can be chosen independently between components.
+
+\newpage
+The four matroids in the classification give precisely the four lists in the corollary. A representation over $\mathbb F_2$ is determined up to coordinates by its dependencies. Fix a basis of columns. The unique dependence of a further column with basis columns specifies exactly which basis elements sum to it.
+
+For one column the test is immediate. On a circuit all even flip sets are attainable, so the minimal flips are pairs. On a full set of nonzero vectors every nonzero functional gives a flip of half the size of the ambient vector space. Two distinct such functionals are independent and cut each other's flips in half. On an affine hyperplane the nonconstant restrictions are affine binary functions on the free coordinates. Each has balanced values. A second restriction is constant, identical, complementary or balanced on the first one's support. This proves the converse, including the degenerate one-point case.
+\end{proof}
+
+\lab{Decisions within components.} On a circuit one must keep the product of the selected signs positive. Follow the sign of each total independently when possible. Otherwise reverse a sign of smallest absolute total. On a full linear or affine configuration evaluate the reported sum at the sign patterns indexed by binary linear functionals on its span. A component of rank $a$ in the last two families has at most $2^a$ patterns and at least $2^{a-1}$ positions.
+
+\subsection{Pair interactions on an arbitrary graph}
+Take an undirected simple graph on the issues and include the feature $u_i u_j$ on each edge $ij$. A cactus is a graph in which each edge belongs to at most one simple cycle, allowing disconnected graphs.
+
+\begin{corollary}[Cycles of pairwise interactions]\label{cor:cactus}
+Suppose $n\ge2$ and the average rate on every pair term is the same number in $[0,1)$. Under~\eqref{eq:signal}, additive voting is optimal exactly on cactus graphs. Choose each edge sign by its total, reversing a weakest edge on each inconsistent cycle. The resulting rule is optimal simultaneously for all $b,\sigma>0$ and every such list of personal rates.
+\end{corollary}
+\begin{proof}
+An edge incidence column has a one at each endpoint. A binary dependence is an edge set with every degree even. Such an edge set decomposes into simple cycles by following unused edges and removing cycles. Thus on a cactus each cycle is an independent circuit component and each bridge is an isolated column. The corollary follows in this direction by the circuit calculation.
+
+Conversely two distinct cycles sharing an edge give a subgraph consisting of three internally disjoint paths joining some two vertices. Indeed take a segment leaving the first cycle and returning to it, together with the two arcs between its endpoints. At one of these endpoints $v$, the three initial edges have their other endpoints in the same component $H$ of the graph with $v$ deleted. The cut between $H$ and $v$ is a minimal flip of size at least three. It is minimal because the vertices of $H$ are connected, as are the remaining vertices in the original connected component. Flipping a single neighbor in $H$ intersects this cut in exactly one edge, violating~\eqref{eq:half}.
+\end{proof}
+
+Given edge signs with positive product on each cycle, assign one root sign per connected component and propagate along paths. The cycle condition makes every assignment consistent. Main effects with the same calibration can also be represented by edges to a common reference vertex.
+
+\newpage
+\section{Unknown moments of perception}\label{sec:robust}
+Extend the mixture calculation of \cite{tensor}, keeping the sign features, $b$ and $\sigma$ fixed. The rule now knows only a compact family of accuracy lists. The benchmark knows both the list and $\theta$, with individual assignments still hidden. Let $\mathcal D$ be the compact set of possible average matrices $D$, of affine dimension $k$. Define $h(v)=\max_{x\in\calX}v\cdot x$, and average with uniform $\theta$ in
+\[
+ \begin{split}
+ H(D)&=\E h(DT+b(I_d-D)\theta),\\
+ F(D)&=\E h(DT+b(I_d-D)B(T)).
+ \end{split}
+\]
+These are the best informed and posterior values at $D$. The second expression is defined also for mixtures of $D$'s since the report law does not depend on the list.
+
+\begin{theorem}[One posterior calculation for unknown accuracies]\label{thm:robust}
+The minimum worst regret over lists and favorites is
+\begin{equation}\label{eq:mixture}
+       \max_{\substack{w_j\ge0,\ \sum_j w_j=1,\ D_j\in\mathcal D\\
+                         1\le j\le k+1}}
+          \left\{\sum_j w_jH(D_j)-F\left(\sum_j w_jD_j\right)\right\}.
+\end{equation}
+At any maximizing mixture, use $\bar D=\sum_j w_jD_j$ in~\eqref{eq:direction} and choose a maximizing package. This single rule is minimax. For $n\ge2$ additive methods attain the minimax value if and only if $\bar D$ passes Theorem~\ref{thm:walsh}, in which case ordinary Score attains it. Otherwise even their infimum regret is strictly larger.
+\end{theorem}
+
+When all lists of specified voter types are possible, only homogeneous lists need appear in~\eqref{eq:mixture}. If all terms have the same order and all scalar abilities are allowed, just the all-zero and all-one lists suffice. The optimization then has one mixing probability.
+
+\subsection{Selecting the moment matrix}
+\begin{proof}
+Symmetrize the favorite by translations of $\calX$. The value of a fixed rule averaged over the favorite is affine in $D$. Thus each mixture gives the lower bound in braces by maximizing the rule's value against the mean matrix.
+
+Take the convex hull of the graph $(D,H(D))$, and maximize $y-F(D)$ over this compact hull. At a maximizer the last coordinate is uppermost. If the hull has dimension $k+1$, use a supporting hyperplane at this boundary point. Otherwise the hull already has dimension at most $k$. Carathéodory's theorem gives the asserted number of lists.
+
+At the optimizing matrix $\bar D$ the posterior winner is unique almost surely by the directional derivative calculation in Theorem~\ref{thm:walsh}. Let $\pi$ be the stated rule, using uniform ties, and $J_\pi(D)$ its value averaged over the favorite. Along every segment from $\bar D$ to $D$ the derivative of $F$ at the start equals $J_\pi(D)-J_\pi(\bar D)$ by uniqueness, domination by an integrable multiple of $1+\norm T$, and affinity of the scores. The one-sided optimality inequality toward $(D,H(D))$ now gives
+\[
+               H(D)-J_\pi(D)\le\sum_j w_jH(D_j)-F(\bar D).
+\]
+The rule is equivariant, hence achieves this bound for each favorite. The linear test applies to the mean matrix even if the mixture is not a literal list. A positive welfare gap there gives a positive average regret gap under the maximizing mixture and hence a positive worst regret gap.
+
+Finally $H$ is convex. Replacing a list by a uniform mixture of lists homogeneous at its individual matrices preserves $D$ and can only increase the average of $H$. The endpoint reduction on a scalar segment is identical.
+\end{proof}
+
+
+\newpage
+\section{What changes when two cycles overlap?}
+Fix a reference issue at $+1$ and write the other three signs as $(u,v,w)$. Two triangles sharing the first edge have features
+\[
+                            (u,uv,uw,v,w).
+\]
+Take $n=2$, $b=\sigma=1$, $D=I_5/2$ and
+\[
+                         T=(.29,.30,-.60,.70,.80).
+\]
+Direct addition chooses $(-,+,+)$ with score $1.51$ over $(+,+,+)$ with score $1.49$. Using the eight possible favorites in~\eqref{eq:mean} gives posterior scores $1.4762$ and $1.5115$ respectively. Both methods put the other six choices below these two. Inference about the common preference has reversed the comparison.
+
+\lab{Frequency and size of the gain.} Take eight voters, $b=1/4$, $\sigma=1$ and $D=I_d/2$. For each graph the table uses $100{,}000$ independent draws of a uniform favorite and the mean report. The gain is the increase in conditional expected welfare from using the posterior rule in place of Score, averaged over \emph{all} draws. Both the gain and its estimated standard error are in millionths of a utility unit.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Graph & Winners changed & Gain & Std.\ error\\
+\midrule
+Four-cycle & 0 & 0 & 0\\
+Triangles sharing a vertex & 0 & 0 & 0\\
+Triangles sharing an edge & 559 & 86.8 & 4.7\\
+Complete graph on five vertices & 1,343 & 424.2 & 15.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two gains vanish identically. Theorem~\ref{thm:walsh} guarantees positive expected gains in the last two cases. It gives no uniform lower bound on their size as the parameters change.
+
+\newpage
+\subsection{Calculations and scope}
+The \href{\repo/blob/main/checks/graph_scores.py}{simulation} also considers two and thirty-two voters and the full scalar segment of possible accuracy matrices. In all twelve graph and size combinations the empirical objective in~\eqref{eq:mixture} was maximized at the all-zero end to a resolution of $2^{-18}$ in the mixture weight. This observation concerns the \href{\repo/blob/main/results/graph-scores.csv}{finite samples}. The theorem gives a one-dimensional optimization for the population problem.
+
+A separate \href{\repo/blob/main/checks/feasible.py}{integer calculation} compared the half-intersection test, equality of minimal flip sizes on components and the four lists in Corollary~\ref{cor:four}. They gave identical answers on all $32{,}902$ nonempty interaction families through four issues and all $33{,}861$ nonempty simple graphs through six vertices. The graph answers also agreed with direct counting of cycles. The \href{\repo/blob/main/results/feasible.csv}{counts by size} include disconnected graphs and isolated vertices.
+
+The experiments with a shared favorite condition on a particular source of dependence among reports. The unrestricted posterior rule uses only the mean report and a table of feasible packages. Thus even when addition of points has a strict cost, collecting a separate set of statistics on the individual ballots is unnecessary here. The independent approval experiment in \cite{menus} illustrates how the necessary information can change with the law of reports.
+
+\begin{thebibliography}{9}\small
+\bibitem{pivato} M. Pivato. \href{https://doi.org/10.1007/s00355-011-0619-1}{Voting rules as statistical estimators}. \emph{Social Choice and Welfare} 40, 2013.
+\bibitem{wakker} P. Wakker. \href{https://repub.eur.nl/pub/23218/AdditiveRepresentationsofPref_1991.pdf}{Additive representations of preferences, a new foundation of decision analysis. The algebraic approach}. In \emph{Mathematical Psychology: Current Developments}, 1991.
+\bibitem{murty} U. S. R. Murty. \href{https://www.sciencedirect.com/science/article/pii/0095895671900219}{Equicardinal matroids}. \emph{Journal of Combinatorial Theory, Series B} 11, 120--126, 1971.
+\bibitem{oxley} J. G. Oxley. \href{https://www.math.lsu.edu/~oxley/cpcp_qjm.pdf}{Colouring, packing and the critical problem}. See the proof of Theorem 2.12.
+\bibitem{menus} \href{\repo/blob/main/output/pdf/menus.pdf}{Optimal voting on finite menus}. Research draft, 2026.
+\bibitem{tensor} \href{\repo/blob/main/output/pdf/tensor.pdf}{Optimal voting with interacting issues and unequal perception}. Research draft, 2026.
+\end{thebibliography}
+\end{document}
