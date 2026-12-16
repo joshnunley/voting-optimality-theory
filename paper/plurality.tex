@@ -54,10 +54,10 @@ For each fixed $m$ there is $n_0(m)$ such that for every $n\ge n_0(m)$ the follo
 \item If $d\le\crit$, Plurality minimizes worst expected loss among all rules. A worst case has some name leading or tied for the lead in $p$ and all unobserved support going to that name.
 \item If $d\ge\crit$, independently retain each sampled name with probability $\crit/d$ and otherwise draw a uniform name. Apply Plurality to the resulting $n$ names. This attains scaled loss $d b_m$, the minimax value. When $d>\crit$, unmodified Plurality has strictly higher worst loss.
 \end{enumerate}
-For \emph{every} $m,n$, if $d<\crit$ no procedure can attain $d b_m$. For every fixed $d>0$ the bound is attained after finitely many ballots. For $m=2$ the conclusions hold from $n=1$.
+For \emph{every} $m,n$, if $d<\crit$ no procedure can attain $d b_m$. For every fixed $d>0$ the bound is attained after finitely many ballots. The conclusions hold for every $n$ when $m=2$ and every $m$ when $n\le3$.
 \end{theorem}
 
-The theorem gives equality at finite sample sizes. The proof of existence of $n_0(m)$ gives no practical upper bound on it. Section~\ref{sec:finite} checks the second part directly for small samples. In the example on page 1 the first attainable size is 29, with a retention probability of about $0.9991$. One may also use the 29-ballot rule on a random subset of any larger sample. In particular, a fixed amount of tally memory suffices for the optimal guarantee whenever the unobserved fraction is positive.
+The theorem gives equality at finite sample sizes. The proof of existence of $n_0(m)$ gives no practical upper bound on it. Section~\ref{sec:finite} checks both parts directly for small samples. In the example on page 1 the first attainable size is 29, with a retention probability of about $0.9991$. One may also use the 29-ballot rule on a random subset of any larger sample. In particular, a fixed amount of tally memory suffices for the optimal guarantee whenever the unobserved fraction is positive.
 
 \lab{What the replacement does.} Even a very large sample cannot reveal which candidate the unobserved group favors. At a near tie the chance of selecting each candidate has to change at a particular rate with the observed shares. Beyond the threshold ordinary Plurality responds too sharply. The replacement rule corrects its response.
 
@@ -110,7 +110,56 @@ The \href{\repo/blob/main/checks/plurality.py}{integer check} verifies~\eqref{eq
 \[
        d_{3,28}=0.25350988\ldots,\qquad d_{3,29}=0.24977593\ldots .
 \]
-Thus $d=1/4$ first permits the bound at 29. A rule using fewer than 28 would also be available at 28 by ignoring observations. The check establishes the threshold and the rule above it for these sizes. It leaves optimality below the threshold to a separate argument.
+Thus $d=1/4$ first permits the bound at 29. A rule using fewer than 28 would also be available at 28 by ignoring observations. The check establishes the threshold and the rule above it for these sizes. The next test addresses optimality below it.
+
+\newpage
+\subsection{One certificate for every share below the threshold}
+The following second test proves the \emph{entire} conclusion of Theorem~\ref{thm:main} for all sizes in the table. Use $Q(p)$ for Plurality and write
+\[
+             U_i=Q_i-1/m,\qquad V_i=p_i-p^\top Q .
+\]
+Thus $R_i-d b_m=V_i-dU_i$. On the sorted simplex it suffices, in addition to~\eqref{eq:check}, to verify
+\begin{equation}\label{eq:det}
+                    U_iV_1-U_1 V_i\ge0,\qquad 2\le i\le m .
+\end{equation}
+
+Indeed $Q_1\ge Q_i$ by pairing count vectors under exchange of the two names. With unequal shares the inequality is strict, as witnessed by unanimous samples. For $U_i\le0$, the excess $V_i-dU_i$ is largest at the threshold and there it is nonpositive. For $U_i>0$ the determinant test gives
+\[
+               V_i-dU_i\le (U_i/U_1)(V_1-dU_1)
+                         \le\max(0,V_1-dU_1).
+\]
+So a global maximum is attained with a leading comparator. The zero excess is available at $\uu$. The permutation argument in Section 5 proves optimality.
+
+\lab{Exact calculation.} Put $x_j=p_j-p_{j+1}$ and $h=\sum_j jx_j$. Homogenize $U_i$ to degree $n$ by replacing $1/m$ by $h^n/m$, and $V_i$ to degree $n+1$ by replacing $p_i$ by $p_i h^n$ in its first term. For $x_j\ge0$ we check every coefficient in~\eqref{eq:det} is nonnegative, with $p_i=\sum_{j\ge i}x_j$. To form $Q_i$, each multiset $L$ of $n$ indices contributes the monomial $\prod_{j\in L} x_j$ with coefficient
+\[
+             \frac{n!}{\prod_j n_j!}\left(\prod_{j\in L}j\right) A_i(L),
+\]
+where $n_j$ counts occurrences of $j$. This follows by expanding the independent draws. Multiplication by the least common multiple of $1,\ldots,m$ clears the tie denominators. The \href{\repo/blob/main/checks/plurality.py}{integer check} multiplies coefficient arrays by adding their exponent vectors, stored as integers in base $2n+2$. The degree $2n+1$ prevents carries.
+
+\newpage
+\subsection{Up to three ballots with arbitrarily many candidates}
+The short-sample end of the theorem also admits a direct proof with no bound on the number of names. Write $u=1/m$, $S=\sum_j p_j^2$ and $T=p^\top Q$.
+
+\begin{proposition}\label{prop:small}
+Theorem~\ref{thm:main} holds for $n=1,2,3$ and every $m\ge2$. The three thresholds in scaled units are $1,1,m/(m+1)$ respectively.
+\end{proposition}
+\begin{proof}
+For one or two ballots, $Q=p$. Thus $T=S\ge u$ and the threshold is one. At that threshold $R_i=1-S$ for every comparator. Below it a leading comparator maximizes the loss at every $p$.
+
+With three ballots, Plurality takes the name appearing at least twice if there is one and randomizes uniformly among three different names otherwise. Relative to choosing a random ballot, a configuration with two copies of $i$ and one of $j$ adds $1/3$ to the chance of $i$, and a configuration with the counts reversed subtracts $1/3$. Hence
+\[
+   Q_i=p_i+\sum_{j\ne i}(p_i^2p_j-p_i p_j^2)=p_i(1+p_i-S).
+\]
+It follows that $T=S+\sum_j p_j(p_j-S)^2\ge S$. Differentiating $Q_i$ along the lead in Section 3 at zero gives $B'(0)=b_m(1+u)$. At the resulting threshold $d=1/(1+u)$,
+\[
+ U_i-(1+u)V_i=(p_i-u)^2-p_i(S-u)+(1+u)(T-u)\ge0 .
+\]
+Thus $R_i\le d b_m$. For the second test, direct expansion gives
+\[
+ U_iV_1-U_1V_i=(p_1-p_i)\left[T(1+p_1+p_i-S)-p_1p_i-u\right].
+\]
+Using $T\ge S$ bounds the bracket below by $S-u-(p_1-S)(p_i-S)$. Since $p_1\ge S\ge u$, the product is at most $(p_1-u)^2$, which is at most $\sum_j(p_j-u)^2=S-u$. This proves~\eqref{eq:det} and completes the proof.
+\end{proof}
 
 \newpage
 \section{A comparison for arbitrary ballot allocations}
@@ -364,7 +413,7 @@ Chen and Guggenberger \cite{chen} analyze multiple treatments, with results depe
 
 The results concern population means. If the sampled voters themselves constitute the entire population of interest, their realized ballots could reveal much more about their own realized utilities. The guarantee here also allows randomization in the choice. Requiring a deterministic winner would already change the bound when the shares are known and exactly equal.
 
-\lab{Open question.} Does Theorem~\ref{thm:main} hold with $n_0(m)=1$ for every $m$? The lists in Section~\ref{sec:finite} test the threshold. A proof for all sizes would also have to handle smaller unobserved shares.
+\lab{Open question.} Does Theorem~\ref{thm:main} hold with $n_0(m)=1$ for every $m$? The two coefficient tests in Section~\ref{sec:finite} would suffice if their signs hold at every size.
 
 \begin{thebibliography}{9}\small
 \bibitem{many} J. Stoye (2007). \href{https://stoye.economics.cornell.edu/docs/ManyTreatments.pdf}{Minimax regret treatment choice with incomplete data and many treatments}. \emph{Econometric Theory} 23, 190--199.

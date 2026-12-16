@@ -51,7 +51,7 @@ The [aggregate results](results/runoffs-summary.csv), [additional forecasts](res
 Select a candidate from a sample of one part of the population. The rest may favor anyone. The loss is the shortfall in the selected candidate's support across the whole population.
 
 * **A threshold for Plurality.** For every fixed number of names and all sufficiently large samples, Plurality minimizes worst expected loss up to a specific unobserved share. Beyond it, replacing some sampled names by independent uniform draws before counting achieves the same guarantee as knowing the observable shares exactly. The threshold only needs the expected largest count in a perfectly even race.
-* **Three candidates.** If a fifth of the population is unobserved, 29 independent draws from the remaining four fifths suffice to reach that bound. No procedure using 28 can do it. The exact checks establish the threshold for three candidates through 30 ballots and for smaller ranges through eight candidates.
+* **Three candidates.** If a fifth of the population is unobserved, 29 independent draws from the remaining four fifths suffice to reach that bound. No procedure using 28 can do it. Integer checks establish both rules for three candidates through 30 ballots and for shorter ranges up to eight candidates. The proof for up to three ballots allows arbitrarily many candidates.
 * **Other ballots.** The optimal guarantee stays the same if each voter can divide one unit of support. For grades with a common convex set of possible links to population means, the largest difference in means compatible with identical grade distributions determines the exact minimax value after finitely many ballots.
 
 ## [What ties reveal about the strength of a preference](output/pdf/ties.pdf)

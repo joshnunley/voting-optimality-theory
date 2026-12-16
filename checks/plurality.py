@@ -5,10 +5,10 @@ lengths L.  All counts, including tie shares, are integers after scaling.
 No floating-point operations enter the certificate.
 """
 
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations_with_replacement
-from math import comb, erfc, exp, lcm, pi, prod, sqrt
+from math import comb, erfc, exp, factorial, lcm, pi, prod, sqrt
 
 
 def cutoff(m, n):
@@ -80,7 +80,46 @@ def check(m, n):
             assert not any(a)
         passed += 1
     assert passed == comb(n + m, n + 1)
+    check_leaders(m, n, q, unit)
     return passed
+
+
+def check_leaders(m, n, counts, unit):
+    """Check the determinant polynomial on the ordered simplex."""
+
+    def key(law):
+        # The exponents after multiplication sum to 2n+1, so no carries.
+        return sum((2 * n + 2) ** (j - 1) for j in law)
+
+    def multiplicity(law):
+        return factorial(len(law)) // prod(factorial(k) for k in Counter(law).values())
+
+    # Arrays of the coefficients of unit*U and unit*V, for all names.
+    first, second = [], []
+    for law, values in counts.items():
+        scale = multiplicity(law)
+        center = unit * prod(law) // m
+        first.append((key(law), [(v - center) * scale for v in values]))
+    for law in combinations_with_replacement(range(1, m + 1), n + 1):
+        vec = [0] * m
+        # Each distinct last index contributes the remaining multiset once.
+        for k in sorted(set(law)):
+            j = law.index(k)
+            rest = law[:j] + law[j + 1 :]
+            scale = multiplicity(rest)
+            total = unit * prod(rest)
+            selected = sum(counts[rest][:k])
+            for i in range(m):
+                vec[i] += scale * ((total if i < k else 0) - selected)
+        second.append((key(law), vec))
+    for i in range(1, m):
+        det = defaultdict(int)
+        for a, x in first:
+            if x[0] == x[i] == 0:
+                continue
+            for b, y in second:
+                det[a + b] += x[i] * y[0] - x[0] * y[i]
+        assert min(det.values(), default=0) >= 0, (m, n, i)
 
 
 def normal_loss(k):
@@ -111,7 +150,9 @@ def normal_loss(k):
 if __name__ == "__main__":
     for m, limit in [(3, 30), (4, 13), (5, 8), (6, 6), (7, 5), (8, 4)]:
         total = sum(check(m, n) for n in range(1, limit + 1))
-        print(f"{m} names through n={limit}: {total} lists, cutoff {cutoff(m, limit)}")
+        print(
+            f"{m} names through n={limit}: {total} lists and all leader determinants, cutoff {cutoff(m, limit)}"
+        )
 
     assert cutoff(3, 28) > Fraction(1, 4) > cutoff(3, 29)
     assert [round(normal_loss(k), 5) for k in [5, 6, 7]] == [0.23785, 0.23965, 0.23927]
