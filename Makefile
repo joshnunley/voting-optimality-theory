@@ -1,8 +1,9 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive
 check:
 	$(PYTHON) -B checks/foundations.py
+	$(PYTHON) -B checks/additive.py
 	$(PYTHON) -B checks/identity.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
@@ -28,7 +29,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -139,3 +140,8 @@ representatives: paper/representatives.tex paper/style.tex results/representativ
 	$(PYTHON) -B paper/representative_figure.py
 	$(LATEX) paper/representatives.tex
 	cp tmp/pdfs/representatives.pdf output/pdf/representatives.pdf
+
+additive: paper/additive.tex paper/style.tex results/additive.csv
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/additive.tex
+	cp tmp/pdfs/additive.pdf output/pdf/additive.pdf

@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7 and 8 |
 | What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
 | When is any assignment of points exactly optimal? | Each group's ballot distribution is given up to a common relabeling of the candidates. | [All sizes and all point systems](output/pdf/scoring.pdf), §§3–5 and 8 |
 | What if each voter can have a completely different distribution? | Reports are independent. The rule knows an accuracy floor and the utility scale of a report. | [Binary choices](output/pdf/majority.pdf), [finite menus](output/pdf/menus.pdf), [growing menus](output/pdf/slates.pdf) and [sharp finite bounds](output/pdf/unanimity.pdf) |
@@ -25,6 +26,16 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf)
+
+[Proofs](paper/additive.tex) · [Rational certificates](checks/additive.py) · [Finite enumeration](checks/additive_counts.cpp) · [Worst profiles through 100 voters](results/additive.csv)
+
+Each voter has at most one unit of nonnegative utility to distribute among candidates in the order of the reported ranking. The rule observes only rankings. Its loss is the difference between the highest mean utility and that of its lottery. [Kahng and Kehne](https://ansonkahng.com/docs/papers/highstakesvoting.pdf) gave the optimal lottery program on each profile and asked for the sharp worst-case guarantee between $5/18$ and $11/27$.
+
+* **Any number of voters and candidates.** The sharp universal loss is $0.27830159364469009\ldots$, the positive root of $5x^5+42x^4+5348x^3+93960x^2-1728x-6912=0$. Reporting four ranks suffices for this guarantee. Three can force a loss of $2/7$.
+* **At each electorate size.** With full rankings the worst value is the same for every candidate count from three onward. For 100 voters the exact value is $1161/4172$, attained by blocs of 43, 37 and 20 voters.
+* **Which names matter.** Whenever the optimal loss on a full profile reaches $18/65$, exactly three names appear in the first two places on more than one eighth of the ballots each. A three-by-three matrix on those names, using their original ranks, gives the unique optimal lottery. The result allows arbitrary voter weights.
 
 ## [What does voting by similarity select?](output/pdf/representatives.pdf)
 
@@ -274,10 +285,11 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-five core checks need only the standard library. Run all twenty-five with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-six core checks need only the standard library. Run all twenty-six with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
+python3 -B checks/additive.py
 python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
@@ -306,12 +318,21 @@ python3 -B checks/verify_optimality.py
 
 These check the analytic formulas and rebuild the companion’s ballot calculations, the [100 accuracy lists](results/cubic-100.csv) and the [ordinal coefficient table](results/optimality-coefficients.csv). The [checks](checks/) directory includes exact enumeration, numerical tests and separate Monte Carlo experiments. The [results](results/) directory contains generated outputs. Keep assertions enabled.
 
+The optional enumeration of worst ranked profiles under a utility budget uses C++17 and integer arithmetic.
+
+~~~sh
+mkdir -p tmp
+c++ -std=c++17 -O3 checks/additive_counts.cpp -o tmp/additive_counts
+tmp/additive_counts > results/additive.csv
+~~~
+
 ### Building the papers
 
-All twenty-one PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-two PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf) | `make additive` |
 | [What does voting by similarity select?](output/pdf/representatives.pdf) | `make representatives` |
 | [How much of an earlier vote should be remembered?](output/pdf/records.pdf) | `make records` |
 | [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf) | `make unanimity` |
