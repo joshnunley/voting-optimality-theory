@@ -1,8 +1,9 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives
 check:
 	$(PYTHON) -B checks/foundations.py
+	$(PYTHON) -B checks/identity.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
 	$(PYTHON) -B checks/memory.py
@@ -27,7 +28,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -132,3 +133,9 @@ records: paper/records.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/records.tex
 	cp tmp/pdfs/records.pdf output/pdf/records.pdf
+
+representatives: paper/representatives.tex paper/style.tex results/representatives.csv paper/representative_figure.py
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/representative_figure.py
+	$(LATEX) paper/representatives.tex
+	cp tmp/pdfs/representatives.pdf output/pdf/representatives.pdf

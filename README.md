@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
 | When is any assignment of points exactly optimal? | Each group's ballot distribution is given up to a common relabeling of the candidates. | [All sizes and all point systems](output/pdf/scoring.pdf), §§3–5 and 8 |
 | What if each voter can have a completely different distribution? | Reports are independent. The rule knows an accuracy floor and the utility scale of a report. | [Binary choices](output/pdf/majority.pdf), [finite menus](output/pdf/menus.pdf), [growing menus](output/pdf/slates.pdf) and [sharp finite bounds](output/pdf/unanimity.pdf) |
 | When can adding scores handle interactions? | A package is evaluated using products of issue signs. A shared favorite can make one report informative about other interests. | [Perception moments](output/pdf/tensor.pdf) and [a test of all additive rules](output/pdf/feasible.pdf), §§2 and 5–8 |
@@ -24,6 +25,14 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [What does voting by similarity select?](output/pdf/representatives.pdf)
+
+[Proofs](paper/representatives.tex) · [Exact checks](checks/identity.py) · [Simulation](checks/representatives.py) · [Estimates](results/representatives.csv)
+
+* **A representative choosing a personal favorite.** Each consequence divides people into groups who experience it alike. Suppose the group names are interchangeable for each consequence, allowing dependence among the consequences. For any electorate and menu the optimal election adds up the sizes of a nominee’s groups with nonnegative weights. Every set of such weights is possible. The result includes one representative making a sequence of decisions over a term.
+* **Similarity ballots.** If a shared consequence depends on a uniformly chosen set of $s$ traits, a pair sharing $h$ of $p$ traits receives weight proportional to $\binom{h}{s}/\binom{p}{s}$. With many independent fair traits and low orders of interaction, ordinary similarity Score is asymptotically optimal. When only rankings are available, Borda retains about 89.2% of the selection gain with five nominees in the large-electorate limit. The best ranking rule retains about 89.4%.
+* **A representative serving a constituency.** Plurality is optimal when groups assigned by first choice supply exchangeable information and use it optimally for population welfare. The paper gives additional conditions, tests what happens when interests cross group lines, and compares the loss from the formation of platforms to the loss from the election itself on four million fresh split NK elections.
 
 ## [How much of an earlier vote should be remembered?](output/pdf/records.pdf)
 
@@ -265,10 +274,11 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-four core checks need only the standard library. Run all twenty-four with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-five core checks need only the standard library. Run all twenty-five with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
+python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
 python3 -B checks/memory.py
@@ -298,10 +308,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All twenty PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-one PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [What does voting by similarity select?](output/pdf/representatives.pdf) | `make representatives` |
 | [How much of an earlier vote should be remembered?](output/pdf/records.pdf) | `make records` |
 | [How many unanimous rivals can a favorite have?](output/pdf/unanimity.pdf) | `make unanimity` |
 | [Which voting problems have an optimal point system?](output/pdf/scoring.pdf) | `make scoring` |
@@ -351,6 +362,7 @@ python -B checks/graph_scores.py
 python -B checks/accuracy_floor.py
 python -B checks/rounded.py
 python -B checks/records.py
+python -B checks/representatives.py  # requires GCC or Clang with C++17
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py

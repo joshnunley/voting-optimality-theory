@@ -1,0 +1,532 @@
+\def\ManuscriptTitle{What does voting by similarity select?}
+\def\RunningTitle{Voting by similarity}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\codeurl}{https://github.com/joshnunley/voting-optimization/blob/7051bac757991c46e6ea64d8293fe24fd3530917/src/UROC}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}What does voting by similarity select?\par}
+\vspace{5pt}
+{\sffamily\large\color{slate}Personal platforms, constituency platforms and the value of the election\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A population elects one person whose choice from a menu of proposals will be implemented. Voters observe how much they have in common with each candidate. Which election rule maximizes expected population welfare? When the candidate chooses a personal favorite, each shared consequence contributes a nonnegative weight if the groups experiencing it are interchangeable. Every list of such weights is possible. Ordinary similarity scores suffice for effects depending on one personal trait. For a candidate choosing on behalf of a constituency, Plurality is optimal under conditions in which a larger group makes a better informed choice. We quantify what changes when voters share interests across constituency lines. In simulations with five candidates and sixteen proposals, a change of election rule can frequently change the winner while achieving little of the gain available from changing how platforms are formed.
+
+\section{Two reasons to prefer a representative}
+A candidate has many close matches in the electorate. Another has the largest number of people who rank them above every other candidate. These descriptions can pick different winners. Which matters for the decision the winner will make?
+
+Suppose first that the representative chooses a proposal for their own benefit. A voter gains from a match to the extent that the two people face the same consequences of that choice. If some consequences depend on several personal characteristics together, matching on all of them can matter more than a sum of separate similarities suggests.
+
+Now suppose instead that the representative chooses the proposal with highest average utility in their constituency. If people are assigned to their nearest candidate, the number of first choices is the number of people whose interests enter that decision. This gives a different reason for first choices to matter, even if similarity by itself conveys little information about anyone's utility.
+
+\newpage
+\section{Information and welfare}\label{sec:setup}
+There are $n$ people with traits $t_i$, a finite proposal menu $\calX$ and $C$ nominees drawn from the people. The winner implements one proposal. Let $U_i(x)$ be person $i$'s utility and $W(x)=n^{-1}\sum_i U_i(x)$ population welfare. Condition on the traits, nominees and menu unless stated otherwise. Assume integrability throughout. Centering utility at its average over the menu changes no comparison.
+
+For candidate $c$ let $X_c$ be the platform. We consider
+\[
+  X_c^{\rm own}\in\arg\max_x U_c(x),\qquad
+  X_c^{\rm group}\in\arg\max_x\sum_{i\in G_c}U_i(x).
+\]
+Here $G_c$ consists of the people assigned to $c$, for example by their first choices among the nominees on similarity. All assignments and any tie breaking in them are independent of utility draws conditional on traits. If the group is empty the candidate uses their own favorite. Use a fixed tie order or independent randomization on proposals.
+
+The election observes traits or the specified similarity ballots. It has no observation of the utility draws, including which proposals the candidates prefer. For any election information $\mathcal I$ the relevant quantity is
+\[
+                          J_c=\E[W(X_c)\mid\mathcal I].
+\]
+An optimal procedure chooses a largest $J_c$. If a candidate uses a personal platform with independent probability $p_{\rm self}$, average the two values with that weight. The calculations below give $J_c$ from the model and the observed ballots. In particular, they compare the resulting rule with every randomized election using the same information.
+
+\lab{A different observation.} When voters instead report their utilities for the platforms on a common scale, adding the reports selects a welfare maximizer among the offered platforms. This gives two separate comparisons for any winner $A$,
+\[
+ \max_x W(x)-W(X_A)
+ =\underbrace{\max_x W(x)-\max_c W(X_c)}_{\text{loss in the offered menu}}
+  +\underbrace{\max_c W(X_c)-W(X_A)}_{\text{loss in choosing the winner}}.
+\]
+Both can be evaluated on exactly the same menu. The first depends only on platform formation.
+
+\newpage
+\section{Which interests do two people share?}\label{sec:match}
+For each consequence $\ell$ divide the population into groups. Write $z_\ell(i)$ for person $i$'s group and let
+\[
+                U_i(x)=M(x)+\sum_{\ell=1}^L f_{\ell,z_\ell(i)}(x).
+\]
+One division could be by location, another by occupation, another by both together. People in a group experience that consequence alike. The common part $M$ and every row $f_{\ell,z}$ are arbitrary integrable vectors on the menu.
+
+\lab{Symmetry of the unknown effects.} Given the divisions, assume that exchanging any two rows of one table leaves the joint law unchanged, keeping the other tables and $M$ in place. A way to generate this law is to draw all the payoff tables together, then assign their rows uniformly to group labels within each table using independent permutations. Thus the divisions reveal who shares a consequence. The names of the groups give no further information about the effects. Use $M$ for tables with only one possible label.
+
+For each table with at least two possible labels take labels $1,2$ and let $X$ maximize $M+\sum_\ell f_{\ell,1}$ with the prescribed tie rule. Put
+\[
+  B=\E\Big[M(X)+\sum_\ell f_{\ell,2}(X)\Big],\qquad
+  a_\ell=\E[f_{\ell,1}(X)-f_{\ell,2}(X)].
+\]
+\begin{theorem}[Which similarities to count]\label{thm:match}
+For any population, nominees and menu, $a_\ell\ge0$ and
+\begin{equation}\label{eq:kernel}
+      J_c^{\rm own}=B+\frac1n\sum_i\sum_\ell a_\ell
+                    \one_{\{z_\ell(i)=z_\ell(c)\}} .
+\end{equation}
+Adding the weighted sizes of the groups to which a candidate belongs is optimal among all elections observing the divisions.
+\end{theorem}
+\begin{proof}
+Relabel the candidate's rows as $1$. The selected payoff on a different row has the same expectation as on row $2$. This proves the formula. For the sign, replace row $1$ by row $2$ at table $\ell$ alone and call the resulting maximizer $X'$. Adding the two maximizing inequalities gives
+\[
+          (f_{\ell,1}-f_{\ell,2})(X)\ge(f_{\ell,1}-f_{\ell,2})(X').
+\]
+Swapping the two labels shows the expectations are $a_\ell$ and $-a_\ell$.
+\end{proof}
+
+\newpage
+\subsection{What the election needs to know}
+The theorem permits the consequences to be correlated, to have entirely different scales and to depend on simultaneous choices in any number of areas. The same person can belong to a large group for one consequence and a small one for another. The symmetry would be inappropriate if, for example, the menu identified which neighborhood stood to benefit. In that case the neighborhood names carry information.
+
+\lab{Comparisons without a utility distribution.} A candidate who belongs to a largest group in every division is optimal for every such law. Conversely, a candidate missing that test can be beaten for some law, provided the menu has at least two proposals. Make only the missed consequence active. Give each group independently a fair sign at one proposal and its negative at all others. The coefficient on that division is one and all others vanish.
+
+In fact \emph{every} nonnegative vector of coefficients can occur. Randomly choose one division with probability proportional to its coefficient, scale its signs by the sum of the coefficients and use the preceding construction. Use zero utilities if all coefficients vanish. Thus if the sum of the coefficients is one, the worst possible loss of an election lottery $\pi$ on the nominees is exactly
+\[
+       \max_\ell\left(\max_c s_{\ell c}-\sum_c\pi_c s_{\ell c}\right),
+       \qquad
+       s_{\ell c}=n^{-1}\#\{i:z_\ell(i)=z_\ell(c)\}.
+\]
+Here the comparison is with the best election knowing the law. The smallest worst loss follows from a linear program with one constraint per division.
+
+\lab{An example.} Two nominees have group shares $(.7,.3)$ and $(.3,.5)$ on two different divisions. The first has the higher average share. Electing that candidate with probability $u$ gives worst loss $\max(.4(1-u),.2u)$. The best lottery has $u=2/3$, a loss of $2/15$. Neither nominee alone attains this bound.
+
+\lab{Independent centered rows.} When $M$ and all rows are independent and each row is centered at every proposal, the unused row in the definition of $a_\ell$ contributes zero. Then $a_\ell=\E f_{\ell,1}(X)$ and $B=\E M(X)$. One person's maximization suffices to estimate every coefficient.
+
+\newpage
+\subsection{How to use a count of shared traits}
+Take $p$ binary traits. Let $z_\ell(i)=t_i[B_\ell]$ be the pattern of person $i$ on a nonempty subset $B_\ell$ of these traits. The incidence pattern of personal traits and policy inputs may itself be random and hidden from the election. Assume the graph and the laws of the rows are independent of the observed traits, and their joint distribution is invariant under permutations of the trait names. Condition on the graph when computing $a_\ell$. Define for $s\ge1$
+\[
+        b_0=\E B,\qquad b_s=\E\sum_{\ell:\, |B_\ell|=s} a_\ell,\qquad
+        h_{ic}=\#\{j:t_{ij}=t_{cj}\}.
+\]
+Under symmetry every set of size $s$ gets the same expected total weight. Of the $\binom ps$ sets, $\binom{h_{ic}}s$ match. Thus the very same optimum as with the entire trait matrix can be achieved with counts of agreements,
+\begin{equation}\label{eq:overlap}
+           J_c^{\rm own}=\frac1n\sum_i K(h_{ic}),\qquad
+           K(h)=\sum_{s=0}^p b_s\frac{\binom hs}{\binom ps}.
+\end{equation}
+This function is nondecreasing and discretely convex by taking successive differences of binomial coefficients. If all varying tables read at most one personal trait, simply add the similarities $h_{ic}/p$. We call this ordinary similarity Score.
+
+For a pure two-trait effect, the weight of matching six out of ten traits is $15/45$. A match on eight gets $28/45$, and a match on four gets $6/45$. Two voters with six each give a candidate the same ordinary total as two voters with eight and four. The latter candidate has more shared pairs.
+
+\lab{The split NK generator.} Each local table in \cite{nunley} has one owning position and $K_{\rm NK}$ further inputs. Some are personal traits and others are shared policy bits. Its entries are independent uniforms on $[-1,1]$. Freezing the unedited policy bits and fixing the trait values gives precisely a row of the type used in Theorem~\ref{thm:match}. Rows for different patterns use disjoint entries. A table that reads no edited bit has $a_\ell=0$, since it adds a constant across proposals. Include tables without personal inputs in $M$. Every active table reads at most $K_{\rm NK}$ personal traits. The graph law in the \href{\codeurl/NKLandscape.py}{generator} is invariant under permutations of trait names. Thus~\eqref{eq:overlap} applies directly on a fresh ballot with uniform nominations. It requires no normal approximation or independence between the proposals on a menu.
+
+\newpage
+\subsection{Mistakes about personal consequences}\label{sec:accuracy}
+Suppose the candidate evaluates the menu at a perceived pattern $z_c$ in place of $t_c$. The proxy is independent of the rows, conditional on actual traits and graph. Voters observe the actual similarities. The candidate reads the row indexed by $z_c[B_\ell]$ and chooses a favorite accordingly. In~\eqref{eq:kernel} simply replace the indicator by the conditional probability of a match with that proxy. This includes the term for the candidate's own actual welfare.
+
+For example write traits as signs. Conditional on a personal accuracy $r\in[0,1]$, multiply each of the candidate's signs by an independent sign of mean $r$. This keeps each sign correct with probability $(1+r)/2$. Allow arbitrary heterogeneity in the rates. For a hidden assignment drawn independently of traits and graph, let $m_{c,j}=\E[r_c^j]$ with $m_{c,0}=1$. For a uniformly assigned fixed list these are its empirical moments, common to all nominees.
+
+\begin{corollary}[Which accuracy moments matter]\label{cor:moments}
+In the symmetric graph model define
+\[
+   d_j=\sum_{s\ge j} b_s 2^{-s}\binom{s}{j},\qquad
+   Q_j(i,c)=\frac{1}{\binom pj}
+           \sum_{|B|=j}\prod_{l\in B}t_{il}t_{cl}.
+\]
+An optimal election maximizes the following conditional welfare,
+\begin{equation}\label{eq:fourier}
+                 J_c^{\rm own}=\frac1n\sum_i\sum_{j=0}^p
+                                d_j m_{c,j} Q_j(i,c).
+\end{equation}
+In particular, with only one personal trait per active table and a common distribution of accuracy, ordinary similarity Score is optimal for every such list.
+\end{corollary}
+\begin{proof}
+On a set $S$ of size $s$, the probability of a match given $r$ is $2^{-s}\prod_{l\in S}(1+r t_{il}t_{cl})$. Expand and average. Each $j$-set occurs with the same frequency when the $s$-set is uniform. This gives~\eqref{eq:fourier}. Each $Q_j$ depends only on $h_{ic}$, since the product signs have exactly $h_{ic}$ positive entries.
+\end{proof}
+Here the errors enter the representative's choice of platform. The formula has the same powers of accuracy as the product model for individual votes in \cite{tensor}.
+
+\newpage
+\section{When does a more precise similarity matter?}\label{sec:concentration}
+The exact solution so far permits any distribution of trait vectors, including a fixed population with clusters. Now take independent fair signs for all $p$ traits of all $n$ people, and $2\le C\le n$ uniform nominees without replacement. By symmetry take the first $C$ people. Assume the moments in~\eqref{eq:fourier} are common, and put $w_j=d_j m_j$, including the case of accurate candidates. Let
+\[
+     J_{\rm rand}=w_0+\frac1n\sum_{j\ge1}w_j,\qquad
+     L_c=\frac1n\sum_{i\ne c}Q_1(i,c),\qquad
+     B^2=\sum_{j=2}^p\frac{w_j^2}{\binom pj}.
+\]
+The first expression is the expected payoff of a uniformly random nominee. Excluding the candidate in $L_c$ removes an identical term for everyone.
+
+\begin{theorem}[Value of selection]\label{thm:scale}
+Let $V$ be the best expected welfare from traits and $V_S$ the welfare of ordinary similarity Score. Then both $V$ and $V_S$ lie within
+\[
+                      \frac{\sqrt{C(n-1)}}n B
+\]
+of $J_{\rm rand}+w_1\E\max_c L_c$. For fixed $C$ and $p\to\infty$, allowing $n\ge C$ to vary,
+\begin{equation}\label{eq:first}
+                 \E\max_c L_c=
+                 \frac{\sqrt{n-2}}{n\sqrt p}\,(\kappa_C+o(1)),
+\end{equation}
+where $\kappa_C$ is the expected maximum of $C$ independent standard normal variables. With $n=2$ the two candidates always tie. For $n\ge3$ and $w_1>0$, if the largest number of personal traits on any active table is $o(\sqrt p)$ then ordinary Score retains a fraction tending to one of the optimal gain over random nomination.
+\end{theorem}
+
+This comparison has two scales. The contribution $J_{\rm rand}$ includes benefits of shared tables even if the election makes no use of individual differences. Only the increment over that level is available to a more accurate identity election.
+
+\newpage
+\subsection{The linear part and the remaining variation}
+\begin{proof}
+The diagonal term $Q_j(c,c)$ is one. For each $i\ne c$ condition on $t_c$. The products of distinct nonempty subsets of independent fair signs are orthogonal, with variance one. Thus
+\[
+             J_c^{\rm own}=J_{\rm rand}+w_1 L_c+R_c,\qquad
+             \E R_c^2=\frac{n-1}{n^2}B^2 .
+\]
+Taking the square root of the sum of the second moments bounds $\E\max_c |R_c|$. Applying this both to the best action and to the maximizer of $L_c$ gives the first assertion.
+
+For one trait suppress its index and write $Z_c=\sum_{i\ne c} t_i t_c$. Its variance is $n-1$ and $\Cov(Z_c,Z_b)=1$ for $c\ne b$, the contribution of their shared pair. Center the vector across the $C$ nominees. Its covariance is $(n-2)(I-\one\one^\top/C)$. For $n\ge3$ dividing the centered vector by $\sqrt{n-2}$ gives uniformly bounded fourth moments by the fourth moment of a sum of fair signs. The multivariate central limit theorem over the independent traits and uniform integrability now prove~\eqref{eq:first}. Centering leaves the expected maximum unchanged. With two people the match counts coincide.
+
+Finally let $s_*$ be the greatest active trait order. When $w_1>0$,
+\[
+    w_j\le w_1\frac{\binom{s_*-1}{j-1}}j,\qquad
+    \frac {p B^2}{w_1^2}
+      \le \sum_{j=2}^{s_*}\frac{\binom{s_*-1}{j-1}^2}
+                              {j\binom{p-1}{j-1}} .
+\]
+The first inequality uses $m_j\le m_1$. The ratio of successive summands is $(s_*-j)^2/((j+1)(p-j))$. If $s_*^2/p\to0$, the first term tends to zero and the ratios are uniformly small. The error bound is therefore of smaller order than the leading gain, proving the fraction claim.
+\end{proof}
+
+When $s_*$ is large relative to the number of traits, the bound can be uninformative. The computations below evaluate the full expression~\eqref{eq:overlap} for that case.
+
+\newpage
+\section{Rankings of the nominees}\label{sec:ranks}
+How much of the identity comparison remains when voters submit rankings alone? Continue with independent fair traits and personal platforms. Rank nominees by decreasing similarity with uniform random tie breaking, independently across people. For the $C$ independent standard normals let $z_j$ denote the expected $j$th largest. These are the classical normal order scores. They satisfy $z_j=-z_{C+1-j}$.
+
+\begin{theorem}[Ranking by similarity]\label{thm:ranking}
+Fix $C$. Suppose $p,n\to\infty$ at any relative rates, $w_1>0$ and $s_*=o(\sqrt p)$. The best expected gain above $J_{\rm rand}$ from the ranking profile, divided by the best gain from the complete traits, tends to
+\begin{equation}\label{eq:ranklimit}
+                               \frac{\norm z}{\sqrt{C-1}}.
+\end{equation}
+Adding the $z_j$ points attains the limit. Giving the procedure the nominees' own trait vectors as well does not improve this limit. For any fixed nonzero list of points $v$ satisfying $v_j=-v_{C+1-j}$, the limiting fraction from adding those points is
+\[
+                     \frac{v\cdot z}{\norm v\sqrt{C-1}} .
+\]
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+Nominees & Optimal rankings & Borda\\
+\midrule
+3 & .8463 & .8463\\
+5 & .8937 & .8921\\
+10 & .9377 & .9317\\
+\bottomrule
+\end{tabular}
+\end{center}
+For five nominees the points are approximately $(1.163,.495,0,-.495,-1.163)$. The difference from the gain with Borda is less than two tenths of a percentage point. The denominator here is just the improvement from using the traits to choose a nominee over choosing one uniformly. Theorem~\ref{thm:scale} shows why that improvement itself can be small.
+
+The dependence in this comparison matters. Every voter compares the same random nominees, and two nominees' evaluations of one another are identical. A neutral, independent model for the rankings alone would bypass both issues.
+
+\newpage
+\subsection{Conditioning on the nominees}
+\begin{proof}
+By Theorem~\ref{thm:scale} and its proof we can compare all rules on the linear term with error $o(w_1/\sqrt{np})$ uniformly. Consider the vector
+\[
+            Y_{ic}=p^{-1/2}\sum_{j=1}^p t_{ij}t_{cj}
+\]
+for a voter $i$ outside the nominees. Condition on their trait vectors, denoted by $T$. Then the $Y_i$ are independent and identically distributed with mean zero. Their conditional covariance has diagonal entries one and off-diagonal entries $Q_1(c,b)$, tending almost surely to zero by the strong law, coupling the trait vectors by initial segments of infinite sequences. Each summand has norm $\sqrt{C/p}$. Thus for almost every such sequence $Y_i$ tends conditionally in law to $C$ independent standard normals.
+
+Let $R_i$ denote the ranking and $z(R_i)$ the resulting vector of points. Every ranking probability tends conditionally to $1/C!$, since the limit has no ties. The second moment of the norm is $C$. Conditional first moments on each ranking therefore converge as well, giving
+\[
+         \E\left[\norm{\E[Y_i\mid T,R_i]-z(R_i)}^2\mid T\right]\to0 .
+\]
+This expression is bounded by $2C+2\norm z^2$. Its underlying difference has conditional mean zero for \emph{each} $p$. Indeed negating all signs of the voter preserves their law and reverses the ranking in distribution, including the uniform ordering within ties. This is where the antisymmetry of the points is used.
+
+Consequently, after summing over nonnominees and dividing by $\sqrt n$, the posterior mean given $T$ and all rankings differs from the sum of the normal points on the same scale by $o(1)$ in mean square. The finitely many nominees' own terms, omitting each self-comparison, are also $o(1)$ in mean square. Taking a maximum is Lipschitz, so adding normal points attains the leading optimum even against rules told $T$. No restriction on the relative growth of $n$ and $p$ is needed.
+
+\newpage
+\subsection{Evaluating an ordinary point system}
+With $v$ as in the theorem the conditional mean of $v(R_i)$ is likewise zero. Apply the joint central limit theorem conditionally to the bounded point vectors $v(R_i),z(R_i)$ on the same $\sqrt n$ scale. Their limiting covariances are those of a uniform ranking. In particular, with $P=I-\one\one^\top/C$ they have covariance and cross-covariance
+\[
+           \frac{\norm v^2}{C-1}P,\qquad
+           \frac{\norm z^2}{C-1}P,\qquad
+           \frac{v\cdot z}{C-1}P.
+\]
+Conditioning the second limiting Gaussian on the first multiplies the first by $(v\cdot z)/\norm v^2$. Its expected value at the leader of the first is therefore $\kappa_C(v\cdot z)/(\norm v\sqrt{C-1})$. The limiting first vector has no ties. Bounded second moments justify the expected value limit and integration over $T$. In units $w_1/\sqrt{np}$ the full-information gain tends to $\kappa_C$ by~\eqref{eq:first}. Dividing proves both formulas.
+\end{proof}
+
+\lab{Computing the entries.} With $\phi$ and $\Phi$ the standard normal density and distribution function,
+\[
+   z_j=C\binom{C-1}{j-1}\int_{\mathbb R}
+              x\phi(x)(1-\Phi(x))^{j-1}\Phi(x)^{C-j}\,dx .
+\]
+For Borda one may use $v_j=(C+1)/2-j$. The integration formula counts the other observations above and below a given draw. The final covariance calculation is the usual projection calculation for ballot information \cite{information}. The additional step here is to control the error after conditioning on the common nominees.
+
+\lab{A limit on the conclusion.} Even with similar voters, the result for antisymmetric points need not extend by this proof to arbitrary positional methods. Conditional on the nominees, first-place probabilities can differ. For example, two nominees may resemble one another closely enough that they divide nearly the same first choices. Each nominee's expected centered Borda score is zero under the sign symmetry used in the proof.
+
+\newpage
+\section{Choosing a constituency}\label{sec:plurality}
+We turn to candidates who maximize the sum of utilities in their assigned group. First condition on the entire identity profile and suppose each group of a given size $g$ has the same law of information for predicting welfare. The following theorem gives two conditions under which the primary statistic is the size itself.
+
+Write $Y_i$ for the vector person $i$ uses to evaluate policies. A group forms its platform by maximizing $\sum_{i\in G}Y_i(x)$, and a personal platform uses just $Y_c$. Conditional on identity information suppose the joint law of the vectors $Y_i$ and population welfare $W$ is invariant to permuting the $Y_i$. Dependence among people is allowed.
+
+\begin{theorem}[When Plurality selects an optimal platform provider]\label{thm:plural}
+Suppose either of the following holds.
+\begin{enumerate}
+\item For every nonempty group, a maximizer of the summed evaluations with the prescribed tie rule maximizes conditional expected population welfare given the evaluations in that group and the identity information.
+\item Evaluations are accurate and
+\[
+                       U_i=Y_i=M+Z_i ,
+\]
+where $M$ is a common random vector, and conditional on $M$ and identities the $Z_i$ are independent centered Gaussian copies with arbitrary common covariance on the proposals.
+\end{enumerate}
+Then the expected population welfare of a group platform is nondecreasing in group size. With assignment to first choices, Plurality is optimal among all identity elections. The conclusion holds simultaneously for every common $p_{\rm self}\in[0,1]$.
+\end{theorem}
+
+\begin{proof}
+Under the first condition take a nested sequence of groups. With the evaluations of a larger group available, one could always make the same choice as with the smaller. The larger group's actual decision attains at least that expected value. Exchangeability makes the expectation depend only on size. We prove the Gaussian case separately since adding scores can fail the first condition in that model.
+\end{proof}
+
+A candidate with an empty group using their own favorite has the expected value of a size-one group. Every candidate's personal platform has that same expected value. Thus mixing in personal platforms preserves the ordering by size.
+
+\newpage
+\subsection{A common interest of arbitrary strength}
+\begin{proof}[Gaussian case of Theorem~\ref{thm:plural}]
+Condition on $M$. Let $Z$ have the conditional law of one deviation and couple decisions for different group sizes by
+\[
+                 x_g\in\arg\max_x \{M(x)+Z(x)/\sqrt{g}\}.
+\]
+This is the law of the decision since the mean of $g$ deviations has the law of $Z/\sqrt{g}$. The mean of deviations outside the group contributes zero in expectation. Thus the conditional expected welfare equals
+\[
+                         \E[M(x_g)+(\sqrt{g}/n)Z(x_g)\mid M].
+\]
+For $h>g$, comparing the two maximizing inequalities gives $Z(x_h)\le Z(x_g)$. The comparison at $h$ also gives
+\[
+      M(x_h)-M(x_g)\ge [Z(x_g)-Z(x_h)]/\sqrt{h}.
+\]
+Since $1/\sqrt h\ge\sqrt{g}/n$, the increase in expected welfare is at least $(\sqrt h-\sqrt g)\E[Z(x_h)\mid M]/n$. The expectation is nonnegative by comparing $x_h$ with a fixed maximizer of $M$, whose expected deviation is zero. Integration proves the result.
+\end{proof}
+
+\lab{An explicit special case.} For independent Gaussian deviations of common law and $M=0$, the group of size $g$ captures exactly $\sqrt{g/n}$ of the gain from choosing the best proposal for all $n$ people, whenever that gain is positive. This ratio does not depend on the menu or on the covariance across its entries.
+
+\lab{Why exchangeability matters.} In this comparison an identity ballot determines whose opinions enter each platform. Conditional on that ballot, the utility experiment treats people symmetrically. In the split NK generator a match on a trait can make two people's consequences coincide on a particular term, distinguishing two groups of equal size. The next results address this effect directly.
+
+\newpage
+\subsection{Unknown accuracy and correlated interests}
+A basic instance of the first condition in Theorem~\ref{thm:plural} uses independent identically distributed evaluations with mean zero at each proposal and conditional mean utility $r_iY_i$ up to offsets. Suppose a fixed list of rates is assigned uniformly independently of all evaluations and identities. The mean rate $\bar r$ is nonnegative. For any group, conditional expected population welfare given its evaluations is proportional to their sum. Thus Plurality remains optimal for every list of abilities, without knowing $\bar r$.
+
+There is also an exact comparison with known heterogeneity. Keep the independent evaluations, now with given rates $r_i\ge0$. Define
+\[
+           H_g=\E\max_x\sum_{i=1}^g Y_i(x),\qquad
+           \bar r_G=\frac{1}{g}\sum_{i\in G}r_i .
+\]
+A group of size $g$ still maximizes its unweighted sum. Its expected contribution to welfare, measured above uniform choice, is
+\[
+                      J_G=\bar r_G H_g/n .
+\]
+Indeed each of its members has the same expected evaluation $H_g/g$ at the selected action by exchangeability, and people outside contribute zero. The best election therefore maximizes
+\[
+            (1-p_{\rm self})\,\bar r_{G_c}H_{|G_c|}
+                         +p_{\rm self}\,r_c H_1 ,
+\]
+using the personal term alone for empty groups. This formula also holds with rates replaced by their conditional means given the identity information, provided the evaluations are independent of those rates. A large group and a high average accuracy can now favor different candidates.
+
+\lab{A common unknown distribution.} The first condition also allows dependent evaluations. For instance, let the first vector be drawn from a centered law $\nu$. Given $g$ vectors, draw another from $\nu$ with probability $\lambda/(\lambda+g)$ and otherwise copy a uniformly selected previous vector, with $\lambda>0$. If evaluations are accurate, expected welfare given any group of $g$ vectors is proportional to its sum. Indeed the sequence is exchangeable. A partition into families of copies of sizes $n_j$ has probability $\lambda^{\#\text{families}}\prod_j(n_j-1)!/\prod_{i=0}^{n-1}(\lambda+i)$, with independent draws from $\nu$ for the families. Hence any one outsider has conditional mean $\sum_{i\in G}Y_i/(\lambda+g)$. This is the P\'olya urn construction of \cite{blackwell}.
+
+\newpage
+\section{When interests cross constituency lines}\label{sec:cross}
+Use the independent centered rows of Section~\ref{sec:match} with accurate evaluations, now including common terms as independent tables with one pattern each. For a group $G$ let $N_{\ell z}$ count all people of pattern $z$ at table $\ell$ and let $g_{\ell z}$ count members of $G$ with that pattern. Define
+\[
+   H_g^0=\E\max_x\sum_{i=1}^{g}\sum_\ell f_{\ell,i}(x),\qquad
+   M_\ell=\E\max_x f_\ell(x),
+\]
+where in $H_g^0$ every voter draws a separate independent row at every table. These quantities depend on the table laws, not on who belongs to the group.
+
+\begin{theorem}[Value of a constituency on shared tables]\label{thm:cross}
+Condition on all the trait patterns and the table structure. For the platform $X_G$ maximizing the group's sum, write $a_{\ell z}(G)=\E f_{\ell,z}(X_G)$. Then
+\[
+       nJ_G=\sum_{\ell,z:g_{\ell z}>0} N_{\ell z}a_{\ell z}(G),
+                \qquad 0\le a_{\ell z}(G)\le M_\ell .
+\]
+In particular,
+\begin{equation}\label{eq:groupbound}
+       H_g^0\le nJ_G\le H_g^0+
+                  \sum_\ell M_\ell\sum_{z:g_{\ell z}>0}(N_{\ell z}-1).
+\end{equation}
+If a group has distinct patterns on each active table and nobody outside shares them, its value depends only on its size.
+\end{theorem}
+
+\begin{proof}
+A row absent from the group gives zero in expectation. For a row used with positive weight $g_{\ell z}$ omit that row and maximize again. The row earns at least as much at $X_G$ as at that second choice, where its expected value is zero by independence. This proves nonnegativity. The upper bound by the row's own maximum holds pointwise before taking expectations.
+
+The expected maximum of the group's own sum is at least $H_g^0$. Start with independent rows. For each occupied pattern choose one of its members' independent rows uniformly and copy it to all members with that pattern. Conditional on the original independent draws, the group sum retains its mean at every proposal. Its expected maximum can only increase by convexity. The resulting rows have the required joint law. All contributions to people outside the group are nonnegative.
+
+\newpage
+For the upper bound retain one independent row per occupied pattern in each table. At $X_G$ the expected sum of these retained rows is bounded by the expected maximum of their sum. Adding independent centered rows up to $g$ rows per table can only increase that expected maximum, giving $H_g^0$. Each remaining occurrence, inside or outside the group, contributes at most $M_\ell$. This proves~\eqref{eq:groupbound}.
+\end{proof}
+
+\subsection{A bound on improving Plurality}
+In the independent comparison $H_g^0$ is nondecreasing by adding an independent person with centered row values. Let $G_*$ be a largest group. Treat an empty group as a singleton consisting of its candidate. Then the best possible advantage of choosing some other group in place of $G_*$ is bounded by the maximum over $G$ of
+\[
+ \frac1n\left[H_{|G|}^0-H_{|G_*|}^0+
+      \sum_\ell M_\ell\sum_{z:g_{\ell z}>0}(N_{\ell z}-1)\right].
+\]
+Thus a smaller group can be competitive because it represents interests extending outside its membership or because its members share several consequences. Repeated appearances of a pattern give no extra term if its table has no influence on any comparison.
+
+For independent fair traits the expected advantage of the best identity election over Plurality is at most
+\begin{equation}\label{eq:collision}
+      \sum_{\ell} M_\ell\left[1-\frac{2^{s_\ell}}n
+                          \left(1-(1-2^{-s_\ell})^n\right)\right]
+           \le\frac{n-1}{2}\sum_\ell M_\ell 2^{-s_\ell},
+          \qquad s_\ell=|B_\ell|.
+\end{equation}
+Indeed sum the repeats over \emph{all} occupied patterns of the population before averaging. Their number is $n$ minus the number of distinct patterns. Each excess occurrence uses at least one equal pair, which gives the second bound. This reasoning permits the assignment itself to depend on the same personal traits.
+
+Inequality~\eqref{eq:collision} is useful when sharing a row is rare, for example with fixed $n$ and a growing minimum number of traits on relevant tables. When many effects are common, the bound may be large even for identical platforms. A wholly common landscape gives identical welfare on every platform chosen by maximizing a nonempty group's sum.
+
+\newpage
+\subsection{A comparison using population covariances}
+A separate model quantifies the gain from a group when common interests are substantial. Given the traits, suppose the entire array of accurate evaluations is centered Gaussian with
+\[
+         \Cov(U_i(x),U_j(y))=K_{ij}D_{xy}
+\]
+for positive semidefinite matrices $K,D$. This permits any common pattern of covariance over a menu of interacting proposals. It requires every pair of people to have the same pattern up to scale. For example $K_{ij}$ can be a weighted sum of indicators of shared traits or of shared combinations, with nonnegative weights.
+
+Put $v=\one/n$. A candidate maximizes the weighted evaluation $w^\top U(x)$ for $w$ a probability vector on people, using a unit vector for a personal choice or the uniform vector on a constituency. Assume positive variances $v^\top K v$, $w^\top K w$ and nonzero expected gain from a direct choice.
+
+\begin{proposition}[Whose opinions enter the platform?]\label{prop:cov}
+The fraction of direct expected gain captured by such a platform is
+\begin{equation}\label{eq:cosine}
+                \frac{v^\top K w}
+                     {\sqrt{v^\top K v}\sqrt{w^\top K w}} .
+\end{equation}
+If $K$ has a constant diagonal and $v^\top K$ has nonnegative entries, using a group average is at least as good as choosing a random group member's favorite. The conclusion permits arbitrary weights $w$ when the random member is drawn with the same weights.
+\end{proposition}
+\begin{proof}
+Subtract from the population vector the candidate's entire evaluation vector times $(v^\top K w)/(w^\top K w)$. The residual is uncorrelated with the latter vector, hence independent with mean zero. The expected maximum of the candidate vector is $\sqrt{w^\top K w}$ times the expected maximum for covariance $D$. The corresponding factor for the population is $\sqrt{v^\top K v}$. Division gives~\eqref{eq:cosine}. By the triangle inequality $\sqrt{w^\top K w}\le\sum_i w_i\sqrt{K_{ii}}$. With constant diagonal the right side is the common denominator factor for personal choices. Averaging their numerators gives $v^\top K w\ge0$, proving the comparison.
+\end{proof}
+
+\newpage
+\section{Several decisions by the same representative}
+One election can determine a whole sequence of choices. Suppose a representative serves for $T$ dates, with a finite tree of possible agendas. A choice today can restrict the menu tomorrow. A plan $\rho$ specifies a feasible response at every history of public choices and chance moves. Let $x_t^\rho$ be the resulting state at date $t$. The law of chance moves given histories and the feasible sets are specified independently of the payoff tables. The winner knows their own payoff vectors and chooses a plan to maximize
+\[
+                  \E_{\rm tree}\sum_{t=1}^T \gamma_t U_c(x_t^\rho)
+\]
+for fixed nonnegative weights, with population welfare evaluated the same way. Terminal utility is the case in which only $\gamma_T$ is positive.
+
+\begin{corollary}[One election for a term]
+Theorem~\ref{thm:match} and its rule of weighted group sizes hold for this election. Compute the coefficients on the menu of plans.
+\end{corollary}
+\begin{proof}
+Replace each row and the common component by the vectors
+\[
+  f^\circ_{\ell,z}(\rho)=\E_{\rm tree}\sum_t\gamma_t f_{\ell,z}(x_t^\rho),
+  \qquad M^\circ(\rho)=\E_{\rm tree}\sum_t\gamma_t M(x_t^\rho).
+\]
+This is the same transformation for every label. It preserves row symmetry. Maximizing the resulting sum over the finite set of plans gives exactly the stated decision, including the ability to respond to later chance moves.
+\end{proof}
+
+The value formula~\eqref{eq:kernel} still holds if every candidate uses the same algorithm on their own payoff vectors, such as maximizing current utility at every date. For each draw of the vectors and independent random seed evaluate the algorithm on every possible history to obtain its plan. Relabeling gives the same expectation calculation. The sign argument used optimality of the plan and need no longer apply.
+
+Repeated elections of different people on one persistent landscape raise a separate question. Observing the previous decisions can change what the remaining tables reveal about a new candidate. The calculation for one term does not evaluate that selection process.
+
+\newpage
+\section{Combining similarity with observed utilities}
+A different experiment allows voters to see the consequences of the announced platforms. Let $P_{ic}$ be the utility of platform $c$ for person $i$, rescaled by one common affine map to span $[0,1]$ over all people and nominees. Take all scores equal for a constant array. Let $H_{ic}=h_{ic}/p$. In the mixed Score election of \cite{nunley}, voters give points
+\[
+                       (1-\beta)P_{ic}+\beta H_{ic}.
+\]
+Denote the two column means by $\bar P_c$ and $\bar H_c$. Use the same platforms when comparing values of $\beta$.
+
+\begin{proposition}[Weight on similarity]
+For each realized election, the winner's $\bar P$ is nonincreasing in $\beta$ on $[0,1]$. For $0\le\beta<1$ the winner $A$ satisfies
+\[
+       \max_c\bar P_c-\bar P_A\le\frac{\beta}{1-\beta}
+                        (\max_c\bar H_c-\min_c\bar H_c).
+\]
+With independent fair traits and uniform nominations the expectation of the right side is at most
+\[
+                     \frac{\beta}{1-\beta}
+                       \frac{\sqrt{2(n-1)\log C}}{n\sqrt p}.
+\]
+The platform formation procedure may depend on the traits.
+\end{proposition}
+\begin{proof}
+The winner maximizes $\bar P_c+\lambda\bar H_c$ with $\lambda=\beta/(1-\beta)$. Comparing with a maximizer of $\bar P$ gives the bound. At any two distinct weights adding the two maximizing inequalities shows that $\bar H$ cannot fall, hence $\bar P$ cannot rise by the first inequality. This last argument also holds when the second winner maximizes $\bar H$ alone.
+
+Given the nominee's own traits, $np\bar H_c-p$ is a sum of $(n-1)p$ independent fair indicators. Thus the centered $\bar H_c$ has moment generating function bounded by $\exp(t^2(n-1)/(8n^2p))$. Bound the exponential of a maximum by the sum of exponentials and optimize in $t>0$. Applying the same calculation to the negatives gives the range bound.
+\end{proof}
+
+For $n=100$, $p=25$, $C=5$ and $\beta=1/2$ this gives an upper bound of $.03571$ in units of the realized utility range. The bound concerns the loss \emph{within} the offered platforms. It gives no guarantee that any platform is close to the best proposal.
+
+\newpage
+\section{A comparison on the split NK generator}\label{sec:experiments}
+We use the representative election of \cite{nunley} with $100$ people, $25$ personal traits, $25$ policy bits and five uniformly sampled nominees. Four policy bits are open, giving sixteen distinct proposals. The remaining public bits are fixed and independent of all utility draws. The personal traits are independent fair bits. We use the same sixteen proposals for every comparison including direct choice.
+
+The owning bit of each local table has $K_{\rm NK}$ additional inputs. With cross-dependency fraction $\alpha$ the number taken from the other part of the system is $\alpha K_{\rm NK}$ rounded randomly to the neighboring integers with that expectation. Sample uniformly without replacement in each part, excluding the owner. A table's independent entries are uniform on $[-1,1]$. Utility is the sum of all fifty contributions.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/representation.pdf}
+\end{center}
+{\small\lab{Figure 1.} Gains above a uniform random proposal, as shares of the expected gain of the population's favorite. Here $\alpha=.5$, and $K$ denotes $K_{\rm NK}$. Each pair of rows uses the same $200{,}000$ fresh elections. The identity elections use the fitted rule~\eqref{eq:overlap} for personal platforms and Plurality for constituency platforms. The boundary between orange and gray is the best welfare on the five offered platforms. It is attainable with accurate common-scale policy scores.\par}
+
+\newpage
+\subsection{What adding similarities misses}
+For each setting use $150{,}000$ independent draws of the graph and one person's payoff rows to fit the $b_s$. Sum the rows to find that person's favorite, subtract the uniform-menu mean from each table's selected value and average by order. Keep nonnegative estimates. On a separate test sample compute the similarity scores from~\eqref{eq:overlap}. The identity ballots see the number of agreements. They do not observe the sampled graph or utilities.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$K_{\rm NK}$ & Random nominee & Gain from fit & Fit over Score & Different winners\\
+\midrule
+1 & 1.35656 & .01026 & .00000 & 0.0\%\\
+5 & .51417 & .02903 & .00090 & 16.2\%\\
+10 & .14216 & .01524 & .00280 & 37.0\%\\
+20 & .06002 & .00263 & .00160 & 62.3\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Personal platforms with $\alpha=.5$. The first numeric column gives expected welfare above a uniformly chosen proposal. The next two are differences from uniform nomination and from ordinary similarity Score respectively. The last compares the fitted rule to Score. The welfare estimates use the independent test contributions described below.}
+
+At $K_{\rm NK}=20$, an active row reads ten or eleven personal traits. Two people can agree on many traits and still differ on a particular combination. While the fitted tally improves considerably on Score as a fraction of the selection gain, the entire gain over a random nominee is below half of one percent of the direct gain.
+
+\lab{Estimating small differences.} On each test draw use the first nominee's selected row contributions, centered as in fitting, as unbiased estimates of $b_s$. Conditional on traits they have the same expectations as in the fitting sample. Multiply them by the difference in average match fractions of the two winners, both chosen without these test contributions. Theorem~\ref{thm:match} makes this an unbiased estimate of their expected difference, conditional on the fit. For the last two differences from Score the standard errors were $.0000124$ and $.0000056$. We also evaluated actual implemented welfare. Across the sixteen settings with $\alpha>0$, its difference from this formula for the fitted winner was within $1.8$ paired standard errors of zero in every setting.
+
+\newpage
+\subsection{First choices and the people behind a platform}
+Each candidate now proposes the favorite of the group assigned to them. Following the \href{\codeurl/VoteModel.py}{original simulation}, a voter who ties for nearest nominee is assigned to the first such nominee in the sampled order. Plurality uses that same assignment to count first choices. Both Plurality and similarity Score break final ties in nominee order.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$K_{\rm NK}$ & Score & Plurality & Difference (SE) & Random ties (SE)\\
+\midrule
+1 & 1.5221 & 1.5268 & .00474 (.00022) & .00157 (.00021)\\
+5 & 1.0810 & 1.1085 & .02753 (.00071) & .01178 (.00066)\\
+10 & .5152 & .5462 & .03104 (.00078) & .01742 (.00073)\\
+20 & .2839 & .3130 & .02906 (.00072) & .01712 (.00068)\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Constituency platforms with $\alpha=.5$. The last two columns give Plurality minus Score with paired standard errors. For the last column each voter tied for nearest chooses independently and uniformly among those tied. Re-form all platforms using the new assignments, then compare both rules on these platforms.}
+
+At $K_{\rm NK}=10$, about $20.1\%$ of the voters tied for nearest. The mean size of the largest group fell from $28.05$ to $25.86$ after random assignment. This changes the proposals themselves. In a separate comparison keeping the original assignments and platforms but dividing each tied voter's electoral support equally among their nearest nominees, the original Plurality payoff exceeded that of the fractional count by $.01650$ with standard error $.00068$.
+
+The larger comparison at the same setting is between forming personal and constituency platforms. For Plurality the increase was $.39761$ with standard error $.00120$. Even among personal platforms, the best offered platform attained $.60715$, compared with $.15738$ for the identity election using the fitted rule. These contrasts depend on which information is available to voters and which proposals are offered.
+
+\newpage
+\section{Scope and sources}
+The simulation in \cite{nunley} repeatedly revises an incumbent on a fixed landscape. Here every observation starts from a fresh landscape. Each table is sampled only at its occupied personal patterns and reachable configurations of the four edited policy bits. Relabeling those bits and the nominees in advance preserves the law. Removing each voter's average payoff across the sixteen proposals preserves both the platform choices and the gains in Figure~1. The direct benchmark uses those same four bits. The reported values therefore describe the two losses of Section~\ref{sec:setup} in one election.
+
+The \href{\repo/blob/main/checks/representatives.py}{experiment} includes both \href{\repo/blob/main/checks/representatives.cpp}{platform generators}, the fit and independent evaluation. The \href{\repo/blob/main/results/representatives.csv}{data} cover five cross-dependency fractions. An \href{\repo/blob/main/checks/identity.py}{enumeration} checks the exchange calculation, the accuracy coefficients and the ranking constants.
+
+The choice of a representative from other people arises in representative committees \cite{peers} and in the assignment of votes to nearby proxies \cite{proxy}. Here the observed similarity can concern traits even when no voter has seen a political preference or a platform. The normal order scores are classical expected rank utilities \cite{boutilier}. The ranking calculation in Section~\ref{sec:ranks} explains their appearance with shared nominees and dependent ballots.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{nunley} J. Nunley (2026). \href{https://arxiv.org/abs/2606.02813}{Democracy on Rugged Landscapes: Phase Transitions in Optimal Voting Rules}.
+\bibitem{peers} R. Meir, F. Sandomirskiy and M. Tennenholtz (2020). \href{https://arxiv.org/abs/2006.07837}{Representative Committees of Peers}.
+\bibitem{proxy} G. Cohensius, S. Manor, R. Meir, E. Meirom and A. Orda (2016). \href{https://arxiv.org/abs/1611.08308}{Proxy Voting for Better Outcomes}.
+\bibitem{boutilier} C. Boutilier, I. Caragiannis, S. Haber, T. Lu, A. D. Procaccia and O. Sheffet (2015). \href{https://procaccia.info/wp-content/uploads/2020/03/optvoting.pdf}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
+\bibitem{blackwell} D. Blackwell and J. B. MacQueen (1973). \href{https://people.eecs.berkeley.edu/~jordan/sail/readings/archive/blackwell-macqueen.pdf}{Ferguson distributions via P\'olya urn schemes}. \emph{Annals of Statistics} 1, 353--355.
+\bibitem{tensor} Voting optimality theory (2026). \href{\repo/blob/main/output/pdf/tensor.pdf}{Optimal voting with interacting issues and unequal perception}.
+\bibitem{information} Voting optimality theory (2026). \href{\repo/blob/main/output/pdf/voting-optimality.pdf}{When are Score and Borda optimal?}
+\end{thebibliography}}
+\end{document}
