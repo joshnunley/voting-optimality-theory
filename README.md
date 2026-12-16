@@ -4,6 +4,17 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [Optimal voting on overlapping agendas](output/pdf/agendas.pdf)
+
+[Proofs](paper/agendas.tex) · [Three-block classification](paper/three_blocks.tex) · [General solver](checks/agenda_tree.py) · [Grid calculations](results/agenda-tree.csv) · [Row samples](results/agendas.csv) · [Interval bounds](results/branch-bounds.csv)
+
+An election first chooses a row, then a column, then a row again. Each vote shows cardinal utility differences on the currently available packages. A temporary row choice determines what the electorate will learn before the column becomes permanent. The paper minimizes worst expected loss on arbitrary persistent tables of range at most one. The comparison allows all randomized procedures with the specified information, for every electorate size.
+
+* **Three votes.** The overlap pattern of any three blocks gives a formula or a finite real algebraic test. With binary issues, the agenda $XY,YZ,XZ$ has value $1/4$. Changing the last ballot to $XY$ gives $3-2\sqrt{2}$. With a choice of which rows to inspect, the exact value depends on the allowed samples through the highest probability of inspection that can be guaranteed to every row.
+* **Private memory.** With $m$ rows and a single probe, two columns require at most two private bits. The incumbent alone does strictly worse. Three columns require $\log_2 m+O(\log\log m)$ bits, while four or more columns again require at most two. The date and incumbent are public and the procedure can use fresh randomness.
+* **Arbitrary agendas.** A finite game determines whether full recall always attains the best reachable outcome. On unrestricted tables, a fixed finite record can guarantee that optimum exactly when a single ballot opens all active issues. On a quadratic model, each extra alternating comparison improves the best worst regret by a factor of order $M$ with $M$ private states.
+* **Interaction models.** For bounded convex families and linear observations, finite programs approximate the optimal randomized guarantee to arbitrary precision. If $r$ independent scalar measurements can precede a decision, $r\log_2(1/\varepsilon)+O(\log\log(1/\varepsilon))$ private bits suffice for accuracy $\varepsilon$ at fixed horizon. The leading coefficient is sharp over this class.
+
 ## [Optimal voting when ballots reveal voter accuracy](output/pdf/perception.pdf)
 
 [Proofs](paper/perception.tex) · [Tensor weights](paper/strata.tex) · [Zero probabilities](paper/singular.tex) · [Higher moments](paper/flag_expansion.tex) · [Confidence calculations](results/flags.csv) · [Moment tests](results/flag-moments.csv)
@@ -183,10 +194,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All eleven PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twelve PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Overlapping agendas](output/pdf/agendas.pdf) | `make agendas` |
 | [Informative reports](output/pdf/perception.pdf) | `make perception` |
 | [Unobserved types](output/pdf/completion.pdf) | `make completion` |
 | [Shared utility landscape](output/pdf/shared.pdf) | `make shared` |
@@ -220,6 +232,9 @@ python -B checks/check_alignment.py
 python -B checks/package_limits.py
 python -B checks/stable.py
 python -B checks/completion.py
+python -B checks/agendas.py
+python -B checks/agenda_tree.py
+python -B checks/branch_bounds.py
 python -B checks/compare_voting.py
 python -B checks/electorate.py
 ~~~

@@ -1,0 +1,688 @@
+\def\ManuscriptTitle{Optimal voting on overlapping agendas}
+\def\RunningTitle{Overlapping agendas}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\reg}{\mathcal R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pset}{\mathcal P}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Optimal voting on overlapping agendas\par}
+{\sffamily\large\color{slate}Exact decisions, worst-case regret and the cost of remembering reports\par}
+\vspace{6pt}
+\textbf{Abstract.}
+When an issue returns, its first vote can choose which comparisons the electorate will see. We solve a three-vote minimax problem for arbitrary row and column counts and classify all three-block agendas by how their issues overlap. For two columns on the row, column, row agenda, a record of at most four states attains the full-recall optimum, and the public incumbent alone is strictly worse. With $m$ rows, three columns require $\log_2 m$ private bits to leading order. Four or more columns require at most two bits. For general finite agendas we characterize exact attainability of the best reachable outcome, including a finite test for each private record size with unrestricted utility tables. For linear measurements of a bounded interaction tensor we give algorithms that bracket optimal randomized regret to any specified accuracy. On rational observations, a common randomized rounding preserves the information at every potential history. A separate construction gives a bound on record size that is sharp in its leading number of bits.
+
+\section{A decision before and after a second vote}
+An election first chooses a row, then a column, then a row again. At each vote the electorate compares all entries along the open dimension of a payoff table. At the first vote it sees every row of the initial column. At the second it sees the columns of the selected row. After selecting a column it gets a final choice among the rows there.
+
+The first row is temporary. It determines which entries are seen before the column becomes permanent. The welfare of an unseen entry can make an apparently small advantage in the current row unimportant. This problem admits an explicit solution. The same issues of temporary decisions and hidden information arise on longer agendas, for which we give a general procedure for calculating the strongest possible guarantee.
+
+\newpage
+\section{The comparison class}\label{sec:setting}
+A state assigns values to finitely many issues, each with a finite alphabet. At date $t$ all assignments to a block $I_t$ are offered, keeping the other issues at the current incumbent. The starting state and the finite sequence of blocks are known. More general finite trees of feasible decisions will be specified later. Voter $i$ has persistent utility $U_i(x)$. Mean utility $W(x)=n^{-1}\sum_i U_i(x)$ is measured in common units. Only the terminal outcome counts. There is no restriction on the value of $n\ge1$.
+
+On each ballot the rule observes the individual utility differences between the offered states. This includes the differences of $W$. A rule can make any feasible choice. Score chooses a maximizer of $W$ on the current ballot. The record of a procedure with $M$ private states works as follows.
+\begin{itemize}
+\item The current date, incumbent and current reports are always available. The initial private state is fixed.
+\item A rule chooses the next incumbent and the new private state jointly, possibly with fresh independent randomness.
+\item The next date has access to the resulting public and private states. Any remembered random seed must fit in this information.
+\end{itemize}
+In particular, $M=1$ allows the incumbent itself to signal earlier information. A full-recall rule may use the entire history.
+
+Write $\X$ for the set of reachable terminal states. Each assignment on the union of the blocks is attainable by writing it at each coordinate's last opportunity. A landscape is fixed before any randomization. The criterion is
+\[
+       \reg(\pi)=\sup_{U\text{ allowed}}\left(
+               \max_{x\in\X}W(x)-\E_\pi W(x^T)\right).
+\]
+The minimax value is the infimum of $\reg$ over the stated class. In the unrestricted table model any $W$ of range at most one is allowed. Any positive range bound instead scales the values by that bound. Procedures based on the mean may be compared with all procedures observing individual differences. For a lower bound give every voter the same allowed table. The cardinal observation convention is significant for memory, since a common absolute origin over time could supply additional information.
+
+\newpage
+\section{Reopening a decision}\label{sec:row}
+Let there be $m\ge2$ rows and $k+1$ columns, where $k\ge1$. Initially the column is zero. Open all rows, then all columns, then all rows. Define
+\[
+        \alpha=1-\frac1m,\qquad B=\alpha(1-1/k),\qquad
+        d_*=\frac{\sqrt{\alpha/k}}{\sqrt{\alpha/k}+
+                                      \sqrt{1-\alpha+\alpha/k}} .
+\]
+
+\begin{theorem}[The value of a temporary choice]\label{thm:row}
+For unrestricted tables of range at most one, the optimal worst expected regret among all randomized rules with full recall is
+\begin{equation}\label{eq:row}
+               R=\begin{cases}
+                       k d_*^2,& k=1,2,\\
+                       B,& k\ge3 .
+                  \end{cases}
+\end{equation}
+The optimal deterministic regret is $1/2$ for $k=1$ and one for $k\ge2$. The randomized rule below draws the first row uniformly and needs to remember only how far that row trails the first winner. Use Score at the final vote.
+\end{theorem}
+
+More generally, suppose a first choice selects a nonempty sample of rows from a given finite collection $\A$. As before the first vote reveals the initial column. The second vote now reveals all column differences at each sampled row before a single column is selected. The last vote can choose any row there. Replace $1/m$ by the largest guaranteed probability of inspecting any particular row,
+\[
+           \rho=\max_{q\in\Delta(\A)}
+                           \min_i \sum_{E\ni i}q_E,
+             \qquad \alpha=1-\rho .
+\]
+For \emph{every} collection, sample by an optimizing $q$. The value is
+\begin{equation}\label{eq:all}
+               R=\begin{cases}
+                       k d_*^2,& B<1/k,\\
+                       B,& B\ge1/k .
+                  \end{cases}
+\end{equation}
+Complete coverage gives zero. If no permissible sample contains every row, the deterministic values remain the same. In this extension one must remember the initial deficits of the sampled rows. We prove these assertions together.
+
+\newpage
+\subsection{A lower bound from a hidden entry}
+Give every initial entry value $d\in[0,1]$. The other entries are zero. Compare this table with a family of tables having a single one among the other entries. Choose its column uniformly among the $k$ new columns. Independently choose its row from a distribution for which every permissible sample has probability at most $\rho$ of containing the row. Such a distribution exists by the finite minimax theorem applied to the incidence matrix. For a single sampled row it is just the uniform distribution.
+
+Let $t$ be the probability of selecting some new column under the all-zero continuation. Under the first table the loss is $td$. Conditional on any probe and past randomization, if the entry one is missed the observations are the same and its column is still uniform. The miss probability is at least $\alpha$ for each probe. Even with the best final choice, the worst regret is at least
+\begin{equation}\label{eq:lowerrow}
+          \max\{td,\ \alpha[(1-t)(1-d)+t(1-1/k)]\}.
+\end{equation}
+The first term is the cost of leaving a better observed column. The second accounts for a superior entry missed by the probe.
+
+Taking $d=0$ gives the lower bound $B$. If $B<1/k$ and $B\le d\le1/k$, the two terms balance at
+\[
+             t(d)=\frac{\alpha(1-d)}
+                                {(1-\alpha)d+\alpha/k}.
+\]
+The minimized value is
+\[
+           f(d)=\frac{\alpha d(1-d)}
+                                  {(1-\alpha)d+\alpha/k}.
+\]
+It reaches its unrestricted maximum at $d_*$, with $f(d_*)=k d_*^2$ by differentiation. Moreover $f(d)-B$ has the sign of $-(d-B)(d-1/k)$ for $\alpha>0$. Thus when $B<1/k$ the maximizing point is in the indicated interval. This case occurs for $k=1,2$ with $0<\rho\le1/2$, and for $k=1$ at every imperfect coverage level. For $k\ge3$ and $\rho\le1/2$, $B\ge1/k$. These calculations establish the randomized lower bound. They also show that the adversary can use a distribution on just the two experiments by mixing the two affine losses at their crossing, or the second one alone at $d=0$.
+
+\newpage
+\subsection{A matching rule}
+Suppose $\alpha>0$ and set $\gamma=R/\alpha$, so $\gamma\ge1-1/k$. Sample by $q$ above. Denote by $h$ the best value of column zero and by $c_j$ the best sampled value in column $j=1,\ldots,k$. All appear in the same units up to a common shift, since we stored the sampled rows' deficits from $h$. Use Score on the final ballot.
+
+\lab{No observed improvement.} If $\max_j c_j\le h$, put $d=h-\min_j c_j$. Move to a uniformly chosen new column with probability
+\[
+       t=\begin{cases}
+            1,& d\le B,\\
+            0,& d>B,\ d\ge1/k,\\
+            t(d),& B<d<1/k .
+         \end{cases}
+\]
+Each of the terms in \eqref{eq:lowerrow} is at most $R$. In the first case both are bounded by $B$, in the second $\alpha(1-d)\le B$, and in the third use the maximum of $f$.
+
+If column zero is best, our expected loss given this sample is at most $td$. If another column is strictly better, let $H$ be the global maximum. Then $H-h\le1-d$. Taking a uniformly chosen new column costs at most $1-1/k$ in expectation. Hence the conditional loss is at most $\gamma$. This sample missed every row attaining $H$.
+
+\lab{An observed improvement.} If $\max_j c_j>h$, call a maximizing new column the favorite. For $k=1$ take it. Otherwise set
+\[
+     \ell=\min(h,\min_j c_j),\qquad S=\max_j c_j-\ell,\qquad s=1-\gamma .
+\]
+For $S\ge s$ take the favorite. For $S<s$ take the favorite with probability
+\begin{equation}\label{eq:favorite}
+         b(S)=\frac{1-(k-1)s}{1-(k-1)S},
+\end{equation}
+and divide the remaining probability equally among the other new columns. As $0\le s\le1/k$, this probability lies between $1/k$ and one.
+
+\newpage
+\subsection{Cost of missing the best row}
+In the improvement case some new column attains $H$. For $S\ge s$ the loss is at most $1-S\le\gamma$. For $S<s$, if the favorite really is best the loss is at most $1-b(S)\le\gamma$. Otherwise, writing $b=b(S)$, the loss is at most
+\[
+     \left(1-\frac{1-b}{k-1}\right)(H-\ell)-bS
+                \ \le\ 1-\frac{1-b}{k-1}-bS=\gamma.
+\]
+Indeed the best column gives $H$, the favorite gives at least $\ell+S$, and every other column gives at least $\ell$. Thus conditional expected loss never exceeds $\gamma$ when column zero is beaten.
+
+Fix a row containing a global maximum. Call seeing it a hit. If every possible hit selects a best column surely, we are done since the miss probability is at most $\alpha$. This settles $k=1$. Otherwise for $k\ge2$ take the smallest spread $S<s$ on any hit of positive probability. This one sample certifies that \emph{every} column, including column zero, has a maximum at least $H-S$. On every hit the favorite gives $H$ and is selected with probability at least $b(S)$ by monotonicity. Consequently total regret is at most
+\begin{equation}\label{eq:small}
+          S\left(1-\rho\,\frac{1-(k-1)s}{1-(k-1)S}\right).
+\end{equation}
+When $B\ge 1/k$, this is at most $s\le 1/k\le R$. This already covers all $k\ge3$ for the single-row problem.
+
+For $k=2$ with $\alpha\ge1/2$, the derivative of \eqref{eq:small} is
+$1-\rho\gamma/(1-S)^2\ge1-\rho/\gamma\ge0$. The endpoint gives $\alpha s\le R$. This completes the single-row upper bound. For larger samples the following calculation is useful.
+
+\newpage
+\subsection{Arbitrary collections of samples}
+Suppose $B<1/k$ and write $z=d_*$, so $0<z<1/k$. From the formula for $d_*$,
+\[
+        \gamma=1-2z+kz^2,\qquad s=2z-kz^2,
+        \qquad \alpha=kz^2/\gamma .
+\]
+Set $a=1-(k-1)s$. Maximizing \eqref{eq:small} over the larger interval $0\le S<1/(k-1)$ gives
+\[
+            \frac{(1-\sqrt{\rho a})^2}{k-1}.
+\]
+For $k=2$, $\alpha<1/2$ gives $z<1/(1+\sqrt3)$ and $\rho a=\rho\gamma=1-2z$. Thus $1-\sqrt{\rho a}=2z/(1+\sqrt{1-2z})\le\sqrt2 z$, as required.
+
+For $k\ge3$ put $c=\sqrt{k(k-1)}$. We claim $\rho a\ge (1-cz)^2$. Indeed $a-(1-cz)^2=2(c-k+1)z$. We need $kza\le2(c-k+1)\gamma$. Since $s\ge z$,
+\[
+     kza\le kz(1-(k-1)z)\le\frac{k}{4(k-1)}\le\frac38 .
+\]
+The right side is greater than $1/2$ since $c-k+1=1/(\sqrt{k/(k-1)}+1)$ and $\gamma\ge 2/3$. This proves the claim and bounds \eqref{eq:small} by $kz^2=R$.
+
+\lab{Deterministic choices.} For $k=1$, select any sample, take the new column if $h-c_1\le1/2$ and otherwise retain zero. The range bound gives loss at most $1/2$. With $d=1/2$ in the lower bound construction a deterministic rule faces either the zero continuation or a peak in a row outside its chosen sample. For $k\ge2$ use $d=0$ and place the peak in an unobserved row of a new column the rule does not take. This proves the deterministic statements and completes Theorem~\ref{thm:row} and \eqref{eq:all}. \hfill$\square$
+
+\newpage
+\section{Two bits suffice for two columns}\label{sec:bits}
+Return to a single row probe with $k=1$. Write
+\[
+        \beta=\frac{\sqrt\alpha}{1+\sqrt\alpha},\qquad
+        R=\beta^2=\alpha(1-\beta)^2,\qquad
+        \sqrt2-1\le\beta<1/2.
+\]
+The first ballot already contains the deficit of each row. At the second ballot, local differences alone need not reveal that deficit.
+
+\begin{theorem}[Finite private record]\label{thm:binary}
+For every $m\ge2$, four private states attain $R$ and one private state has strictly greater minimax regret.
+\end{theorem}
+
+\lab{A rule with four states.} Choose a row $i$ uniformly. Put $\Delta=1/3$ and round $d_i=h-W(i,0)$ to a neighboring point $D$ of $0,\Delta,2\Delta,1$, with probabilities giving conditional mean $d_i$. Store $D$. On seeing the difference $g=W(i,1)-W(i,0)$ take column one with probability
+\[
+      T(D-g),\qquad T(x)=
+        \begin{cases} 1,& x\le0,\\
+                       (2\beta-x)_+,&x>0 .
+        \end{cases}
+\]
+Here $a_+=\max(0,a)$. End with Score. The line of slope $-1$ is tangent to $R/x$ at $x=\beta$. A lottery between two points of this line preserves its value. We must also check the ends, where there is a jump or a change of slope.
+
+\lab{Interpolation bound.} Let $X$ have mean $v$ with support on at most two points a distance $\Delta$ apart. If $v>0$, then
+\begin{equation}\label{eq:interp}
+                             v\E T(X)\le R .
+\end{equation}
+On the linear part this follows from $v(2\beta-v)\le\beta^2$. If the support straddles zero with the lower point nonpositive, write $\theta$ for the upper probability. Then $0<v\le\Delta$, $\theta\in[v/\Delta,1]$, and the probability of refusal is
+\[
+       \theta(1-2\beta+v+(1-\theta)\Delta).
+\]
+
+\newpage
+\subsection{Loss from leaving or retaining the initial column}
+The preceding expression is concave in $\theta$, so the minimum is at an endpoint. At one endpoint we get the linear case. At the other,
+\[
+       v\E T(X)=v(1-v(1-2\beta+\Delta)/\Delta)
+       \le\frac{\Delta}{4(1-2\beta+\Delta)}\le\beta^2 ,
+\]
+since $\Delta\le4\beta^2/(1+2\beta)$ throughout the stated interval.
+
+To check the other bend, if $Y$ has mean $a$ on two points a distance $\Delta$ apart, then
+\[
+      \E Y_+\le L(a),\qquad
+      L(a)=\begin{cases}
+        0 & a\le-\Delta,\\
+        (a+\Delta)^2/(4\Delta)& |a|\le\Delta,\\
+        a & a\ge\Delta .
+      \end{cases}
+\]
+For a support crossing zero maximize $\theta(a+(1-\theta)\Delta)$ over $\theta\in[0,1]$. At the bend $2\beta$ use $Y=2\beta-X$. On $[2\beta-\Delta,2\beta+\Delta]$ the upper bound $v(2\beta-v+\Delta)^2/(4\Delta)$ is decreasing because $\Delta\le\beta$. At the left endpoint it is at most $R$ by tangency. This proves \eqref{eq:interp}.
+
+Suppose column zero is optimal, with advantage $d>0$. At each row $X=D-g$ has mean $v=h-W(i,1)\ge d$, so \eqref{eq:interp} bounds regret by $R$. Ties cost nothing.
+
+Suppose column one is better by $u>0$. Fix a maximizing row. On any other row $v\le1-u$ by the range bound. Conditional refusal probability is at most $1-2\beta+L(1-u)$ because $1-T(x)\le1-2\beta+x_+$. On the maximizing row $v=-u$. If $u\ge\Delta$ this row never refuses. With $a=1-u$ the regret is thus bounded by
+\[
+ \alpha u\{2-2\beta-u+(\Delta-a)_+^2/(4\Delta)\}
+ \le \alpha(1-\beta)^2 .
+\]
+Indeed $u\le4\Delta$ and $(\Delta-a)_+\le|\beta-a|$ when $a\le\Delta$, giving the square needed to complete the bound.
+
+\newpage
+\subsection{A strict separation from the public incumbent}
+For $0<u<\Delta$, the maximizing row refuses with probability at most
+$(1-u/\Delta)(1-2\beta+\Delta-u)$ by the support and mean. Its additional cost is at most
+\[
+ \rho u(1-u/\Delta)(1-2\beta+\Delta-u)
+       \le \alpha(\Delta/4)(1-\beta-u)
+       \le \alpha(1-\beta-u)^2 .
+\]
+We used $\rho\le\alpha$, $\Delta\le\beta$, and $1-\beta-u\ge1/6$. In this range $L(1-u)=1-u$ and the other rows cost at most $\alpha u(2-2\beta-u)$. This proves the upper bound.
+
+\lab{One state.} Suppose regret is at most $R$ without private memory. Give each voter the same table. Let $W(i,0)=-d_i$ with all $d_i=0$, or with a single $d_j=\beta/2$ and the rest zero. Write $p_i$ for the probability of probing $i$ on this initial column. Let $t_i(g)$ be the probability of choosing column one after observing difference $g$ on row $i$. This function is independent of the initial column.
+
+First set the new entries to $-\beta$ and put $q=\sum_i p_i t_i(d_i-\beta)$. Then $q\le R/\beta=\beta$. Change just the new entry on row $j$ to $1-\beta$, for any $j$. Even if the rule always takes the peak when found, we need
+\[
+     1-q-p_j(1-t_j(d_j-\beta))\le R/(1-\beta)=\alpha(1-\beta).
+\]
+Summing over $j$ forces $q\ge\beta$. Thus there is equality throughout and each $p_j(1-t_j(d_j-\beta))=(1-\beta)/m>0$.
+
+Change only $d_j$ from zero to $\beta/2$. For $i\ne j$ the equalities fix $p_i$, so $p_j$ is fixed too. Hence $t_j(-\beta/2)=t_j(-\beta)$ for every $j$. Now use all $d_i=0$, new entries $-\beta/2$ and one peak $1-\beta/2$. Regret is at least $(1-\beta/2)\alpha(1-\beta)>R$. Only finitely many observations were used. Compactness of the finitely many probability simplexes gives a strict gap even for the infimum. This proves Theorem~\ref{thm:binary}. \hfill$\square$
+
+\newpage
+\section{The dependence on the number of columns}
+For a single row probe let $M_*(m,k)$ be the smallest number of private states giving the full-recall minimax value, with $k$ new columns. All logarithms of record sizes below are base two.
+
+\begin{theorem}[The size of an optimal record]\label{thm:memory}
+For two columns and for every number of columns at least four, $M_*(m,k)\le4$. For three columns, for absolute constants $c,C>0$ and $m\ge2$,
+\[
+      \frac{c m}{(1+\log m)^{3/2}}\le M_*(m,2)\le C m .
+\]
+Thus in this case the minimum number of private bits is $\log_2 m+O(\log\log m)$ as $m$ grows. The lower bound allows the choice of row to encode information.
+\end{theorem}
+
+There are two competing losses when the inspected new entries are equal. Leaving the initial column is costly when all the other rows look the same. Retaining it is costly when another row has a large improvement. With three columns their balance approaches the point where a uniform lottery over the two new columns is as dangerous as either extreme. A close comparison with the earlier ballot then matters over a growing range of resolutions.
+
+\subsection{Four or more columns}
+Here $k\ge3$, $s=1/k$, $\gamma=1-s$ and $R=\alpha\gamma\ge s$. Sample a row uniformly and write $g_j=W(i,j)-W(i,0)$. Let $G=\max g_j$, $L=\min g_j$ over new columns. Denote the largest deficit on the initial ballot by $D_0=\max_i d_i$.
+
+If $D_0\ge s$, send the smallest of $R,2R,3R$ at least $d_i$, choosing $R$ for zero. Take the favorite new column if $G$ reaches that threshold, and otherwise retain zero. Switching guarantees at least $h$. A global maximum above $h+R$ is taken on every hit. Even on misses it exceeds $h$ by at most $1-D_0\le\gamma$. This proves the bound in this branch.
+
+\newpage
+\subsection{Small deficits with four or more columns}
+If $D_0<s$, use the fourth symbol. Apply the following tests in order.
+\begin{enumerate}
+\item If $G\ge0$ and either $G\ge s$ or $G-L\ge s$, choose the favorite.
+\item Otherwise if $L<-s$, retain zero.
+\item Otherwise take a uniformly chosen new column.
+\end{enumerate}
+
+If column zero is best, the first test costs at most $d_i<s$ and the last at most $d_i+s<2s$. If a designated best initial row reaches the last test then every new column actually gives at least $h-s$, bounding all losses by $s$. Otherwise this row costs zero, giving total loss at most $2\alpha s\le R$.
+
+If a new column is better, every test costs at most $\gamma$ in conditional expectation. For the first test the favorite is at least $s$ above some entry. For the second, some entry is below $h-s$. For the third use uniform choice. On a hit $G>0$. If the first test fails we have $G<s$ and $G-L<s$, so the last test applies. This hit certifies all column maxima within $s$ of the global optimum. If there is no such hit the cost is at most $\alpha\gamma$. This establishes the four-state bound.
+
+\subsection{Three columns}
+Use the following parameters throughout the rest of the proof.
+\[
+ \rho=1/m,\quad z=d_*,\quad q=1-2z,\quad
+ \gamma=\frac{1+q^2}{2},\quad s=1-\gamma,\quad R=2z^2.
+\]
+They satisfy $q=\rho\gamma=1/(m+\sqrt{m^2-1})$ and $0<q\le 2-\sqrt3<0.27$. In particular $\gamma-s=q^2$ and $R=\alpha\gamma$. We prove the upper and lower bounds separately. The upper bound uses two different parts of the same stored message. One gives an interval for the old deficit. The other implements an unbiased estimate within that interval.
+
+\newpage
+\subsection{An interval and a random endpoint}
+Use at most $2\lceil 10/q\rceil$ states. Sample uniformly. Partition $[0,1]$ into $\lceil 10/q\rceil$ equal intervals of length $\Delta\le q/10$. Store the interval of $d_i$ and a random endpoint with conditional mean $d_i$. Fix a convention for grid points. Write
+\[
+          F=G-L,\qquad d=d_i-L,\qquad v=G-d_i=F-d .
+\]
+Thus $F$ is the observed spread of new entries, $h-d$ the smaller and $h+v$ the larger. The interval message gives bounds $d_-\le d\le d_+$ of width $\Delta$, and the endpoint gives an unbiased $\widehat d$ there.
+
+\lab{First branch.} If $d_-\le F$, choose the favorite new column with probability
+\[
+       b_0=\min\{1,\gamma/(1-S_0)\},
+       \qquad S_0=\max(F,F-d_+),
+\]
+using one for $S_0=1$. Otherwise in this branch choose the other new column. If zero is optimal, the cost is at most $d-b_0F$. This is at most $\Delta$ for $F\ge s$ and at most $s/2+\Delta\le R$ for $F<s$, since $b_0\ge1/2$ and $d\le F+\Delta$. The last inequality follows by substituting $q\le0.27$.
+
+If zero is beaten, the conditional loss is at most $\gamma$. When the favorite is best this follows from $1-b_0\le\gamma$. Otherwise the favorite is at least $S_0$ above some entry, so the expected loss is at most $b_0(1-S_0)$.
+
+\lab{Second branch.} If $d_->F$, move to a uniformly chosen new column with probability
+\begin{equation}\label{eq:three}
+         t=\min\{1,(4z-2\widehat d)_+\}.
+\end{equation}
+Here $d>0$. Without truncation, the mean $t_0=4z-2d$ satisfies
+\[
+     d t_0=R-2(d-z)^2,\qquad
+     (1-d)(1-t_0)+t_0/2=\gamma-2(d-z)^2 .
+\]
+These are precisely the two costs that require control, the second conditional on a miss.
+
+\newpage
+\subsection{Checking truncation and hits}
+If column zero is best we need $d\E t\le R$. Upper truncation can only help. When lower truncation occurs every value of $t$ in the interval is at most $2\Delta<R$. If zero is beaten we need $(1-d)(1-\E t)+\E t/2\le\gamma$. For $d\ge1/2$ this is automatic. Below $1/2$, only upper truncation can hurt. When both endpoints truncate at one the cost is $1/2$. In a crossing interval $|d-(1/2-q)|\le\Delta$, so
+\[
+      (1/2-d)(1-\E t)\le(q+\Delta)2\Delta\le q^2/2 .
+\]
+When zero is beaten by $u>0$ we will also use $d\le1-u$. In the second branch refusal probability is always at most $(1+2q-2u+2\Delta)_+$, by \eqref{eq:three}. In the first branch it is zero.
+
+Fix one row attaining the global maximum $H>h$. If this row is never misplayed, we have the desired result by the conditional miss bounds. Otherwise on this hit the first branch applies and
+\[
+           S=\max(F,u)<s+\Delta,\qquad u=H-h.
+\]
+Indeed $S_0\ge S-\Delta$. Every column maximum is within $S$ of $H$ and the hit costs at most $S(1-b_0)$.
+
+If $S\le s$ total loss is at most $S(1-\rho\gamma/(1-S+\Delta))$. This is increasing up to $s$ since $\rho(1+\Delta)\le \gamma+\Delta$ and $1-S+\Delta\ge\gamma+\Delta$. At $s$ it is at most $\alpha s+\rho\Delta\le R$ using $\rho\le2q$.
+
+If $S>s$ then $F<s$ by $b_0<1$, so $s<u<s+\Delta$. Every new column comes within $s$ of $H$. Refusal probability on a miss is at most $2q+q^2+2\Delta\le2.5q$. The hit costs at most $F\Delta/\gamma\le\Delta$. Thus loss is at most
+\[
+   \alpha(s+2.5q\Delta)+\rho\Delta\le \alpha(s+q^2)=R
+\]
+since $\rho\le2q$, $\alpha\ge1/2$ and $\Delta\le q/10$. This proves the upper bound.
+
+\newpage
+\subsection{What an optimal rule must distinguish}
+Suppose a rule has regret at most $R$. Give each voter the same table. Start with $h=0$, $d_1=0$ and arbitrary deficits $d_i\in[0,1/8]$ for $i>1$. For this initial column write $p_{ia}$ for the probability of choosing row $i$ and private state $a$. Put $p_i=\sum_a p_{ia}$. If both new entries on the selected row have difference $g$ from its initial value, let $f_{ia}(g)$ be the probability of retaining zero. The function may depend on the public row, private state and current reports. It cannot depend further on the initial column.
+
+Set both new columns equal to the constant $-d$, where $1/8\le d<1/2$. Write
+\[
+                 Q(d)=\sum_{i,a}p_{ia} f_{ia}(d_i-d).
+\]
+Under this table the loss is at least $d(1-Q(d))$. Under the experiment raising one uniformly chosen new entry to $1-d$, misses give expected loss at least $\alpha(1/2+(1/2-d)Q(d))$. The assumed guarantee therefore requires
+\begin{equation}\label{eq:forced}
+      1-R/d\le Q(d)\le \frac{q^2}{1-2d}.
+\end{equation}
+The baseline lower bound still holds up to $d=1$. At $d=z$ both bounds equal $q$. For a fixed peak row $j$, still mixing over its two possible columns, the loss from misses is at least
+\[
+          \sum_{i\ne j,a}p_{ia}\{1/2+(q/2)f_{ia}(d_i-z)\}.
+\]
+Its average over $j$ is exactly $R$, so each displayed sum must equal $R$. Subtracting from the sum over all rows, which is $\gamma$, yields
+\begin{equation}\label{eq:probe}
+                 p_j\le 2\rho\gamma=2q .
+\end{equation}
+Thus using a row to communicate information cannot place much probability on a single distinguished row, even when the full initial column is available to the encoder.
+
+\newpage
+\subsection{A lower bound on the number of symbols}
+Let $\delta=8q\sqrt{1+\log_2 m}$ and take $N=\lfloor 1/(8\delta)\rfloor$. It suffices to consider $m$ large enough that $N\ge2$. Put
+\[
+           g_l=l\delta-z-\delta,\qquad l=1,\ldots,N .
+\]
+For each row $i>1$ and symbol $a$, mark the indices $l$ where
+\[
+       f_{ia}(g_l)>\delta/4+\sum_{j>l} f_{ia}(g_j).
+\]
+There are at most $1+\log_2(4N/\delta)$ marks per symbol. The first one encountered scanning backwards raises the running sum above $\delta/4$ and every further mark more than doubles it. The sum is at most $N$.
+
+Suppose $M(1+\log_2(4N/\delta))<N$. In each row $i>1$ independently choose an index $l_i$ unmarked by every symbol, and set $d_i=l_i\delta$. The earlier bounds hold for this very initial column. Since $d_i-z-\delta=g_{l_i}$, summing the unmarked inequalities weighted by $p_{ia}$ and using \eqref{eq:probe} gives
+\begin{align*}
+       Q(z+\delta)&\le 2q+\delta/4+
+                   \sum_{j=0}^{N-2} Q(z-j\delta)\\
+         &\le 3q+\delta/4+\frac{q^2}{2\delta}(1+\log N).
+\end{align*}
+In this harmonic sum $\log$ denotes the natural logarithm. Indeed advancing by $j+1$ grid points tests a common table of deficit $z-j\delta$ in all rows, and the additional nonnegative terms from rows whose grid has ended only increase the bound. For sufficiently large $m$ the last expression is below $\delta$. But the baseline table requires $Q(z+\delta)\ge1-R/(z+\delta)\ge\delta$ since $R\le z$ and $z+\delta<1$. This is a contradiction.
+
+The argument uses only a finite grid of initial columns and continuations for each $m$. Compactness as in Theorem~\ref{thm:binary} rules out equality of the infimum too. As $N$ is of order $m/\sqrt{\log m}$, counting the marks proves Theorem~\ref{thm:memory}. \hfill$\square$
+
+\input{paper/three_blocks}
+\newpage
+\section{Checks and products}
+The computations in \href{\repo/blob/main/checks/agendas.py}{\texttt{checks/agendas.py}} use two different tests. For small tables a grid enumerates all entries in $[0,1]$ at the indicated resolution. The code integrates over the first probe, record and action probabilities. Separately, a linear program fixes the initial column at a lower-bound profile and chooses the probe and the entire continuation lottery on every resulting observation. For up to ten new entries it includes all binary continuations. For larger tables the continuation list includes all single peaks, a flat table and a random sample. Neither symmetry of the procedure nor the proposed choice of probe is imposed.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Rows & Columns & Sample & Tables & Full rule & Record rule & LP\\
+\midrule
+2&2&1&160000&.17154&.17155&.17157\\
+2&3&1&117649&.26795&.26795&.26795\\
+2&4&1&65536&.33333&.33333&.33333\\
+3&2&1&46656&.20000&.20041&.20204\\
+3&3&1&19683&.33333&.34315&.34315\\
+3&3&2&19683&.16667& &.19098\\
+5&4&4&1048576&.13333& &.14144\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rule columns give maximum grid losses. The grids may miss the extremal deficit and the two rules can have different losses away from that deficit. The LP matches the continuum value to numerical tolerance in all thirteen designs. The \href{\repo/blob/main/results/agendas.csv}{full results} include an asymmetric collection of probes. An additional 60,000 random and near-extremal checks include tables with 200 rows.
+
+\begin{corollary}[Interleaved agendas]
+Take finitely many separate row and column problems on disjoint issues with arbitrary tables in each, welfare their sum and ballots from one problem at a time in any fixed interleaving. The full-recall value is the sum of their values.
+\end{corollary}
+\begin{proof}
+Play the rules separately. For the converse use independent least favorable distributions from the lower bound in each component. Conditional on all the other tables, their ballots and the rule's randomization can be simulated within the chosen component. Its expected regret is therefore at least its own value. Sum and average.
+\end{proof}
+
+\newpage
+\section{Exact optimality on an arbitrary agenda}\label{sec:exact}
+Return to any fixed list of blocks as in Section~\ref{sec:setting}. Delete coordinates with only one possible value. The following finite test uses only the agenda. Start with the incumbent as the only seen state and as champion. At a ballot add all offered states to the seen set. An adversary can retain the champion or name \emph{any newly seen state} the new champion. The rule then chooses a feasible incumbent. It wins by seeing every reachable state and finishing at the champion against all such moves. Solve by backwards induction on the date, incumbent, seen set and champion.
+
+\begin{theorem}[Exact implementation]\label{thm:exact}
+On arbitrary tables of range at most one, the following statements hold.
+\begin{enumerate}
+\item Full-recall minimax regret is zero precisely when the rule wins this finite game. A winning strategy yields an exact deterministic procedure. An agenda passing the test has a procedure of regret $\varepsilon$ with $\log_2(1/\varepsilon)+O(1)$ private bits for fixed agenda.
+\item For any fixed finite number of private states, minimax regret is zero precisely when a single ballot contains the union of all the blocks. In this case the incumbent alone suffices.
+\end{enumerate}
+\end{theorem}
+
+\lab{Full recall.} Every new score can be placed on the old scale since the incumbent is on the ballot. Follow the game using the true champion, breaking ties by a fixed priority. A useful shortcut discards moves that would make the champion or any unseen state forever unreachable.
+
+Conversely, start the incumbent at $1/2$. Realize each champion move by inserting distinct new values in $(0,1)$, above or below the old best as required. Use a fixed placement convention and finish each path by giving an unseen state the top score if one exists. Complete all remaining entries distinctly. There are only finitely many paths and resulting tables. Give each voter the same table.
+
+\newpage
+\subsection{The size of a record on a winning agenda}
+If worst expected loss can be arbitrarily small, choose it below the smallest positive gap on this finite library divided by twice the library size. The union bound gives a common random seed successful on every table in the library. Feeding this deterministic procedure the inserted values wins the game, since on any terminal path it has received exactly the reports from the corresponding completed table.
+
+For the approximation, keep the finite game state and one rounded difference between the champion and incumbent. Give a newly seen state its true difference from the current incumbent and keep the carried difference for the champion. Choose the largest, subtract the newly selected incumbent's true difference, and round to mesh $\varepsilon/(2T)$ for $T$ ballots. Seen states other than the champion are never reentered as new challengers. At every step each contender's represented score is its score relative to the current incumbent plus its accumulated rounding errors. By induction the carried number differs from the maximum seen value relative to the incumbent by at most the sum of the rounding errors, since taking a maximum is nonexpansive. It also differs from the carried champion's own value relative to the incumbent by at most that sum. At termination this gives loss at most $\varepsilon$. A bounded interval suffices. This proves the first assertion.
+
+\subsection{A rank bound for comparing two hidden numbers}
+We give the quantitative argument needed for the second assertion. Suppose a successful decision should choose left for $a>b$, right for $b>a$, on a fixed nondegenerate interval of possible values. Suppose an error costs at least $c|a-b|$, $c>0$. On every finite rectangular grid of inputs let the matrix of probabilities of choosing left have ordinary real rank at most $D$. Then for some input the expected loss is at least $c'/D$, where $c'>0$ depends only on $c$ and the interval.
+
+Indeed rescale to $[0,1]$ and use $N=2D$ inputs per side,
+\[
+      a_i=i/N,\qquad b_j=(j-1/2)/N,\qquad i,j=1,\ldots,N .
+\]
+The target matrix $L$ has ones on and below its diagonal and zeros elsewhere. Its inverse is the first difference operator of norm at most two.
+
+\newpage
+\subsection{Finite memory and an unrestricted table}
+Let $P$ be the probability matrix. On $N-D$ orthonormal vectors in its kernel the norm of $L-P$ is at least $1/2$ on each vector. If the worst expected loss is $\varepsilon$, then, with constants adjusted for the interval,
+\[
+       (N-D)/4\le \norm{L-P}_{\rm F}^2
+         \le C\varepsilon^2 N^2
+                      \sum_{i,j}\frac{1}{(i-j+1/2)^2}
+         \le C'\varepsilon^2 N^3.
+\]
+This proves the rank bound.
+
+If a ballot opens all active issues, choose its winner and retain it thereafter. Otherwise choose two reachable states differing on \emph{every} active issue. No ballot can show both. Give them values $a,b$ in $[1/2,1]$ and all others zero, identical for all voters. Declare left if the terminal state is the first one and right otherwise. A comparison error costs at least $|a-b|$.
+
+For every specified path of public choices and private symbols, its probability is a product of transition probabilities. On the given path each factor depends on at most one of $a,b$. This separates the product into a function of $a$ times a function of $b$. Summing over paths bounds the matrix rank on every grid by their finite number. The rank bound gives strictly positive minimax loss for each $M$. This proves Theorem~\ref{thm:exact}. \hfill$\square$
+
+\lab{An example.} Let $X,Y$ be binary. On $X,Y,X,Y$ the first vote may choose either row. The second moves to the new column. At the third vote all four states have been seen, since the new column is now open for a row comparison. Choose the row of the best entry and finish with Score. Full recall is exact. No finite private record attains zero loss.
+
+\lab{Role of randomness.} A public random tape consulted repeatedly without recording its contents could make the rank argument fail. For the qualitative strict gap one can instead fix all seeds. Each transcript corresponds to a rectangle of inputs. On more diagonal inputs than transcripts two must share a transcript, so both crossed inputs follow it as well. They require opposite answers. A union bound over this finite grid excludes arbitrarily small loss even with such a tape.
+
+\newpage
+\section{How repeated ballots reduce the record required}\label{sec:repeat}
+Take three binary issues with signs $x_u,x_v,x_w$, and utility
+\[
+       W(x)=a x_u-b x_v+J x_w(x_u+x_v),\qquad
+       a,b\in[0,1],\quad J>1 .
+\]
+Use identical voters or arbitrary individual variations with this mean and mean differences observable. This is the comparison problem in the companion \href{\repo/blob/main/output/pdf/learning.pdf}{learning paper}. Here the criterion is worst expected regret. Write $A$ for opening $u,w$ and $B$ for opening $v,w$. Take $R_0+1$ alternating ballots ending in $B$, followed by one final $A$, for any fixed $R_0\ge1$.
+
+\begin{theorem}[One digit per return]\label{thm:digits}
+The minimax regret with $M$ private states on this agenda is of order $M^{-R_0}$, with constants depending only on $R_0$. The same leading power holds for deterministic and randomized procedures.
+\end{theorem}
+\begin{proof}
+Once $v$ is fixed, Score on the last ballot aligns both other signs with it. For given $w$, aligning $u$ is optimal since $J>1$. The common sign for $u,w$ should then agree with $v$ for the same reason. Choosing the wrong $v$ costs $2|a-b|$. Before this choice each $A$ ballot reveals $a$ and each $B$ reveals $b$ up to known corrections from the incumbent. On identical tables no other unknown enters the respective comparisons.
+
+Write both inputs in base $M-2$ for $M\ge4$ with a fixed endpoint convention. The first ballot sends the first digit of its number. The next compares that digit with its own. On a mismatch pass a permanent answer using two reserved symbols. On equality pass the next digit of the number currently observed. Each receiver knows which digit is being tested from the date. The last $B$ ballot can determine the answer unless all $R_0$ tested digits agree, when either decision costs at most $2(M-2)^{-R_0}$.
+
+For the converse fix the first $R_0$ public and private transitions. Their probability separates into factors in $a$ and $b$. Multiply by the probability of choosing positive $v$ on the last $B$ ballot, a function of $b$ given this path. The resulting matrix has rank at most $(4M)^{R_0}$ after summing. Apply the comparison bound.
+\end{proof}
+
+\newpage
+\section{General agendas and interaction tensors}\label{sec:tree}
+An arbitrary finite tree has finitely many possible action sequences. At each node, before acting, the rule receives an observation. The action determines the next node. A world $w$ fixes the observations at all potential nodes, including the ones never reached. At terminal path $p$ the loss is $g_p(w)\ge0$. Examples include the difference between the best feasible terminal welfare and the welfare on path $p$, or the difference from a fully informed optimum on an expanded menu. Independent chance moves of known finite law may also be included by summing paths with their chance weights.
+
+With binary issues the vector $w$ can consist of coefficients of
+\[
+      W(x)=\sum_S w_S\prod_{i\in S} x_i .
+\]
+A local difference is a linear observation with entries $0,\pm2$. Bounds on coefficients and on differences between comparisons are linear inequalities. Products of other finite bases or individual utility tensors may be used as well. If some information concerns forecast scores, include those coefficients in $w$ separately. Bounds on misperception can then link them to true utility. The procedures here use full recall unless a record size is given.
+
+\subsection{Two exact reductions}
+\begin{proposition}[Deterministic thresholds and exact implementation]\label{prop:det}
+For a finite union of compact polytopes of worlds, linear observations and continuous piecewise linear terminal losses on finite polyhedral subdivisions, there is a finite test for each deterministic regret threshold. With rational data the optimal deterministic regret is rational. The infimum of randomized regret is zero exactly when a deterministic rule achieves zero.
+\end{proposition}
+\begin{proof}
+For each action history the observations so far specify a fiber of consistent worlds. At a terminal history require every consistent world to meet the threshold. Before a decision take the disjunction over actions. Before observing require success for every possible next observation, allowing empty fibers to pass. The resulting formula uses only linear inequalities and quantification over real variables. To eliminate an existential variable, distribute into conjunctions and compare every lower bound with every upper bound, keeping strict inequalities strict when necessary. Negation handles universal quantifiers. The first passing action at each step gives a measurable rule.
+
+
+\newpage
+\subsection{Attainment at a deterministic threshold}
+To complete the proof of Proposition~\ref{prop:det}, failure at a threshold has a finite witness. At a failed observation step choose one failing observation. At a failed choice include a failed subtree for each feasible action. At the leaves select offending consistent worlds. This finite witness still gives failure on a sufficiently small increase of the threshold, since the violations are strict and observations are unchanged. Hence the lower endpoint passes and is rational for rational data by elimination. At threshold zero, averaging over a common seed on the finite witness shows positive worst expected loss for randomized rules too. At least one of its worlds must incur positive loss for each fixed seed, with a common positive lower bound on any such loss. \end{proof}
+
+\lab{Finite worlds.} For finitely many worlds the randomized calculation is linear. For a potential history consisting of a path prefix $p$ and the observations $y_p$ just before its next decision, let $f_{pa}(y_p)$ be the probability of following that path and taking action $a$, when supplied those observations along it. The constraints are
+\begin{equation}\label{eq:flows}
+         f_{pa}\ge0,\qquad
+         \sum_a f_{pa}(y_p)=f_p(y_{\rm prev}),\qquad f_\varnothing=1 .
+\end{equation}
+The right side uses the previous observations, without the newest report. The same variable is used whenever the path and information are identical. Minimize the maximum over worlds of
+\[
+                   \sum_{p\ {\rm terminal}} f_p(y_{\rm prev}(w))g_p(w).
+\]
+Divide outgoing weights by the incoming one to implement the rule, choosing arbitrarily at zeros. With finite random reports multiply each terminal summand by the path's probability of these reports given the actions and world, summing over reports as well. The weights in \eqref{eq:flows} describe just the choices. This is the sequence form for a game with perfect recall \cite{sequence}. For finite worlds and fixed $M$, one can also use transition probabilities indexed by observable public and private states and reports. Path probabilities become polynomials in these finitely many variables. This optimizes over the record restriction with fresh randomization.
+
+\newpage
+\subsection{A least favorable distribution without a parametric prior}
+The following duality also applies when the finite menu of trees has nonlinear continuous observations and the allowed worlds form an arbitrary compact metric space $P$. Assume each node observation is a continuous map into a finite-dimensional Euclidean space and the losses are continuous. Write $V$ for the full-recall minimax value.
+
+\begin{theorem}[A common prior for all paths]\label{thm:prior}
+The value is
+\[
+       V=\max_{\mu\in\Delta(P)}
+              \inf_\pi\int \E_\pi g(w)\,d\mu(w).
+\]
+The inner problem is ordinary sequential expected-loss minimization. Continuous randomized procedures suffice to approach $V$ uniformly in worst loss. For independent subproblems with separate observations, additive losses and an arbitrary fixed interleaving of the votes, the values add.
+\end{theorem}
+\begin{proof}
+Restrict \eqref{eq:flows} to continuous weights on the possible observation histories, a convex set. Each such choice gives a continuous risk on $P$. For a fixed prior the same infimum is obtained as with all measurable policies. Indeed on each action prefix push the prior to the observations along that prefix. Approximate each bounded measurable vector of action probabilities in $L^1$ of this finite measure by continuous functions and project onto the probability simplex. Continuous approximation follows by regularity, interpolating between disjoint compact sets for a simple function. The change in any path product is bounded by the sum of the changes of its factors. Summing over finitely many paths proves the assertion.
+
+For clarity about duality, if every prior admits a continuous flow with expected loss below $v$, these strict inequalities are an open cover of the weakly compact space of priors. Take a finite subcover. The maximum of the minimum expected loss over this finite list is strictly below $v$. By finite-dimensional minimax, some mixture of the flows has risk below $v$ at every world. The converse is immediate. Upper semicontinuity of the infimum gives a maximizing prior. The action probabilities can be made continuous by mixing in arbitrarily little uniform exploration before taking flow ratios. For the sum statement use the product of maximizing priors and the argument of the interleaving corollary.
+\end{proof}
+
+\newpage
+\section{A finite calculation with explicit accuracy}\label{sec:lattice}
+Now take a compact convex body $P\subset\mathbb R^d$, working in its affine hull, with a ball of radius $r_0>0$ about $c$ inside $P$. Each terminal loss is $L$-Lipschitz. Observations are linear with known constant terms permitted and subtracted. For each action prefix, stack the measurement rows up to and including the current report into a matrix $A$. There are finitely many such matrices. Their kernels describe what has yet to be learned.
+
+\begin{theorem}[Rounding that respects ballot information]\label{thm:grid}
+Suppose each of these kernels has a basis of integer vectors. Let $V_h$ be the finite full-recall value on $P\cap h\mathbb Z^d$. There is an explicit $C$ such that for all sufficiently small $h$,
+\[
+                 V_h\le V\le V_h+CLh .
+\]
+The upper bound comes with a procedure using only the actual reports. In particular the result applies to arbitrary overlaps and rational observations of a bounded tensor with known support.
+\end{theorem}
+
+\begin{proof}
+List integer spanning vectors of all the kernels together as $v_1,\ldots,v_l$. Use independent uniform $U_j$ in $[0,1)$ and the componentwise floor to define
+\begin{equation}\label{eq:round}
+        K(x)=\left\lfloor x+\sum_j v_j U_j\right\rfloor,\qquad
+        D=\sqrt d+\sum_j\norm{v_j}.
+\end{equation}
+Then $\norm{K(x)-x}\le D$. For each $A$,
+\[
+            \text{the law of } A K(x)\ \text{depends only on } Ax .
+\]
+Indeed if $Ax'=Ax$, write $x'-x$ as a linear combination of the listed vectors in $\ker A$. Shift the corresponding uniforms by the coefficients modulo one. The corrections are integer vectors killed by $A$. They commute with the floor, and the translated uniforms have their original joint law.
+
+
+\newpage
+\subsection{Implementing the rounded solution}
+Put $\eta=hD/r_0\le1$ and
+\[
+      w'=hK\left(\frac{(1-\eta)w+\eta c}{h}\right).
+\]
+The averaged point has a ball of radius $hD$ inside $P$ by convexity. Thus $w'$ belongs to the grid inside $P$ and $\norm{w'-w}\le Ch$ with
+$C=D(1+\operatorname{diam}(P)/r_0)$.
+
+Take optimal finite flows and on each prefix use
+\[
+       \overline f_{pa}(Aw)=\E[f_{pa}(Aw')] .
+\]
+The observation property makes this a function of the available information. One can pick any consistent representative and integrate over the same unit cube in \eqref{eq:round}. For a polytope these are finite volume calculations with linear inequalities after listing the possible floors. More generally a linear right inverse on the image of $A$ suffices, since the law of $Aw'$ is unchanged. Thus the expectations are measurable.
+
+The weights sum to the earlier weight at every prefix because a single rounding law on the whole world was used for all paths. Ratios implement the averaged flows. For any actual $w$ the cost is the average cost of the finite procedure on $w'$, with each loss evaluated at $w$ instead. The change is at most $CLh$. Restricting nature to grid worlds gives the other inequality and completes Theorem~\ref{thm:grid}. \end{proof}
+
+\lab{Unrestricted tables.} A sharper version uses no kernel list. Anchor $W$ at zero at the starting state and take $h=1/H$ for a positive integer $H$. Round each value down to a multiple of $h$. The range remains at most one because the unrounded range is at most $H$ mesh units. Full recall reconstructs every offered entry on the anchored scale through the incumbent. Thus the grid procedure can be followed directly. Each welfare difference changes by at most $h$, giving a bracket of width $h$. When absolute levels in $[0,1]$ on a common origin are supplied on every ballot, the same direct rounding applies at any prescribed record size. With only local differences the transfer of an absolute origin across ballots is itself a memory problem.
+
+\lab{A check on overlapping blocks.} The \href{\repo/blob/main/checks/agenda_tree.py}{general block solver} implements both the champion game and the grid LP for binary issues. On $X,Y,X$ the grids with $H=1,4,8$ give respectively $0$, $1/6$, and approximately $.17045$, approaching the value $3-2\sqrt2$. The first grid misses the intermediate baseline that makes a difficult tradeoff possible. On $X,Y,X,Y$ the champion game certifies zero, and on $XY,YZ,XZ$ the binary grid already gives the full value $1/4$. The \href{\repo/blob/main/results/agenda-tree.csv}{calculations} include sequences with up to seven ballots.
+
+\newpage
+\section{Record size for real measurements}\label{sec:real}
+Keep the compact convex model, dropping the integer assumption. At each node retain just the measurement rows increasing the rank, in a fixed order along each path. The others can be reconstructed from earlier and current independent rows in the exact experiment. Let $r$ be the greatest number of retained rows \emph{strictly before} a decision, excluding the current ballot. A final vote whose choice is always solved by current Score can first be absorbed into terminal payoffs. All constants below may depend on the finite tree and the observation matrices.
+
+\begin{theorem}[Record size at a given precision]\label{thm:rank}
+For $0<\varepsilon<1/2$, a procedure with fresh independent randomization attains worst expected loss at most $V+\varepsilon$ with
+\[
+           M\le C\left(\frac{\log(2/\varepsilon)}{\varepsilon}\right)^r .
+\]
+A finite linear program with rounded random reports and a finite net of worlds determines the value to this accuracy. The coefficient $r$ of $\log_2(1/\varepsilon)$ in the leading bit bound cannot be decreased for the whole class.
+\end{theorem}
+
+The issue is that a rule for exact reports can react discontinuously to arbitrarily small changes in a comparison. Rounding each report independently can even create a history impossible under any landscape. We first add noise to the entire landscape and only later simulate its effect on a sequence of ballots. The procedure will need to retain only finitely many symbols per independent row.
+
+\subsection{A common perturbation}
+Fix a small $e>0$. Put $t=\log(2/e)$, $\eta=e$ and $\sigma=c_1 e/\sqrt t$ with a sufficiently small constant $c_1>0$. With $G$ a standard Gaussian vector form
+\[
+         w'=(1-\eta)w+\eta c+\sigma G .
+\]
+The probability of leaving $P$ is at most $e$ by the interior ball calculation and Gaussian tails. Also $\E\norm{w'-w}=O(e)$. Extend an $e$-optimal strategy arbitrarily to unavailable histories. Following it at the observations of $w'$ while paying the losses at $w$ gives risk at most $V+O(e)$ uniformly. On invalid worlds use the fixed bound on losses at $w$.
+
+\newpage
+\subsection{A finite alphabet per independent measurement}
+In this section $A$ denotes the stack of independent rows only. The intended noisy observations on each fixed path have mean $\mu=A((1-\eta)w+\eta c)$ and covariance $\sigma^2 AA^\top$. Take $\tau=c_2\sigma>0$ small enough that simultaneously on all nonempty stacks,
+\[
+                B_A=\sigma^2 AA^\top-\tau^2 I\succeq\tau^2 I .
+\]
+Let $h=c_3\tau/\sqrt t$ with $c_3>0$ sufficiently small. For each scalar $\mu_j$ independently draw $K_j$ from $h\mathbb Z$ with probabilities proportional to
+\[
+                         \exp(-(k-\mu_j)^2/(2\tau^2)).
+\]
+Truncate this alphabet to a bounded interval containing every possible $\mu_j$ with one unit to spare at each end and renormalize. The distributions use only the current exact measurement and known constants. There are $O(t/e)$ choices per row.
+
+\begin{proposition}[Gaussian approximation]\label{prop:gauss}
+With an independent $Z_A$ of law $N(0,B_A)$, the law of $K+Z_A$ is within $O(e)$ in total variation of $N(\mu,\sigma^2 AA^\top)$ uniformly on the specified paths and worlds.
+\end{proposition}
+\begin{proof}
+First omit the truncation. For a Gaussian vector $X$ of dimension $j$ write $d_X$ for its density and $D(X)=h^j\sum_{k\in h\mathbb Z^j}d_X(k)$. If its covariance is at least $\tau^2 I/2$, then
+\[
+      |D(X)-1|\le
+       \sum_{l\in\mathbb Z^j\setminus\{0\}}
+                    \exp(-\pi^2\tau^2\norm{l}^2/h^2)=O(e).
+\]
+Indeed periodize the Gaussian density on a cube of side $h$. Its Fourier coefficients after scaling by $h^j$ are its characteristic function at $2\pi l/h$, by partitioning the integral into cubes. The resulting series is absolutely convergent and its nonconstant part has the displayed bound. The last estimate follows by the product of one-dimensional sums. This is the Gaussian smoothing calculation used for discrete Gaussian noise in \cite{regev}.
+
+
+\newpage
+\subsection{From a noisy history to a finite record}
+For $X\sim N(\mu,\tau^2 I)$ independent of $Z_A$, put $Y=X+Z_A$. The density of $K+Z_A$ divided by the density of $Y$ at $y$ is exactly
+\[
+                   \frac{D(X\mid Y=y)}{D(X)} .
+\]
+This follows by multiplying and summing the two Gaussian densities. The conditional covariance is $(\tau^{-2}I+B_A^{-1})^{-1}\succeq\tau^2 I/2$, so the ratio differs from one by $O(e)$ uniformly. Truncating the grid removes $O(e)$ probability by the Gaussian tails, uniformly for the bounded means. This proves Proposition~\ref{prop:gauss}. \end{proof}
+
+\lab{The residual need never be stored.} Let $f$ denote the full-recall flows of the extended strategy applied to the reconstructed observations, including all dependent rows. On the finite history $K$ use the weights
+\[
+                     \widetilde f_{pa}(K)=\E_{Z_A} f_{pa}(K+Z_A).
+\]
+The covariance for the shorter stack is the corresponding principal submatrix of $B_A$. Consequently \eqref{eq:flows} holds on every finite history. This makes the weights implementable by fresh draws using their ratios. To see the error, fix a terminal path \emph{before} drawing the noise. The probability of following this path is the average of its weight over the independent reports along that path. By Proposition~\ref{prop:gauss} it differs by $O(e)$ from the probability in the common perturbation. Sum over the fixed finite set of paths. This step avoids assuming the reports are independent conditional on an endogenously selected path.
+
+Only the earlier path and earlier discrete symbols must be retained between dates. Their number of configurations is at most $C(t/e)^r$. The size of the table of transition probabilities or the time to compute a decision is a separate resource. This proves the existence bound on setting $e$ a sufficiently small constant times $\varepsilon$.
+
+\newpage
+\subsection{A finite program and an error certificate}
+There is no need to know the optimal exact strategy in order to construct the finite rule. Use just the truncated lattice reports $K$, with their stated probabilities. Let $V_K$ be the minimax value in that experiment on $P$. A full-recall procedure can simulate $K$ from the exact reports, so
+\[
+                         V\le V_K\le V+C_0 e .
+\]
+The second inequality was just proved by existence of the averaged flows. Optimize \eqref{eq:flows} for the finite alphabet on a finite $\delta$-net of worlds in $P$. Denote the resulting value by $V_{K,\delta}$.
+
+For any fixed strategy on this alphabet, its risk on $P$ is Lipschitz with constant at most $C_1/\tau$ independent of its choice probabilities. Indeed the derivative of the scalar lattice probability in its mean is the probability times $(k-\E K_j)/\tau^2$. Its absolute sum is $O(1/\tau)$ since the second moment around the center is $O(\tau^2)$. The latter follows by bounding the Gaussian series in intervals of length $\tau$ and using $h\le\tau$, with the normalizer bounded below by a constant times $\tau/h$. Bound product differences by sums along each fixed path and add the Lipschitz change of the losses. It follows that
+\[
+             V_{K,\delta}-C_0 e \le V\le
+             V_{K,\delta}+C_1\delta/\tau .
+\]
+The net optimizer itself attains the upper bound and needs only the stated record. Take $\delta=e\tau$. The constants can be bounded using the interior radius, diameter, finitely many singular values and row norms, loss and Lipschitz bounds, Gaussian sums and number of paths above. Effective numerical evaluation presupposes access to a net, these data and the observation maps. The linear program can be very large.
+
+\lab{Other compact sets.} Without an interior ball or convexity the prior theorem still gives approximation by finite records for continuous observations and compact worlds. Approximate a continuous procedure for the finitely many histories by recording earlier observations on a sufficiently fine finite mesh, evaluating it at nearby possible histories. Uniform continuity and the path product bound give the result. This argument alone supplies no uniform rate.
+
+\newpage
+\subsection{Sharpness of the leading bit count}
+Take $r$ independent coordinates in the sense of free parameters, each a copy of the three-issue example of Section~\ref{sec:repeat}. Use the sum of the utilities and open the $r$ copies simultaneously on $A,B,A$. The last vote is absorbed into the payoff by Score. The first report has rank $r$, supplying $a\in[0,1]^r$. At the second, the report supplies $b\in[0,1]^r$ with known terms determined by the incumbent. With full recall all comparisons are solved. Storing each $a_j$ to mesh $\varepsilon/(2r)$ suffices. We show that any procedure with worst loss at most $\varepsilon$ needs
+\[
+                         \log_2 M\ge r\log_2(1/\varepsilon)-O_r(1).
+\]
+
+Choose $a$ uniformly from the cube and give the decoder all independent coins $U$ for free. The first public choice and private record form a single message $C$ with at most $4^r M$ values. Consider bit $k$ of coordinate $a_j$ in binary, conditional on its preceding bits. To predict it using $C,U$ and the prefix, set $b_j$ to the midpoint of the indicated interval and set the other $b$ coordinates to zero. This is the prefix query in augmented indexing \cite{augmented}. Since $b$ is unseen at the first vote, the message is the same for every such query.
+
+For any $t>0$ the probability of a wrong bit is bounded by $2^k t+\varepsilon/(2t)$. The first term bounds the chance of being within $t$ of the midpoint. Outside that interval an error costs at least $2t$. Use the better of this prediction and a fair guess. Thus conditional entropy of the bit given its prefix, $C,U$ is at most
+\[
+       h_2\big(\min\{1/2,\sqrt{2^{k+1}\varepsilon}\}\big),
+\]
+where $h_2$ is binary entropy. Indeed the error bit and the prediction recover the bit. The displayed bounds sum to a constant up to $K=\lfloor\log_2(1/\varepsilon)\rfloor$, since $h_2(p)=O(p\log(2/p))$ near zero. The entropy chain rule leaves $O(r)$ uncertainty in all $rK$ bits. As $U$ is independent, $C$ must supply $rK-O(r)$ bits. This completes Theorem~\ref{thm:rank}. \hfill$\square$
+
+\newpage
+\section{Scope and related work}
+Sequential voting on multi-issue domains has been studied in terms of dependencies and the composition of local rules \cite{lang}. Robust winner determination and elicitation also use minimax regret to choose informative questions \cite{lu}. Here an early decision determines both the next ballot's context and the outcomes that can still be reached. Unobserved values persist and the adversary fixes the full table before the rule draws any lotteries.
+
+The companion \href{\repo/blob/main/output/pdf/hidden-interactions.pdf}{paper on hidden interactions} bounds changes in comparisons across separate votes and solves a two-stage minimax game under such bounds. The \href{\repo/blob/main/output/pdf/memory.pdf}{finite-record paper} treats expected rather than worst loss for a known distribution and solves a recurrent issue with fresh exchangeable columns. Those hypotheses differ from the single persistent table in Sections~\ref{sec:row}--\ref{sec:bits}.
+
+The finite optimization in Section~\ref{sec:tree} uses the classical perfect-recall sequence form. The rounding results concern the transfer back to exact real measurements. They give accuracy guarantees for fixed finite trees. The costs of enumerating paths, building the measurement stacks and solving the resulting programs can grow rapidly. The exact minimum alphabet for three columns within the logarithmic factors, and a sharp record-size rate separately for each overlapping agenda, remain open.
+
+\begin{thebibliography}{9}\small
+\bibitem{lang} J. Lang and L. Xia. \href{https://www.sciencedirect.com/science/article/pii/S0165489608001261}{Sequential composition of voting rules in multi-issue domains}. \emph{Mathematical Social Sciences}, 2009.
+\bibitem{lu} T. Lu and C. Boutilier. \href{https://research.google/pubs/preference-elicitation-and-robust-winner-determination-for-single-and-multi-winner-social-choice/}{Preference elicitation and robust winner determination for single- and multi-winner social choice}. \emph{Artificial Intelligence} 279, 2020.
+\bibitem{sequence} D. Koller, N. Megiddo and B. von Stengel. \href{https://pdfs.semanticscholar.org/5ec2/6550509b747e3b213206b0eb668a25e9d249.pdf}{Efficient computation of equilibria for extensive two-person games}. \emph{Games and Economic Behavior} 14, 1996.
+\bibitem{regev} O. Regev. \href{https://courant.nyu.edu/~regev/papers/qcrypto.pdf}{On lattices, learning with errors, random linear codes, and cryptography}. \emph{Journal of the ACM} 56, 2009.
+\bibitem{augmented} A. Chakrabarti, G. Cormode, R. Kondapally and A. McGregor. \href{https://arxiv.org/abs/1004.3304}{Information cost tradeoffs for augmented index and streaming language recognition}. 2010.
+\end{thebibliography}
+\end{document}

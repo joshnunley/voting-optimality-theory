@@ -1,0 +1,201 @@
+% Included from agendas.tex
+\newpage
+\section{Every three-block agenda}\label{sec:threeblocks}
+Consider any three votes on any finite product, with unrestricted welfare of range at most one. Each coordinate has a set of dates at which it appears. Multiply alphabet sizes within each group. An empty group has size one.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Dates & 1 & 2 & 3 & 1,2 & 1,3 & 2,3 & 1,2,3\\
+Size  & $p$ & $y$ & $l$ & $b$ & $m$ & $u$ & $t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first ballot fixes a branch among $p$ and selects a temporary row among $m$. The second fixes a commitment among $by$, and the third maximizes within the resulting cell. The number $t$ never enters the answer. All options on that group are offered at every date and we can take their maximum pointwise. For lower bounds duplicate the entries over the group.
+
+Write $\rho=1/m$, $\alpha=1-\rho$, and $C_k=\rho+\alpha/k$ for positive integers $k$. Write $R_k$ for \eqref{eq:all} at this $\alpha$. All results in this section use full recall.
+
+\begin{theorem}[Three blocks]\label{thm:threeblocks}
+The minimum worst expected regret is determined by the following cases in order.
+\begin{enumerate}
+\item If $l>1$, the value is $1-1/(pby)$.
+\item Otherwise if $u>1$, the value is $1-C_{by}/p$.
+\item Otherwise if $y=1$, the value is zero.
+\item Otherwise set $k=b(y-1)$. If $p=1$ the value is $R_k$. If $p>1$ the value is $1-C_k/p$, except possibly when $p=2$ and $k=1$.
+\item For $p=2,k=1$ in the last case, \eqref{eq:twoarm}--\eqref{eq:armconditions} below give a finite real algebraic test for the exact value, using two one-dimensional functions determined by their plateau points and levels. For $m=1$ the value is $1/2$.
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\subsection{A new issue at the last vote}
+For any number of votes, if some nontrivial issue first appears on the last ballot, the value is $1-1/N$, where $N$ is the number of assignments to all active issues outside that ballot. Choose these assignments uniformly at their last opportunities and use Score at the end. A target maximum is reachable with probability $1/N$. Conversely put a single one among zeros, uniformly over these $N$ assignments, with the fresh issue changed from its initial setting. No earlier ballot contains it. This proves the first case and includes any disjoint agenda.
+
+In the remaining cases assume $l=1$. If $u=y=1$, all issues are offered at the first date and we can retain a best state. When $u=1$ and $y>1$, in each branch the first ballot reveals the entire baseline with the date-two-only issues at their original settings. Among these baseline commitments the best is known. The other $k=b(y-1)$ commitments each have $m$ unknown row values. In the selected branch we see the chosen row of every such commitment and may finally select the best row of the commitment we take. If $p=1$ this is precisely Theorem~\ref{thm:row}. Only the best baseline commitment is needed, since the last ballot attains its known value.
+
+\subsection{No protected baseline}
+Suppose $u>1$. In each branch the $k=by$ commitments are each available in $m$ rows. At the second vote a row entry means the maximum over the date-two-and-three group. Use all its settings, including the initial one. The first ballot can be ignored. Select the branch and row uniformly.
+
+The lower bound uses a single one, with a changed setting on the group of size $u$. Place it uniformly among branches, rows and commitments. All initial observations are zero. The rule must find the right branch, then see the row or guess the commitment. Its success probability is at most $C_k/p$. The same argument gives a lower bound of $1-C_k/p$ when $u=1,y>1$ using only the $k=b(y-1)$ new commitments. When $m=1$ the second ballot supplies all needed comparisons in the selected branch, giving equality for $p>1$.
+
+\newpage
+\subsection{Choosing among commitments with a common row}
+For $m\ge2$ and $k\ge2$ let
+\[
+          s=1/k,\qquad \gamma=1-s,\qquad B=\alpha\gamma.
+\]
+In one branch without a protected baseline, the following rule guarantees loss at most $B$ relative to the best commitment there. Let $F$ be the spread of observed row values among the $k$ commitments. Choose the favorite with probability one for $F\ge s$ or $b(F)$ from \eqref{eq:favorite} with this $s$ otherwise. Split the remaining mass equally among the others.
+
+Indeed every row costs at most $\gamma$ conditionally by the argument of \eqref{eq:favorite} with $\ell$ the smallest new entry. Fix a maximizing row. If the favorite there is taken surely, only misses cost anything. Otherwise the spread $F<s$ on this hit bounds the loss from any commitment anywhere in the branch after final Score. Total expected loss is at most
+\[
+                      F(1-\rho b(F))\le B.
+\]
+For $k\ge3$ use $s\le B$. For $k=2$ the expression increases to $\alpha/2$, since $\rho\le1/2$. For $k=1$ simply take the sole commitment. Choosing the optimal branch with probability $1/p$ thus gives a total bound $1-(1-B)/p=1-C_k/p$. This proves the second case.
+
+\lab{Example.} With binary issues, $XY,YZ,XZ$ has $m=b=u=2$ and $p=1$, giving value $1/4$. On $XY,YZ,XY$ only $X$ belongs to the row group. The issue $Y$ appears on all three dates and $Z$ on the middle ballot alone. Thus $m=2$, $t=2$, $y=2$, $u=1$ and the value is $3-2\sqrt2$.
+
+\newpage
+\subsection{Several branches with a protected baseline}
+Take $u=l=1$, $y,m,p\ge2$, $k=b(y-1)$ and set
+\[
+ R=1-C_k/p,\qquad B=1-C_k=\alpha\gamma,\qquad
+              \gamma=1-1/k .
+\]
+The argument includes $k=1$ when $p\ge3$. The baseline has best value $h$ and range $D$ over all initially observed entries. If $D\ge1-R$, take the initial maximum through to the end. Its regret is at most $1-D$. Otherwise let the best baseline in branch $i$ be $h-\delta_i$, where $0\le\delta_i\le D$. We will use
+\begin{equation}\label{eq:slack}
+                  R-D\ \ge\ \frac{\alpha}{k(p-1+\alpha)} .
+\end{equation}
+Indeed $R-D>1-2C_k/p$. For $p\ge3$ use $1-2/p\ge1/p$ and $\alpha/(p-1+\alpha)\le1/p$. For $p=2$, $k\ge2$, use $1-C_k=\alpha(1-1/k)$.
+
+Choose a uniform branch and row. Use the preceding favorite rule among the $k$ new commitments, with this modification. If the largest sampled new value is at most $h$ and the smallest is $h-d$ with $d>R$, take the best local baseline with probability
+\begin{equation}\label{eq:mix}
+                r=\frac{d-R}{d-\delta_i}
+\end{equation}
+and otherwise take a uniformly random new commitment. When $k=1$ the new commitment is unique.
+
+On every sample the conditional expected final score is at least $h-R$. In the modified case this follows from \eqref{eq:mix}. In the unmodified case either all sampled new entries meet this bound, or the favorite exceeds $h$ and the spread exceeds $R\ge1/2$, in which case the favorite is taken. This settles the case of an optimal baseline.
+
+\newpage
+\subsection{The branch with the best new entry}
+Let the global maximum be $H>h$ and write $a=1-(H-h)$. Every entry is at least $h-a$. In any branch the loss is at most $1-(a-R)_+$ in expectation. In a designated maximizing branch we will prove a bound of
+\[
+                         B+(p-1)(a-R)_+.
+\]
+Summing over the $p$ possible branches gives $R$ after division by $p$.
+
+Fix a row attaining $H$ in that branch. On every miss the unmodified rule costs at most $\gamma$ conditionally, including $k=1$ with cost zero. On modified samples uniform new choice also costs at most $\gamma$, whereas the baseline costs $1-a+\delta_i$. As $d\le a$, \eqref{eq:slack} implies
+\begin{equation}\label{eq:mixbound}
+       \alpha r(1-a+\delta_i-\gamma)_+
+          \le \alpha\frac{(a-R)_+}{R-D}(1/k-R+D)_+
+          \le(p-1)(a-R)_+ .
+\end{equation}
+This proves the required bound whenever the hit takes the favorite surely, including $k=1$.
+
+In the remaining case $k\ge2$ and the hit spread is $F<1/k$. Each new commitment is within $F$ of $H$. The hit costs at most $F(1-b(F))$. On an unmodified miss the bound $F$ suffices by the preceding common-row argument. On a modified miss the uniform new lottery costs at most $\gamma F$. By \eqref{eq:mixbound} it remains to verify
+\[
+         \rho F(1-b(F))\le\alpha\gamma(1-r)(1-F).
+\]
+We have $r\le(1-R)/(1-D)\le(1-R)/R$. For $k=2$, $R\ge5/8$ so $1-r\ge2/5$. Also $F(1-b(F))\le(1-1/\sqrt2)^2<1/10$ while $\gamma(1-r)(1-F)\ge1/10$. For $k\ge3$, $R\ge2/3$, so $1-r\ge1/2$. Use $F(1-b(F))\le\gamma/k$ and $\gamma/2\ge1/k$. Since $\alpha\ge\rho$ this proves the inequality and the fourth case.
+
+\newpage
+\subsection{Two branches and one new commitment}
+Here $p=2$, $b=1$, $y=2$, $u=l=1$. Suppose $m\ge2$. Subtract the overall baseline maximum. Number the branches so their best baseline scores are $-\delta_0=0$ and $-\delta_1=-D$, $0\le D\le1$. In this subsection $D$ denotes the gap between the two best baseline scores. For lower bounds make the baseline constant in each branch. For upper bounds the rule will use just these two scores and the baseline on the sampled row to put the new report on the old scale.
+
+The following test uses a proposed regret $R\ge1/2$ and is needed only for $D<1-R$. Choose branch probabilities $p_0,p_1$ summing to one. For $i=0,1$ write $j=1-i$. Seek continuous nondecreasing functions $L_i$ on $[D,1]$ with Lipschitz constants at most $p_i$. Put
+\begin{align}
+      T_i(x)&=R-p_j(1-x)-L_j(x),\nonumber\\
+      f_i(x)&=\min\left(p_i,\frac{T_i(x)}{\alpha(1-x+\delta_i)}\right),\nonumber\\
+      P_i(x)&=p_i x-(x-\delta_i) f_i(x),\nonumber\\
+      L_i(x)&=\max_{D\le z\le x}P_i(z).
+                  \label{eq:twoarm}
+\end{align}
+Use the left limit at $x=1$ for a zero denominator. The feasibility conditions are
+\begin{equation}\label{eq:armconditions}
+                 T_i(x)\ge0,\qquad L_0(1)+L_1(1)\le R.
+\end{equation}
+The value in Theorem~\ref{thm:threeblocks} is the least $R\ge1/2$ for which the test passes at every $D<1-R$. We show first why the test is exact, then how to implement it with finitely many real parameters.
+
+\lab{Interpretation.} Branch $i$ is selected with probability $p_i$ and the probe is uniform within the branch. If the sampled new value is $-x$ for $x\in[D,1]$, retain the baseline with conditional probability $f_i(x)/p_i$ for $p_i>0$. For $x<D$, use probability $f_i(D)/p_i$ when $x\ge\delta_i$, and take the new commitment surely when $x<\delta_i$.
+
+\newpage
+\subsection{Why the test is sufficient}
+The function $T_i$ is nondecreasing by the Lipschitz bound and so is $f_i$. Given that every new entry is at least $-a$ with $a\ge D$, the contribution from branch $i$ to the expected score is at least $-L_i(a)$, including its selection probability. Indeed this holds on each row by the formula for $P_i$. For $x<D$, the extension of the rule never gives a worse contribution than at $D$. If zero is best the required bound follows at $a=1$.
+
+If the best new entry is $1-a>0$ in branch $i$, every other entry is at least $-a$ and $a\ge D$. The hit takes the new commitment. On other rows in the same branch its loss occurs only on retaining the baseline, with unconditional weight at most $\alpha f_i(a)$. The other branch contributes loss at most $p_j(1-a)+L_j(a)$. Total loss is therefore at most
+\[
+            p_j(1-a)+L_j(a)+\alpha(1-a+\delta_i)f_i(a)
+               \le R .
+\]
+When $D\ge1-R$ simply take the overall baseline winner.
+
+\subsection{Why every successful rule passes}
+Use constant baseline columns as described above. Let $r_i(x)$ be the probability of selecting $i$ and retaining its baseline when its new entries are all $-x$. This averages over even nonuniform probes and all record randomization. Set
+\[
+       B_i(x)=\sup_{D\le z\le x}
+                 \{p_i z-(z-\delta_i)r_i(z)\}.
+\]
+Necessarily $B_0(1)+B_1(1)\le R$, by putting arbitrary constant continuations in the two branches. Also
+\begin{equation}\label{eq:armnecessary}
+        p_j(1-x)+B_j(x)+\alpha(1-x+\delta_i)r_i(x)\le R .
+\end{equation}
+Indeed in branch $i$ raise one uniformly chosen new entry from $-x$ to $1-x$. When missed, the rule sees the same continuation. The other branch can have any constant continuation $-z$ with $D\le z\le x$. All such tables respect the range bound. This proves \eqref{eq:armnecessary}.
+
+\newpage
+\subsection{A finite description of the two functions}
+Initialize $L_i^{(0)}=p_i\delta_i$. Compute the right sides of \eqref{eq:twoarm} successively, always using the previous pair for $T_i$. Induction gives $L_i^{(n)}\le B_i$. Indeed \eqref{eq:armnecessary} makes each $T_i$ nonnegative and gives $f_i\ge r_i$ for $x<1$. At $1$ take limits from the left for this bound on $P_i$ by $B_i(1)$. The iteration increases, since its operator is monotone and $P_i\ge p_i\delta_i$. At each step $f_i$ is nondecreasing. Thus $P_i$ increases at rate at most $p_i$ and its running maximum is $p_i$-Lipschitz. The limit has the same property. For $x<1$ monotone limits commute with the supremum defining $L_i(x)$. Continuity gives the equation at $1$. This proves necessity. Limits of feasible probabilities and uniformly Lipschitz functions also preserve feasibility as $R$ decreases, using the equations first on $x<1$. Thus passing at the infimum suffices.
+
+Each $L_i$ is concave and agrees with $P_i$ until it becomes constant. To see this by induction, if $L_j$ is concave, $T_i$ is convex, nonnegative and nondecreasing. Hence
+\[
+       \phi_i(x)=p_i x-
+                \frac{(x-\delta_i)T_i(x)}{\alpha(1-x+\delta_i)}
+\]
+is concave for $x<1$. The product subtracted here is convex as a product of two nonnegative nondecreasing convex functions. Now $P_i=\max(p_i\delta_i,\phi_i)$. If $\phi_i(D)<p_i\delta_i$, then $T_i(D)/(\alpha(1-D+\delta_i))>p_i$ and $P_i$ is constant throughout. Otherwise the running maximum follows the increasing part of $\phi_i$ and then stays constant. These properties of concavity pass to the limit, and applying the argument to the limit gives its asserted form.
+
+\newpage
+\subsection{Evaluation with real arithmetic}
+Guess each plateau's starting point and height. Before the plateau, each function strictly above its floor $p_i\delta_i$ satisfies $L_i=\phi_i$. A function constant throughout can start its plateau at $D$. When both are increasing the two linear equations in the unknown values $L_i(x)$ have determinant
+\[
+                1-\frac{x(x-D)}{\alpha^2(1-x)(1-x+D)} .
+\]
+It vanishes at most once for $D\le x<1$. Solve elsewhere and use continuity at that point, at plateau boundaries and at $1$. With one function already constant the other is given by a single substitution. This describes piecewise rational candidates. Check their monotonicity, Lipschitz bounds, \eqref{eq:twoarm} and \eqref{eq:armconditions}. All checks, including the outer quantifier on $D$, are first-order formulas in the real field with rational coefficients for fixed $m$. Real quantifier elimination therefore gives a finite test. A semialgebraic choice of passing parameters may be used for the rule, or one may take the lexicographically least feasible branch probabilities and the increasing iteration, which is measurable by continuity in $x$ and countable dense grids in the running maxima. This completes Theorem~\ref{thm:threeblocks}. \hfill$\square$
+
+\lab{Why the separate case matters.} For every $m\ge2$ and $D=8/25$, $R=1/2$ is impossible. In \eqref{eq:armnecessary} at $x=D$, writing $p_0=1/2+b$, the two bounds require
+\[
+              \alpha(1-D)r_0(D)\le b\le D r_0(D).
+\]
+Hence $b=0$. Now let $x$ be just above $1/2$ and use $B_j(x)\ge p_jx-(x-\delta_j)r_j(x)$. The two inequalities give
+\[
+     \alpha(1-x)r_0(x)\le(x-D)r_1(x),\qquad
+     \alpha(1-x+D)r_1(x)\le x r_0(x).
+\]
+At $x=1/2$ the product of the left coefficients exceeds that on the right, and this persists just above. Both probabilities must vanish there, violating the baseline bound. The witness uses finitely many tables and so the value is strictly greater than $1/2$.
+
+\newpage
+\subsection{Numerical bounds with interval checks}
+For the two-branch case with $m\ge2$ the value lies in
+\[
+                           (1/2,\ 51/100].
+\]
+The strict lower bound was just proved. For the upper bound we give a computer-assisted certificate, using no assumption on $m$ beyond $\alpha\le1$. Take $D\in[D_-,D_+]$ of width $1/100$ from a partition of $[0,1/2]$. Above $1/2$ take the better baseline. Partition $[D_-,1]$ into 256 equal intervals $[a_k,b_k]$. Use nondecreasing weights $r_{ik}\in[0,p_i]$ for taking the baseline, including the probability of branch $i$. At shared endpoints use the lower interval. Extend below $D$ as in the rule following \eqref{eq:armconditions}. With $d_0=0$, $d_1=D_+$ form
+\[
+   L_{ik}=\max_{s\le k}\{p_i b_s-(b_s-d_i)r_{is}\}.
+\]
+These are upper bounds on baseline losses up to that interval by monotonicity in the deficit at fixed action probabilities. It suffices to check
+\[
+ p_j(1-a_k)+L_{jk}+(1-a_k+d_i)r_{ik}\le51/100,\quad
+                  L_{0,256}+L_{1,256}\le51/100.
+\]
+The argument for sufficiency of \eqref{eq:armconditions} applies with these enlarged bounds. The \href{\repo/blob/main/checks/branch_bounds.py}{verification script} solves for the weights numerically, rounds to multiples of $10^{-8}$ and verifies every displayed inequality in exact rational arithmetic, using integers for probabilities in the indicated units.
+
+Separate LPs on finite point sets for the necessary conditions and on intervals for sufficient ones give the following numerical brackets, rounded outwards. Here we use the actual $\alpha$ on the final term of the first inequality. Only the universal upper certificate above uses the exact arithmetic check.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Rows & Lower & Upper\\
+\midrule
+2 & .50002 & .50196\\
+3 & .50120 & .50263\\
+10 & .50567 & .50719\\
+1000 & .50819 & .50973\\
+\bottomrule
+\end{tabular}
+\end{center}
