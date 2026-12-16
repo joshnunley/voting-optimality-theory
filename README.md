@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| Can changing the count undo a change in grade labels? | Matched experimental ballots and a separate rating for each candidate. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
 | What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
 | How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7 and 8 |
 | What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
@@ -27,6 +28,24 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf)
+
+[Paper source](paper/grades.tex) · [Group-size comparison](results/grades-groups.csv) · [Exact group checks](checks/grade_moments.py) · [Point systems](results/grades-summary.csv) · [Paired grades](results/grades-joint.csv) · [Margin certificates](checks/grade_certificates.py)
+
+The [2017](https://doi.org/10.5281/zenodo.1199545) and [2022](https://doi.org/10.5281/zenodo.10568799) online *Voter Autrement* experiments include 7,781 matched participant records with two grade scales of the same length and a separate 0–100 opinion slider for every candidate. Can a different way of counting recover the same information from either ballot?
+
+* **An individual and a group.** With the best nondecreasing grade points for each scale, the zero-based ballot recovers individual rating differences slightly better. The ballot beginning at −1 does better on group averages from sizes 2, 2, 2 and 4 in the four samples. The calculations use two empirical moments and cover every larger group size. The advantage for the entire sample means ranges from 45% to 61% in root mean squared error.
+* **All grade points.** Double the first step on the scale beginning at −1. With the multipliers in the paper this gives smaller maximum errors in pairwise mean differences than any point values on the zero-based scale, even allowing a table for pairs of grades. All four samples have the same leading candidate across the ordinary tallies and the slider averages. These are retrospective comparisons among the included participants.
+
+The exact checks use aggregate results alone. To reproduce from the source, download [2017_online.zip](https://theo.delemazure.fr/datasets/files/2017_online.zip) and [2022_online.zip](https://theo.delemazure.fr/datasets/files/2022_online.zip) from the [Voting Experiments Library](https://theo.delemazure.fr/datasets/) into `tmp/fra/`. The source databases are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) and their contents under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). The paper cites the datasets and companion articles by Bouveret and colleagues and by Delemazure and Bouveret.
+
+~~~sh
+python -B checks/grades.py tmp/fra
+python -B checks/grade_pairs.py tmp/fra
+python -B checks/grade_groups.py tmp/fra
+~~~
+
 
 ## [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf)
 
@@ -296,12 +315,14 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-seven core checks need only the standard library. Run all twenty-seven with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-nine core checks need only the standard library. Run all twenty-nine with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
 python3 -B checks/additive.py
 python3 -B checks/finite_ranks.py
+python3 -B checks/grade_moments.py
+python3 -B checks/grade_certificates.py
 python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
@@ -340,10 +361,11 @@ tmp/additive_counts > results/additive.csv
 
 ### Building the papers
 
-All twenty-three PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-four PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf) | `make grades` |
 | [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf) | `make calibration` |
 | [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf) | `make additive` |
 | [What does voting by similarity select?](output/pdf/representatives.pdf) | `make representatives` |

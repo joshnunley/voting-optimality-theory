@@ -1,10 +1,12 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/additive.py
 	$(PYTHON) -B checks/finite_ranks.py
+	$(PYTHON) -B checks/grade_moments.py
+	$(PYTHON) -B checks/grade_certificates.py
 	$(PYTHON) -B checks/identity.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
@@ -30,7 +32,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -152,3 +154,9 @@ calibration: paper/calibration.tex paper/finite_ranks.tex paper/style.tex paper/
 	$(PYTHON) -B paper/calibration_figure.py
 	$(LATEX) paper/calibration.tex
 	cp tmp/pdfs/calibration.pdf output/pdf/calibration.pdf
+
+grades: paper/grades.tex paper/style.tex paper/grade_figure.py paper/calibration_figure.py results/grades-groups.csv results/grades-summary.csv results/grades-joint.csv
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/grade_figure.py
+	$(LATEX) paper/grades.tex
+	cp tmp/pdfs/grades.pdf output/pdf/grades.pdf

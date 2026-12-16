@@ -1,0 +1,185 @@
+year,levels,mode,both,n,label,slot,candidate,opinion_total,above_low,above_second,above_third
+2017,3,main,6488,3424,negative,1,Nathalie Arthaud,139793,1838,467,0
+2017,3,main,6488,3424,negative,2,François Asselineau,64425,652,149,0
+2017,3,main,6488,3424,negative,3,Jacques Cheminade,82286,888,111,0
+2017,3,main,6488,3424,negative,4,Nicolas Dupont-Aignan,73855,744,189,0
+2017,3,main,6488,3424,negative,5,François Fillon,55439,545,209,0
+2017,3,main,6488,3424,negative,6,Benoît Hamon,237472,2922,1884,0
+2017,3,main,6488,3424,negative,7,Jean Lassalle,115313,1415,253,0
+2017,3,main,6488,3424,negative,8,Marine Le Pen,25025,252,99,0
+2017,3,main,6488,3424,negative,9,Emmanuel Macron,162167,2025,964,0
+2017,3,main,6488,3424,negative,10,Jean-Luc Mélenchon,245626,2886,2078,0
+2017,3,main,6488,3424,negative,11,Philippe Poutou,171707,2209,909,0
+2017,3,main,6488,3424,zero,1,Nathalie Arthaud,139793,1518,247,0
+2017,3,main,6488,3424,zero,2,François Asselineau,64425,455,121,0
+2017,3,main,6488,3424,zero,3,Jacques Cheminade,82286,579,48,0
+2017,3,main,6488,3424,zero,4,Nicolas Dupont-Aignan,73855,581,129,0
+2017,3,main,6488,3424,zero,5,François Fillon,55439,557,189,0
+2017,3,main,6488,3424,zero,6,Benoît Hamon,237472,2856,1589,0
+2017,3,main,6488,3424,zero,7,Jean Lassalle,115313,1010,117,0
+2017,3,main,6488,3424,zero,8,Marine Le Pen,25025,241,82,0
+2017,3,main,6488,3424,zero,9,Emmanuel Macron,162167,1960,872,0
+2017,3,main,6488,3424,zero,10,Jean-Luc Mélenchon,245626,2876,1890,0
+2017,3,main,6488,3424,zero,11,Philippe Poutou,171707,2018,573,0
+2017,3,complete,6488,2665,negative,1,Nathalie Arthaud,110955,1510,385,0
+2017,3,complete,6488,2665,negative,2,François Asselineau,51401,551,117,0
+2017,3,complete,6488,2665,negative,3,Jacques Cheminade,65836,757,94,0
+2017,3,complete,6488,2665,negative,4,Nicolas Dupont-Aignan,59590,621,161,0
+2017,3,complete,6488,2665,negative,5,François Fillon,43892,440,172,0
+2017,3,complete,6488,2665,negative,6,Benoît Hamon,186063,2312,1489,0
+2017,3,complete,6488,2665,negative,7,Jean Lassalle,91885,1185,213,0
+2017,3,complete,6488,2665,negative,8,Marine Le Pen,19794,205,77,0
+2017,3,complete,6488,2665,negative,9,Emmanuel Macron,126654,1584,752,0
+2017,3,complete,6488,2665,negative,10,Jean-Luc Mélenchon,192352,2263,1646,0
+2017,3,complete,6488,2665,negative,11,Philippe Poutou,135877,1777,752,0
+2017,3,complete,6488,2665,zero,1,Nathalie Arthaud,110955,1288,209,0
+2017,3,complete,6488,2665,zero,2,François Asselineau,51401,384,96,0
+2017,3,complete,6488,2665,zero,3,Jacques Cheminade,65836,518,42,0
+2017,3,complete,6488,2665,zero,4,Nicolas Dupont-Aignan,59590,505,114,0
+2017,3,complete,6488,2665,zero,5,François Fillon,43892,458,153,0
+2017,3,complete,6488,2665,zero,6,Benoît Hamon,186063,2263,1264,0
+2017,3,complete,6488,2665,zero,7,Jean Lassalle,91885,871,96,0
+2017,3,complete,6488,2665,zero,8,Marine Le Pen,19794,199,69,0
+2017,3,complete,6488,2665,zero,9,Emmanuel Macron,126654,1549,686,0
+2017,3,complete,6488,2665,zero,10,Jean-Luc Mélenchon,192352,2256,1516,0
+2017,3,complete,6488,2665,zero,11,Philippe Poutou,135877,1663,481,0
+2017,4,main,6704,3448,negative,1,Nathalie Arthaud,144261,2224,970,164
+2017,4,main,6704,3448,negative,2,François Asselineau,67653,970,263,90
+2017,4,main,6704,3448,negative,3,Jacques Cheminade,82052,1293,236,30
+2017,4,main,6704,3448,negative,4,Nicolas Dupont-Aignan,75388,1148,311,82
+2017,4,main,6704,3448,negative,5,François Fillon,54128,723,336,146
+2017,4,main,6704,3448,negative,6,Benoît Hamon,236343,3059,2456,1161
+2017,4,main,6704,3448,negative,7,Jean Lassalle,115063,1796,485,80
+2017,4,main,6704,3448,negative,8,Marine Le Pen,25622,311,164,65
+2017,4,main,6704,3448,negative,9,Emmanuel Macron,160774,2330,1415,646
+2017,4,main,6704,3448,negative,10,Jean-Luc Mélenchon,248077,3049,2554,1652
+2017,4,main,6704,3448,negative,11,Philippe Poutou,177837,2526,1518,444
+2017,4,main,6704,3448,zero,1,Nathalie Arthaud,144261,1916,653,122
+2017,4,main,6704,3448,zero,2,François Asselineau,67653,672,189,84
+2017,4,main,6704,3448,zero,3,Jacques Cheminade,82052,879,128,21
+2017,4,main,6704,3448,zero,4,Nicolas Dupont-Aignan,75388,880,241,76
+2017,4,main,6704,3448,zero,5,François Fillon,54128,722,315,143
+2017,4,main,6704,3448,zero,6,Benoît Hamon,236343,3009,2261,1084
+2017,4,main,6704,3448,zero,7,Jean Lassalle,115063,1384,295,61
+2017,4,main,6704,3448,zero,8,Marine Le Pen,25622,297,159,67
+2017,4,main,6704,3448,zero,9,Emmanuel Macron,160774,2198,1334,634
+2017,4,main,6704,3448,zero,10,Jean-Luc Mélenchon,248077,3016,2414,1567
+2017,4,main,6704,3448,zero,11,Philippe Poutou,177837,2319,1181,346
+2017,4,complete,6704,2633,negative,1,Nathalie Arthaud,111369,1777,769,129
+2017,4,complete,6704,2633,negative,2,François Asselineau,53195,794,216,67
+2017,4,complete,6704,2633,negative,3,Jacques Cheminade,64744,1080,190,26
+2017,4,complete,6704,2633,negative,4,Nicolas Dupont-Aignan,59115,921,250,66
+2017,4,complete,6704,2633,negative,5,François Fillon,41028,550,249,107
+2017,4,complete,6704,2633,negative,6,Benoît Hamon,183226,2389,1931,915
+2017,4,complete,6704,2633,negative,7,Jean Lassalle,90372,1453,391,67
+2017,4,complete,6704,2633,negative,8,Marine Le Pen,20356,248,127,49
+2017,4,complete,6704,2633,negative,9,Emmanuel Macron,123739,1815,1096,489
+2017,4,complete,6704,2633,negative,10,Jean-Luc Mélenchon,191230,2366,1989,1279
+2017,4,complete,6704,2633,negative,11,Philippe Poutou,137356,1977,1200,339
+2017,4,complete,6704,2633,zero,1,Nathalie Arthaud,111369,1583,528,101
+2017,4,complete,6704,2633,zero,2,François Asselineau,53195,581,156,64
+2017,4,complete,6704,2633,zero,3,Jacques Cheminade,64744,774,111,16
+2017,4,complete,6704,2633,zero,4,Nicolas Dupont-Aignan,59115,753,198,62
+2017,4,complete,6704,2633,zero,5,François Fillon,41028,557,233,105
+2017,4,complete,6704,2633,zero,6,Benoît Hamon,183226,2366,1785,864
+2017,4,complete,6704,2633,zero,7,Jean Lassalle,90372,1188,254,50
+2017,4,complete,6704,2633,zero,8,Marine Le Pen,20356,247,128,53
+2017,4,complete,6704,2633,zero,9,Emmanuel Macron,123739,1743,1054,479
+2017,4,complete,6704,2633,zero,10,Jean-Luc Mélenchon,191230,2354,1885,1212
+2017,4,complete,6704,2633,zero,11,Philippe Poutou,137356,1871,951,267
+2022,3,main,472,468,negative,1,Nathalie Arthaud,19818,264,88,0
+2022,3,main,472,468,negative,2,Nicolas Dupont-Aignan,5233,57,14,0
+2022,3,main,472,468,negative,3,Valérie Pécresse,8589,89,24,0
+2022,3,main,472,468,negative,4,Anne Hidalgo,21806,309,84,0
+2022,3,main,472,468,negative,5,Yannick Jadot,31022,404,207,0
+2022,3,main,472,468,negative,6,Eric Zemmour,2786,26,15,0
+2022,3,main,472,468,negative,7,Fabien Roussel,24084,329,112,0
+2022,3,main,472,468,negative,8,Jean Lassalle,15235,200,41,0
+2022,3,main,472,468,negative,9,Marine Le Pen,4150,39,17,0
+2022,3,main,472,468,negative,10,Emmanuel Macron,14622,179,81,0
+2022,3,main,472,468,negative,11,Jean-Luc Mélenchon,35516,405,326,0
+2022,3,main,472,468,negative,12,Philippe Poutou,26057,324,190,0
+2022,3,main,472,468,zero,1,Nathalie Arthaud,19818,219,52,0
+2022,3,main,472,468,zero,2,Nicolas Dupont-Aignan,5233,45,6,0
+2022,3,main,472,468,zero,3,Valérie Pécresse,8589,82,15,0
+2022,3,main,472,468,zero,4,Anne Hidalgo,21806,285,63,0
+2022,3,main,472,468,zero,5,Yannick Jadot,31022,394,168,0
+2022,3,main,472,468,zero,6,Eric Zemmour,2786,27,11,0
+2022,3,main,472,468,zero,7,Fabien Roussel,24084,297,87,0
+2022,3,main,472,468,zero,8,Jean Lassalle,15235,144,26,0
+2022,3,main,472,468,zero,9,Marine Le Pen,4150,36,11,0
+2022,3,main,472,468,zero,10,Emmanuel Macron,14622,172,73,0
+2022,3,main,472,468,zero,11,Jean-Luc Mélenchon,35516,402,310,0
+2022,3,main,472,468,zero,12,Philippe Poutou,26057,293,140,0
+2022,3,complete,472,357,negative,1,Nathalie Arthaud,14593,209,66,0
+2022,3,complete,472,357,negative,2,Nicolas Dupont-Aignan,4057,48,11,0
+2022,3,complete,472,357,negative,3,Valérie Pécresse,6581,68,18,0
+2022,3,complete,472,357,negative,4,Anne Hidalgo,16738,248,62,0
+2022,3,complete,472,357,negative,5,Yannick Jadot,23756,315,164,0
+2022,3,complete,472,357,negative,6,Eric Zemmour,2187,21,11,0
+2022,3,complete,472,357,negative,7,Fabien Roussel,18728,268,89,0
+2022,3,complete,472,357,negative,8,Jean Lassalle,11492,168,31,0
+2022,3,complete,472,357,negative,9,Marine Le Pen,3289,32,14,0
+2022,3,complete,472,357,negative,10,Emmanuel Macron,10983,132,60,0
+2022,3,complete,472,357,negative,11,Jean-Luc Mélenchon,26920,309,251,0
+2022,3,complete,472,357,negative,12,Philippe Poutou,19911,252,146,0
+2022,3,complete,472,357,zero,1,Nathalie Arthaud,14593,177,38,0
+2022,3,complete,472,357,zero,2,Nicolas Dupont-Aignan,4057,41,5,0
+2022,3,complete,472,357,zero,3,Valérie Pécresse,6581,65,12,0
+2022,3,complete,472,357,zero,4,Anne Hidalgo,16738,234,49,0
+2022,3,complete,472,357,zero,5,Yannick Jadot,23756,313,141,0
+2022,3,complete,472,357,zero,6,Eric Zemmour,2187,22,9,0
+2022,3,complete,472,357,zero,7,Fabien Roussel,18728,242,74,0
+2022,3,complete,472,357,zero,8,Jean Lassalle,11492,124,20,0
+2022,3,complete,472,357,zero,9,Marine Le Pen,3289,30,9,0
+2022,3,complete,472,357,zero,10,Emmanuel Macron,10983,132,55,0
+2022,3,complete,472,357,zero,11,Jean-Luc Mélenchon,26920,308,239,0
+2022,3,complete,472,357,zero,12,Philippe Poutou,19911,232,111,0
+2022,4,main,443,441,negative,1,Nathalie Arthaud,18737,287,163,40
+2022,4,main,443,441,negative,2,Nicolas Dupont-Aignan,4701,73,29,6
+2022,4,main,443,441,negative,3,Valérie Pécresse,8211,149,43,5
+2022,4,main,443,441,negative,4,Anne Hidalgo,19803,318,153,39
+2022,4,main,443,441,negative,5,Yannick Jadot,28987,391,281,117
+2022,4,main,443,441,negative,6,Eric Zemmour,2803,38,24,12
+2022,4,main,443,441,negative,7,Fabien Roussel,22184,329,182,52
+2022,4,main,443,441,negative,8,Jean Lassalle,15356,246,83,23
+2022,4,main,443,441,negative,9,Marine Le Pen,4839,57,31,11
+2022,4,main,443,441,negative,10,Emmanuel Macron,14428,219,119,51
+2022,4,main,443,441,negative,11,Jean-Luc Mélenchon,32613,389,332,241
+2022,4,main,443,441,negative,12,Philippe Poutou,24646,329,231,121
+2022,4,main,443,441,zero,1,Nathalie Arthaud,18737,247,105,30
+2022,4,main,443,441,zero,2,Nicolas Dupont-Aignan,4701,54,17,3
+2022,4,main,443,441,zero,3,Valérie Pécresse,8211,110,31,5
+2022,4,main,443,441,zero,4,Anne Hidalgo,19803,295,133,30
+2022,4,main,443,441,zero,5,Yannick Jadot,28987,373,255,112
+2022,4,main,443,441,zero,6,Eric Zemmour,2803,33,19,10
+2022,4,main,443,441,zero,7,Fabien Roussel,22184,313,149,42
+2022,4,main,443,441,zero,8,Jean Lassalle,15356,202,52,17
+2022,4,main,443,441,zero,9,Marine Le Pen,4839,53,29,10
+2022,4,main,443,441,zero,10,Emmanuel Macron,14428,207,104,53
+2022,4,main,443,441,zero,11,Jean-Luc Mélenchon,32613,385,322,233
+2022,4,main,443,441,zero,12,Philippe Poutou,24646,301,199,111
+2022,4,complete,443,339,negative,1,Nathalie Arthaud,14430,222,128,32
+2022,4,complete,443,339,negative,2,Nicolas Dupont-Aignan,4010,67,26,3
+2022,4,complete,443,339,negative,3,Valérie Pécresse,6825,126,35,3
+2022,4,complete,443,339,negative,4,Anne Hidalgo,15363,256,122,31
+2022,4,complete,443,339,negative,5,Yannick Jadot,22565,309,220,93
+2022,4,complete,443,339,negative,6,Eric Zemmour,2187,31,18,9
+2022,4,complete,443,339,negative,7,Fabien Roussel,17768,273,146,46
+2022,4,complete,443,339,negative,8,Jean Lassalle,12309,205,72,18
+2022,4,complete,443,339,negative,9,Marine Le Pen,3964,47,25,8
+2022,4,complete,443,339,negative,10,Emmanuel Macron,11169,170,87,40
+2022,4,complete,443,339,negative,11,Jean-Luc Mélenchon,25349,299,255,193
+2022,4,complete,443,339,negative,12,Philippe Poutou,19162,262,183,94
+2022,4,complete,443,339,zero,1,Nathalie Arthaud,14430,203,86,27
+2022,4,complete,443,339,zero,2,Nicolas Dupont-Aignan,4010,49,16,2
+2022,4,complete,443,339,zero,3,Valérie Pécresse,6825,93,26,4
+2022,4,complete,443,339,zero,4,Anne Hidalgo,15363,242,106,24
+2022,4,complete,443,339,zero,5,Yannick Jadot,22565,298,204,89
+2022,4,complete,443,339,zero,6,Eric Zemmour,2187,26,15,8
+2022,4,complete,443,339,zero,7,Fabien Roussel,17768,261,124,35
+2022,4,complete,443,339,zero,8,Jean Lassalle,12309,168,47,14
+2022,4,complete,443,339,zero,9,Marine Le Pen,3964,43,22,8
+2022,4,complete,443,339,zero,10,Emmanuel Macron,11169,163,79,41
+2022,4,complete,443,339,zero,11,Jean-Luc Mélenchon,25349,296,255,188
+2022,4,complete,443,339,zero,12,Philippe Poutou,19162,244,155,88

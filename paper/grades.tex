@@ -1,0 +1,268 @@
+\def\ManuscriptTitle{How group size changes the accuracy of a voting scale}
+\def\RunningTitle{Grade scales and group size}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\osc}{\operatorname{osc}}
+\linespread{1.06}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}How group size changes the accuracy\\of a voting scale\par}
+\vspace{6pt}
+\textbf{Abstract.} Two experiments alongside French presidential elections asked the same participants to grade candidates on different ballots and to rate them separately on a 0--100 slider. We compare scales with the same number of grades, starting at zero or at $-1$. In four paired samples totaling $7{,}781$ records, the best monotone point system on the zero-based scale reconstructs individual rating differences slightly more accurately. For groups of four or more, the other scale is more accurate in all four samples. Two empirical moments establish the comparison at every group size. We also minimize the largest error in mean differences between candidates. A simple tally on the scale starting at $-1$ beats every assignment of points to the zero-based grades on that criterion. The two ordinary tallies agree on the leading candidate throughout.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/grade-size.pdf}
+\end{center}
+{\small\lab{Figure 1.} Percentage reduction in root mean squared error when the lowest label changes from $0$ to $-1$. Each scale gets its best monotone points for that group size. Above zero the scale beginning at $-1$ has lower error. The curves show calculations for groups drawn with replacement from the paired samples. The left panel enlarges the region in which the order changes.\par}
+
+\newpage
+\section{Two ballots and a separate measure of opinion}
+Suppose a voter can give a candidate $0$, $1$ or $2$. Another ballot offers $-1$, $0$ or $1$. Moving every score down by one leaves all differences unchanged. In the 2017 online \emph{Voter Autrement} experiment, only $32\%$ of participants in our three-grade comparison made precisely this translation. The question is how much of the difference between the reports can be accounted for by the points assigned at the count.
+
+The French experiments have already shown that labels and the number of grades affect how voters use a ballot and how candidates compare \cite{grades,effects}. We use two features of the online experiments \cite{va17,va22}. First, a subset of participants graded the same candidates on both scales. Second, a separate opinion form asked them to rate candidates on a slider running from 0 to 100. We can hide those ratings and ask how closely each ballot recovers the differences between them.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Year & Grades & Both forms & All sliders & All grades too & Changed a grade\\
+\midrule
+2017 & 3 & 6,488 & 3,424 & 2,665 & 68.3\%\\
+2017 & 4 & 6,704 & 3,448 & 2,633 & 80.6\%\\
+2022 & 3 & 472   & 468 & 357 & 72.4\%\\
+2022 & 4 & 443   & 441 & 339 & 86.6\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Each row matches the two score forms by participant within year. The main comparisons use the \emph{All sliders} column. A change means a different position on the two scales for at least one candidate, with an omitted grade coded at the bottom as in the experiment.}
+
+There were eleven candidates in 2017 and twelve in 2022. The four-grade options were $0,1,2,3$ and $-1,0,1,2$. We keep every candidate. The slider form allows missing evaluations. We require a slider value for every candidate and repeat the analysis on participants who also filled every grade. Each included record has equal weight.
+
+The experiments were voluntary. Participants could skip forms and revisit answers. The slider came in the opinion part of the same exercise. We compare the forms as completed, with no causal attribution to label, sequence or interface. The measured target is the participants' stated rating on that form. Its average treats a point on the slider as the same unit across respondents.
+
+\newpage
+\section{What changes with group size?}
+Let each grade have a point value. Give tied grades equal points and require points to be nondecreasing. For one respondent, subtract the mean across candidates from their vector of points. Do the same for their slider ratings. Compare the two centered vectors by mean squared error across candidates. Centering removes any tendency to give everyone a higher or lower rating. Equivalently one can average squared errors over all pairwise differences, which multiplies the loss by $2m/(m-1)$ for $m$ candidates.
+
+For a group of $n$ respondents take the two group averages before computing this loss. At each $n$ fit the point values minimizing the expected loss for independent draws from the observed paired sample. The limit as $n$ grows is a comparison of the sample means. The fit is separate by year, number of grades and scale.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{One respondent}& \multicolumn{2}{c}{Sample means}&First size\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Year & Grades & From $0$ & From $-1$ & From $0$ & From $-1$ & favoring $-1$\\
+\midrule
+2017 & 3 & 14.953 & 15.019 & 2.868 & 1.394 & 2\\
+2017 & 4 & 13.669 & 13.736 & 2.008 & 0.784 & 2\\
+2022 & 3 & 16.872 & 17.071 & 2.572 & 1.054 & 2\\
+2022 & 4 & 16.009 & 16.300 & 1.684 & 0.933 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Root mean squared error in slider points. The last column gives a strict comparison at that group size and at every larger size. The same cutoffs apply to sampling without replacement through the size of each observed sample.}
+
+The individual differences are small. Changing the lowest label to $-1$ increases the minimum individual error by $0.07$ to $0.29$ slider points. The reverse advantage for the collective averages is $0.75$ to $1.52$ points, or $45$--$61\%$ of the corresponding error on the zero-based scale. For scale, the standard deviations of mean slider ratings across candidates are between $20.4$ and $22.2$ points.
+
+The optimization over points matters. If the only adjustment allowed is multiplication of the printed grades by a constant, the individual advantage for the zero-based scale occurs in just one of the four main samples. At the sample means the scale starting at $-1$ still gives lower error in every case.
+
+\newpage
+\subsection{What cancels when ballots are added}
+Let $e_i$ be the vector of centered prediction errors on one ballot for a fixed assignment of points. Write $\|v\|_m^2=m^{-1}\sum_a v_a^2$. For independent draws from the same population,
+\begin{equation}\label{eq:trade}
+ \E\left\|\frac1n\sum_{i=1}^n e_i\right\|_m^2
+   =\|\E e_1\|_m^2+\frac1n\E\|e_1-\E e_1\|_m^2 .
+\end{equation}
+An error that is consistently in the same direction for a candidate remains after averaging. Large individual discrepancies can cancel. Thus point values that accurately describe a typical participant can misstate the gap between candidates after votes are added.
+
+For instance, on the three-grade ballot beginning at $-1$ in 2017, the best steps for individual prediction were about $40$ and $35$ slider points. To match the sample averages they were $64$ and $19$. The main distinction in the aggregate was whether a participant gave the lowest grade. On the zero-based scale the optimum for the averages gave the upper two grades the same score. Even this adjustment left twice the root mean squared error of the other scale.
+
+\subsection{Fitting on different people}
+In each sample we randomly split the participants in half 50 times. We fit the points on one half for each group size and evaluate them on the other, then exchange the halves. Each evaluation computes the expected loss for the held-out empirical distribution using~\eqref{eq:trade}. The table takes the square root after averaging squared errors over these 100 evaluations.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&& \multicolumn{2}{c}{One respondent} & \multicolumn{2}{c}{Groups of ten} & \multicolumn{2}{c}{Half-sample means}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Year & Grades & $0$ & $-1$ & $0$ & $-1$ & $0$ & $-1$\\
+\midrule
+2017 & 3 &14.955&15.020&6.063&5.331&2.895&1.444\\
+2017 & 4 &13.671&13.738&5.406&4.770&2.052&0.889\\
+2022 & 3 &16.884&17.088&6.410&5.916&2.804&1.532\\
+2022 & 4 &16.029&16.321&5.773&5.564&2.073&1.495\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 3.} Error on held-out participants. Columns indicate the lowest printed grade. The splits reuse participants, so the 100 comparisons within each row are dependent.}
+
+\newpage
+\section{Can a different count repair the margins?}
+Consider the largest error in a mean rating difference between any two candidates. Give the zero-based scale every advantage at the count. Allow any real points, even a reversal of grade order, chosen after seeing the slider answers. Also allow a comparison to use both grades on the same ballot. For example, a preference of $2$ over $0$ can receive a weight unrelated to the sum of the weights for $2$ over $1$ and $1$ over $0$. The same comparison table applies to every candidate pair and switching the two grades changes the sign.
+
+For the scale beginning at $-1$, double the first step and leave the others equal. On three grades use $0,60,90$ points. On four grades use $0,46,69,92$. These use rounded versions of the best multipliers on the double step in the two 2017 samples. We explored the functional form using both years. The comparison is retrospective.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/grade-errors.pdf}
+\end{center}
+{\small\lab{Figure 2.} The smallest maximum error of any additive table of paired grades from the zero-based ballot exceeds the error of the simple tally on the ballot beginning at $-1$. The proof uses integer totals and rational weights.}
+
+The worst discrepancy concerns a contrast between two candidates anywhere in the field. The ordinary total, the double step and the mean slider rating all put Jean-Luc M\'elenchon first in each of these online samples. A smaller error in the margins need not change the leading name.
+
+\newpage
+\subsection{A discrepancy no point values can remove}
+In the 2017 three-grade sample, Fran\c cois Asselineau averaged $18.82$ on the slider and Fran\c cois Fillon averaged $16.19$. On the zero-based ballot, Fillon received a grade above zero more frequently ($16.27\%$ against $13.29\%$) and the top grade more frequently ($5.52\%$ against $3.53\%$). Every strictly increasing assignment of points favors Fillon. When the scale began at $-1$, Asselineau was more often above the bottom grade, while Fillon retained the advantage at the top. The double step recovers the order of the slider averages.
+
+One can test even point assignments with no order requirement by comparing two mixtures of candidates. A mixture is a way of weighting rows in a table. The rows here come from the same 3,424 participants.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Candidate & Weight numerator & Above 0 & Above 1 & Slider total\\
+\midrule
+Jacques Cheminade & 1,919,031 &579&48&82,286\\
+Jean-Luc M\'elenchon &226,376 &2,876&1,890&245,626\\
+\midrule
+Marine Le Pen &1,444,713 &241&82&25,025\\
+Philippe Poutou &700,694 &2,018&573&171,707\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 4.} Each block has denominator $2{,}145{,}407$. For example the top block takes about $89.45\%$ of the Cheminade row and $10.55\%$ of the M\'elenchon row. Counts refer to the zero-based scale.}
+
+The two weighted rows have exactly the same fraction above zero ($23.99\%$) and above one ($7.08\%$). Their entire grade distributions agree. Yet the corresponding slider means are $29.07$ and $21.30$. The difference of $7.766$ points before rounding the two means is a lower bound on the largest pairwise error of \emph{any} grade points. Otherwise the weighted average of the pairwise errors between the two blocks would be smaller too.
+
+The optimal unrestricted point system attains that bound. A separate calculation using the paired grades yields the same bound in this sample. Section~\ref{sec:duality} gives the general construction.
+
+\newpage
+\section{Dependence on the sample and scoring class}
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Year & Labels & Equal steps & Ordered & Free & Paired & Double, fixed\\
+\midrule
+2017 & $-1,0,1$   &8.03&3.95&3.95&3.94&5.85\\
+     & $0,1,2$    &14.71&8.85&7.77&7.77&12.59\\
+2017 & $-1,0,1,2$ &8.44&2.73&2.73&2.65&3.89\\
+     & $0,1,2,3$  &13.81&5.51&4.99&4.86&10.57\\
+\midrule
+2022 & $-1,0,1$   &6.33&3.70&3.70&3.70&4.18\\
+     & $0,1,2$    &12.90&8.27&8.27&8.27&10.64\\
+2022 & $-1,0,1,2$ &7.30&2.59&2.59&2.58&3.67\\
+     & $0,1,2,3$  &12.37&5.09&5.00&5.00&8.75\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 5.} Largest absolute error in mean differences. The first four columns optimize the overall multiplier, nondecreasing points, unrestricted points and the unrestricted paired table respectively. The last uses the same fixed double step on both scales of each length.}
+
+\lab{Omissions.} Requiring every grade to be filled moves the four group-size cutoffs in Table 2 to $2,3,5,6$. The fixed rule's largest errors on the scale starting at $-1$ are $5.60,3.50,5.67,3.61$. The corresponding optima for the paired count starting at zero are $7.28,4.33,6.80,4.67$. The strict comparison in Figure 2 holds for both ways of handling omissions for any multiplier on $(0,2,3)$ between $27.34$ and $30.63$ and on $(0,2,3,4)$ between $22.55$ and $24.13$.
+
+\lab{Resampling.} We drew 2,000 samples with replacement from each matched group, keeping the two ballots and the slider record together. In each draw we refit the \emph{free point system} on zero-based grades. Its largest error minus that of the fixed double step on the other scale had central 95\% ranges $[0.86,2.87]$, $[0.18,2.04]$, $[0.37,5.97]$ and $[-1.65,3.23]$. On the smaller 2022 four-grade sample about one quarter of draws reversed the comparison. With complete grades both 2022 ranges include zero. These are descriptive sensitivity checks with the selected double step held fixed. They do not account for exploration of the scoring formulas.
+
+\newpage
+\section{Optimal scoring for a group of any size}
+These calculations apply to any collection of ballots with a second measurement of each choice. A ballot may produce any finite list of features for each candidate. For $K$ grades we use the $K-1$ indicators for exceeding each grade below the highest. Put those indicators into the first $K-1$ columns of $W_i$ and put respondent $i$'s slider ratings in the last column. Rows index candidates. Write $C=I-\one\one^\top/m$ for centering, $v=(\beta^\top,-1)^\top$ and
+\[
+ A=\E[W_i^\top C W_i]/m,\qquad B=(\E W_i)^\top C(\E W_i)/m .
+\]
+The entries of $\beta$ are steps in the point system. Nonnegative entries give exactly the nondecreasing point systems up to an additive constant.
+
+\begin{theorem}[Group prediction]\label{thm:group}
+For independent respondents with a common law and normalized weights $w_i$, let $\lambda=\sum_i w_i^2$. With finite second moments the optimal expected squared error is
+\[
+                    \min_\beta v^\top [\lambda A+(1-\lambda)B]v,
+\]
+with any required restrictions on $\beta$. For exchangeable draws replace $B$ by $\E[W_i^\top C W_j]/m$ for distinct $i,j$. When drawing without replacement from $N$ records one can instead use the original empirical matrices and replace $\lambda$ by $(N\lambda-1)/(N-1)$.
+\end{theorem}
+\begin{proof}
+Expand the squared norm of $C\sum_i w_i W_i v$ and divide by $m$. Identical indices have total weight $\lambda$ and distinct indices have weight $1-\lambda$. Independence factors the second expectation. For draws without replacement the average over distinct pairs is $(NB-A)/(N-1)$ since the average over all pairs is $B$.
+\end{proof}
+
+Thus a single quadratic program solves all weights of a given concentration. For equal weights, $\lambda=1/n$. Correlated reports can change the error that remains after averaging. The same two-moment description holds if the features include products of comparisons within a ballot. The computations in Tables 2 and 3 use only grade indicators.
+
+\newpage
+\subsection{Checking the change of order for every group size}
+Write $G(t)=A+tB$, where $t=n-1$ for sampling with replacement. For equal weights without replacement use $t=N(n-1)/(N-n)$ when $n<N$. At $n=N$ use $B$. Partition $G$ into its leading $(K-1)$-square block $H$, the last column above the diagonal $b$, and the last diagonal entry. When $H$ is positive definite the unrestricted optimum and its error are
+\begin{equation}\label{eq:det}
+                 \beta=H^{-1}b,\qquad
+                 \frac{\det G}{(1+t)\det H}.
+\end{equation}
+These follow by completing the square and taking the Schur complement. To fit nonnegative steps one can solve on each face and compare the feasible optima. With at most three steps the numerical calculation has at most eight faces to inspect.
+
+For the exact comparison denote quantities on the two scales by subscripts $0$ and $-$. The sign of the difference of the two unrestricted minimum squared errors is the sign of
+\[
+ P(t)=\det G_0(t)\det H_-(t)-\det G_-(t)\det H_0(t).
+\]
+We release the integer matrices $N^2m^2 A$ and $N^2m^2 B$ for each sample. The multiplier clears all denominators. The \href{\repo/blob/main/checks/grade_moments.py}{verification} tests positive definiteness by leading minors. In the four main samples, the signs of the coefficients of $P$, in increasing order of degree, are
+\[
+       {-}{+}{+}{+}{+}{+},\quad {-}{+}{+}{+}{+}{+}{+}{+},\quad
+       {-}{+}{+}{+}{+}{+},\quad {-}{-}{+}{+}{+}{+}{+}{+}.
+\]
+There is exactly one positive root by the rule of signs and continuity. Substitution brackets the crossings at the sizes in Table 2.
+
+For the scale starting at $-1$, every numerator in Cramer's rule for $\beta$ has positive coefficients, so the unrestricted fit always respects grade order. On the zero-based scale the fitted steps are positive at each integer group size below the crossing. Above it, imposing order can only increase that scale's loss. This proves the same comparison for the two monotone optima. The same integer tests with the alternative $t$ verify sampling without replacement. Repeating them after excluding all omissions gives the cutoffs in Section 4.
+
+\newpage
+\section{Sharp limits on margin recovery}\label{sec:duality}
+Let $y_a$ be the mean slider rating of candidate $a$ and let $F_{aj}$ be the share giving $a$ a grade above level $j$, counting from the lowest. Mean points are $F\beta$ up to an additive constant. Write $\osc(v)=\max_a v_a-\min_a v_a$. For a given $\beta$ the largest absolute error in any pairwise margin is $\osc(y-F\beta)$.
+
+\begin{theorem}[Matching distributions]\label{thm:match}
+Over arbitrary points the smallest maximum margin error is
+\begin{equation}\label{eq:match}
+ D=\min_\beta \osc(y-F\beta)
+   =\max_{\substack{p,q\in\Delta_m\\ F^\top p=F^\top q}}(p-q)^\top y .
+\end{equation}
+For nondecreasing points the same equality holds with $F^\top p\le F^\top q$ on the right. An optimal pair $p,q$ uses at most $K+1$ positive weights in total.
+\end{theorem}
+\begin{proof}
+Write the oscillation as the maximum of $(p-q)^\top(y-F\beta)$ over candidate lotteries $p,q$. Dualizing the linear program for the minimum over $\beta$ gives~\eqref{eq:match}. Specifically the upper and lower bounds on the residual coordinates have multipliers $p$ and $q$, each of total mass one. An unrestricted step requires the corresponding coefficient of $\beta$ to vanish. A nonnegative step requires it to be nonnegative. There are $K-1$ such conditions and two mass equations, so an extreme solution has at most $K+1$ positive weights, counting even any slack variables.
+\end{proof}
+
+\lab{Paired grades.} For an ordered pair of names $(a,b)$ let $X_{ab,ij}$ be the share grading them $(i,j)$ minus the share grading them $(j,i)$ for $i>j$. Let $d_{ab}=y_a-y_b$. Any antisymmetric comparison table predicts $X_{ab}\theta$. Including both orders of every pair, linear programming gives
+\begin{equation}\label{eq:joint}
+ J=\min_\theta\max_{a\ne b}|d_{ab}-X_{ab}\theta|
+   =\max_{\substack{w\in\Delta_{m(m-1)}\\ X^\top w=0}}w^\top d .
+\end{equation}
+The absolute value is redundant with both orientations present. Dual weights sum to one and cancel the coefficient of each free table entry. At most $1+\binom K2$ ordered comparisons are needed. The signed weights in the released tables combine opposite orientations.
+
+\newpage
+\subsection{When an additive table is optimal among all rules}
+The limits above also have a decision interpretation. It requires an explicit assumption about which comparisons are possible. Consider a two-name choice drawn from a collection of reference comparisons, such as the ordered pairs in~\eqref{eq:joint}. Each reference comparison gives a distribution of paired grades and a target difference. Allow arbitrary pooling of these comparisons in unknown proportions. Both the grade table and the difference are averaged using those proportions. The rule knows the reference collection and observes the pooled grade table, with names replaced by left and right. It does not see which reference comparisons were pooled.
+
+\begin{theorem}[Choice from pooled comparisons]\label{thm:pool}
+Among all functions of the pooled grade table, the smallest worst absolute error for predicting the difference is $J$. Among deterministic rules choosing a side, the smallest worst regret is also $J$. Among randomized rules the value is $J/2$. Here regret is the difference between the higher target and the expected target of the selected side.
+\end{theorem}
+\begin{proof}
+The fitted comparison table predicts a difference $s$ within $J$ of the true difference $d$ on every reference pair, hence on every pool by linearity. Choosing the sign of $s$ can lose at most $J$. For $J>0$ choose the left side with probability
+\[
+              \min\{1,\max\{0,\tfrac12+s/(2J)\}\}.
+\]
+If $|s|\ge J$, the sign is safe. Otherwise the largest regret on $[s-J,s+J]$ is $(J^2-s^2)/(2J)\le J/2$. For $J=0$ the prediction is exact.
+
+For a lower bound take a maximizing pool in~\eqref{eq:joint}. Since $X^\top w=0$, its entire grade table is symmetric across the diagonal. Exchanging left and right gives the same observation with target $-J$ instead of $J$. This forces absolute error at least $J$ and regret at least $J$ for some orientation of any deterministic choice. A randomized choice is wrong with probability at least half for one orientation.
+\end{proof}
+
+The distinction between data and model matters. Table 5 compares additive counts directly on the observed pairs. The larger class of all procedures in Theorem~\ref{thm:pool} is evaluated on the convex hull of the comparisons. A nonlinear rule allowed to recognize just the finite list of original grade tables could memorize the answers whenever those tables are distinct.
+
+\newpage
+\section{Interpretation and reproducibility}
+The two comparisons address different properties of a ballot. Fitting a single voter's centered slider ratings mostly rewards accuracy on the large variation between individuals. Group averages place increasing weight on errors associated with particular candidates. A separate question asks how far apart two candidates' ratings can be when their distributions of grades are indistinguishable. In both comparisons the same printed step can have a different empirical meaning across the two scales.
+
+The findings apply to the elicited ratings, the observed candidate fields and the included participants. Both scales recover much of the between-candidate spread. The first-place agreement leaves little evidence here for differences in winner quality. The comparisons based on margins reveal differences that a record of winners alone would miss.
+
+\lab{Reproduction.} The \href{\repo}{project} includes the \href{\repo/blob/main/checks/grade_groups.py}{group fits}, \href{\repo/blob/main/checks/grades.py}{point systems} and \href{\repo/blob/main/checks/grade_pairs.py}{paired tables}. The \href{\repo/blob/main/checks/grade_moments.py}{group-size checks} and \href{\repo/blob/main/checks/grade_certificates.py}{margin checks} use the published aggregate integers alone. The latter verify feasible point systems and matching lower bounds for all 64 point fits and 16 paired comparisons. For Figure 2 the common multiplier intervals follow by intersecting the linear inequalities requiring every absolute pairwise error to be below $J$ on the other scale.
+
+The data and companion articles are due to the \emph{Voter Autrement} teams \cite{va17,va22}. We used the online archives in the \href{https://theo.delemazure.fr/datasets/}{Voting Experiments Library}. The source databases are available under the \href{https://opendatacommons.org/licenses/odbl/1-0/}{Open Database License 1.0} and individual contents under the \href{https://opendatacommons.org/licenses/dbcl/1-0/}{Database Contents License 1.0}. The analysis matches the files in the votes folder by participant number and checks candidate order. Archive hashes identify the releases.
+
+\begin{thebibliography}{9}\small
+\bibitem{grades} A. Baujard, F. Gavrel, H. Igersheim, J.-F. Laslier and I. Lebon (2018).
+\href{https://doi.org/10.1016/j.ejpoleco.2017.09.006}{How voters use grade scales in evaluative voting}. \emph{European Journal of Political Economy} 55, 14--28.
+\bibitem{effects} A. Baujard, H. Igersheim and I. Lebon (2021).
+\href{https://doi.org/10.1007/s00355-020-01300-z}{Some regrettable grading scale effects under different versions of evaluative voting}. \emph{Social Choice and Welfare} 56.
+\bibitem{va17} S. Bouveret, R. Blanch, A. Baujard, F. Durand, H. Igersheim, J. Lang, A. Laruelle, J.-F. Laslier, I. Lebon and V. Merlin (July 2018).
+\href{https://doi.org/10.5281/zenodo.1199545}{Voter Autrement 2017 -- Online Experiment}. Dataset and companion article, Zenodo.
+\bibitem{va22} T. Delemazure and S. Bouveret (January 2024).
+\href{https://doi.org/10.5281/zenodo.10568799}{Voter Autrement 2022 -- The Online Experiment (Un Autre Vote)}. Dataset and companion article, Zenodo. \href{https://doi.org/10.5281/zenodo.10998451}{Updated release}.
+\end{thebibliography}
+\end{document}
