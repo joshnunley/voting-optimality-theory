@@ -4,6 +4,14 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [What can rounded scores reveal about an electorate?](output/pdf/rounded.pdf)
+
+[Proofs](paper/rounded.tex) · [Reconstruction and linear programs](checks/rounded.py) · [Winners and welfare](results/rounded.csv) · [Precision limits](results/ambiguity.csv)
+
+* **Several contrasts per voter.** With shared hidden traits and bounded interaction degree, a sample linear in the number $q$ of active terms identifies the population function space up to a relabeling. This requires the contrasts to span those terms with a least singular value large compared with the root mean square error per ballot. A second set of expected forecasts at a fixed retention rate identifies every interaction order. The paper gives welfare bounds for arbitrary lists of personal accuracies under hidden assignment.
+* **Individual types.** For well-conditioned linear forecasts with a proportional number of voters, the sharp scale of the maximum error per ballot permitting exact type assignments is $1/\sqrt q$. Under a root mean square bound $\varepsilon$, the optimal worst fraction of incorrect assignments is of order $\varepsilon^2$ in the stated range.
+* **One contrast.** Under a density bound, finer rounding also permits recovery from one score per voter. For linear forecasts at proportional sample size, sufficient and necessary bit counts for recovering every assignment agree up to a logarithmic factor. The finite searches can be exponential.
+
 ## [When should a voting method add the ballots?](output/pdf/feasible.pdf)
 
 [Proofs](paper/feasible.tex) · [Interaction tests](checks/feasible.py) · [Counts](results/feasible.csv) · [Graph simulations](checks/graph_scores.py) · [Welfare gains](results/graph-scores.csv)
@@ -239,10 +247,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All sixteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All seventeen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [What can rounded scores reveal about an electorate?](output/pdf/rounded.pdf) | `make rounded` |
 | [When should a voting method add the ballots?](output/pdf/feasible.pdf) | `make feasible` |
 | [Voting with many alternatives](output/pdf/slates.pdf) | `make slates` |
 | [Optimal voting on finite menus](output/pdf/menus.pdf) | `make menus` |
@@ -285,6 +294,7 @@ python -B checks/majority.py
 python -B checks/menu_games.py
 python -B checks/slate_scores.py
 python -B checks/graph_scores.py
+python -B checks/rounded.py
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
@@ -24,7 +24,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -109,3 +109,8 @@ feasible: paper/feasible.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/feasible.tex
 	cp tmp/pdfs/feasible.pdf output/pdf/feasible.pdf
+
+rounded: paper/rounded.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/rounded.tex
+	cp tmp/pdfs/rounded.pdf output/pdf/rounded.pdf

@@ -1,0 +1,464 @@
+\def\ManuscriptTitle{What can rounded scores reveal about an electorate?}
+\def\RunningTitle{Learning from rounded scores}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\R}{\mathbb R}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}What can rounded scores reveal\\about an electorate?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A voter scores several alternatives using the same imperfect information about personal circumstances. The scores are functions of a hidden vector of signs. We ask how accurately a voting rule can compensate for errors in perception when the reported numbers themselves are imprecise. At fixed interaction degree a sample linear in the number of active terms suffices for two recovery guarantees. If the contrasts span the active terms, the rule can recover the population's function space up to a relabeling even with a small constant root mean square error per ballot relative to the weakest direction. We bound the loss of welfare and give a second set of forecasts that identifies all interaction orders. With just one contrast, a density assumption and finer precision suffice to identify the space exactly. For additive functions the sufficient and necessary bit counts for recovering all sampled types differ by at most a logarithmic factor at linear sample size.
+
+\section{Reports from the same person}
+A person considering a change of plan might report expected benefits under several alternatives. Uncertainty about the person's own circumstances affects all of these assessments together. A rule that sees the reports in a common order across alternatives can learn from this dependence. Two kinds of error matter. The person may have guessed poorly which circumstances apply. The numbers transmitted to the rule can then be rounded or otherwise corrupted.
+
+Suppose that every person uses three binary traits and every contrast is a sum of a constant, three main effects and three pair interactions. There are eight possible types and seven coefficients per contrast. Seven linearly independent contrasts can reveal the space in which the functions vary. Even with infinitely many people, the space alone need not say which of the six nonconstant terms are the three main effects. This matters whenever someone is more likely to misperceive a product of two traits than a single trait.
+
+We study what additional information suffices for choosing a winner. The first recovery result uses several simultaneous scores and places no distributional assumptions on the utility coefficients. The second uses just one score per person in the extreme case, at the expense of finer precision and an assumption on the coefficient distribution. Both recover scores for types that may never have appeared in the sample. A setting in which only the population mean is required will need less information.
+
+\newpage
+\section{The observation and the target}
+Write $\chi_A(z)=\prod_{j\in A}z_j$ for a product on $p$ signs. Let $\calA$ contain the empty set, all singletons and all subsets of each of its members. Set
+\[
+      q=|\calA|,\quad \max_{A\in\calA}|A|\le k,\qquad
+      x(z)=(\chi_A(z))_{A\in\calA}.
+\]
+We treat $x$ as a row vector. The $q$ characters are an orthonormal basis of a space $\calV$ on the uniform cube. We consider $k\ge1$, $p\ge1$. Constants $c_k,C_k$ are positive, depend only on $k$ and can change between statements.
+
+There are $n$ independent uniform proxies $z_i$. The voter sees a forecast for each of $d$ alternatives relative to a fixed reference. Their exact matrix of forecasts and the reported matrix are
+\begin{equation}\label{eq:model}
+     Y=XB,\qquad X_{i,:}=x(z_i),\qquad
+     \norm{\widetilde Y-Y}_F\le\sqrt n\,\varepsilon .
+\end{equation}
+The matrix $B\in\R^{q\times d}$ contains the coefficients of the contrasts in columns. $F$ denotes the Frobenius norm. Only $\widetilde Y$ is observed. Errors may depend on everything else in the experiment. Rounding each score to the nearest multiple of $\Delta$ permits $\varepsilon=\sqrt d\,\Delta/2$.
+
+\lab{Perception.} Given the proxies, suppose the true signs of voter $i$ are obtained by retaining each sign independently with probability $r_i$ and drawing a new fair sign otherwise. A specified list of rates is assigned by a uniform random permutation independent of the proxies and coefficient table. The conditional welfare vector given the proxies and table, before learning this assignment, is
+\begin{equation}\label{eq:target}
+     w=n^{-1}\mathbf 1^\top X D_m B,\qquad
+     (D_m)_{AA}=m_{|A|},\qquad m_j=n^{-1}\sum_i r_i^j,\quad m_0=1 .
+\end{equation}
+Independence multiplies each product by the appropriate power of the rate. Averaging the hidden assignment gives the empirical moment \cite{shared}. The comparison below is pointwise in this target, including when the errors are chosen adversely. It evaluates the original conditional target throughout. The error mechanism supplies no further conditioning information to this benchmark. The reference has score zero. A vector estimate with maximum error $u$ gives conditional welfare loss at most $2u$ on choosing a maximizer. A lead larger than $2u$ guarantees the exact winner.
+
+\lab{Labels.} A relabeling is a bijection of cubes carrying the space of possible functions on one onto that on the other by composition. With a known family it is a permutation preserving $\calV$. Its matrix in the character bases is orthogonal. Constant functions are always preserved. When the relabeling preserves each order as well, \eqref{eq:target} is unchanged if we relabel the proxies and express all functions in the new basis.
+
+\newpage
+\section{Simultaneous contrasts}\label{sec:rich}
+Write $s$ and $L$ for the least and greatest singular values of $B$ as a map from row coefficients to reports. Thus $s>0$ requires $d\ge q$. A known constant column can be appended to the observations and included in this condition. Define
+\[
+                R=\norm X_{\op}/\sqrt n,\qquad \eta=\varepsilon/s.
+\]
+Here and below $\op$ denotes the Euclidean operator norm. $1\le R\le\sqrt q$.
+
+\begin{theorem}[Stable recovery from a common set of ballots]\label{thm:rich}
+Suppose $s>0$, $\eta\le c_k$ and $n\ge C_k(q+\log(1/\delta))$ with $0<\delta<1$. With probability at least $1-\delta$ over the proxies the following statements hold simultaneously for all such coefficients and errors.
+
+Given $k$ and $\varepsilon$, a finite search recovers $q,p$ and a family $\calA'$ with a relabeling to the true family. It returns a design $X'$ and fitted coefficients $B'$. For a single orthogonal matrix $G$ representing this relabeling,
+\begin{align}
+ \norm{X'G-X}_F/\sqrt n &\le C_k R\eta ,\label{eq:design}\\
+ \norm{B'-GB}_F &\le C_k\varepsilon . \label{eq:fit}
+\end{align}
+The root mean square error over the entire uniform population of forecast vectors is therefore at most $C_k\varepsilon$. The fraction of sampled voters assigned an incorrect type in these labels is at most $C_k R^2\eta^2$.
+
+If the family is known, restrict the search to it. For any matrix $D$ of operator norm at most one commuting with every relabeling, use $n^{-1}\mathbf1^\top X'DB'$ in place of $n^{-1}\mathbf1^\top XDB$. The Euclidean error is at most
+\begin{equation}\label{eq:risk}
+                         C_k\left(R\varepsilon+L\min\{R\eta,R^2\eta^2\}\right).
+\end{equation}
+This holds for all such matrices at once.
+\end{theorem}
+
+In particular the constant projection always qualifies and gives the population mean. So does any common multiplier on all nonconstant orders. For all terms through an odd degree $k\le p-2$, every $D_m$ qualifies. For a full even degree in this range, one can require $m_{2j-1}=m_{2j}$ for every pair \cite{completion}. We give a way to recover all weights for arbitrary families in Section~\ref{sec:pilot}.
+
+The factor $R$ is bounded by $2$ except with probability at most $q(e^3/4^4)^{n/q}$ by the matrix Chernoff bound \cite{tropp}. Indeed each independent row outer product is positive semidefinite of norm $q$ and expectation $I_q$. Thus a sample of order $q\log(q/\delta)$ gives a dimension-free factor with high probability. The linear sample statement keeps the actual factor $R$.
+
+\newpage
+\section{How to recognize a product of hidden signs}\label{sec:round}
+A sampled column of $X$ takes values in $\signs$. The difference of two sign columns divided by two takes values in $\{-1,0,1\}$. We will need to recognize both alphabets. We give the details because the distinction between a small average error and an incorrect label at even one voter affects the required precision.
+
+\subsection{Stability on the population}
+For either alphabet $A$ let $P_A(t)=\prod_{a\in A}(t-a)$. Norms of functions below use the uniform population measure. The following is a form of low-degree finite-alphabet stability, related to the Kindler--Safra theorem and its extensions \cite{dfh}. We prove the version used here directly.
+
+\begin{lemma}[Rounding a polynomial]\label{lem:round}
+If $f\in\calV$ and $u=\norm{P_A(f)}_2\le c_k$, there is an $A$-valued $h\in\calV$ with $\norm{f-h}_2\le C_k u$. Each coefficient of $h$ is a multiple of $2^{-k}$. In particular there are at most $(C_k q)^{C_k}$ such $h$.
+\end{lemma}
+\begin{proof}
+A degree $l$ polynomial $a$ on independent fair signs satisfies $\norm a_4\le3^{l/2}\norm a_2$. For completeness, split off a sign in $a=b+z_j c$. The fourth moment is at most $\norm b_4^4+6\norm b_4^2\norm c_4^2+\norm c_4^4$. Thus $\norm a_4^2\le\norm b_4^2+3\norm c_4^2$. Induction on the number of signs proves the assertion since $c$ has degree at most $l-1$.
+
+Let $\partial_j f$ be the half-difference in sign $j$ and $I_j=\norm{\partial_j f}_2^2$. Write $W=P_A(f)$, of degree at most $3k$ after multilinear reduction. When $I_j$ and $u$ are sufficiently small,
+\begin{equation}\label{eq:derivative}
+                         I_j\le C_k\norm{\partial_j W}_2^2 .
+\end{equation}
+Indeed choose disjoint short intervals of radius $a<1/5$ about the roots, with $|P_A'|$ bounded below on each. The probability that either value of $f$ at the two ends of the $j$-edge lies outside these intervals is at most $C u^2$, since $|P_A|$ has a positive minimum off their interiors. The probability that $|\partial_j f|>a$ is at most $I_j/a^2$. Off both events the two values lie in the same interval. The mean value theorem bounds $|\partial_j f|$ there by a constant times $|\partial_j W|$. On their union the contribution to $I_j$ is at most
+\[
+                    3^{k-1}I_j (Cu^2+I_j/a^2)^{1/2}
+\]
+by the fourth moment bound. For small $u,I_j$ this is at most $I_j/2$.
+
+\newpage
+\subsection{Rounding on a bounded number of coordinates}
+The sum of the squared derivative norms of any degree $l$ polynomial is at most $l$ times its squared norm by character expansion. Also $\norm f_2\le C$ since $|t|\le C(1+|P_A(t)|)$. Hence only $C_k$ indices have $I_j$ above the fixed threshold used in~\eqref{eq:derivative}. Retain them and average $f$ over the remaining signs to obtain $f_0$. Summing~\eqref{eq:derivative} bounds $\norm{f-f_0}_2^2$ by $C_k u^2$.
+
+The pointwise inequality $\dist(t,A)\le C|P_A(t)|$ follows from the simple roots and growth at infinity. Thus $f_0$ rounded to the nearest member of $A$ is a function $h$ on at most $C_k$ signs with $\norm{f-h}_2\le C_k u$. Every coefficient of $h$ is an integer multiple of $2^{-C_k}$ for a suitable integer $C_k$. A coefficient outside $\calA$ would therefore violate the error bound for small enough $u$. This proves $h\in\calV$.
+
+In the zero-one coordinates $(1+z_j)/2$ the multilinear coefficients of an integer-valued function are integers, by successive differences. Its degree is still at most $k$. Switching back gives the claimed mesh $2^{-k}$. Since $\norm h_2\le1$, at most $4^k$ coefficients can be nonzero, giving the count.
+\end{proof}
+
+\subsection{One sample tests all polynomials}
+Call a design regular if the following empirical frequencies differ from their uniform probabilities by at most $\tau_k$, a sufficiently small positive constant depending only on $k$.
+\begin{enumerate}
+\item For every $f\in\calV$ and $a\ge0$, test $|f|>a$ and $|P_A(f)|>a$ for the two alphabets.
+\item For any three sign-valued members $h_1,h_2,h_3$ of $\calV$, test $h_1h_2\ne h_3$.
+\end{enumerate}
+These are finite tests on a finite cube. In the first part one may enumerate orders and ties among the function values by linear inequalities, then test the allowable cut points. Equivalently use real polynomial feasibility on each proposed subset.
+
+\begin{lemma}[Regular samples]\label{lem:regular}
+A random design is regular except with probability at most $\delta$ for $n\ge C_k(q+\log(1/\delta))$. On a regular design,
+\begin{enumerate}
+\item the least singular value of $X$ is at least $c_k\sqrt n$,
+\item if $v\in A^n$ and $\norm{Xb-v}_2\le t\sqrt n$ for $t\le c_k$, then the polynomial with coefficients $b$ is within population $L^2$ distance $C_k t$ of an $A$-valued member of $\calV$.
+\end{enumerate}
+\end{lemma}
+
+\newpage
+\begin{proof}
+For the probability bound, on any $N\ge q+1$ points a single affine halfspace on the $q$ character coordinates gives at most $(eN/(q+1))^{q+1}$ subsets by the halfspace dimension and Sauer's lemma \cite{vc}. Each first test is a Boolean combination of at most a constant number of such cuts, since the scalar polynomial has bounded degree. The second tests have at most $(C_k q)^{C_k}$ possibilities by Lemma~\ref{lem:round} applied with $u=0$.
+
+To see the sample size directly, take an independent sample of the same size. If some frequency misses by more than $\tau_k$, fix a witnessing set. With conditional probability at least $1/2$ its second frequency misses the truth by at most $\tau_k/2$, by Chebyshev's inequality for large enough $n$. Randomly exchanging the two observations in each of $n$ pairs preserves the joint law. Given the paired points each fixed subset of the $2n$ positions has chance at most $2\exp(-n\tau_k^2/8)$ of a frequency difference above $\tau_k/2$ by the exponential bound for independent signs. Multiply by twice the preceding subset count on $2n$ points. Since $q\log(Cn/q)$ is arbitrarily small compared with $n$ for $n/q$ sufficiently large, the result follows.
+
+For any nonzero polynomial $W$ of degree at most $3k$,
+\[
+       \Prob\{|W|>\norm W_2/2\}\ge (3/4)^2 3^{-6k}=:\rho_k
+\]
+by Cauchy--Schwarz on that event and the fourth moment bound. For $W=f$ or $P_A(f)$ the empirical fraction is at least $\rho_k/2$ if $\tau_k<\rho_k/2$. The first choice gives the singular value assertion by orthonormality. For the second choice take $f$ with coefficients $b$. On all but at most a $\rho_k/4$ fraction of sampled rows the distance to the supplied alphabet value is at most $2t/\sqrt{\rho_k}$. On these rows $|P_A(f)|\le C_k t$ for $t\le c_k$. The two sets intersect, giving $\norm{P_A(f)}_2\le C_k t$. Lemma~\ref{lem:round} now applies.
+\end{proof}
+
+\begin{corollary}[Separation in the sample]\label{cor:separate}
+Let $P$ be the orthogonal projection onto the column space of a regular design $X$. If $v\in A^n$ and $\norm{(I-P)v}_2\le c_k\sqrt{n/q}$, then $v$ is the exact sample of an $A$-valued function in $\calV$ provided also $\norm{(I-P)v}_\infty<1/2$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:regular} to the least squares fit. The population coefficient error is at most $C_k c_k/\sqrt q$. Evaluation at any row increases it by at most $\sqrt q$, so choose $c_k$ small enough to keep this difference below $1/2$. Distinct alphabet values differ by at least one.
+\end{proof}
+
+\newpage
+\section{Recovering the population labels}\label{sec:identify}
+\begin{proof}[Proof of Theorem~\ref{thm:rich}]
+Search over all regular designs $X'$ of degree at most $k$ with $q'\le n$ columns that fit the reports to the accuracy in~\eqref{eq:model}. Use least squares in each design. There are finitely many candidates since every trait requires a singleton. Minimize $q'$, then maximize the number $p'$ of traits, then minimize $\norm{X'}_{\op}$. Resolve any remaining ties in a fixed order. On failure return a fixed default. Work on the event that the true design is regular, so it qualifies.
+
+For any fit $B'$ we have $\norm{X'B'-XB}_F\le2\sqrt n\,\varepsilon$. The matrix $XB$ has $q$ positive singular values each at least $c_k s\sqrt n$. Therefore $q'=q$ at the selected design when $\eta$ is sufficiently small. In particular $p'\ge p$.
+
+Let $J=(X')^+ X$ be the least squares coefficient matrix for fitting the columns of $X$ on $X'$. Multiplying the previous residual by a right inverse of $B$ of norm $1/s$ gives
+\begin{equation}\label{eq:near}
+                     \norm{X'J-X}_F\le2\sqrt n\,\eta .
+\end{equation}
+Apply Lemma~\ref{lem:regular} separately on $X'$ to each column. Let $h_A$ be the resulting sign function on the primed cube for column $A$ of $X$, and $G$ the matrix of their coefficients. Sum the squared bounds to get
+\begin{equation}\label{eq:G}
+                        \norm{J-G}_F\le C_k\eta .
+\end{equation}
+The constant column gives the constant one.
+
+\lab{The columns fit together.} Each $h_A$ agrees with the corresponding column of $X$ on all but a fraction $C_k\eta^2+\tau_k$ of the rows after adjusting $C_k$. Indeed the fitted column misses the original sign by at least $1/2$ on at most $16\eta^2$ of the sample by~\eqref{eq:near}. The fit and $h_A$ differ by more than $1/2$ on a population fraction at most $4\norm{J-G}_F^2$, hence on at most that fraction plus $\tau_k$ of the sample. The remaining rows have the required sign.
+
+For $j\in A$, $h_A=h_{A\setminus\{j\}}h_{\{j\}}$ now holds except on a population fraction at most $C_k\eta^2+4\tau_k$, using the second regularity test. A nonzero polynomial of degree at most $2k$ is nonzero on at least a $2^{-2k}$ fraction. Fix every sign outside a highest-degree term. Its coefficient remains nonzero so at least one assignment on the term gives a nonzero value. Choosing constants small enough proves the product identity everywhere.
+
+\newpage
+\subsection{Why every type is identified}
+Consequently for every primed input $z'$,
+\[
+               x'(z')G=x(\phi(z')),\qquad
+               \phi(z')=(h_{\{1\}}(z'),\ldots,h_{\{p\}}(z')).
+\]
+To see that $G$ is invertible, suppose $Gu=0$ for a unit vector $u$. At least a $\rho_k/2$ fraction of the true rows have $|x(z_i)u|>1/2$. But $\norm{Ju}_2\le C_k\eta$ by~\eqref{eq:G}. On the primed design $|x'(z'_i)Ju|>1/4$ on at most a $C_k\eta^2+\tau_k$ fraction by regularity and the second moment. The fraction where $|(X-X'J)_{i,:}u|>1/4$ is at most $64\eta^2$. For sufficiently small $\tau_k$ followed by sufficiently small $\eta$ this is a contradiction.
+
+Since $G$ is invertible and the primed singletons distinguish types, $\phi$ is injective. Hence $p'\le p$, giving equality and bijectivity by our search order. The uniform measure is preserved, so $G^\top G=I_q$ by orthonormality in both cubes. In particular the search gives $\norm{X'}_{\op}\le \sqrt n R$.
+
+\lab{Error bounds.} Equations~\eqref{eq:near} and~\eqref{eq:G} give~\eqref{eq:design} by the triangle inequality. Each incorrect type costs at least four in squared row distance.
+
+\lab{A common set of correctly matched rows.} To bound the error of the coefficients, we need a small exceptional fraction simultaneously across all $q$ columns. The bound involving $R$ might be too large here. A random linear combination removes this difficulty.
+
+Put $H=J-G$, and draw an auxiliary standard Gaussian vector $u\in\R^q$. On each row with $\norm{x'(z'_i)H}_2>1$, the probability of $|x'(z'_i)H u|>1$ is at least $\Pr\{|N(0,1)|>1\}>1/4$. For each fixed $u$, regularity and the population second moment bound the fraction passing that last test by $\norm{Hu}_2^2+\tau_k$. Averaging over $u$ gives
+\[
+         \frac1n\#\{i:\norm{x'(z'_i)H}_2>1\}
+                    \le4\left(\norm H_F^2+\tau_k\right).
+\]
+The fraction where $\norm{(X'J-X)_{i,:}}_2\ge1$ is at most $4\eta^2$. All other rows agree exactly after relabeling since distinct sign rows differ by at least two. Choose $\tau_k$ and then the tolerance on $\eta$ small enough to make the total exceptional fraction less than $\rho_k/4$.
+
+\newpage
+\subsection{Estimating a table when some voters are misidentified}
+Let $S$ consist of the matched rows. On this set
+\[
+   \norm{X'_S(B'-GB)}_F=\norm{X'_S B'-X_S B}_F
+                            \le 2\sqrt n\,\varepsilon .
+\]
+For every unit coefficient vector the corresponding polynomial on the primed cube exceeds $1/2$ in absolute value on at least a $\rho_k/2$ fraction of the sample. At least $\rho_k n/4$ such evaluations remain in $S$. Thus $X'_S$ still has least singular value at least $c_k\sqrt n$. This proves~\eqref{eq:fit} and the population error bound, by orthonormality. The argument applies to any fit within the allowed error at the selected design.
+
+For the welfare calculation, whenever $D'G=GD$ and the two operators have norm at most one, write
+\[
+ X'D'B'-XDB=X'D'(B'-GB)+(X'G-X)DB .
+\]
+The root mean square bounds on these terms are $C_k R\varepsilon$ and $C_k LR\eta$, respectively. The second term is supported on at most a $C_k R^2\eta^2$ fraction of the rows. Its row mean is therefore bounded by the root mean square times $\min\{1,C_k R\eta\}$ by Cauchy--Schwarz. For an invariant operator on a specified family use $D'=D$.
+\end{proof}
+
+\begin{corollary}[Population correction at the reporting precision]\label{cor:blend}
+Suppose all nonconstant orders have the same multiplier $a\in[0,1]$. Use
+\[
+             a n^{-1}\mathbf1^\top\widetilde Y+(1-a) B'_{\emptyset,:}.
+\]
+Under Theorem~\ref{thm:rich}, its Euclidean error for the target~\eqref{eq:target} is at most $C_k\varepsilon$ simultaneously for all $a$. This conclusion needs neither the family nor a second forecast.
+\end{corollary}
+\begin{proof}
+A row average of the reported errors has norm at most $\varepsilon$. Under every relabeling the constant coefficient is the same population average, so its estimated value has error bounded by~\eqref{eq:fit}. Combine the two bounds.
+\end{proof}
+Neither the empirical operator norm nor the largest singular value enters the last error bound. The lower bound on the weakest direction relative to the reporting error is still needed for reconstruction.
+
+\lab{Exact labels at higher precision.} With the same search, all sampled labels are correct if $C_k R\eta\sqrt n<2$. Alternatively assume a bound $\varepsilon$ on the Euclidean error of every row and require such fits. Then $X'B' B^+$ approximates $X$ within $2\eta$ on each row. Its coefficient matrix differs from $J$ by at most $C_k\eta$ in Frobenius norm by applying $(X')^+$ to the difference of predictions. Evaluation of~\eqref{eq:G} on a row costs at most $\sqrt q$. Thus every row agrees if $\eta<c_k/\sqrt q$.
+
+\newpage
+\section{Which orders can be calibrated?}\label{sec:pilot}
+Suppose each voter supplies a second forecast vector. It gives the expected contrast if each proxy sign were kept with probability $1/2$ and otherwise refreshed independently. The same calculation that gave the welfare formula gives the second exact matrix
+\[
+      Y_* = X D_* B,\qquad (D_*)_{AA}=2^{-|A|}.
+\]
+The second reported matrix has its own error at most $\varepsilon\sqrt n$ in Frobenius norm. The thinning rate is fixed and known. This input consists of conditional expectations. One fresh random draw of all proxy signs does not in general satisfy the small error hypothesis.
+
+\begin{theorem}[Identifying all orders]\label{thm:pilot}
+Under the conditions of Theorem~\ref{thm:rich}, with both sets of forecasts and a sufficiently small constant $c_k$, the active family is recovered up to permutation of the trait names. The labeling is correct up to a permutation and sign changes of traits and the sampled errors bounded in~\eqref{eq:design}. The welfare error in~\eqref{eq:risk} holds for every list of rates simultaneously, even with the family initially unknown.
+\end{theorem}
+\begin{proof}
+In the previous search insist that both sets of forecasts fit with the same $B'$ and separate error bounds. This requires only a finite set of convex feasibility tests. The previous proof still applies to the selected fit, with the same $J$ and $G$. The second fit gives
+\[
+      \norm{D_*'B'-J D_* B}_F\le C_k\varepsilon,\qquad
+      \norm{B'-J B}_F\le C_k\varepsilon.
+\]
+Subtract the second residual after applying $D_*'$. Right multiplication by $B^+$ and~\eqref{eq:G} yield
+\[
+                     \norm{D_*'G-GD_*}_F\le C_k\eta .
+\]
+An entry of $G$ is a coefficient of a sign-valued degree-$k$ polynomial. By Lemma~\ref{lem:round} any nonzero entry has magnitude at least $2^{-k}$. Distinct diagonal values differ by at least $2^{-k}$. Thus the last matrix difference is exactly zero. This means $G$ only connects equal orders.
+
+The image of a singleton is now a linear form $\sum a_j z'_j$ taking only the values $\pm1$. Squaring and comparing coefficients gives $\sum a_j^2=1$ and $a_i a_j=0$ for distinct indices. Orthogonality of the images makes them a signed permutation. The product identities from Section~\ref{sec:identify} carry the entire family along that permutation. Since $D'_m G=GD_m$ for every moment vector, the claimed bound follows.
+\end{proof}
+
+The argument permits any known set of multipliers with distinct values on the active orders. The separation of these values changes the tolerance. With a common multiplier on all nonconstant terms the extra forecasts are unnecessary.
+
+\newpage
+\section{Precision for identifying every voter}\label{sec:limits}
+The next result concerns exact type assignments. It does not imply an equally stringent requirement on a voting rule that returns only the winning alternative.
+
+\begin{theorem}[Sharp assignment scales]\label{thm:scales}
+Take all linear terms, $q=p+1$, $d=q$ and $n=\lceil C q\rceil$ for any sufficiently large fixed $C$. Restrict to coefficient tables with all singular values in $[1/2,2]$. Allow a common relabeling of types. As $q$ tends to infinity,
+\begin{enumerate}
+\item for root mean square ballot error $\varepsilon$, no procedure can improve the order $\varepsilon^2$ of the incorrect fraction uniformly for $1/\sqrt n\le\varepsilon\le c$,
+\item for maximum Euclidean error per ballot, a constant times $1/\sqrt q$ is sufficient and necessary in order for exact assignment with high probability, in the sense that small constants suffice and a sufficiently large constant precludes this guarantee.
+\end{enumerate}
+The lower bounds hold with positive probability bounded away from zero for some fixed table at each size, allowing adversarial errors. The constants may depend on $C$.
+\end{theorem}
+
+\begin{proof}
+The upper bounds follow from Theorem~\ref{thm:rich} and the final observation of Section~\ref{sec:identify}. Here $R$ is bounded with high probability by the elementary net estimate below.
+
+For the first lower bound fix $B=I_q$. Pair every assignment $X$ with $X'$ obtained by flipping the first trait on the first $h=\lfloor n\varepsilon^2\rfloor$ rows. Supply the midpoint of their tables in both cases. It obeys the error bound. The two designs have the same distribution. With high probability every nonidentity relabeling changes at least $n/4$ rows of $X$. Indeed relabelings of linear functions are signed permutations, by the squaring argument. A changed singleton disagrees with the original on at least half the cube. Apply a binomial tail bound to each of at most $2p^2$ comparisons. For $h\le n/8$ the distance between the paired assignments, minimized over relabelings, is therefore $h$ rows. This distance obeys the triangle inequality since relabeling acts by isometries. At least one assignment incurs $h/2$ errors or more under the same output. Pairing gives the claim, including for a randomized output coupled with the same random seed.
+
+\newpage
+\subsection{Spreading one changed sign across the other ballots}
+For the maximum error lower bound use $h=1$. With probability tending to one there is a vector $w$ such that
+\begin{equation}\label{eq:expose}
+        x'_1w=1,\qquad \max_{i>1}|x'_iw|\le C_1/\sqrt q,\qquad
+                         \norm w_2\le C_2/\sqrt q .
+\end{equation}
+Here $x'_i$ is row $i$ of $X'$. We give a short proof using the random-matrix net argument of \cite{bd}. All constants in this proof may depend on $C$.
+
+Delete the intercept from $X'$ to get a matrix $U$ of independent signs. With high probability $\norm U_{\op}\le K\sqrt q$. Indeed for fixed unit vectors $v,u$, $v^\top Uu$ has tail at most $2\exp(-t^2/2)$ at $t$ by the signs' exponential moments. Take $1/4$-nets of the two unit spheres, of sizes at most $9^n,9^p$ by packing balls. The supremum over the nets is at least half the norm. A union bound proves the assertion. Adding back the intercept costs at most $\sqrt n$, also giving the asserted bound on $R$.
+
+For a fixed unit $v\in\R^n$, the entries of $U^\top v$ are independent with second moment one and fourth moment at most three. Each has probability at least $3/16$ of exceeding $1/2$ in absolute value. A binomial tail gives $\norm{U^\top v}_2\ge a\sqrt q$ except with probability $\exp(-bq)$ for absolute $a,b>0$ and large $q$. For every support of size $l=\lfloor\alpha q\rfloor$ take an $a/(2K)$-net on its sphere. The total count is at most
+\[
+                       (en/l)^l(1+4K/a)^l .
+\]
+Choose $\alpha$ small so that this is below $\exp(bq/2)$. Extension from the nets gives a simultaneous lower bound $(a/2)\sqrt q$ for every such unit vector.
+
+If $(X')^\top v=0$, retain its $l$ largest entries in magnitude. The discarded part has norm at most $\norm v_1/\sqrt l$, by bounding each discarded entry by $\norm v_1/l$. The two norm bounds on $U^\top$ imply the retained part has norm at most $2K/a$ times the discarded norm. Thus $\norm v_1\ge c\sqrt q\,\norm v_2$. In particular representing $x'_1$ by other rows requires total absolute coefficient at least $c\sqrt q-1$. By linear programming duality, maximizing $x'_1 w$ subject to $|x'_i w|\le1$ for $i>1$ gives precisely the minimum such cost. The remaining rows have least singular value at least $c'\sqrt n$ by Lemma~\ref{lem:regular} with high probability. Rescale the dual optimizer to obtain~\eqref{eq:expose}, including the last norm bound.
+
+\newpage
+\subsection{Keeping the coefficient table independent of the voters}
+Write $e$ for the coordinate of the changed trait, so $x'_1-x_1=t e^\top$ with $t=\pm2$. Use tables $B(u)=I_q+ue^\top$ and put
+\[
+                 u'=u-t(1+e^\top u)w.
+\]
+Then $X' B(u')$ and $XB(u)$ agree on the first row and differ by at most $3C_1/\sqrt q$ on each remaining row whenever $\norm u_2\le 1/2$. The table for the second design can thus generate exactly the reports of the first.
+
+It remains to exclude the possibility that the second table is exceptional for each particular design. Give $u$ a centered Gaussian law with covariance $I_q/(100q)$ conditioned on $\norm u_2\le1/2$, independent of the design. Every such table has the required singular values. Conditional on a good pair of designs choose $w$ deterministically. The displayed affine transformation has absolute Jacobian $|1-t e^\top w|$ between $1/2$ and $2$ for large $q$. With probability bounded below by a positive constant, $\norm u_2\le1/4$ and $|w^\top u|\le K'/q$ for sufficiently large fixed $K'$, by the Gaussian second moments and~\eqref{eq:expose}. On this set $\norm{u'}_2\le1/2$ and
+\[
+                    q\,\big|\norm{u'}_2^2-\norm u_2^2\big|\le K''
+\]
+for a constant $K''$. Thus the prior density at $u'$ times the Jacobian is at least a fixed positive multiple of the density at $u$.
+
+Compare the risk for unperturbed reports at $(X,u)$ with that at $(X',u')$ when the latter transmits the former reports. The second error strategy uses the inverse affine map on this paired set and zero errors elsewhere. For a common output at least one exact assignment fails, since the two assignments are distinct even up to relabeling. Integrate over the displayed set and the good designs, changing variables in the second risk. The sum of the two prior failure probabilities is bounded below by a positive constant. Some fixed table and allowed errors must therefore have at least half that lower bound. This proves the result.
+\end{proof}
+
+The first example uses the identity table, which would reveal every sign from exact reports. The second allows a small unknown change in the table. The errors can then be spread across many ballots even though the two explanations disagree on just one person's type.
+
+\newpage
+\section{A single rounded score and intermediate numbers of contrasts}\label{sec:scalar}
+If $d<q$, no table can satisfy the full rank condition. A different argument permits even $d=1$ when the reports have enough precision. Here the rule knows $q$. For every subset of $l$ entries of $B$, suppose the conditional joint density of these entries given the rest is bounded by $H^l$, and $B$ is independent of the proxies. Independent continuous entries with densities bounded by $H$ suffice. All that is needed below is this bound for the particular rectangular submatrices selected in the proof.
+
+\begin{theorem}[Precision for recovering the sampled space]\label{thm:scalar}
+Take $n\ge C_k(q+\log(1/\delta))$ and $d\ge1$. The exact column space of $X$ is recovered from the rounded reports with probability at least $1-\delta$ over the proxies and coefficients if
+\begin{equation}\label{eq:precision}
+ \varepsilon\le
+ \frac{c_k}{H q^2\sqrt n}\,
+ \exp\left(-\frac{C_k(n+q\log(2n))+\log(4/\delta)}{d}\right).
+\end{equation}
+The event is simultaneous over all errors satisfying~\eqref{eq:model}. One may recover the entire population space and the assignment of each sampled voter up to a relabeling. The population root mean square forecast error is at most $C_k\varepsilon$. For a specified family and any invariant calibration from Theorem~\ref{thm:rich}, the error in the welfare vector is at most $C_k R\varepsilon$.
+\end{theorem}
+
+For linear sample size and fixed failure probability, the leading term in the sufficient number of bits after the binary point is of order $q\log q/d$. The range of the reported numbers must also be accounted for when bounding the total bit count. Unlike a union bound over independent assignments to all voters, this uses the number of independent directions in which a proposed explanation disagrees with the true space.
+
+\lab{Decoder.} Enumerate the spaces of dimension $q$ spanned by sign columns in $\R^n$. Select a space minimizing the Frobenius norm of the residual of $\widetilde Y$ after projection. Ties may be resolved arbitrarily. The algorithm makes no efficiency claim. With exact data, absolute continuity alone gives recovery by a finite union bound \cite{completion}. We next quantify how close a wrong space can come.
+
+\newpage
+\subsection{Counting competing explanations}
+Fix a regular $X$. Write $P$ for projection onto its columns. For a matrix $Z$ of $q$ independent sign columns, let $U$ be their span and $P_U$ its projection. Below, independence of columns means linear independence. Let
+\[
+ E=(I-P)Z,\qquad \alpha=\frac{a_k}{q+1},\qquad
+ r=\#\{j:\sigma_j(E)>\alpha\}
+\]
+for a sufficiently small constant $a_k>0$. A space may have several bases and we allow it to be counted at several values of $r$.
+
+\begin{lemma}[Counting by singular values]\label{lem:count}
+If $U\ne\operatorname{im}X$ then $r\ge1$. For $r\ge1$ the number of possible spaces at this value is at most
+\[
+                        \exp\{C_k r(n+q\log(2n))\}.
+\]
+For each such space $(I-P_U)X$ has at least $r$ singular values at least $c_k/q^{3/2}$.
+\end{lemma}
+
+\begin{proof}
+If $r=0$, every residual column has norm at most $\alpha$. Corollary~\ref{cor:separate} puts every sign column of $Z$ in the true space, hence the spaces coincide.
+
+For positive $r$ project the residuals onto their first $r$ left singular directions. Each residual moves by at most $\alpha$. Among the projected columns choose $r$ of greatest parallelotope volume. Every projected column is a combination of these with coefficients of magnitude at most one, by replacing one column at a time in the determinant. Thus every original residual lies within $(r+1)\alpha\le a_k$ of the span $W$ of the corresponding $r$ \emph{original} residuals. There are at most $2^{nr}$ choices for their original sign columns and hence for $W$.
+
+For fixed $W$, cover its radius-$\sqrt n$ ball by at most $(1+2\sqrt n/a_k)^r$ balls of radius $a_k$ using a maximal separated set. Each residual is within $2a_k$ of some center because it has norm at most $\sqrt n$. For two sign vectors $v,v'$ assigned to a common center, the ternary vector $(v-v')/2$ has residual norm at most $2a_k$. Choosing $a_k$ small, Corollary~\ref{cor:separate} applies since $n\ge q$. Fixing one representative at the center, Lemma~\ref{lem:round} allows only $(C_k q)^{C_k}$ choices for this exact difference, hence for the sign column. This count applies even to a center containing no column of $X$.
+
+\newpage
+\subsection{From distances between spaces to precision}
+Taking the $q$ columns in order gives the upper bound
+\[
+           2^{nr}\left[(1+2\sqrt n/a_k)^r(C_k q)^{C_k}\right]^q ,
+\]
+which implies the count.
+
+Finally let $Q_X,Q_Z$ be orthonormal column bases of the two spaces. The squared singular values of $(I-P)Q_Z$ are the eigenvalues of $I-Q_Z^\top P Q_Z$, and similarly with the roles reversed. They agree because $Q_X^\top Q_Z$ and its transpose have the same singular values. Therefore
+\[
+ \sigma_r((I-P_U)X)
+     \ge \sigma_q(X)\frac{\sigma_r((I-P)Z)}{\norm Z_{\op}}
+     \ge c_k\sqrt n\,\frac{\alpha}{\sqrt{nq}} .
+\]
+This gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalar}]
+Work on a regular sample, using $\delta/2$ for its failure probability. If a wrong space fits as well as the true one, then $\norm{(I-P_U)XB}_F\le2\varepsilon\sqrt n$. Take the first $r$ right singular vectors of $(I-P_U)X$ as rows of a matrix $V$. The preceding lemma implies
+\[
+                      \norm{VB}_F\le C_k q^{3/2}\sqrt n\,\varepsilon .
+\]
+Since $VV^\top=I_r$, Cauchy--Binet gives an $r$-column minor of absolute determinant at least $\binom qr^{-1/2}\ge q^{-r/2}$. Condition on all but the corresponding $r$ rows of $B$. The map to $VB$ is affine with absolute Jacobian at least $q^{-rd/2}$. Bounding the ball by a box and using the density bound gives conditional probability at most
+\[
+                          (C_k H q^2\sqrt n\,\varepsilon)^{rd}.
+\]
+Sum over the spaces in Lemma~\ref{lem:count} and over $r=1,\ldots,q$. By~\eqref{eq:precision} with suitable constants this is at most $\sum_{r\ge1}(\delta/4)^r\le\delta/2$. No probability estimate used the error distribution.
+
+Given the correct space, enumerate regular designs with $q$ columns spanning it and maximize $p'$ as in Section~\ref{sec:identify}. In that proof the residual~\eqref{eq:near} is now zero, so $J=G$ exactly. This step uses no rank of $B$. Least squares on $X'$ gives coefficient error at most $C_k\varepsilon$ by Lemma~\ref{lem:regular}. The population and welfare bounds follow as before, now with exact sampled labels.
+\end{proof}
+
+\newpage
+\subsection{A bit lower bound}
+Consider any encoding into at most $b$ bits per score, including variable precision with total codebook size at most $2^{bnd}$. The table $B$ may be given to the decoder. Let $\Gamma$ denote the permutations of the type cube preserving the specified function space. Even a randomized encoding and decoding procedure identifies the entire assignment up to $\Gamma$ with probability at most
+\begin{equation}\label{eq:count}
+                         2^{bnd-np}|\Gamma| .
+\end{equation}
+Indeed condition on $B$ and all independent random seeds. For each possible message, its decoded answer accounts for at most $|\Gamma|$ of the $2^{np}$ equally likely assignments. Each permutation in $\Gamma$ is specified by the images of the $p$ singleton characters. These are sign-valued members of $\calV$, so Lemma~\ref{lem:round} gives $|\Gamma|\le(C_k q)^{C_k p}$.
+
+For all linear terms the exact count is $2^p p!$ by the signed permutation argument. Thus with $n$ proportional to $q=p+1$, success probability at least $1/2$ requires
+\[
+                         bd\ge p-O(\log p).
+\]
+For comparison take independent coefficients uniform on $[-1,1]$ and fixed $\delta$. The scores have magnitude at most $q$. Rounding on a grid of step $2\varepsilon/\sqrt d$ in~\eqref{eq:precision} uses at most
+\[
+                   C\big(q\log(2q)/d+\log(2qd)\big)
+\]
+bits per score. In particular for $1\le d\le q$ the bounds differ by at most a logarithmic factor. One side is a count of all messages. The other uses ordinary coordinatewise rounding. Both refer to the task of recovering assignments up to permutation and orientation of the hidden traits.
+
+\lab{More voters.} The precision condition~\eqref{eq:precision} need not become more stringent for recovering the population space from a larger sample. Under a per-row bound, one can use a fixed initial block to identify it. For labels across the whole electorate one can apply the result to overlapping blocks with common rows of full rank. The common rows identify the linear transformation between any two recovered bases since values there determine a polynomial uniquely. Failure probabilities add over blocks. With a single root mean square bound over the electorate an adversary can concentrate error on the chosen block, so the per-row assumption matters here.
+
+\newpage
+\section{Computations}
+\lab{Exact search on small elections.} Consider eight voters, two traits and all main effects. Condition on seeing all four types. There are
+\[
+              (4^8-4\cdot3^8+6\cdot2^8-4)/8=5{,}103
+\]
+assignments up to the signed permutations. Enumerating sign pairs with the first row positive, removing repetitions by ordering the columns, and testing all four types gives precisely this list. The computation checks that all projection matrices are distinct to nine decimal places.
+
+For each number $d$ of alternatives besides the reference, generate $1{,}200$ assignments and independent standard Gaussian coefficient tables. Round the scores to multiples of $2^{-b}$. Minimize the projection residual over all $5{,}103$ designs and fit the contrasts by least squares. Report ties within $10^{-10}$ in squared residual, choosing the first minimizer. Use $m_1=.4$ in~\eqref{eq:target}. The reference has zero utility.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $b$ & Unique correct space & Wrong winner & Mean welfare loss \\
+\midrule
+1 & 2 & 985 & 16 & .0003171\\
+1 & 4 & 1,147 & 4 & .0000284\\
+1 & 8 & 1,194 & 0 & 0\\
+2 & 2 & 1,179 & 12 & .0002854\\
+2 & 4 & 1,199 & 1 & .0000037\\
+3 & 2 & 1,199 & 26 & .0005859\\
+6 & 2 & 1,200 & 36 & .0010204\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At two fractional bits and one contrast, the correct space failed to be the unique answer in $215$ trials, while the winning option was wrong in only $16$. With six contrasts the correct space was uniquely recovered in every trial at this precision, yet estimating the coefficients still changed $36$ winners. Both outcomes are consistent with the error bounds. Varying $d$ here changes the decision problem as well as the information in a ballot. These comparisons measure the two tasks separately.
+
+With unrounded reports all $4{,}800$ trials recovered the space and winner. The \href{\repo/blob/main/checks/rounded.py}{script} includes the least squares error check on every uniquely recovered space. The \href{\repo/blob/main/results/rounded.csv}{complete table} includes ties, losses and estimated standard errors. The design search and tie tests use floating point arithmetic.
+
+\newpage
+\subsection{Hiding a change of one trait}
+A second calculation implements~\eqref{eq:expose} by linear programming at $n=4q$. Start from $B=I_q$. Change one sign in the first ballot and adjust the second coefficient table as in the proof. Supply the midpoint of the resulting report matrices. The largest error per ballot, called $e$ here, is the same for both explanations. For each $q$ the table gives medians over $24$ independent random designs and the range of singular values of the adjusted tables over those trials.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$q$ & Median $e$ & Median $\sqrt q\, e$ & Singular values\\
+\midrule
+8   & .5294 & 1.497 & $[.239,2.415]$\\
+16  & .3819 & 1.528 & $[.506,1.455]$\\
+32  & .2744 & 1.552 & $[.720,1.308]$\\
+64  & .1917 & 1.534 & $[.803,1.205]$\\
+128 & .1358 & 1.536 & $[.863,1.125]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{\repo/blob/main/results/ambiguity.csv}{individual trials} show the predicted precision scale in this construction. The table at $q=8$ includes examples outside the conditioning interval of Theorem~\ref{thm:scales}. The experiment illustrates the linear program. The change of measure in the proof is needed for an independent table.
+
+\lab{Connections.} Identification from finite-alphabet mixtures has been studied for scalar and multiple measurements \cite{behr}. Binary matrix factorization under Schur independence gives efficient algorithms for sign components \cite{kueng}. Products in a voting model can have identities such as $\chi_A\chi_B=\chi_{A\triangle B}$, and the sign columns may be strongly dependent. Here the allowed ambiguity is determined by the entire population space. The guarantees use finite searches that can grow exponentially with the sample. A fast decoder with comparable guarantees for overlapping interactions remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{shared} \href{\repo/blob/main/output/pdf/shared.pdf}{Optimal voting on a shared utility landscape}. Research draft, 2026.
+\bibitem{completion} \href{\repo/blob/main/output/pdf/completion.pdf}{Voting with unobserved types}. Research draft, 2026.
+\bibitem{tropp} J. A. Tropp. \href{https://arxiv.org/abs/1004.4389}{User-friendly tail bounds for sums of random matrices}, 2012.
+\bibitem{dfh} I. Dinur, Y. Filmus and P. Harsha. \href{https://yuvalfilmus.cs.technion.ac.il/Papers/DFH-ks.pdf}{Low degree almost Boolean functions are sparse juntas}.
+\bibitem{vc} M. Dahleh and S. Mitter. \href{https://web.mit.edu/6.435/www/6_435_L6_2-27.pdf}{Theory of Learning and System Identification, Lecture 6}. MIT, 2007.
+\bibitem{bd} R. Baraniuk, M. Davenport, R. DeVore and M. Wakin. \href{https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/2/436/files/2011/04/baraniuk08si.pdf}{A simple proof of the restricted isometry property for random matrices}, 2008.
+\bibitem{behr} M. Behr and A. Munk. \href{https://arxiv.org/abs/1505.05272}{Identifiability for blind source separation of multiple finite alphabet linear mixtures}, 2017.
+\bibitem{kueng} R. Kueng and J. A. Tropp. \href{https://arxiv.org/abs/1907.13602}{Binary component decomposition II. The asymmetric case}, 2019.
+\end{thebibliography}
+\end{document}
