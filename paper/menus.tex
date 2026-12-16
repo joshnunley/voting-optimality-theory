@@ -1,0 +1,412 @@
+\def\ManuscriptTitle{Optimal voting on finite menus}
+\def\RunningTitle{Optimal voting on finite menus}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Optimal voting on finite menus\par}
+{\sffamily\large\color{slate}Independent ballots with unequal perception\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Two voters approve $A$ and $\{B,C\}$ respectively. All three alternatives tie. If voters may differ arbitrarily in both propensities and accuracy, should the three be equally likely to win? In a model of imperfect perception the answer changes at a sharp threshold. We solve the minimax problem for two voters and three alternatives with unrestricted approval sets. We also obtain exact results for Plurality, Veto and fixed-size approvals. For every electorate size and finite ballot alphabet we reduce the search for a worst electorate to at most one voter law per affinely independent set of ballot scores. This yields a finite optimality certificate for arbitrary randomized rules and a linear program with error quadratic in the mesh of a grid of probabilities, uniformly on the scale of sampling error. The results allow arbitrary restrictions on feasible packages of interacting issues.
+
+\section{A tied election}
+Suppose a person who usually likes $A$ alone occasionally likes $B$ and $C$ instead. Another person always likes $A$. On seeing two complementary ballots it can then be costly to choose from the pair. But suppose instead that one voter always names one alternative while the other sometimes adds a second approval to a permanent favorite. In this case the pair carries the permanent favorite. How should a procedure balance the two possibilities?
+
+The solution gives each member of the pair probability about $.34158$ when perception can be wholly uninformative. The single approval gets the remaining $.31684$. Ordinary uniform ties become optimal when the minimum perception rate reaches $1/7$. The lower bound compares with every rule, including rules that distinguish the two voters and rules that sometimes disregard the approval totals.
+
+\newpage
+\section{Independent reports and an informed comparison}\label{sec:model}
+There are $n$ voters, $M\ge2$ alternatives and a finite ballot alphabet $\calB$ of size $K$. Each ballot $b$ has a score vector $s(b)\in[0,1]^M$. For example, the scores can be
+\begin{itemize}
+\item indicators of all alternatives approved by the voter,
+\item points for the positions on a ranking, or
+\item utilities of the feasible packages on a reported interaction table.
+\end{itemize}
+Rank points in this model specify a relation to welfare. The observation of a ranking alone places no such numerical values on the positions.
+
+Each person has an arbitrary ballot law $p_i$ and rate $r_i\in[r,1]$. Conditional on these types, voters are independent. The posterior mean utility vector of voter $i$ given the ballot $Y_i$ and type is
+\begin{equation}\label{eq:channel}
+            r_i s(Y_i)+(1-r_i)\mu_i,\qquad
+            \mu_i=\sum_{b\in\calB} p_i(b)s(b).
+\end{equation}
+For example, with probability $r_i$ a reported table is correct, and otherwise the true table is an independent draw from that person's law. Equation~\eqref{eq:channel} only specifies conditional means. For a nonconstant binary approval coordinate with matching true and reported marginals, the rate is the correlation. Dependence within the ballot is unrestricted.
+
+Welfare is the mean of individual utilities. A rule sees the ballots and chooses a lottery on the alternatives. Its regret is the difference in expected welfare from an informed decision maker who also knows each person's type. We minimize the largest regret over all fixed lists of types. Equivalently the assignments may be uniformly hidden, with the informed rule knowing the multiset alone. The reason for the equivalence is given next.
+
+\newpage
+\subsection{What the informed rule maximizes}
+Write $C$ for the histogram of ballots. Use
+\[
+   t(c)=\frac1n\sum_b c_b s(b),\qquad
+   \mu=\frac1n\sum_i\mu_i,\qquad
+   a(c)=r t(c)+(1-r)\mu .
+\]
+Put $P_p(c)=\Prob_p(C=c)$ for $p=(p_1,\ldots,p_n)$. The value of the election is
+\begin{equation}\label{eq:program}
+  V=\min_\pi\max_p \calR(\pi,p),\qquad
+  \calR(\pi,p)=\sum_c P_p(c)
+          \left[\max_x a_x(c)-\pi(c)\cdot a(c)\right].
+\end{equation}
+Each $\pi(c)$ ranges over the full simplex. The functions are continuous on compact domains, so both extrema exist.
+
+For completeness, symmetrizing the voters cannot increase worst regret since all permutations of each list are available. Under hidden assignment it preserves performance separately for each list. For the identified benchmark at fixed ballot laws the regret of each rule is convex in the rates, by the maximum of affine functions. Some vertex of $[r,1]^n$ therefore does at least as badly. For each rate-one voter condition on that person's report and replace the ballot law by a point mass there. The rate can now be changed to $r$ without changing any conditional mean. The original vertex regret is an average of regrets at the common floor. For a hidden assignment make the replacements before the uniform permutation. At the common floor the informed decision uses only $a(C)$, available from the list and the ballots. This proves~\eqref{eq:program}, including the version with the weaker benchmark \cite{majority}.
+
+\lab{Score differences.} Adding the same ballot-dependent amount to every coordinate of $s(b)$ has no effect on regret. Thus in the approval example an empty set can be replaced by a full set. The two versions have the same minimax value since any recoded law is permissible and restricting the original problem to nonempty reports gives the converse inequality.
+
+\newpage
+\section{When plain counting is optimal}\label{sec:count}
+Begin with first-choice ballots. Each voter gives a single point to one alternative. Plurality chooses a leader uniformly.
+
+\begin{theorem}[Two first choices]\label{thm:plurality}
+For two voters, every number $M$ of alternatives and every lower bound $r$, Plurality is minimax. Its worst regret is
+\[
+                     (1-r)\frac{M-1}{4M}.
+\]
+One voter naming a fixed alternative and one voting uniformly form a worst electorate.
+\end{theorem}
+\begin{proof}
+Here $\pi(C)=t(C)$, the lottery obtained by sampling a voter uniformly. It maximizes the reported total. Therefore
+\[
+ \calR(\pi,p)\le(1-r)\{\max_x\mu_x-\norm{\mu}_2^2\}.
+\]
+If the largest coordinate is $z$, the expression in braces is at most
+$z-z^2-(1-z)^2/(M-1)$, maximized at $(M+1)/(2M)$. The stated electorate gives this mean. Its fixed favorite always leads or ties, so both bounds are equalities.
+
+Make the fixed favorite and the identity of the fixed voter uniformly random. Conditional on the two reports, the favorite is uniform among the named alternatives, counting a repeated name just once. Plurality maximizes both terms in the resulting posterior welfare. It is optimal for this mixture, which proves the lower bound.
+\end{proof}
+
+For general $n$ and $r=0$, the same random-voter rule has the same worst regret, by taking identical ballot laws of the maximizing mean. The equality $\pi(C)=t(C)$ for Plurality is specific to one or two votes. For two voters reporting any vectors in the probability simplex the formula at $r=0$ still holds. Sample one favorite independently from each vector and use the theorem. At the common floor of zero only the prior means enter the informed choice, and the sampling preserves them.
+
+\newpage
+\subsection{The role of a smallest positive margin}
+Suppose a group of permutations of alternatives acts also on the ballots, carrying $s$ to the corresponding permutation of its coordinates. For a given histogram let $T(c)$ be the leaders by reported total. Let $\Delta$ be the smallest positive difference between a leading total and a lower total, using sums over voters. Assume such a difference occurs. A permutation stabilizes a histogram if it leaves all ballot multiplicities unchanged.
+
+\begin{theorem}[Symmetric leaders]\label{thm:ties}
+Suppose that at every histogram, the permutations stabilizing it act transitively on $T(c)$. If
+\[
+                         r\ge \frac{n}{n+\Delta},
+\]
+choosing uniformly among reported leaders is minimax. Its value is
+\[
+ (1-r)\max_p\E_p\left[
+       \max_{x\in T(C)}\mu_x-\frac{1}{|T(C)|}\sum_{x\in T(C)}\mu_x
+        \right].
+\]
+\end{theorem}
+\begin{proof}
+At the common floor every leader has posterior mean at least as large as every nonleader, since $r\Delta/n\ge1-r$. Average the rule over the group. Move any probability outside the leaders uniformly onto them. This never increases regret and respects symmetry. Transitivity now forces the uniform lottery. Substitution gives the expression.
+\end{proof}
+
+This proves optimality of Plurality and Veto for all electorate and menu sizes when $r\ge n/(n+1)$. In the latter case each ballot awards one point to all but its last choice. In either case alternatives with the same score have the same ballot multiplicity. The same conclusion holds for two voters approving exactly $k$ options each. If the sets intersect, permute their common elements. If they are disjoint, the sets can also be exchanged. Unequal approval sizes need a different argument.
+
+\newpage
+\section{A bound on the number of distinct voter laws}\label{sec:faces}
+Use the $M-1$ score differences $d(b)$ from one reference option. Let $\calH$ be the collection of nonempty subsets $H$ of ballots for which the vectors $d(b)$, indexed by $b\in H$, are affinely independent. Put $D=\dim\operatorname{aff}\{d(b)\}$, so $|H|\le D+1\le M$.
+
+\begin{theorem}[One law per support]\label{thm:support}
+For every anonymous rule, some worst electorate at the common floor has the following properties.
+\begin{enumerate}
+\item Each voter law has support in $\calH$.
+\item Two voters with the same support have the same law.
+\end{enumerate}
+Thus at most $|\calH|$ distinct laws are needed, independently of the number of voters. The conclusion still holds if the adversary's average vector of prior differences is fixed in advance.
+\end{theorem}
+\begin{proof}
+Among maximizing lists choose one minimizing the sum of support sizes. Hold one voter's prior differences fixed. The payoff inside the expectation in~\eqref{eq:program} is then fixed at every histogram. Expected regret is linear in the chosen voter's law. An affine dependence on the support permits moving the law along a line, preserving its mass and prior differences, until an endpoint removes a ballot. At least one endpoint gives no smaller regret. This contradicts minimality.
+
+For two distinct laws on the same support write them as $q+v,q-v$. Replace the pair by $q+tv,q-tv$, keeping all others fixed. The admissible interval contains $[-1,1]$ in its interior. The prior sum stays fixed and the expectation is quadratic or lower in $t$. Anonymity makes it even. Since $t=1$ maximizes it in the interior, it must be constant. At an endpoint a support shrinks, another contradiction.
+\end{proof}
+The second step extends the pair argument for Bernoulli trials in Hoeffding \cite{hoeffding}. In the binary first-choice problem the possible supports give certain zeros, certain ones and one common interior probability.
+
+\newpage
+\subsection{A finite certificate for a voting method}
+For each $H$ choose an integer multiplicity $n_H\ge0$, summing to $n$, and a probability vector $q_H$ on $H$. Zero probabilities within $H$ can be allowed. The theorem permits replacing the histogram distribution by
+\begin{equation}\label{eq:hist}
+ P_p(c)=[z^c]\prod_{H\in\calH}\left(\sum_{b\in H}q_H(b)z_b\right)^{n_H},
+ \qquad
+ \mu=\sum_H\frac{n_H}{n}\sum_{b\in H}q_H(b)s(b).
+\end{equation}
+Only the integer multiplicities grow with the electorate in this parameterization of a single adversary. For example, with three first choices, there are three deterministic supports, three binary supports and a triangle, giving at most five free probabilities in total.
+
+\begin{theorem}[Certifying a rule]\label{thm:cert}
+Write $N=\binom{n+K-1}{K-1}$ for the number of histograms. An anonymous rule $\pi$ is minimax if and only if there is a mixture of at most $1+(M-1)N$ of its worst lists of the form~\eqref{eq:hist} for which it chooses only maximizers of
+\begin{equation}\label{eq:bayes}
+                 r t_x(c)+(1-r)
+    \frac{\sum_j w_j P_{p^j}(c)\mu_x^j}{\sum_j w_j P_{p^j}(c)}
+\end{equation}
+at every positive-probability histogram. Here $w_j$ are the mixture weights.
+\end{theorem}
+At a tie any allocation on the indicated maximizers is a best reply to the mixture. To certify a proposed allocation one must also check its worst regret. The adjustment in~\eqref{eq:bayes} can distinguish two ways of obtaining exactly the same totals.
+
+\newpage
+\subsection{Why the certificate suffices and exists}
+\begin{proof}
+A rule optimal for a mixture of its own worst lists cannot be improved in worst regret. For the converse drop one lottery coordinate per histogram and write $h=(M-1)N$. Each reduced list gives an affine regret on this $h$-dimensional decision set. Their coefficient vectors, including constants, form a compact set by~\eqref{eq:hist}. Take the convex hull. Finite-dimensional minimax applies to this compact convex set and the product of lottery simplexes. Thus there is a maximizing mixture against which the given minimax rule is optimal. Every list used with positive weight must attain the worst regret, since their average attains it.
+
+All such coefficient vectors lie in the hyperplane of affine functions taking value $V$ at the rule. Carathéodory's theorem on this hyperplane gives at most $h+1$ terms. Maximizing posterior welfare against this mixture gives precisely~\eqref{eq:bayes}.
+\end{proof}
+
+\lab{What is being reduced.} No restriction to an additive point system was needed. An anonymous rule can inspect the whole histogram of sets or rankings. In contrast, a procedure given only the aggregate totals must use the same lottery at all histograms having those totals. For this restricted problem group the terms $P_p(c)$ by total throughout. The support reduction still holds, as does the certificate with $N$ replaced by the number of distinct totals. This gives two distinct optimization problems even when the posterior score vector for a known list depends only on totals.
+
+\lab{A more general observation.} The support proof uses just the following structure. Conditional loss for each histogram depends on the list through the average of expectations of a fixed ballot statistic. Taking that statistic in place of $d$ gives the same conclusion for any continuous dependence of this kind. In particular an arbitrary constraint on that average is preserved by the proof whenever a maximum exists.
+
+\newpage
+\section{A linear program with a guaranteed error}\label{sec:lp}
+A grid of voter laws gives a lower bound in~\eqref{eq:program}. To certify the resulting rule on the continuum of types we need the reverse bound as well. The placement of grid points matters near zero probabilities.
+
+For each $H\in\calH$ fix a binary tree with the ballots of $H$ as leaves and height at most $h=\lceil\log_2(D+1)\rceil$. Specify a law by a left-branch probability at every internal node. For an integer $L\ge1$ take the grid
+\[
+   G_L=\{j^2/(2L^2),\,1-j^2/(2L^2):j=0,\ldots,L\}.
+\]
+For each support in~\eqref{eq:hist} choose one cell, an interval between neighboring grid points for each branch probability. Allow each of its $n_H$ people to use any corner of that cell. Enumerate all resulting lists by their corner multiplicities. Write $V_L$ for the finite game value.
+
+\begin{theorem}[A uniform approximation]\label{thm:grid}
+Minimize $v$ over histogram lotteries subject to $\calR(\pi,p)\le v$ on the enumerated lists. The optimum is $V_L$. Any optimal solution satisfies
+\[
+ V_L\le V\le \max_p\calR(\pi,p)
+ \le V_L+(1-r)\frac{h}{L^2}
+          \min\left\{1,\sqrt{\frac{2\log M}{n}}\right\}.
+\]
+For fixed ballot and alternative sets the number of constraints and variables is polynomial in $n$ and $L$.
+\end{theorem}
+
+Indeed, per support there are at most $(2L)^D$ cells and $2^D$ corners per cell. An upper bound on the number of enumerated lists is
+$[(2L)^D(n+1)^{2^D}]^{|\calH|}$. The exponent can be large. A grid with just one common rounded law per support would introduce dependence between reports in the next proof.
+
+\newpage
+\subsection{Rounding voter laws while preserving ballot probabilities}
+\begin{proof}
+Fix a worst list for $\pi$ as in Theorem~\ref{thm:support}. Independently for each node and each voter, round its branch probability $u\in[a,b]$ at random to an endpoint $U$ of the grid interval, preserving its mean. Draw ballots under the rounded laws. Independence along every path gives exactly the original ballot experiment after averaging over the rounding.
+
+The extra information in a ballot about its rounded law is small. Conditional on a specific leaf of positive probability, the node variables remain independent, with each law on the path reweighted by $U$ or $1-U$ according to the turn. For a left turn the mean changes by
+\[
+       \frac{\Var U}{u}=\frac{(u-a)(b-u)}u
+          \le(\sqrt b-\sqrt a)^2\le \frac1{2L^2}.
+\]
+The first inequality follows from $u+ab/u\ge2\sqrt{ab}$. The second follows from the grid on the lower half and the smaller derivative of the square root on the upper half. Reflection gives the same absolute bound for a right turn.
+
+Let $\mu'_i$ be the prior score vector of the rounded law and put $B_i(Y_i)=\E[\mu'_i\mid Y_i]-\mu_i$. Conditional independence of the nodes lets us use their new means for all leaf probabilities. Changing one branch by $\eta$ changes the expected score of any option by at most $|\eta|$, since scores are in $[0,1]$. Thus the independent vectors $B_i$ have mean zero and coordinates bounded in absolute value by $b_*=h/(2L^2)$.
+
+\newpage
+\subsection{The change in regret}
+Write $\bar B=n^{-1}\sum_i B_i$. Conditional on the ballots, the average of the rounded informed score vector is $a(C)+(1-r)\bar B$. Convexity of the maximum and linearity of the rule's welfare imply
+\[
+    \calR(\pi,p)\le\E_{p'}\calR(\pi,p')+
+         (1-r)\E[\max_x\bar B_x-\min_x\bar B_x].
+\]
+The first term on the right is at most $V_L$, since every realized list was enumerated. The range is bounded by $2b_*$. Also each average has exponential moment at $t$ at most $\exp(t^2 b_*^2/(2n))$ by Hoeffding's lemma. Bounding the exponential of the maximum by a sum and optimizing over $t$ bounds its expectation by $b_*\sqrt{2\log M/n}$, with the same bound for the maximum of the negatives. This proves the upper bound. Every grid list is admissible, proving the lower bound.
+\end{proof}
+
+\lab{Sharpness of the power of $L$.} For one binary first choice, the minimax rule follows the report, both on this symmetric grid and on the continuum. To see this for the grid, mix each propensity with its reflection equally. The reported favorite then has weakly higher posterior welfare. If $p\ge1/2$ is the probability of voting for one, the regret of following the ballot is
+\[
+        (1-p)[(1-r)(2p-1)-r]_+.
+\]
+At $r=0$ the maximum occurs at $p=3/4$ and the drop is $2(p-3/4)^2$. Along infinitely many $L$ the nearest grid point is at distance at least $c/L$ for an absolute $c>0$. Indeed $L/\sqrt2$ stays a fixed distance from the integers infinitely often, since its successive differences equal $1/\sqrt2$. This gives a gap of order $L^{-2}$.
+
+\newpage
+\section{Finding the optimum to prescribed precision}
+For fixed $K,M$ and rational scores and rate floor, one can also achieve polynomial dependence on the number of bits of accuracy. This is an existence bound on computational complexity. The grid construction has the advantage of producing a single explicit linear program.
+
+\begin{theorem}[Fixed menus]\label{thm:complexity}
+For algebraic data an exact optimal rule and the value are algebraic and computable by real quantifier elimination. For rational data and fixed $K,M$, a rule with worst regret at most $V+\varepsilon$ and an approximation of $V$ to error $\varepsilon$ can be computed in time polynomial in $n$, the bit size of the data and $\log(1/\varepsilon)$ for $0<\varepsilon<1/2$.
+\end{theorem}
+\begin{proof}
+For exact computation~\eqref{eq:program} is a finite real formula with a polynomial inequality for each possible pattern of maximizing actions, conditioned on the corresponding linear comparisons. Compactness gives attainment. Quantifier elimination and sampling a point of the optimal set give the first assertion, where the claim concerns existence of an algebraic optimum.
+
+For the complexity bound consider a given rational lottery table and proposed worst regret $v$. We first decide whether any list has regret strictly above $v$. Enumerate the polynomially many multiplicities in~\eqref{eq:hist}. Each leaves a constant number of real variables $q$. The comparisons for the maxima in~\eqref{eq:program} are a polynomial number of affine functions of $q$. Enumerate their sign patterns including zeros. In fixed dimension there are polynomially many. Indeed each face lies in a flat cut out by a bounded number of independent equalities. Within each flat the number of full-dimensional regions of $s$ hyperplanes in dimension $j$ is at most $\sum_{l=0}^j\binom{s}{l}$ by insertion, counting new regions on the inserted hyperplane. Inserting one comparison at a time and checking linear feasibility with a slack for strict signs thus takes polynomial time.
+
+\newpage
+\subsection{Separation and optimization}
+On each pattern the regret is a polynomial of degree at most $n+1$ in fixed dimension. Its coefficients can be computed with polynomial bit length and time by multiplying~\eqref{eq:hist} one voter at a time, retaining the exponents of both the $z$ and $q$ variables. The number of monomials is polynomial and the integer coefficients before weighting are bounded by $K^n$. Fixed-dimensional existential real decision \cite{renegar} therefore applies.
+
+Use the epigraph in coordinates dropping the last alternative at each histogram, with $0\le v\le2$. It has a known interior ball around uniform lotteries and $v=3/2$ of radius $1/(8M)$, since scores lie in $[0,1]$. An outer radius polynomial in the table size suffices. Violations of the simplex or interval constraints separate directly. For weak separation at tolerance $\eta$, test whether regret exceeds $v+\eta/2$. If it does not, increasing $v$ by at most $\eta/2$ gives feasibility. Otherwise bisect boxes of the constant-dimensional $q$ variables, retaining a box with such a witness using the same decision test. A rational point of the product of simplexes in that box gives regret above $v$ once the box diameter is small enough. Indeed, coupling corresponding ballots costs at most the sum of the total variation distances and the change of prior means costs at most twice the largest such distance. Thus only $O(\log(n/\eta))$ bisections per coordinate are needed. The resulting rational list supplies a separating inequality.
+
+Weak optimization from weak separation \cite{gls} gives a near-optimal point within any prescribed distance of the epigraph. To obtain exact lotteries, clip negative coordinates after restoring the omitted probabilities and normalize each row. At distance $\delta$ this changes each row by $O(M\delta)$ in total variation, hence the worst regret by the same order. Taking sufficiently small constant multiples of $\varepsilon/M$ as tolerances proves the claim.
+\end{proof}
+
+\newpage
+\section{Two independent approval ballots}\label{sec:approval}
+There are three options, $A,B,C$, and two voters. Allow arbitrary approval sets, including the full set, with an empty set recoded as full. Consider the following family of rules.
+\begin{enumerate}
+\item If any options are approved by both voters, choose uniformly among them.
+\item If the ballots are different singletons, choose fairly between them.
+\item If one ballot is a singleton and the other its complement, give probability $x$ to each member of the pair and $1-2x$ to the singleton.
+\end{enumerate}
+
+\begin{theorem}[How to break a three-way tie]\label{thm:three}
+For $0\le r<1$, put $\lambda=r/(1-r)$. Define
+\[
+ H_{x,\lambda}(u,v)=
+ u\big[(2-3u-v)(1+2(1-x)v)-2\lambda v\big].
+\]
+Let $x$ be the unique solution in $[1/3,11/32]$ of
+\begin{equation}\label{eq:tie}
+          x=\max_{0\le u,v\le1/2} H_{x,\lambda}(u,v).
+\end{equation}
+The stated rule is minimax among all randomized rules. Its value is $(1-r)x/2$. For $r\ge1/7$ take $x=1/3$, including $r=1$ where the value is zero. For $r<1/7$ the optimal $x$ is strictly larger than $1/3$, and every anonymous neutral minimax rule must use it on a complementary pair.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Floor $r$ & Each member of pair & Singleton & Worst regret\\
+\midrule
+0 & .341578 & .316845 & .170789\\
+.1 & .334388 & .331225 & .150474\\
+$1/7$ & .333333 & .333333 & .142857\\
+.5 & .333333 & .333333 & .083333\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{\repo/blob/main/checks/menu_games.py}{numerical verification} independently optimized choice probabilities at each ordered pair of ballots. It included all permutations of the two lower-bound families and both voter orders, as well as distributions in half units at rates equal to the floor or one. Ten approval tests and sixteen first-choice tests agreed with the formulas to within $10^{-8}$ over 27,153 lists including repeats.
+
+\newpage
+\subsection{Computing the tie probability}
+The right side of~\eqref{eq:tie} is continuous and nonincreasing in $x$ and at least $1/3$ by $u=1/3$, $v=0$. Write $b=2(1-x)$ and $C_v=1+bv$. At fixed $v$ the maximizing $u$ is
+\[
+            u=\frac{[2-v-2\lambda v/C_v]_+}{6}.
+\]
+The optimized value is $3C_vu^2$. Where positive, its derivative in $v$ has the sign of
+\[
+       [b(2-v)-2C_v]C_v -2\lambda(2+bv).
+\]
+This is strictly decreasing, since its derivative is $b(2b-5-6bv-2\lambda)$. Take $v=0$ if the expression starts nonpositive and otherwise its unique positive root, which is at most $1/6$. At $x=1/3$, $\lambda=0$, the maximum is $1331/3888<11/32$. These facts prove existence and uniqueness and show that the root equals $1/3$ precisely for $\lambda\ge1/6$. We will use one additional bound. For $\lambda\le1/24$, inserting $u=5/16$, $v=1/8$ at $x=27/80$ gives at least $16625/49152>27/80$, so $x\ge27/80$.
+
+\lab{Loss units for the proof.} Multiply regret by $2/(1-r)$. At the common rate we can equivalently use the sum of the two prior approval vectors plus $\lambda$ times the two approval counts. In these units our target is $x$. We can average any competing procedure over voter and option permutations without increasing its worst regret. Write $y$ for its probability on each member of a complementary pair, with $0\le y\le1/2$.
+
+\newpage
+\subsection{Two families force the lower bound}
+\lab{A singleton that is always present.} One voter always approves $A$ alone. The other approves $A$ alone or the pair $BC$ with equal probabilities. On the complementary observation the informed preference for $A$ over both rivals is one in the chosen units. Thus the loss is at least $y$ in expectation.
+
+\lab{A favorite sometimes accompanied by a second approval.} Take these two laws, using maximizing $u,v$ for~\eqref{eq:tie}.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+First ballot & $A$ & $B$ & $C$\\
+Probability & $1-2u$ & $u$ & $u$\\
+\midrule
+Second ballot & $A$ & $AB$ & $AC$\\
+Probability & $1-2v$ & $v$ & $v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prior advantage of $A$ over each rival is $d=2-3u-v>0$. Among symmetric rules fixing $y$, the stated rule with $x$ replaced by $y$ is optimal on this orbit. Indeed, uniformly permute both names and voters. Given different singletons, the prior favorite is equally likely to be either named option. Given a singleton contained in a pair, it is the singleton or the other member in odds $(1-2u):u$. The singleton is at least as likely since $u\le1/3$, and has more current approvals. Repeated singletons reveal the favorite. In the complementary case symmetry and $y$ already determine the lottery.
+
+Compare this rule to always choosing $A$, a lower bound on informed performance. When the first ballot names $B$, the three possible second ballots give losses $d/2$, $d-\lambda$ and $(1-y)d$ respectively. The first ballot $C$ is symmetric and the first ballot $A$ costs nothing. The expectation is $H_{y,\lambda}(u,v)$. Thus for $y\le x$ the loss is at least $H_{x,\lambda}(u,v)=x$, strictly so if $y<x$ and $v>0$. The first family handles $y>x$.
+
+\newpage
+\subsection{An upper bound by two cubic polynomials}
+The rest of the proof uses an exact finite calculation. We give the inequalities, the two analytic bounds at equality and the full subdivision test. The \href{\repo/blob/main/checks/two_approvals.py}{integer verification} uses only the Python standard library.
+
+It suffices to handle $0\le\lambda\le1/6$. For any fixed rule always choosing a leader, loss in the chosen units is nonincreasing in $\lambda$ at each profile. Indeed every comparison with another action subtracts $\lambda$ times its deficit from the lead. Above $1/6$ the proposed rule stays the same. At $r=1$ the reported total is exact.
+
+Choose maximizing laws $p,q$ as in Theorem~\ref{thm:support}. Name a prior favorite $A$. Write $d_B,d_C$ for the prior advantages of $A$ over the two others, using sums. At a pair of reports let $N_j$ be the approval count for $j$, $N_*=\max_j N_j$ and $\pi_j$ the proposed choice probabilities. For $\ell=0$ or $\ell=\lambda$ form
+\begin{equation}\label{eq:poly}
+ F_\ell(p,q)=\E_{p,q}\big[\pi_B d_B+\pi_C d_C-\ell(N_*-N_A)\big].
+\end{equation}
+The true loss is at most $F_0$. When both advantages are at least $1/3$, $A$ maximizes the informed score because $2\lambda\le1/3$. The true loss then equals $F_\lambda$. Moreover, $F_\lambda$ is always a lower bound on the true loss, by comparison to the fixed choice $A$. Hence if equality holds at a global maximum, $F_\lambda$ itself is maximized there. This is why ordinary derivatives suffice even at informed ties.
+
+Both expressions are cubic or lower in the probabilities, of degree at most two in each law, and affine in $(x,\ell)$. We next bound $F_\lambda$ in the two regions containing the tight cases.
+
+\newpage
+\subsection{The two analytic bounds}
+\lab{First region.} Let $q$ always give $A$ and let $p$ give $A,B,BC$ with probabilities $1-a-u,u,a$. Then
+\[
+          F_\lambda=4a(1-a)x-(3x+1)au-u^2+u.
+\]
+The coefficient of $x$ is at most one. At $x=1/3$, the difference $x-F_\lambda$ is
+\[
+             (1-2a)^2/3-(1-2a)u+u^2\ge0 .
+\]
+Thus the bound holds for every permitted $x$.
+
+\lab{Second region.} In the second lower-bound family allow asymmetry. Use probabilities $1-2u,u+w,u-w$ on $A,B,C$ and $1-2v,v+z,v-z$ on $A,AC,AB$ in that order. Assume
+\[
+                   1/4\le u\le 9/25,\qquad 0\le v\le1/3 .
+\]
+Expanding the nine terms of~\eqref{eq:poly} gives
+\begin{align*}
+ F_\lambda&= H_{x,\lambda}(u,v)
+  -(1+2v-6vx)w^2-6uxz^2+T w z,\\
+ T&=2\lambda+1+(12u-4)x+(2-4x)v .
+\end{align*}
+The two diagonal costs are at least $47/48$ and $2u$ respectively. Also $0\le T\le 4u+23/100$, using $0\le x-1/3\le1/96$ and $12u-4\le8/25$. The inequality
+\[
+              (4u+23/100)^2\le (47/6)u
+\]
+holds by convexity and the two endpoints. The quadratic correction is therefore nonpositive and~\eqref{eq:tie} gives the bound. Both regions allow exchanging the voters or interchanging $B,C$.
+
+\newpage
+\subsection{A finite verification on the remaining regions}
+For each voter use all affinely independent supports of the ordered list
+\[
+                        A,B,C,BC,AC,AB,ABC
+\]
+in the coordinates of differences from $A$. Form all pairs of supports up to voter exchange and interchange of $B,C$. Each gives two probability simplexes, allowing points and segments. The probabilities on their \emph{original} supports are positive at a maximum having exactly these supports. Use both boxes
+\[
+\begin{array}{c|c}
+ \lambda & x\\ \hline
+ [0,1/24] &[27/80,11/32]\\
+ {}[1/24,1/6]&[1/3,11/32].
+\end{array}
+\]
+
+For $F_\ell-x$ use two arguments for $p$ and two for $q$. In~\eqref{eq:poly} take one argument per voter to generate the observations, and the other to form the two prior differences. Average over the four ways of assigning these roles. This defines a function affine in each argument separately and symmetric in the two arguments of each voter. On the diagonal it equals $F_\ell-x$. Its values on tuples of vertices bound the polynomial throughout a cell, since using the barycentric coordinates independently in all four slots gives a convex combination. For the derivative in any direction of total mass zero, substitute that direction successively in the two slots of the chosen voter and add, using linear extension from the point masses in that slot. This gives derivative controls by the same argument. It suffices to check parameter corners by affinity.
+
+For each cell first discard it if the upper bound on $F_0-x$ is nonpositive. Otherwise test the minimum of $d_B,d_C$ by vertices. If this minimum is at least $1/3$, discard the cell in any of the following cases.
+\begin{enumerate}
+\item The upper bound on $F_\lambda-x$ is nonpositive.
+\item Either analytic bound applies on the cell.
+\item Some derivative of $F_\lambda$ along a transfer between two members of the same original support has all controls strictly of one sign.
+\end{enumerate}
+The last test uses transfers between the first and each other member. Such a derivative must vanish at the posited maximum.
+
+\newpage
+\subsection{Reproducing the certificate}
+Bisect a remaining cell along the longest Euclidean edge of either simplex in the coordinates of the original probabilities. Resolve equal lengths in favor of the first voter and then the lexicographically last edge in vertex-index order. Use both children, replacing one endpoint at a time by the midpoint. Controls after a split are obtained by averaging in each slot containing the replaced vertex. In particular when a vertex occurs twice the new value is the sum with weights $1/4,1/2,1/4$ for the two old endpoints and the mixed pair, with the half weight on the mixed pair.
+
+The \href{\repo/blob/main/checks/two_approvals.py}{verification script} starts with integer controls at scale $4\cdot480$ and multiplies the scale by four at each split. Its counts are
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Initial support pairs with parameter box & 1,958\\
+All cells visited & 85,598\\
+Maximum depth & 30\\
+\midrule
+Discarded by $F_0$ & 34,753\\
+Discarded by $F_\lambda$ after gap test & 5,280\\
+Covered by analytic bounds & 309\\
+Excluded by nonzero derivative & 3,436\\
+Unresolved leaves & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus no maximizing pair gives a larger loss. This completes Theorem~\ref{thm:three}. \hfill$\square$
+
+\lab{Information in the grouping of approvals.} With two voters, observing totals of one for all three alternatives does not identify the singleton in a complementary pair. Any neutral procedure using only totals must choose uniformly on this event. For $r<1/7$ it therefore has strictly greater worst regret. Averaging any totals-only rule over names proves a strict gap even without imposing neutrality. For $r\ge1/7$ ordinary totals suffice.
+
+\newpage
+\section{Scope and related work}
+The decision criterion has a close relative in finite-sample treatment choice \cite{stoye,chen}. In particular, matched sample sizes and the reduction of bounded observations to binary data arise there. In~\eqref{eq:channel} each ballot can report a full vector of dependent scores, every voter may have a different distribution, and the informed comparison uses both the observed score and that voter's prior mean. For $r=0$ and arbitrary score laws on a polytope, independent rounding of each report to its vertices preserving its mean is exact \cite{majority}. Thus Theorem~\ref{thm:three} at zero also solves the experiment on the entire score cube $[0,1]^3$ with two voters, by first rounding to approval sets. The grouping of rounded approvals still matters.
+
+For larger menus, Theorems~\ref{thm:support}--\ref{thm:complexity} provide a general method of determining the guarantee. Obtaining a simple expression for the rule can require additional structure. The parameter $D$ bounding support size is the affine dimension of score differences. In particular, if every score is a linear combination of $d$ fixed interaction functions restricted to a feasible set of packages, then $D\le d$, regardless of the number of feasible packages.
+
+\begin{thebibliography}{9}\small
+\bibitem{majority} \href{\repo/blob/main/output/pdf/majority.pdf}{Majority with unequal perception}. Voting optimality theory, research draft, 2026.
+\bibitem{hoeffding} W. Hoeffding. \href{https://doi.org/10.1214/aoms/1177728178}{On the distribution of the number of successes in independent trials}. \emph{Annals of Mathematical Statistics} 27, 1956.
+\bibitem{renegar} J. Renegar. \href{https://www.sciencedirect.com/science/article/pii/S0747717110800033}{On the computational complexity and geometry of the first-order theory of the reals, Part I}. \emph{Journal of Symbolic Computation} 13, 1992.
+\bibitem{gls} M. Grötschel, L. Lovász and A. Schrijver. \href{https://www.zib.de/userpage/groetschel/pubnew/paper/groetschellovaszschrijver1981a.pdf}{The ellipsoid method and its consequences in combinatorial optimization}. \emph{Combinatorica} 1, 1981.
+\bibitem{stoye} J. Stoye. \href{https://doi.org/10.1016/j.jeconom.2009.02.013}{Minimax regret treatment choice with finite samples}. \emph{Journal of Econometrics} 151, 2009.
+\bibitem{chen} H. Chen and P. Guggenberger. \href{https://doi.org/10.1017/S0266466625000040}{A note on minimax regret rules with multiple treatments in finite samples}. \emph{Econometric Theory} 42, 2026.
+\end{thebibliography}
+\end{document}

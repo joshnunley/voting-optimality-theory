@@ -4,6 +4,16 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [Optimal voting on finite menus](output/pdf/menus.pdf)
+
+[Proofs](paper/menus.tex) · [Integer verification](checks/two_approvals.py) · [Ordered-profile LPs](checks/menu_games.py) · [Comparisons](results/menu-games.csv)
+
+Voters are independent. The expected utility vector after a ballot is a weighted average of its scores and the person's own prior mean scores. The weight on the ballot can differ arbitrarily across people above a common floor. A rule sees only the ballots. Its regret is measured against a rule that knows the voter laws as well.
+
+* **Two approval ballots.** A voter approves A and another approves B and C. With three alternatives and every approval distribution allowed, the optimal tie changes at a sharp floor of $1/7$. Below it, each member of the pair gets slightly more than a third. At zero each gets about 34.16%, while the singleton gets 31.68%. Every rule using only totals has strictly higher worst regret in this range. At or above the threshold ordinary approval totals with fair ties are minimax.
+* **First and last choices.** Plurality is minimax for two voters with any number of alternatives at every floor. For every electorate size $n$, Plurality and Veto are minimax on their respective ballots at floors at least $n/(n+1)$.
+* **All finite ballots.** A worst electorate for an anonymous rule needs at most one distribution per affinely independent support of score differences. The number of distinct laws is bounded independently of electorate size. A finite mixture of worst lists certifies optimality. A linear program computes a rule with an explicit error bound. This allows arbitrary feasible packages, rankings with specified rank utilities and separate approval sets.
+
 ## [Majority with unequal perception](output/pdf/majority.pdf)
 
 [Proofs](paper/majority.tex) · [Shared approvals](paper/shared_approval.tex) · [Finite optimality checks](results/majority.csv) · [Large-election calculations](results/majority-limits.csv) · [Rational certificates](checks/approval_certificate.py)
@@ -208,10 +218,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All thirteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All fourteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Optimal voting on finite menus](output/pdf/menus.pdf) | `make menus` |
 | [Majority with unequal perception](output/pdf/majority.pdf) | `make majority` |
 | [Overlapping agendas](output/pdf/agendas.pdf) | `make agendas` |
 | [Informative reports](output/pdf/perception.pdf) | `make perception` |
@@ -248,6 +259,7 @@ python -B checks/package_limits.py
 python -B checks/stable.py
 python -B checks/completion.py
 python -B checks/majority.py
+python -B checks/menu_games.py
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py
