@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
 | How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7 and 8 |
 | What can similarities tell us about a future representative’s choices? | The voters see which consequences they share with each nominee. | [Representation](output/pdf/representatives.pdf), §§3–7 |
 | When is any assignment of points exactly optimal? | Each group's ballot distribution is given up to a common relabeling of the candidates. | [All sizes and all point systems](output/pdf/scoring.pdf), §§3–5 and 8 |
@@ -26,6 +27,16 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf)
+
+[Proofs](paper/calibration.tex) · [Fixed candidate counts](paper/finite_ranks.tex) · [Rational check](checks/finite_ranks.py) · [Numerical bounds](checks/calibration.py) · [Examples](results/calibration.csv) · [PrefLib analysis](checks/rank_data.py) · [Election results](results/rank-data.csv)
+
+The voters may submit any rankings. What matters here is how large the utility differences between successive ranks can be. Each group has an unknown set of nominal gaps with sum at most one. A voter can retain a different fraction of each gap, subject to a known group floor.
+
+* **All randomized methods.** With a common curve and full retention, a random quota in Bucklin voting achieves the sharp loss $1/e$ over all sizes. With five candidates the sharp bound is $8/27$. There are also exact guarantees for fixed voter weights and for limits on the number of possible winners.
+* **Differences among voters.** With arbitrary attenuation of a common curve the sharp loss becomes $\sqrt{2}-1$. With several curves, the worst loss over all sizes depends only on the share and floor of a majority group. It reaches $1/2$ when no group holds a majority. A linear program gives an optimal rule on each profile.
+* **Partial ballots.** On 203,896 ballots from twelve American Psychological Association elections in [PrefLib](https://preflib.github.io/PrefLib-Jekyll/dataset/00028), the average minimum regret under a common unattenuated curve is 0.00166 with omissions tied last and 0.12104 when all completions are possible. These numbers quantify uncertainty under two interpretations of the same ballots.
 
 ## [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf)
 
@@ -285,11 +296,12 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-six core checks need only the standard library. Run all twenty-six with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The twenty-seven core checks need only the standard library. Run all twenty-seven with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
 python3 -B checks/additive.py
+python3 -B checks/finite_ranks.py
 python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
@@ -328,10 +340,11 @@ tmp/additive_counts > results/additive.csv
 
 ### Building the papers
 
-All twenty-two PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-three PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf) | `make calibration` |
 | [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf) | `make additive` |
 | [What does voting by similarity select?](output/pdf/representatives.pdf) | `make representatives` |
 | [How much of an earlier vote should be remembered?](output/pdf/records.pdf) | `make records` |
@@ -383,6 +396,8 @@ python -B checks/graph_scores.py
 python -B checks/accuracy_floor.py
 python -B checks/rounded.py
 python -B checks/records.py
+python -B checks/calibration.py
+python -B checks/rank_data.py  # Fetch PrefLib data or supply --directory with the .soi files
 python -B checks/representatives.py  # requires GCC or Clang with C++17
 python -B checks/agendas.py
 python -B checks/agenda_tree.py

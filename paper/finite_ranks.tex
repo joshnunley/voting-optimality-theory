@@ -1,0 +1,102 @@
+\newpage
+\section{A fixed number of candidates}\label{sec:fixed}
+How much room does a small menu leave for uncertainty about a common curve? Fix $m\ge3$ and allow any electorate, with one group and floor one. Let $V_m$ denote the supremum of the optimal loss. For two names the majority winner is optimal for every curve.
+
+\begin{theorem}[Fixed menu]\label{thm:finite-ranks}
+With $x_{k+1}=1$,
+\begin{equation}\label{eq:fixed}
+ V_m=\max_{1\le k\le m-2}\quad
+ \max_{\substack{x_1\ge\cdots\ge x_k\ge 1\\ \sum_{i=1}^k x_i\le m-1}}
+       \frac{1}{x_1}\sum_{i=1}^k\left(1-\frac{x_{i+1}}{x_i}\right).
+\end{equation}
+For the guarantee it suffices to randomize among one leader at each cutoff and uniform choice. In particular $V_3=1/4$ and $V_5=8/27$. As the menu grows,
+\[
+ V_m=\frac1e-\frac{2(1-e^{-1/2})^2}{m}+O(m^{-2}).
+\]
+\end{theorem}
+
+At each $k$, comparison with a proposed value $C>0$ is a concave maximization in $y_i=\log x_i$. Subtract $C e^{y_1}$ from the numerator. The objective is then a constant minus a sum of exponentials and the feasible set is convex.
+
+\begin{proof}[Reduction to a menu of real numbers]
+In the cutoff game in Section~\ref{sec:lp}, let the opponent mix with probabilities $q_j$ on depths $j=1,\ldots,m-1$. Write $g_i=\sum_{j\ge i}q_j$. Thus $g_1=1$ and $g_m=0$. Let $D$ be the best expected score of a response in the restricted family in the theorem. Uniform choice and the leader at each depth give
+\[
+ D\ge m^{-1}\sum_i g_i,\qquad D\ge g_i H_i .
+\]
+If $D=1$ the loss is zero. Otherwise put $x_i=g_i/D$, let $k$ count entries above one, and put $z=x_{k+1}\in[0,1]$. The loss against this opponent is at most
+\begin{equation}\label{eq:z}
+ \sum_j q_j\min(1,1/x_j)-D
+ =\frac N{x_1},\quad
+ N=\sum_{i=1}^{k-1}(1-x_{i+1}/x_i)+z(1-1/x_k),
+\end{equation}
+using one when $x_j=0$. Also $\sum_{i=1}^k x_i+z\le m$. The next lemma shows that the maximum uses $z=1$. Finite minimax now gives the upper bound.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{lem:z}
+The maximum of~\eqref{eq:z} over descending $x_1,\ldots,x_k\ge1$, $0\le z\le1$ and $\sum_i x_i+z\le m$, with $1\le k\le m-1$, can be taken with $z=1$ and $k\le m-2$.
+\end{lemma}
+\begin{proof}
+Take a maximizer with fewest entries. Its value is positive. Repeated entries can be merged. A final $x_k=1$ can be dropped with new $z=1$. If $z=0$, either the value vanishes or reducing the final entry to one improves it. With $z=1$ the budget gives $k\le m-2$.
+
+Suppose $0<z<1$. The budget binds since increasing $z$ helps. If $k=1$, increase $z$ while setting $x_1=m-z$. Both $z$ and $(x_1-1)/x_1^2$ increase for $x_1>2$. Assume $k\ge2$. Put $R_0=N$, $R_i=x_{i+1}/x_i$ for $1\le i<k$ and $R_k=z/x_k$. For the optimal value $C$, stationarity of $N-Cx_1$ in $\log x_i$ and $z$ gives the budget multiplier $\lambda$ and equations
+\[
+ \lambda=1-1/x_k,\qquad R_i-R_{i-1}=\lambda x_i,\qquad
+ \sum_{i=0}^{k-1}R_i=k-1+\lambda z.
+\]
+In particular $R_{k-1}>(k-1)/k$, $z>(k-1)/k$ and $\lambda<1/k$.
+
+Write $S=\sum_{i<k}x_i$ and $R=R_{k-1}$. Change the first $k-1$ log coordinates with velocity $-h$ and the last with velocity one. Maintain the budget by setting $z=m-\sum_i x_i$, so $z'=hS-x_k$. Half the second derivative of $N-Cx_1$ is
+\[
+  -Rh^2+(S/x_k-R)h-(1+R_k).
+\]
+Indeed, twice this expression is
+$-R(h+1)^2-R_k+2z'/x_k-Nh^2-\lambda(Sh^2+x_k)$.
+For $k\ge5$, $S/x_k\ge4$ and $h=3/2$ give a positive value, impossible at a maximum.
+
+For $k=2,3,4$, the following short rational calculation excludes all remaining cases. Begin with the rectangle
+$[(k-1)/k,1]\times[0,1/k]$ for $(z,\lambda)$. Enclose $x_k=1/(1-\lambda)$ and $R_k=z(1-\lambda)$. Compute backwards using $R_{i-1}=R_i-\lambda x_i$ and, for $i>1$, $x_{i-1}=x_i/R_{i-1}$. Bound each product and quotient of positive quantities by its extreme endpoint values, and each difference by subtracting opposite endpoints.
+\newpage
+Discard a rectangle if an upper bound for a ratio is nonpositive or for $R$ is at most $(k-1)/k$. Subdivide before dividing by an interval containing zero. Otherwise discard if any of these checks succeeds.
+\begin{enumerate}
+\item The two intervals for $\sum_{i<k}R_i$ (including $R_0$) and $k-1+\lambda z$ are disjoint.
+\item The interval for $\sum_i x_i+z$ contains no integer.
+\item A positive lower bound for $S/x_k-R$ has square greater than $4\overline R(1+\overline R_k)$, where bars indicate upper bounds. This allows a positive second derivative for some $h$.
+\end{enumerate}
+Bisect the longer side of every surviving rectangle, using $z$ first on ties. With $\underline S/\overline x_k$ bounded below by $\sum_{i=1}^k\underline x_i/\overline x_k-1$, the calculation ends with $54,72,25$ discarded rectangles respectively. The \href{\repo/blob/main/checks/finite_ranks.py}{exact check} implements these recursions.
+\end{proof}
+
+\begin{proof}[Attaining the bound]
+Consider a feasible vector in~\eqref{eq:fixed}. Set $x_{k+1}=1$ and all later entries to zero. Use a distribution of rankings specified by the following fractions of voters placing each candidate at each position.
+\begin{itemize}
+\item For $i\le k$, candidate $i$ is at position $i$ with probability $1/x_i$ and otherwise uniform over positions $k+2,\ldots,m$. These allocations fit because
+$\sum_{i\le k}(1-1/x_i)\le\sum_{i\le k}(x_i-1)\le m-k-1$.
+\item Candidate $k+1$ is always at position $k+1$. The remaining $m-k-1$ candidates divide every unused position fraction equally.
+\end{itemize}
+This matrix is doubly stochastic, hence a mixture of permutation matrices. One can repeatedly subtract a positive multiple of a permutation in its support, which exists by the marriage theorem since all row and column sums agree.
+
+Put $g_i=x_i/x_1$, $q_i=g_i-g_{i+1}$ for $i<m$. The first $k+1$ candidates have expected $g$-score $1/x_1$. Each other candidate has at most that score by the budget. Meanwhile $H_i\ge 1/x_i$ for $i\le k+1$, so this opponent forces the value in~\eqref{eq:fixed} against unrestricted responses. Approximate the mixing probabilities by rationals for equal voter weights.
+\end{proof}
+
+\newpage
+\begin{proof}[Small menus and the limit]
+Ignoring the budget at a given $k$, the geometric mean inequality bounds the numerator by $k(1-x_1^{-1/k})$. Optimizing the ratio gives $(k/(k+1))^{k+1}$. At $m=3$ take $x_1=2$. At $m=5$ the $k=2$ optimum $(9/4,3/2)$ fits. To check $k=3$, put $C=8/27$, $a=(7/4,39/32,33/32)$ and $a_4=1$. Set $r_0=Ca_1$, $r_i=a_{i+1}/a_i$ for $1\le i\le3$ and $d_i=(r_i-r_{i-1})/a_i>0$. By the tangent bound in log coordinates and $\log t\le t-1$,
+\[
+ N-Cx_1\le 3-\sum_{i=0}^3 r_i+\sum_{i=1}^3 d_i(x_i-a_i)
+ \le 3-\sum_{i=0}^3r_i+\sum_{i=1}^3 d_i(1-a_i)+\max_i d_i<-.014.
+\]
+
+For the limit put $L=\log x_1$ and $\Delta_i=\log(x_i/x_{i+1})$. For $t\ge0$,
+$t-1+e^{-t}\ge 2(1-e^{-t/2})^2$, since the difference has derivative $(1-e^{-t/2})^2$. Thus
+\[
+ L-N\ge 2\sum_{i=1}^k(1-e^{-\Delta_i/2})^2
+       \ge \frac{2(\sqrt{x_1}-1)^2}{\sum_{i=1}^k x_i}.
+\]
+The second inequality uses Cauchy--Schwarz and telescoping after multiplication by $\sqrt{x_i}$. This bounds $V_m$ by the maximum over $L\ge0$ of
+$Le^{-L}-2(1-e^{-L/2})^2/m$. The maximum is within $O(m^{-2})$ of the value at one. The leading term has a unique strict maximum there with negative second derivative and the perturbation moves the maximizer by $O(m^{-1})$.
+
+For the matching construction take $k=\lfloor(m-1-e)/\sqrt e\rfloor$ for large $m$. Space $x_i^{-1/2}$ equally from $e^{-1/2}$ to one, including $x_{k+1}=1$. The left Riemann sum gives
+$k\sqrt e\le\sum_{i=1}^k x_i\le k\sqrt e+e-1$.
+The budget holds, and the Cauchy--Schwarz step is exact because
+$1-e^{-\Delta_i/2}=(1-e^{-1/2})\sqrt{x_i}/k$.
+The first inequality costs $O(\sum_i\Delta_i^3)=O(m^{-2})$. This proves the expansion.
+\end{proof}

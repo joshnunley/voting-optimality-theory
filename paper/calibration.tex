@@ -1,0 +1,570 @@
+\def\ManuscriptTitle{How much must voters agree on the meaning of a rank?}
+\def\RunningTitle{Rank calibration}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Ew}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newtheorem{lemma}[theorem]{Lemma}
+\linespread{1.06}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}How much must voters agree\\ on the meaning of a rank?\par}
+\vspace{6pt}
+\textbf{Abstract.} A ranking orders a voter's expected utilities but leaves the size of each gap unknown. We allow arbitrary profiles and ask for the smallest worst loss in mean utility over all randomized voting methods. If everyone uses the same unknown utility curve, counting down the rankings until a random quota is reached achieves the sharp bound $1/e$. When each gap can be attenuated arbitrarily for each voter, the bound becomes $\sqrt2-1$. We obtain the entire transition and allow groups with different curves. Only the share and reliability floor of a majority group matter for the sharp bound over election sizes. With no majority group the loss can approach $1/2$. A linear program solves each profile. Twelve elections illustrate the separate effects of calibration and incomplete rankings.
+
+\section{Rank order and utility}
+A voter ranks $A$ above $B$ above $C$. This tells us the direction of two comparisons. Almost the entire utility difference between $A$ and $C$ could lie in either one. The same ambiguity could apply in a similar way to many voters, or the gap sizes could be almost unrelated across voters.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/calibration-curve.pdf}
+\end{center}
+{\small\lab{Figure 1.} Largest possible loss of the optimal rule across election sizes. A group has a common set of nominal gaps between adjacent ranks. Each member retains between the indicated floor and one times each gap. The group share is its fraction of total voter weight. The curves meet at $1/2$ and remain there for smaller shares.\par}
+
+\newpage
+\section{What the rankings reveal}\label{sec:model}
+There are $m\ge2$ candidates. Each voter $i$ has weight $\omega_i>0$ with $\sum_i\omega_i=1$. In the usual equal-weight case $\omega_i=1/n$. Let $R_i(a)$ be the rank of candidate $a$, starting at one. Initially every ballot is a complete strict ranking. The profile is arbitrary. No distribution of rankings is specified.
+
+Divide voters into known groups. For group $g$, let $w_g$ be the sum of its voter weights. Consider a nonnegative vector $b_g=(b_{g1},\ldots,b_{g,m-1})$ with sum at most one. Voter $i$ in that group has utilities of the form
+\begin{equation}\label{eq:gaps}
+          U_i(a)=\alpha_i+\sum_{k=1}^{m-1} b_{gk}\,r_{ik}
+                                      \one_{\{R_i(a)\le k\}},
+                 \qquad c_g\le r_{ik}\le1 .
+\end{equation}
+Thus $b_{gk}$ is the nominal gap between ranks $k$ and $k+1$, and $c_g$ is a known lower bound on the fraction of that gap retained. The election knows the groups and floors. Neither the nominal gaps nor the fractions are observed.
+
+\lab{Utility and perception.} The utility in~\eqref{eq:gaps} can be the conditional expectation of realized utility given the whole profile. For instance, with probability $r_i$ a person's ranking could be informative according to a common curve, and otherwise the conditional means could be constant across names. This gives $r_{ik}=r_i$. Lower intensity of preference has the same mathematical effect. Rankings alone do not distinguish these explanations. The model requires the direction of expected utility to be correct up to ties. It allows the sizes of the gaps to depend on the profile in any way within the bounds.
+
+\lab{Two scales.} A person may find several candidates nearly as good as their favorite. The range of their utilities is at most one, regardless of the number of such candidates. A different experiment \cite{budget} bounds the sum of nonnegative utilities by one. There the value of the $k$th candidate cannot exceed $1/k$. The range restriction used here carries no such implication.
+
+\lab{Two kinds of agreement.} Members of one group can rank the candidates in opposite orders. What they share in~\eqref{eq:gaps} is a restriction on the meaning of moving up one place. For $c_g=1$ all members use exactly the same rank curve. Giving every voter a separate group permits arbitrary individual curves.
+
+\newpage
+\subsection{The optimal rule on an observed profile}\label{sec:lp}
+Write $W(a)=\sum_i\omega_i U_i(a)$. For a lottery $p$ the loss is $\max_a W(a)-\sum_jp_j W(j)$. Its worst value over~\eqref{eq:gaps} is the regret. Denote by $\R$ the minimum regret over all lotteries on the observed profile. In a conditional interpretation the benchmark knows the utility calibrations and sees the same rankings as the rule.
+
+For a set $S$, write $p(S)=\sum_{a\in S}p_a$. Let $S_{ik}$ be voter $i$'s first $k$ names. For a rival $a$ and a cutoff $k$, set
+\begin{equation}\label{eq:row}
+ L_{gak}(p)=\frac1{w_g}\sum_{i\in g}\omega_i
+ \begin{cases}
+    1-p(S_{ik}),& a\in S_{ik},\\
+    -c_g\,p(S_{ik}),&a\notin S_{ik}.
+ \end{cases}
+\end{equation}
+Use $k=m$ as the zero comparison.
+
+\begin{theorem}[A rule for every profile]\label{thm:lp}
+The minimum regret is
+\begin{equation}\label{eq:lp}
+           \R=\min_{p\in\Delta_m}\max_a\sum_g w_g\max_{1\le k\le m}L_{gak}(p).
+\end{equation}
+Exactly the same objective applies if every voter must retain the same fraction at all ranks. One optimum is obtained by minimizing $z$ subject to
+\[
+      p\in\Delta_m,\qquad z\ge\sum_g w_g z_{ga}\quad(\text{all }a),
+              \qquad z_{ga}\ge L_{gak}(p)\quad(\text{all }g,a,k).
+\]
+\end{theorem}
+\begin{proof}
+Fix $p$ and $a$. At each gap the contribution before attenuation is nonnegative for a supporter of $a$ at that cutoff, nonpositive otherwise. Choose one for supporters and the floor for the others. Put the entire budget of gaps on a maximizing cutoff in each group or use zero. Since only one cutoff is used per group, each voter can use the same fraction at every rank. All choices are feasible simultaneously.
+\end{proof}
+
+For a common curve and a deterministic winner, the reduction to approval cutoffs is Proposition~3 of Viappiani \cite{viappiani}. Equation~\eqref{eq:lp} will also be useful when several different cutoffs occur in the same comparison.
+
+\newpage
+\subsection{Two benchmarks}
+\lab{Separate curves.} If each voter has their own curve, when comparing with $a$ make everyone indifferent among the names they rank at least as high as $a$ and assign utility zero to the rest. This maximizes the loss against $a$. Thus the row against $a$ has entry
+\[
+               A_{aj}=\sum_i\omega_i\one_{\{R_i(a)<R_i(j)\}}
+\]
+for winner $j$. The profile value is $\min_p\max_q q^\top A p$ over two lotteries. Finite minimax permits us to hold the rival lottery $q$ fixed first. Responding with $p=q$ costs
+\[
+                  q^\top A q=\tfrac12(1-\|q\|_2^2)
+                              \le\frac{m-1}{2m},
+\]
+since opposite entries sum to one. With all permutations equally frequent the off-diagonal entries are $1/2$ and this is exact. This upper bound holds for all models in~\eqref{eq:gaps}.
+
+\lab{A common curve.} With one group and floor one, put
+\[
+ F_k(a)=\sum_i\omega_i\one_{\{R_i(a)\le k\}},\qquad H_k=\max_a F_k(a).
+\]
+Regret is the largest difference $H_k-\sum_a p_a F_k(a)$. All candidates leading at every cutoff are optimal even if the election does not know the curve. When the leaders differ, the optimal lottery may favor someone who never leads. For example let $F_1=(.45,.18,.37)$ and $F_2=(.48,.78,.74)$. The two rows of losses are $(0,.27,.08)$ and $(.30,0,.04)$. The unique optimum gives the third name $15/17$ and the first $2/17$.
+
+\lab{A comparison with random choice.} Another objective is the fraction of the informed gain over uniform choice that an election can retain \cite{ranks}. That objective is informative under a law such as independent uniform rankings. On unrestricted profiles its worst guarantee can be zero. Take equal numbers of $ABC$ and $CBA$. At cutoff one the leaders are $A,C$, while at cutoff two $B$ leads. The two gains above uniform choice for a lottery are $(1-3p_B)/6$ and its negative. A positive gain at both is impossible. The additive criterion still gives a quantitative comparison, with optimal loss $1/4$ at $p_B=1/2$.
+
+\newpage
+\section{How far to count down the ballot}\label{sec:quota}
+Consider one group. For a quota $t$, find the first rank depth $j$ at which $H_j\ge t$ and elect a leader at that depth. Count all names in each voter's top $j$ equally. This is a version of Bucklin voting \cite{bucklin} with a specified quota. Use any fixed tie rule.
+
+\begin{theorem}[Random quotas]\label{thm:quotas}
+For a common curve with floor one, draw the quota with density $1/t$ on $[1/e,1]$. This guarantees regret at most $1/e$. Among rules whose lottery on each profile has at most $L$ possible winners, the sharp bound over all sizes is
+\begin{equation}\label{eq:L}
+        B_L=\left(\frac L{L+1}\right)^L .
+\end{equation}
+It is attained by giving equal probabilities to quotas
+\[
+                t_j=B_L(1+1/L)^{j-1},\qquad 1\le j\le L .
+\]
+The unrestricted sharp bound is $1/e$.
+\end{theorem}
+
+\begin{proof}[Upper bounds]
+At depth $k$ a quota $t\le H_k$ has already produced a winner, who therefore has coverage $F_k$ at least $t$. The expected coverage under the density is at least
+\[
+                  \int_{1/e}^{\max(1/e,H_k)} t\,\frac{dt}{t}
+                       =(H_k-1/e)_+ .
+\]
+For the discrete rule let $j$ be the number of quotas at most $H_k$. The expected coverage is at least $\sum_{i=1}^j t_i/L=t_{j+1}-B_L$, taking $t_{L+1}=1$. In both cases the guarantee follows simultaneously at every depth.
+\end{proof}
+
+For one possible winner the quota is $1/2$. With two, draw equally between $4/9$ and $2/3$. With three the quotas are $27/64,9/16,3/4$. The logarithmic distribution is also the optimal random price in a single-buyer regret problem \cite{price}. Here $H_k$ plays the role of a value and the elected candidate's coverage is at least the accepted price. The lower bounds require profiles on which this comparison is tight.
+
+\newpage
+\subsection{An exact bound at fixed voter weights}
+Form an increasing list $h_1<\cdots<h_J=1$ of the distinct total weights of voter subsets at least as heavy as the largest individual. These are the only possible $H_k$ since some candidate is ranked first by a voter of largest weight. Put
+\[
+     h_0=0,\qquad d_j=1-h_{j-1}/h_j,\qquad S_j=\sum_{i>j}d_i.
+\]
+Choose $r$ with $S_r\le1\le S_{r-1}$, possible since $d_1=1$.
+
+\begin{theorem}[A fixed electorate]\label{thm:weights}
+For these voter weights, with one common curve and floor one, the worst minimum regret over all numbers of candidates is exactly $h_r S_r$. Give quota $h_j$ probability $d_j$ for $j>r$ and use $h_r$ with the remaining probability. With equal weights the value becomes
+\[
+                  \frac rn\sum_{i=r+1}^n\frac1i ,
+                 \qquad \sum_{i=r+1}^n\frac1i\le1\le\sum_{i=r}^n\frac1i .
+\]
+\end{theorem}
+\begin{proof}
+For $H_k=h_j\ge h_r$ the expected coverage is at least
+\[
+            h_r(1-S_r)+\sum_{i=r+1}^j h_i d_i=h_j-h_rS_r .
+\]
+For $j<r$ use $h_j\le h_{r-1}\le h_r S_r$.
+
+To attain the bound, introduce one candidate $a_j$ for each subset weight. Put $a_j$ in position $j$ for voters of a subset of weight $h_j$ and below position $J$ for all others. Fill each vacant place in the first $J$ ranks with a fresh name specific to that place and voter. Complete the tails arbitrarily. At depths $k\le J$ the maximum coverage is $h_k$. A filler has coverage at most $h_1$ and can be replaced in any lottery by $a_1$ without reducing coverage at these depths.
+
+Let the opponent draw a depth $K$ with $\Pr(K\ge j)=\min(1,h_r/h_j)$. Each candidate's expected coverage at this depth is at most $h_r$. But $\E h_K=h_r+\sum_{i>r}(h_i-h_{i-1})h_r/h_i=h_r+h_rS_r$. Thus every lottery loses at least $h_r S_r$ at some depth.
+\end{proof}
+
+\newpage
+\subsection{How much randomization helps}
+\begin{proof}[Lower bounds for Theorem~\ref{thm:quotas}]
+With equal weights $r/n\to1/e$ by the harmonic sum comparison with the integral, and $S_r\to1$. Theorem~\ref{thm:weights} gives the unrestricted lower bound.
+
+Use its construction again with equal weights. A lottery with at most $L$ winners can be replaced on the indicated depths by one choosing candidates with coverage levels $z_1<\cdots<z_l$, probabilities $p_1,\ldots,p_l$, where $l\le L$. Suppose its regret there is $D$. At the depth immediately before each candidate first appears we must have
+\[
+                 z_j\le D+1/n+\sum_{i<j}p_i z_i .
+\]
+For $z_1=1/n$ the first inequality holds directly. At depth $n$ we have $1\le D+\sum_i p_i z_i$. Induction and the arithmetic-geometric mean inequality give
+\[
+      1\le(D+1/n)\prod_{i=1}^l(1+p_i)
+             \le(D+1/n)(1+1/L)^L ,
+\]
+padding by zero probabilities. Taking $n\to\infty$ proves the claimed sharp loss.
+\end{proof}
+
+\lab{Deterministic voting with unequal reliability.} For one group, even with floor zero, use quota $1/2$. Before reaching it, the maximum support of any rival is below $1/2$. Afterward, the winner is covered on at least half the ballots. At either kind of depth the positive part of the loss in~\eqref{eq:row} is bounded by $1/2$. At equal weights the bound sharpens to $\lfloor n/2\rfloor/n$.
+
+This last bound is exact for every $n$ and $m\ge3$. Split the voters as equally as possible between $ABC$ and $CBA$, appending any extra names below them. Choosing $B$ can lose at least half the vote at depth one. Choosing $A$ or $C$ loses at least the smaller bloc at depth two. These comparisons already use the common curve with every fraction equal to one. The same conclusion therefore holds at every reliability floor.
+
+\newpage
+\section{What a short ballot leaves unresolved}\label{sec:partial}
+Suppose voters report just the first $k$ names and the remaining order is unknown. The benchmark knows the full rankings and the utilities. Continue to use one group, allowing any reliability floor.
+
+\begin{theorem}[Short prefixes]\label{thm:prefix}
+If $m\ge2k+2$, the sharp loss over all electorate sizes from seeing only the first $k$ names on each ballot is
+\[
+                             1-\frac{k+1}{m}.
+\]
+Use quota $(k+1)/m$ down through the reported ranks. If it is never reached, choose uniformly among all candidates.
+\end{theorem}
+\begin{proof}
+Write $t=(k+1)/m\le1/2$. When the quota is reached, earlier cutoffs have maximum support below $t$, and later cutoffs, including the crossing, cover the winner on at least a fraction $t$ of ballots. Equation~\eqref{eq:row} bounds the regret by $1-t$. If the quota is missed, all observed cutoffs have maximum support below $t$ and a uniform lottery is covered with probability at least $t$ at every deeper cutoff on every completion.
+
+For sharpness take one copy of each cyclic shift of a fixed ranking and keep the first $k$ names of each. Symmetry under cyclic relabeling and convexity of regret make the uniform lottery optimal. Take any rival and complete the ballots by placing it first among omissions whenever it is missing. At depth $k+1$ the rival is covered everywhere, and the uniform lottery has coverage $t$. The common cutoff with no attenuation attains the asserted loss.
+\end{proof}
+
+\lab{Different lengths.} Equation~\eqref{eq:lp} also solves profiles with varying prefix lengths after maximizing each term of~\eqref{eq:row} over completions. For a fixed lottery, rival and cutoff, include the rival whenever possible, since the contribution is then nonnegative. Fill any remaining places with the available names of smallest lottery probability. For fixed membership of the rival this minimizes the probability in the top set. The optimization is a linear program with a separation procedure that sorts the probabilities. For five names one can simply include all $120$ possible probability orders. An alternative convention assigns every omitted name rank $m$, tying them at the bottom. Then at a cutoff below $m$ only listed names can be included.
+
+\newpage
+\section{Twelve observed elections}\label{sec:data}
+The American Psychological Association elections of 1998--2009 in PrefLib \cite{apa,preflib} have five candidates each. Voters could list any number of names in a strict order. The twelve profiles contain $203{,}896$ ballots. Here voters have equal weight within each election. We report simple averages of the twelve election values. The numbers measure possible losses consistent with the ballots. The ballots contain no measurements of realized utility.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/rank-profiles.pdf}
+\end{center}
+{\small\lab{Figure 2.} Minimum regret under a common curve with floor one. Each line compares two interpretations of the same profile. The left endpoint assigns every omitted name rank five. The right endpoint permits every completion preserving the reported prefix.}
+
+Under the tied-bottom interpretation, a single name leads or ties for the lead at every cutoff in nine elections. Mean minimum regret is $.00166$. Allowing arbitrary completions raises the mean to $.12104$, and in every election the best lottery improves on every deterministic choice. The corresponding deterministic mean is $.17932$.
+
+The comparison concerns exactly what can be inferred about the omitted ranks. Counting a missing name last gives the scoring rule more information about that voter's expected utility at intermediate ranks. Both interpretations still require every listed name to be weakly preferred to every omission.
+
+\newpage
+\subsection{Changing reliability and ballot length separately}
+A subset of $121{,}330$ ballots lists at least four of the five names, determining the entire order. Restrict to these voters within each election. This changes the electorate, so the first table below compares rules on the subset alone.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Rank curves & Optimum & Best single & Plurality & Borda & Bucklin\\
+\midrule
+Common, $c=1$ & .00577 & .00811 & .00862 & .00841 & .01007\\
+Common, $c=.75$ & .02873 & .04273 & .04273 & .04416 & .04524\\
+Common, $c=.5$ & .07680 & .11160 & .11160 & .11286 & .11401\\
+Common, $c=0$ & .21493 & .28094 & .28094 & .28185 & .28261\\
+Separate curves & .35152 & .45072 & .45181 & .45087 & .45154\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Mean regret with complete orders. The optimum uses~\eqref{eq:lp}. Best single minimizes regret among individual names on each profile. Bucklin uses quota $1/2$ and the largest count at the crossing. The three named methods split any remaining tie uniformly.}
+
+For $c=1$ the best lottery has zero regret in seven of the twelve elections. For $c=.5$ it strictly improves on every single name in all twelve. At this floor the mean difference between Borda and Plurality is about $.0013$, while the improvement from the best single choice to the best lottery is about $.035$.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Rank curves & First only & Top two & Top three & Full order\\
+\midrule
+Common, $c=1$ & .59804 & .39558 & .19753 & .00577\\
+Common, $c=.5$ & .59804 & .39558 & .20409 & .07680\\
+Common, $c=0$ & .59804 & .39558 & .23134 & .21493\\
+Separate curves & .62820 & .48186 & .39059 & .35152\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Mean minimum regret on the same subset. Retain only the indicated number of ranks and allow all consistent completions, even though the full orders are available for this comparison.}
+
+The \href{\repo/blob/main/checks/rank_data.py}{analysis} checks the input file hashes and the gap between feasible election and opponent lotteries, below $10^{-8}$ in every program. The \href{\repo/blob/main/results/rank-data.csv}{results} include election-level values and probability vectors. There is no estimate here of the actual reliability floor.
+
+\newpage
+\section{A sharp law for groups and reliability}\label{sec:law}
+Return to full rankings. Fix the group shares and floors and take the supremum of $\R$ over all finite menus, electorates with those shares, and ranking profiles. Denote it by $V$. Voter weights may be arbitrary. For rational group shares the same supremum holds with equal voter weights and unrestricted electorate size.
+
+\begin{theorem}[Only the majority share and its floor enter]\label{thm:major}
+Let $w$ be the largest group share. When $w\le1/2$,
+\[
+                              V=1/2 .
+\]
+When $w>1/2$, let $c$ be this group's floor, $r=(1-w)/w$ and $s=1-r$. Solve
+\begin{equation}\label{eq:ode}
+ A'=s(cA+(1-c)B),\qquad B'=-rA,\qquad A(0)=B(0)=1 .
+\end{equation}
+Put $E(t)=e^{-sct}A(t)$. Stop at the unique $\tau>0$ with $B\ge0$ up to $\tau$ and $\int_0^\tau E(t)\,dt=E(\tau)$. Then
+\begin{equation}\label{eq:value}
+               V=1-w+w\frac{s\int_0^\tau B(t)\,dt}
+                                  {1+s\int_0^\tau A(t)\,dt}.
+\end{equation}
+In particular the bound is the same whether the remaining voters share one other perfectly calibrated curve or each have a separate curve.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Largest share & $c=0$ & $.25$ & $.50$ & $.75$ & $1$\\
+\midrule
+.50 & .50000 & .50000 & .50000 & .50000 & .50000\\
+.60 & .49282 & .49203 & .49125 & .49050 & .48976\\
+.75 & .46825 & .46399 & .45998 & .45619 & .45259\\
+.90 & .43693 & .42752 & .41894 & .41105 & .40375\\
+1 & .41421 & .40075 & .38872 & .37783 & .36788\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 3.} Values of~\eqref{eq:value} for complete rankings. The linear program for a particular election can achieve much smaller regret, as in Table~1.}
+
+\newpage
+\subsection{Elementary forms}
+When $w>1/2$, the two extremes are
+\begin{align}
+       V(w,1)&=1-w\frac{1-e^{-s}}s ,\label{eq:equal}\\
+       V(w,0)&=1-w+w\left(\sqrt{2-r}-1\right).\label{eq:zero}
+\end{align}
+For a single group this gives $1/e$ and $\sqrt2-1$. For all $0<c\le1$,
+\begin{equation}\label{eq:single}
+       V(1,c)=\frac{c}{c+x-1},\qquad x\log x-x+1=c^2,\qquad x>1 .
+\end{equation}
+Thus the unknown relative size of gaps shared by everyone, incomplete alignment by individuals, and uncertainty about the curves of entire groups have distinct effects.
+
+\begin{proof}[Evaluation of the formulas]
+For $c=1$, $A=e^{st}$, $B=1-r(e^{st}-1)/s$ and $\tau=1$. Substitution gives~\eqref{eq:equal}. For $w=1$, $B=1$ and $A=(e^{ct}-1+c)/c$ for $c>0$. Writing $x=e^{c\tau}$ gives the displayed equation and~\eqref{eq:single} by substitution. We derive~\eqref{eq:zero} below after changing variables.
+\end{proof}
+
+\lab{Existence of the stopping time.} While $B\ge0$, $A$ is positive and nondecreasing and $B$ nonincreasing. For $t>0$,
+\[
+            E'(t)-E(t)=e^{-sct}\big[s(1-c)B(t)-A(t)\big]<0 .
+\]
+If $r>0$, $B$ reaches zero at a time $z$ with $\int_0^z A=1/r$. Since $A'\le s A$, we have $A(z)\le1+s/r=1/r$. Hence $\int_0^z E\ge e^{-scz}/r\ge E(z)$. If $r=0$ and $c>0$, $E$ is bounded above and at least one, and if $r=c=0$ we have $E(t)=1+t$. In every case the stopping time exists and is unique in the stated region.
+
+\lab{Proof strategy.} An opponent can mix several rival names and several approval depths for each group. Ordering these comparisons by depth forces some of the voters supporting one rival to contribute to that rival's value in other comparisons. We first bound the effect of this overlap, then construct ballots realizing the bound.
+
+\newpage
+\section{Ordering the opponent's comparisons}\label{sec:ordering}
+Equation~\eqref{eq:lp} is a finite game. Each pure comparison consists of a rival $a$ and one cutoff $k_g$ per group. A voter in group $g$ supporting $a$ at this cutoff has rate one in this comparison. A nonsupporter has rate $c_g$. Use $k_g=m$ to make the group's comparison zero if desired. With a fixed distribution on these comparisons, let $D$ be the highest expected utility of a single name against it, using these rates and cutoff payoffs. The value to the opponent is expected rival utility minus $D$. By finite minimax, $\R$ is the largest such value.
+
+Within each group sort comparisons by \emph{decreasing} cutoff. Give each an interval in $[0,1]$ of length its probability, breaking ties in any order. Choose a comparison according to its probability, then choose a common uniform relative location within its intervals. Write $U_g$ for that location on group $g$'s scale. Each $U_g$ is uniform on $[0,1]$. They need not be independent.
+
+For voter $i\in g$ let $x_i(u)$ be one when the voter supports the rival at location $u$ and zero otherwise. Put
+\[
+ Z_i(u)=\int_0^u x_i(v)\,dv,\qquad
+ Y_i(u)=c_g u+(1-c_g)Z_i(u).
+\]
+Thus $Y_i$ integrates this person's rates over the comparisons up to $u$.
+
+\begin{lemma}[Overlap]\label{lem:overlap}
+For every joint location apart from endpoints of intervals,
+\[
+                        D\ge\sum_g\sum_{i\in g}
+                       \omega_i x_i(U_g)Y_i(U_g).
+\]
+\end{lemma}
+\begin{proof}
+Consider the rival of the selected comparison as a fixed winner against the whole distribution. If person $i$ supports this rival here, the rival is included in that person's top set in every earlier comparison of the group. These comparisons use at least as large a cutoff. The integral $Y_i$ includes only a portion of the present interval, so the contribution is at least $x_iY_i$. Sum and take the best name.
+\end{proof}
+
+For any nonnegative random variable $\Lambda$ on these locations with $\E\Lambda=1$, the opponent's payoff is consequently at most
+\begin{equation}\label{eq:dual}
+       \sum_g\sum_{i\in g}\omega_i\,
+          \E\left[x_i(U_g)(1-\Lambda Y_i(U_g))\right].
+\end{equation}
+
+\newpage
+\subsection{Two orders of the same comparisons}\label{sec:branches}
+Assume $w>1/2$. Let $u$ denote the location in the majority group. We construct a multiplier depending only on $u$. Define
+\[
+ d=\frac1{1+s\int_0^\tau A},\qquad
+ v(t)=d\int_0^t A,\qquad b=v(\tau)=\frac{1-d}s,\qquad
+ a=d-rb=1-b .
+\]
+Here $a\ge0$ since $d B(\tau)=d-rb$. On $0\le v\le b$ use the strictly increasing change of variables $v=v(t)$ and put
+\[
+    y(v)=d A(t),\quad H(v)=\frac{B(t)}{A(t)}=\frac{d-rv}{y(v)},\quad
+    L(v)=\frac{e^{-sct}}{d E(\tau)} .
+\]
+Writing $\beta=1-c$, differentiation and the stopping identity give
+\begin{equation}\label{eq:identities}
+     y'=s(c+\beta H),\qquad
+     \frac{L'}L=-\frac{sc}{y},\qquad
+     L(b)y(b)=1,\qquad\int_0^b L(v)\,dv=1 .
+\end{equation}
+
+Pair the majority location $u$ with a new uniform location $V_0(u)$ and define $\lambda$ and $h$ by the table below. Omit the middle row for $r=0$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Location $u$ & $V_0(u)$ & $\lambda(u)$ & $h(u)$\\
+\midrule
+$0\le u<a$ & $1-u$ & $0$ & $1$\\
+$a\le u<d$ & $(d-u)/r$ & $L(V_0(u))$ & $1$\\
+$d\le u\le1$ & $(u-d)/s$ & $L(V_0(u))$ & $H(V_0(u))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first interval covers $[b,1]$. The other two cover $[0,b]$ with density contributions $r$ and $s$ which sum to one. Thus $V_0$ is uniform and $\int_0^1\lambda=1$. Set $\Lambda=\lambda(u)$ in~\eqref{eq:dual}.
+
+The function $h$ will give the fraction of supporters in the majority group. Write $Y_h(u)=cu+\beta\int_0^u h$. Up to $d$ it equals $u$. Beyond $d$ it equals $y((u-d)/s)$ by~\eqref{eq:identities}.
+
+\newpage
+\section{The upper bound}\label{sec:upper}
+First consider one person in the majority group. To bound their contribution to~\eqref{eq:dual}, allow the support function $x$ to have any values in $[0,1]$. For such a function write $Y_x(u)=cu+\beta\int_0^u x$. Define
+\[
+                 J(x)=\int_0^1 x(u)(1-\lambda(u)Y_x(u))\,du .
+\]
+
+\begin{lemma}[The majority group]\label{lem:dominant}
+Every measurable $0\le x\le1$ satisfies $J(x)\le J(h)$.
+\end{lemma}
+\begin{proof}
+The first variation at $h$ is given by
+\[
+         g(u)=1-\lambda(u)Y_h(u)
+                        -\beta\int_u^1\lambda(t)h(t)\,dt .
+\]
+On $[d,1]$, $g(1)=0$ and $g'=-c\lambda-\lambda'Y_h=0$ by~\eqref{eq:identities}. On the earlier interval $Y_h(u)=u$ and $\lambda$ is nondecreasing. Thus $dg=-c\lambda\,du-u\,d\lambda$ there, including the possible jump of $\lambda$ at $a$. When $r=0$ this jump lies at $d$.
+
+Put $\Delta(u)=\int_0^u(x-h)$. Expanding and integrating by parts gives the exact difference
+\begin{align*}
+ J(x)-J(h)
+ &=\int_0^1 g\,d\Delta-\beta\int_0^1\lambda\Delta\,d\Delta\\
+ &=-\int_0^1\Delta\,dg-\frac{\beta}{2}\lambda(1)\Delta(1)^2
+                      +\frac{\beta}{2}\int_0^1\Delta^2\,d\lambda .
+\end{align*}
+The integrals with $dg,d\lambda$ may equivalently be computed piecewise with a separate jump term. On the early interval $-u\le\Delta(u)\le0$, since $h=1$. Hence $c\lambda\Delta\le0$ and $u\Delta+\beta\Delta^2/2\le0$. This bounds all early terms including the jump. On the late interval $dg=0$ and $d\lambda\le0$ away from the jump. The boundary term is nonpositive.
+\end{proof}
+
+The argument permits different functions $x$ for every person. It also shows why the extremal support fractions are initially one and then decrease.
+
+\newpage
+\subsection{All other voters}
+Write $v$ for a voter's location in one of the other groups. It is uniform and may be coupled with the majority location $u$ in any way. The following bound even allows a different coupling for each voter.
+
+\begin{lemma}[Other groups]\label{lem:small}
+For $0\le x\le1$ and any floor $c'\in[0,1]$, put $Z(v)=\int_0^v x$ and $Y(v)=c'v+(1-c')Z(v)$. Then
+\[
+   \E[x(v)(1-\lambda(u)Y(v))]
+                        \le \E[1-\lambda(u)V_0(u)] .
+\]
+Equality holds with $v=V_0(u)$ and $x=1$.
+\end{lemma}
+\begin{proof}
+We have $Y(v)\ge Z(v)$. Define the convex decreasing function
+\[
+                P(z)=\int_{\min(z,b)}^b L(t)\,dt,\qquad 0\le z\le1 .
+\]
+It satisfies $P(0)=1$. For $v_0=V_0(u)$ a supporting slope at $v_0$ is $-\lambda(u)$, using zero on the constant portion. Consequently
+\[
+             1-\lambda(u) z\le P(z)+1-\lambda(u)v_0-P(v_0).
+\]
+The last three terms together are nonnegative by setting $z=0$. Substitute $z=Z(v)$, multiply by $x(v)$ and use $x(v)\le1$ on those three terms. The remaining integral is
+\[
+       \int_0^1 x(v)P(Z(v))\,dv
+           =\int_0^{Z(1)} P(z)\,dz\le\int_0^1 P(z)\,dz=\E P(V_0(u)).
+\]
+This gives the claim.
+\end{proof}
+
+Combining the two lemmas bounds~\eqref{eq:dual} by the result of using $h$ in the majority group and full support in every other group ordered by $V_0$. For these choices
+\begin{equation}\label{eq:load}
+     w h(u)Y_h(u)+(1-w)V_0(u)
+                  \begin{cases}
+                    \le wd,& u<a,\\
+                    =wd,& u\ge a .
+                  \end{cases}
+\end{equation}
+Since $\lambda$ vanishes before $a$ and integrates to one, the bound is
+\[
+       w\int_0^1 h+1-w-wd
+           =1-w+w s d\int_0^\tau B(t)\,dt ,
+\]
+as asserted in Theorem~\ref{thm:major}.
+
+\newpage
+\section{Finite elections approaching the bound}\label{sec:construction}
+The estimates above concern all profiles. To show sharpness we construct rankings and a distribution on opponents' comparisons. The following finite version also quantifies the size of the examples. Write $\eta=\max_i\omega_i$.
+
+\begin{proposition}[Size of the constructions]\label{prop:size}
+For any fixed electorate with the specified weights and groups and every integer $N\ge1$, the following profiles exist.
+\begin{enumerate}
+\item With a majority group, $11N$ candidates suffice for regret at least $V-4/N-2\eta$, where $V$ is the expression in~\eqref{eq:value}.
+\item With no majority group, $N\ge2$ candidates and at most three distinct rankings suffice for regret at least $1/2-3/N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Construction with a majority group]
+Let $u_j=(j-1/2)/N$, $v_j=V_0(u_j)$ and $h_j=h(u_j)$ for $1\le j\le N$. Introduce $N$ candidates called $1,\ldots,N$ and ten blocks of $N$ auxiliary candidates each. The opponent picks $j$ uniformly as rival. Give the majority group the cutoff $N+1-j$. For all other groups use the cutoff $N+1-\operatorname{rank}(v_j)$, with ranks taken in increasing order of $v$ and ties resolved consistently. For these latter groups put each candidate $j$ at that assigned depth and use rate one.
+
+\lab{Filling the majority ballots.} In order $j=1,\ldots,N$, assign $j$ to position $N+1-j$ on ballots of a subset of majority voters. Sort these voters by increasing number of previous assignments and take the longest initial segment with total weight at most $wh_j$. Thus its fraction $h'_j$ within the majority satisfies
+\[
+                        wh_j-\eta\le wh'_j\le wh_j .
+\]
+Call them the supporters of $j$. In comparison $j$ give them rate one and the others rate $c$. On each ballot place all unsupported candidates after position $N$. We describe the remaining places below. The mean utility of the rival over the comparisons is at least
+\[
+                 w\int_0^1 h(u)\,du+1-w-\eta-1/N ,
+\]
+using monotonicity and the midpoint sum.
+
+\newpage
+\subsection{Bounding the utility of every winner}
+Let $X_{ij}$ denote majority voter $i$'s assignment indicator for candidate $j$. For this voter, the expected utility of $j$ over the comparisons is
+\[
+       \frac{X_{ij}}{N}\left(1+c(j-1)+(1-c)\sum_{\ell<j}X_{i\ell}\right).
+\]
+The average previous count among the selected voters cannot exceed the majority average $\sum_{\ell<j}h'_\ell$. Thus the contribution of majority voters to the expected utility of $j$ is at most
+\[
+ \frac{wh_j}N\left(1+\sum_{\ell<j}[c+(1-c)h_\ell]\right)
+             \le wh_j\big(Y_h(u_j)+2/N\big).
+\]
+The other groups contribute at most $(1-w)(v_j+3/N)$. Indeed $V_0$ is uniform and the preimage of an initial interval consists of at most three intervals, each with midpoint counting error at most $1/N$. By~\eqref{eq:load} the combined payoff is at most $D_0+3/N$, where $D_0=wd$.
+
+\lab{Why ten blocks suffice.} Assign each majority voter to a block with the least weight assigned so far. The total weight per block is at most $.1+\eta$. Fill each voter's vacant first $N$ places with distinct names from their block. Every auxiliary name then has payoff at most $.1+\eta$.
+
+To check $D_0>.1$, put $P=w\int h+1-w=V+D_0$. Integrate~\eqref{eq:load}. Since $Y_h(u)\ge\int_0^u h$, we have
+\[
+            D_0\ge\frac w2\Big(\int h\Big)^2+\frac{1-w}2\ge P^2/2 .
+\]
+Every group model contains the common curve model by copying profiles within each group in its prescribed proportions. Thus the upper bound $V$ is at least $1/e$ by Theorem~\ref{thm:quotas}. If $D_0\le .1$ we obtain $V\le\sqrt{2D_0}-D_0\le\sqrt{.2}-.1<1/e$, a contradiction.
+
+The rival's mean utility minus the highest payoff of any winner is therefore at least $V-4/N-2\eta$. Every election lottery is bounded by this same comparison.
+\end{proof}
+
+\newpage
+\subsection{When every group has at most half the weight}
+\begin{proof}[Construction without a majority group]
+Merge the two smallest groups for the construction until at most three remain. The sum of the two smallest shares among at least four is at most $1/2$. Original groups within each merged group use the same ranking and cutoff.
+
+We need uniform locations $U_g$ with weighted sum identically $1/2$. The existence condition is the uniform case of joint mixability \cite{wang}. We give an explicit construction on three line segments to control the finite rounding error. If one share equals $1/2$, use a uniform location for that group and its reflection about $1/2$ for all others.
+
+Otherwise let the three shares be $p,q,l<1/2$, summing to one. Put $x=1/2-l$, $y=1/2-p$, $z=1/2-q$. Consider the three points
+\[
+                P=(0,q,z),\qquad Q=(p,y,0),\qquad S=(x,0,l).
+\]
+Choose a uniform point along one of $PQ,QS,SP$ with segment probabilities proportional to $xz,yz,xy$, respectively. The coordinates sum to $1/2$. The first coordinate ranges uniformly over $[0,p]$ on $PQ$. The other two segments cover $[x,p]$ and $[0,x]$ with probabilities in the ratio $z:x$, matching their lengths. Thus the marginal is uniform on $[0,p]$, and the same argument applies to the other two. Divide by the respective shares to obtain the required locations.
+
+Parametrize the segments by consecutive intervals in $[0,1]$ of their probability lengths. At its $N$ midpoints record the three locations for each candidate $j$. For each group rank all names by decreasing location, breaking ties arbitrarily. The opponent chooses a rival uniformly and in each group uses the cutoff at that rival's rank with rate one. The rival earns one. A fixed winner earns in each group at most its location plus $3/N$, since the preimage of an initial interval has at most three pieces. Its overall payoff is at most $1/2+3/N$. This proves the assertion.
+\end{proof}
+
+Taking finer voter weights and increasing $N$ proves Theorem~\ref{thm:major}. With two equal groups, opposite rankings give the exact finite bound $(m-1)/(2m)$ even at fixed $m$. Each group can put its cutoff at any rival's rank, and every pairwise proportion is $1/2$.
+
+\newpage
+\subsection{Zero floor and numerical comparisons}
+\begin{proof}[Derivation of~\eqref{eq:zero}]
+At $c=0$ the function $L$ is constant on $[0,b]$, hence $y(b)=b$ by~\eqref{eq:identities}. Integrating $y y'=s(d-rv)$ gives
+\[
+                   b^2=d^2+2sdb-srb^2=1-s b^2 .
+\]
+Thus $b=1/\sqrt{1+s}$. Also $s\int_0^b H=b-d$. The formula becomes $V=1-w+w(b-d)=1-w+w(\sqrt{1+s}-1)$.
+\end{proof}
+
+The numerical construction uses $N$ equal-weight voters within the majority. Take $\lfloor Nh_j\rfloor$ supporters for candidate $j$ from a rotating queue. The next voter in line always has a smallest number of previous assignments. All remaining voters have the same order.
+
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$N$ & Rotating assignments & Independent assignments\\
+\midrule
+8 & .36328 & .39596\\
+32 & .43652 & .44351\\
+128 & .45410 & .45561\\
+512 & .45867 & .45887\\
+2048 & .45960 & .45969\\
+\midrule
+Limit & .45998 & .45998\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 4.} Loss forced by one distribution of comparisons at $w=.75$, $c=.5$. Each entry is a lower bound. The first construction uses $11N$ candidates. It controls the number of voters, whereas the second can use exponentially many distinct ballots.}
+
+For the second column of results, assign supports independently across $j$ with probabilities $h_j$, using their distribution as voter weights. Sample the vacant places uniformly without replacement among $8N$ auxiliary names. Each such name earns at most $1/8$ and a main candidate's majority contribution is exactly
+\[
+               \frac{wh_j}N\left(1+\sum_{\ell<j}[c+(1-c)h_\ell]\right).
+\]
+The \href{\repo/blob/main/checks/calibration.py}{calculation} checks the independent formula by direct enumeration at $N=8$ and the rotating formula by reconstructing the assignment matrix through $N=32$. The \href{\repo/blob/main/results/calibration.csv}{values} also include all three closed-form cases.
+
+\newpage
+\input{paper/finite_ranks}
+\newpage
+\section{Scope and sources}
+The sharp law uses a known grouping, a known lower bound and the restriction that reported order agrees with expected utility. No information about rank gaps is estimated from the frequency of an ordering. Other models let a ballot convey information about common tastes and change the estimate of another voter's utility. Such dependence is permitted here only insofar as the resulting conditional differences satisfy~\eqref{eq:gaps}. The common-curve restriction in particular can be strong even for two voters with identical rankings.
+
+The profile program extends the deterministic cutoff comparison of Viappiani \cite{viappiani}. The quota bound applies the single-buyer pricing game of Bergemann and Schlag \cite{price} to a nested sequence of approval counts. The constructions show why arbitrarily complex voting procedures cannot improve the sharp bounds. The preceding comparison on actual profiles uses the American Psychological Association data supplied to PrefLib \cite{apa,preflib}. It separates uncertainty about preferences from uncertainty about how a truncated ballot should be completed.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{viappiani} P. Viappiani (2020).
+\href{https://doi.org/10.1007/s11238-019-09734-3}{Robust winner determination in positional scoring rules with uncertain weights}. \emph{Theory and Decision} 88, 323--367.
+\bibitem{price} D. Bergemann and K. H. Schlag (2008).
+\href{https://doi.org/10.1162/JEEA.2008.6.2-3.560}{Pricing without priors}. \emph{Journal of the European Economic Association} 6, 560--569.
+\bibitem{bucklin} O. Cailloux and U. Endriss (2014).
+\href{https://staff.fnwi.uva.nl/u.endriss/pubs/files/CaillouxEndrissECAI2014.pdf}{Eliciting a suitable voting rule via examples}. \emph{ECAI}. See Definition 4.
+\bibitem{wang} B. Wang and R. Wang (2016).
+\href{https://doi.org/10.1287/moor.2015.0755}{Joint mixability}. \emph{Mathematics of Operations Research}. See Theorem 3.1.
+\bibitem{apa} S. V. Popov, A. Popova and M. Regenwetter (2014).
+\href{https://doi.org/10.1037/dec0000010}{Consensus in organizations: Hunting for the social choice conundrum in APA elections}. \emph{Decision} 1, 123--146.
+\bibitem{preflib} N. Mattei and T. Walsh. \href{https://preflib.github.io/PrefLib-Jekyll/dataset/00028}{PrefLib, APA election data, dataset 00028}. Twelve strict partial order files, 1998--2009.
+\bibitem{ranks} Voting optimality theory (2026).
+\href{\repo/blob/main/output/pdf/robust-rankings.pdf}{Optimal voting with unknown preference intensity}.
+\bibitem{budget} Voting optimality theory (2026).
+\href{\repo/blob/main/output/pdf/additive.pdf}{Four ranks suffice for sharp additive distortion}.
+\end{thebibliography}}
+\end{document}
