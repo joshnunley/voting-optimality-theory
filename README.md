@@ -15,6 +15,16 @@ A voter forecasts utility using imperfect information about their own traits. Ea
 * **Score ballots alone.** If all accuracies are possible, average ordinary Score with the mean counting each distinct centered report once. This attains the leading minimax regret among all randomized rules using these ballots, one quarter of Score's worst leading regret when the latter is positive. This uses exact reports and fixed dimensions. At $K=4$ with 100 voters, all 2,500 simulated ballots lacked some types. Reporting separate local contributions greatly reduced the coverage requirement.
 * **Memory and imperfect perception.** A correction to the 91-vote procedure below reached the optimum in conditional expected welfare in 4,998 of 5,000 trials with 100 voters, $K=1$ and mean retention 0.5. The comparator knows the landscape, proxies and accuracy list. It averages over the unobserved true traits and assignment.
 
+## [Voting with unobserved types](output/pdf/completion.pdf)
+
+[Proofs](paper/completion.tex) · [Exact checks](checks/hidden_types.py) · [Reconstruction experiment](checks/completion.py) · [Estimates and standard errors](results/completion.csv)
+
+When several voters consult the same utility table, a repeated ranking gives evidence about how common that ranking is in the electorate and about how many distinct rows produced it. Under independent, identically distributed rows and uniform proxy labels, the optimal tally gives explicit weights to repeated scores, rankings and approvals. Plurality and Veto are optimal for first and last choices under candidate symmetry and a common nonnegative normalized accuracy. The paper gives an exact posterior calculation for arbitrary samples with specified linear observation models, including the original split NK tables.
+
+For scalar reports on a shared sparse interaction table with a coefficient density, the rule can reconstruct unseen forecast values. With interactions through fixed degree $k$, $O_k(q+\log(1/\delta))$ voters suffice with probability $1-\delta$ for $q$ active coefficients including the constant. This uses exact arithmetic and may require exponential search. For all products through degree $k\le p-2$ on $p$ traits, completion identifies the different accuracy weights for odd $k$. Even $k$ can pool adjacent orders. A single additional mean of exact hypothetical forecasts removes the ambiguity.
+
+In a test using short equalities alone, 96 voters revealed on average 9% of 1,024 possible forecasts on ten additive traits. All were recovered in each of 400 runs. With four interacting pairs, full recovery at 96 voters fell to 82%. At 48 voters on the same design, using the partial completion increased average loss.
+
 ## [Optimal voting with interacting issues and unequal perception](output/pdf/tensor.pdf)
 
 [Theory](paper/tensor.tex) · [Tests across procedures](paper/classes.tex) · [Package tallies](paper/packages.tex) · [Many-issue limit](paper/package_limit.tex) · [Shared landscapes](paper/trait_order.tex) · [Exact examples](results/package-exact.csv) · [Simulation](results/package-limits.csv)
@@ -136,7 +146,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The fourteen core checks need only the standard library. Run all fourteen with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The fifteen core checks need only the standard library. Run all fifteen with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -147,6 +157,7 @@ python3 -B checks/learning.py
 python3 -B checks/tensor.py
 python3 -B checks/links.py
 python3 -B checks/shared.py
+python3 -B checks/hidden_types.py
 python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
@@ -159,10 +170,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All nine PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All ten PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Unobserved types](output/pdf/completion.pdf) | `make completion` |
 | [Shared utility landscape](output/pdf/shared.pdf) | `make shared` |
 | [Interacting issues and unequal perception](output/pdf/tensor.pdf) | `make tensor` |
 | [Learning a landscape](output/pdf/learning.pdf) | `make learning` |
@@ -193,6 +205,7 @@ python -B checks/check_nk.py
 python -B checks/check_alignment.py
 python -B checks/package_limits.py
 python -B checks/stable.py
+python -B checks/completion.py
 python -B checks/compare_voting.py
 python -B checks/electorate.py
 ~~~

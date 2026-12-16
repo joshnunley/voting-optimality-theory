@@ -1,0 +1,443 @@
+\def\ManuscriptTitle{Voting with unobserved types}
+\def\RunningTitle{Forecasts and unobserved types}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Voting with unobserved types\par}
+{\sffamily\large\color{slate}What can a sample of forecasts reveal about the rest of a population?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+People use imperfect proxies for their own circumstances when evaluating alternatives. The same proxy can produce the same ballot for several people. For exchangeable utility tables we derive the optimal weights on repeated scores, rankings and approvals, even when many possible types are absent. Plurality is optimal for first choices under candidate symmetry. For a sparse utility tensor we show how to recover an entire population of possible scores from a single contrast per voter. At fixed interaction order, a sample linear in the number of active coefficients suffices with high probability. The method uses exact equalities. We characterize when the recovered table identifies the weights for different interaction orders and give a finite posterior calculation for incomplete samples.
+
+\section{Three copies of a ranking}
+Four voters rank alternatives $A,B,C$. Three report $A>B>C$ and one reports $B>C>A$. Borda totals are $(6,5,1)$. Imagine there are five possible combinations of personal circumstances. Each has an independent utility table with independent uniform entries. If proxy circumstances were perfectly accurate, Borda would give the optimal winner in this example.
+
+If the proxies were unrelated to actual circumstances, the four rankings would still provide evidence about those five tables. The three identical reports may come from the same table. The optimal winner is now $B$. Under the symmetric error model below, the switch occurs at accuracy $1/5$.
+
+This calculation concerns uncertainty about how voters evaluate their own utility. Each person contributes equally to the welfare criterion. We derive the weights by conditioning mean utility on the available reports.
+
+\newpage
+\section{A common table with many possible rows}\label{sec:setting}
+Let $n\ge1$ and let $X$ be a finite set of options. Type $t$ has utility vector $F_t=(F_t(x))_{x\in X}$ in common units. The rows of $F$ are integrable. Subtracting the value of a fixed reference option from every entry of a row is always allowed. There are $M\ge2$ possible types. Voter $i$ has true type $t_i$ and proxy type $z_i$. The forecast is $F_{z_i}$ and mean utility is
+\[
+                  W=\frac1n\sum_i F_{t_i}.
+\]
+A rule chooses an option or lottery using only the indicated reports. In each model an optimal rule is precisely one supported on maxima of the conditional mean of $W$, almost surely. This follows by conditioning the winning lottery and taking its scalar product with that mean.
+
+Assume the proxies are independent uniform types and $F$ is independent of the type experiment. Suppose the conditional distribution of $t_i$ given all proxies is the row $K_i(z_i,\cdot)$ of a stochastic matrix. This allows dependence between people's actual types after conditioning. For instance, one may assign a list of channels uniformly at random, with each channel generating the same uniform proxy law. The conditional matrix is then the average channel for every voter. A report is generated from a forecast, using no extra information about the type labels.
+
+\lab{Binary traits.} For $p$ independent fair traits let $M=2^p$. With probability $r_i$ retain a coordinate, otherwise redraw it independently. For a hidden assignment, set $m_b=n^{-1}\sum_i r_i^b$. Write $\chi_B(z)=\prod_{j\in B}z_j$. Conditional on the proxies, the mean of $\chi_B(t_i)$ is $m_{|B|}\chi_B(z_i)$. For the linear operator acting on an entire utility table, each order therefore has its own multiplier. This distinction becomes important when the rows of $F$ have a known interaction structure.
+
+\lab{Three observations.} Sections~\ref{sec:exchange} and \ref{sec:categorical} consider ballots without labels under an exchangeable prior on rows. Section~\ref{sec:completion} uses exact numerical contrasts and a sparse interaction expansion. In both cases the rule never sees a voter's traits. Section~\ref{sec:posterior} gives the general finite calculation with a specified coefficient distribution.
+
+\newpage
+\section{How much should each repeated score count?}\label{sec:exchange}
+Suppose that the law of $F$ is invariant under every permutation of its rows. Define
+\[
+  \alpha_i=\frac{\operatorname{tr}K_i-1}{M-1},\quad
+  \bar\alpha=\frac1n\sum_i\alpha_i,\quad
+  \bar F=\frac1M\sum_t F_t .
+\]
+Thus $\alpha_i$ normalizes the chance of a correct type label, with zero for random guessing and one for perfect accuracy. Only row stochasticity is needed. For the binary trait experiment with hidden assignment the common value is
+\[
+         \alpha=\frac{1}{2^p-1}\sum_{b=1}^p\binom pb m_b.
+\]
+Indeed the probability of no changed coordinates at rate $r$ is $((1+r)/2)^p$.
+
+\begin{theorem}[Exchangeable types]\label{thm:exchange}
+For any reports $Y$ computed from the forecasts and independent randomization,
+\[
+ \E[W\mid Y]=
+       \frac1n\sum_i\alpha_i \E[F_{z_i}\mid Y]
+                 +(1-\bar\alpha)\E[\bar F\mid Y].
+\]
+In particular, suppose the rows are independent with a common non-atomic law and prior mean $\nu$, and exact score vectors $P_i=F_{z_i}$ are reported. Write $\calD$ for the distinct vectors. The optimal score is
+\[
+ \frac1n\sum_i\alpha_i P_i+
+      (1-\bar\alpha)\left(\nu+\frac1M\sum_{P\in\calD}(P-\nu)\right).
+\]
+Non-atomicity applies to the actual reported vectors after any centering.
+\end{theorem}
+\begin{proof}
+Condition first on the table and proxies. In the conditional mean replace $(F,z)$ by a common uniform relabeling of both rows and proxies. This keeps all forecasts and their joint law fixed. The average of the conjugate matrices has constant diagonal, constant off-diagonal and row sum one. Its trace gives precisely $\alpha_i I+(1-\alpha_i)\one\one^\top/M$. Taking a conditional expectation proves the first formula. With independent non-atomic rows each distinct report represents exactly one row almost surely. Conditional on which rows appeared and their values, all other rows retain their prior law. Their contribution depends only on how many are missing.
+\end{proof}
+
+\newpage
+\subsection{Unknown accuracy in a finite election}
+Suppose the accuracies in Theorem~\ref{thm:exchange} have a common unknown value $a\in[l,u]$ with $l<u$. Assume that the joint law of the forecasts and reports is fixed. Write
+\[
+    R=\E[\bar F\mid Y],\qquad
+    P=\E[n^{-1}\textstyle\sum_i F_{z_i}\mid Y],\qquad
+    G(a)=\E\max_x\{R_x+a(P_x-R_x)\}.
+\]
+Both the rule and the comparator see $Y$. Only the comparator knows $a$.
+
+\begin{corollary}[An exact robust tally]\label{cor:robust}
+The minimum worst expected regret is
+\[
+ \max_{l\le a\le u}
+      \left\{\frac{u-a}{u-l}G(l)+\frac{a-l}{u-l}G(u)-G(a)\right\}.
+\]
+At a maximizing $a$ score by $R+a(P-R)$. Resolve ties to make the expected winning value of $P_x-R_x$ equal the slope of the chord from $l$ to $u$. The rule then has equal regret at both endpoints.
+\end{corollary}
+\begin{proof}
+A mixture on the two endpoints with mean $a$ gives every procedure average welfare at most $G(a)$ by the affine posterior. This proves the lower bound. The function $G$ is convex. If it is affine choose an interior $a$, and otherwise a maximizer of the positive gap is interior. At that point its left and right derivatives bracket the chord slope. By dominated convergence the derivatives are the expected smallest and largest slopes among the maximizing options. Mix these tie choices to attain the chord slope. The resulting rule gives a supporting line parallel to the chord, whose worst regret is the common endpoint gap by convexity.
+\end{proof}
+
+This is a one-dimensional case of the minimax calculation in \cite{dawid,tensor}. It remains exact with discrete and incomplete ballots. For exact scores and equal prior means across options, the weight on a distinct forecast with multiplicity $s$ is $as/n+(1-a)/M$. Counting distinct reports with denominator $M$ takes account of the unseen rows. Replacing it by the number observed generally gives a different answer.
+
+\newpage
+\section{Rankings and approvals}\label{sec:categorical}
+Now let the rows be independent with a common law. Let $b$ be a deterministic ballot map with finite alphabet $\mathcal Y$ and write
+\[
+   p_y=\Prob(b(F_t)=y)>0,\qquad
+   v_y=\E[F_t\mid b(F_t)=y],\qquad c_y=\#\{i:b(F_{z_i})=y\}.
+\]
+Let $K_y$ count the number of population rows producing $y$, whether sampled or unseen. Define $\kappa_y$ as its posterior expectation. For an integer vector $k$ summing to $M$ the posterior mass is proportional to
+\begin{equation}\label{eq:counts}
+        \frac{M!}{\prod_y k_y!}\prod_y p_y^{k_y} k_y^{c_y},
+        \qquad 0^0=1 .
+\end{equation}
+Indeed the prior counts are multinomial and a specified profile has likelihood $\prod_y(k_y/M)^{c_y}$. This is also a coefficient calculation. In $\prod_y \sum_{j=0}^M p_y^j j^{c_y} z^j/j!$ take the coefficient of $z^M$. Multiplying the summand for $y$ by $j$ before extraction and dividing by the original coefficient gives $\kappa_y$.
+
+\begin{theorem}[A tally for partial ballots]\label{thm:counts}
+With $y_i$ denoting each voter's reported symbol, an optimal score for every electorate size is
+\[
+         \frac1n\sum_i \alpha_i v_{y_i}
+             +\frac{1-\bar\alpha}{M}\sum_y\kappa_y v_y .
+\]
+When all $\alpha_i=a$ the coefficient on $v_y$ is $ac_y/n+(1-a)\kappa_y/M$. Both formulas optimize over all randomized functions of these ballots.
+\end{theorem}
+\begin{proof}
+Given the row symbols and proxy assignments, each specific row still has conditional mean $v_y$ for its symbol $y$. Thus $\E[F_{z_i}\mid Y]=v_{y_i}$, and $\E[\bar F\mid Y]=M^{-1}\sum_y\kappa_y v_y$. Apply Theorem~\ref{thm:exchange}.
+\end{proof}
+
+\newpage
+\subsection{Familiar ballots}
+Assume the common law of a row is invariant under permutations of the candidates, with distinct utilities almost surely. The reports have a common $a\in[0,1]$.
+
+\lab{Full rankings.} The score $v_y$ assigns expected order statistics to the candidates in ranking $y$. With independent uniform utilities these are affine Borda points \cite{boutilier}. Equation~\eqref{eq:counts} adjusts the total weight of a ranking for the number of times it appears. If all observed rankings occur equally often, the adjustment preserves the ordinary rule up to ties, since the unobserved symbols have equal weights and the sum over all rankings is constant across candidates. The adjusted multiplier can vanish when no symbol distinguishes any option in posterior mean.
+
+\lab{The opening example.} With five rows, three observations of $A>B>C$ and one of $B>C>A$, the posterior expected numbers of rows for those two symbols and for each of the other four symbols are respectively
+\[
+          \frac{23880}{11520},\quad\frac{15960}{11520},\quad
+          \frac{4440}{11520}.
+\]
+These numbers follow by summing \eqref{eq:counts} at $p_y=1/6$. In units of Borda points the ordinary mean favors $A$ over $B$ by $1/4$. The population estimate favors $B$ over $A$ by $1/16$. Option $C$ trails both under both estimates. The difference $a/4-(1-a)/16$ changes sign at $a=1/5$.
+
+\lab{Fixed-size Approval.} A symbol names the approved subset. If it is the set of the top $k$ of $m$ options, with $1\le k<m$, the vector $v_y$ is a common constant plus a positive multiple of the approval indicator. Weight each subset as in Theorem~\ref{thm:counts}. Observations of the same subset share the adjustment.
+
+\begin{corollary}[Plurality and Veto]\label{cor:plurality}
+For a first choice, Plurality is optimal simultaneously for every $M,n$ and every $a\in[0,1]$. For a last choice, minimizing the number of vetoes has the same property.
+\end{corollary}
+\begin{proof}
+Each symbol has the same prior probability. If $c_y\ge c_z$ then $\kappa_y\ge\kappa_z$. Pair each count vector with the one exchanging its $y,z$ counts in \eqref{eq:counts}. For $k_y>k_z$ the larger likelihood weakly favors the original vector. The two components of the optimal tally therefore order the candidates consistently for first or last choices.
+\end{proof}
+
+\newpage
+\section{Completing an interaction table}\label{sec:completion}
+The conditional score above used exchangeability of rows. We now exploit relations between rows. A single exact contrast between two packages is
+\begin{equation}\label{eq:mix}
+             y_i=f(z_i),\qquad
+             f(z)=\sum_{B\in\calA}\beta_B\chi_B(z),
+              \qquad z\in\signs^p .
+\end{equation}
+The set $\calA$ contains the empty set, all singletons and every subset of each included term. Put $q=|\calA|$ and $k=\max_{B\in\calA}|B|$. Only traits relevant to the contrast are counted in $p$. The coefficient vector has a joint density and is independent of the uniform proxies. The rule sees only $y\in\mathbb R^n$. It receives neither the individual proxies nor the coefficients. The set of all possible contrast values has size $2^p$ almost surely since the singletons distinguish the inputs.
+
+For example, with three traits and only linear terms, the interaction space has dimension four and the population has eight possible contrasts. With ten traits the corresponding numbers are eleven and 1,024. Requiring every possible contrast to appear can demand many more voters than identifying the space in which the contrasts vary.
+
+\lab{The split NK model.} In the generator of \cite{nunley}, fix the dependencies, the two packages and any exogenous common context. Each table whose shared input changes contributes the difference of two independent arrays on all of its personal inputs. Transforming each difference by the Walsh basis is an invertible linear change of coordinates. Summing repeated coefficients across tables is surjective onto the coordinates of the union of their families of subsets. This gives precisely the joint density and closure assumptions in \eqref{eq:mix}, with $k\le K$ for local tables of arity $K+1$. A contrast constant across traits needs only one observation.
+
+\lab{What is recoverable.} The first target is the unlabeled set $\{f(z):z\in\signs^p\}$. Its mean is the population contrast $\beta_\emptyset$. We will also recover the space of allowed functions on these unlabeled rows. Separating different interaction orders requires further structure.
+
+\newpage
+\subsection{A decoder using only the reports}
+Let $X$ be the unobserved $n\times q$ matrix of sampled characters and $L$ its column space. Write $\one$ for the vector of ones in the corresponding space.
+
+\begin{proposition}[Identifying the sampled space]\label{prop:space}
+Among the subspaces of $\mathbb R^n$ spanned by sign vectors and containing $y$, take one of smallest dimension. Almost surely it is unique and equals $L$.
+\end{proposition}
+\begin{proof}
+Condition on the proxies. The vector $X\beta$ has a density relative to Lebesgue measure on $L$, including if $X$ has deficient rank. For each candidate subspace not containing $L$, its intersection with $L$ has probability zero. There are finitely many candidates and $L$ itself is one.
+\end{proof}
+
+For a space $U$ containing $L$, form the finite set $S(U)=U\cap\signs^n$ and its real span $U_0$. Since $L$ is spanned by signs, $L\subseteq U_0$. Construct all real linear functionals on $U_0$ satisfying
+\begin{equation}\label{eq:eval}
+                   e(\one)=1,\qquad e(v)\in\signs\quad (v\in S(U)).
+\end{equation}
+Return the distinct numbers $e(y)$. The exact decoder takes $U=L$. The option to use a larger space leads to shorter searches below. Each observation is included since evaluation at any sampled voter satisfies \eqref{eq:eval}.
+
+\begin{proposition}[Every completion is genuine]\label{prop:valid}
+For every sample, whenever $L\subseteq U$, each returned value equals $f(z)$ for some actual possible trait vector $z$.
+\end{proposition}
+\begin{proof}
+Let $u_B$ be the sampled column for $B$ and put $z_j=e(u_{\{j\}})$. If $a,b,ab$ are sign vectors in $U$, where multiplication is entrywise, then $(\one+a+b-ab)/2$ is also a sign vector in $U$. Its image under $e$ must be a sign. For $e(a),e(b)\in\signs$ this forces $e(ab)=e(a)e(b)$, by checking the four sign pairs. Remove one index at a time from each $B$ and use closure under subsets to get $e(u_B)=\chi_B(z)$. Apply $e$ to $X\beta$.
+\end{proof}
+
+\newpage
+\subsection{How many voters suffice?}
+\begin{theorem}[Completing a sparse tensor]\label{thm:complete}
+For any $0\le h\le n$, the exact decoder recovers all $2^p$ possible contrast values, the identity of each sampled row among them, and the space of allowable functions on these rows, except with probability at most
+\begin{equation}\label{eq:failure}
+ \Prob\{\operatorname{Bin}(h,2^{-k})<q\}
+                      +2^{q-1}(1-2^{-2k})^{n-h}.
+\end{equation}
+In particular $O_k(q+\log(1/\delta))$ voters suffice for failure probability at most $\delta$. The algorithm does not need to know $p,k,q$ or $\calA$.
+\end{theorem}
+\begin{proof}
+A nonzero multilinear polynomial on the cube of degree at most $r$ is nonzero on at least a $2^{-r}$ fraction. Fix all signs outside a term of maximal degree. Its coefficient remains nonzero, so at least one assignment on the remaining signs gives a nonzero evaluation.
+
+Draw the first $h$ rows successively. Until their rank reaches $q$, some nonzero linear combination of characters vanishes on all rows so far. The next independent row increases the rank with conditional probability at least $2^{-k}$. Coupling with independent uniform draws gives the binomial bound on rank failure.
+
+On full rank, the signs on any $q$ independent rows determine a unique polynomial $g$ in the specified span. Up to an overall sign there are at most $2^{q-1}$ possibilities. If $g$ fails to be sign-valued anywhere on the cube, reduce $g^2-1$ to multilinear form using $z_j^2=1$. It is nonzero with degree at most $2k$. Each remaining observation detects the failure with probability at least $2^{-2k}$. A union bound gives \eqref{eq:failure}.
+
+On the complementary event every sampled sign vector in $L$ extends to a globally sign-valued polynomial. Evaluation at any possible $z$ is now well defined on $L$ by full rank, and satisfies \eqref{eq:eval}. Conversely Proposition~\ref{prop:valid} identifies each such evaluation on every column. Thus the recovered rows are precisely the $2^p$ evaluations. Applying these functionals to a basis of $L$ gives the full function space on those rows. Standard binomial tails give the stated order.
+\end{proof}
+
+\newpage
+\subsection{Precision, computation and the information in a completion}
+The sample bound concerns exact comparisons and fixed interaction order. Finding the smallest space can require searching a family with exponentially many elements. Given a space of dimension $q$, however, all sign vectors can be listed by extending the $2^{q-1}$ assignments up to sign on independent coordinates. Equation~\eqref{eq:eval} has a similar search on a sign basis containing $\one$.
+
+\lab{Using short equalities.} For instance, whenever $y_i+y_j=y_l+y_m$, require $v_i+v_j=v_l+v_m$ in $U$. Almost surely $U$ contains $L$. A false relation would set a nonzero linear combination of continuously distributed coefficients to zero. This larger space can lose completions but introduces no false values by Proposition~\ref{prop:valid}. One may use any fixed finite family of rational relations in this way.
+
+\begin{proposition}[Rounded comparisons]\label{prop:round}
+Suppose $\|\widetilde y-y\|_\infty\le \varepsilon$. Assume the conditional density of each coefficient given the others is bounded above by $H$. For a finite list $\mathcal R$ of integer row vectors, impose a relation $a\in\mathcal R$ when $|a\cdot\widetilde y|\le\varepsilon\|a\|_1$. With probability at least
+\[
+                  1-4H\varepsilon\sum_{a\in\mathcal R}\|a\|_1
+\]
+the imposed relations are precisely those with $a^\top X=0$. The probability bound is uniform over the measurement errors.
+\end{proposition}
+\begin{proof}
+Every true relation passes. For any other vector $a$, a nonzero coordinate of $a^\top X$ has absolute value at least one. Conditional on the sample design and all other coefficients, passing requires $|a\cdot y|\le2\varepsilon\|a\|_1$. Bound the interval probability and sum.
+\end{proof}
+On this event each evaluation extends to a vector of observation weights $w$ with $e(v)=w\cdot v$ on $U_0$. Its estimated value $w\cdot\widetilde y$ has error at most $\varepsilon\|w\|_1$. Minimize this norm by linear programming. The probability bound can be weak for a long list of relations, and the weight norm can be large. A joint density alone suffices for exact measurements.
+
+\newpage
+\subsection{Implications for elections in the split model}
+For a fixed menu take one contrast to a common reference per other option. Apply the decoder separately to each contrast. A union bound over the contrasts controls the chance of any failure without requiring independence between them. On success their completed means recover the population-average score $h$ up to its reference value. Write $\bar P$ for the ordinary score mean.
+
+\begin{corollary}[Recovering the informed winner]\label{cor:blend}
+Suppose all active nonconstant trait terms have the same posterior multiplier $a$. With the success probability just described, maximizing
+\[
+                    (1-a)\widehat h+a\bar P
+\]
+attains the optimum conditional on the entire landscape and proxies. Here $\widehat h$ is the vector of completed population contrasts. Examples include any list at $K=1$ with hidden assignment and any mixture of rates zero and one at every $K$. On a landscape of welfare range at most $R$, expected regret against this benchmark is bounded by $R$ times the failure probability.
+\end{corollary}
+\begin{proof}
+The informed conditional score is $(1-a)h+a\bar P$. The completed contrasts are exact on the success event, and the range bounds every shortfall on its complement.
+\end{proof}
+
+The same argument implements a preselected common weight, including the half blend attaining the leading minimax guarantee in \cite{shared}. At fixed dimensions the recovery error is exponentially small in $n$. The sample bound in Theorem~\ref{thm:complete} also applies when the number of traits grows. The large-electorate expansion of the welfare gap in \cite{shared} was for fixed dimensions.
+
+\lab{An almost matching rank requirement.} Even a decoder told $X$ cannot recover the constant coefficient exactly if the constant coordinate direction in coefficient space is outside the row span of $X$. Under a joint density the conditional law along the nonidentified direction has no atom. For a linear contrast in $p$ traits and $n\le p$, the $n$ nonconstant row vectors are independent in the linear algebra sense except with probability at most $\sum_{j=0}^{n-1}2^{j-p}<2^{n-p}$. A $j$-dimensional subspace contains at most $2^j$ sign vectors by projecting onto independent coordinates. Expose the rows successively to obtain the bound. On independence their span in augmented coordinates cannot contain the constant direction. Thus linear sample size in $q$ is necessary in general for exact recovery.
+
+\newpage
+\section{Recovering the interaction weights}\label{sec:layers}
+The population mean only needs the list of possible contrasts. Other weights may also require knowing which types are neighbors. We continue with the hidden assignment of scalar retention rates and $m_0=1$.
+
+For a labeling of the completed rows by $z\in\signs^p$, recover $f$ and its coefficients by orthogonality. Denote by $z_i$ the labels of the sampled rows under this labeling and put
+\[
+    a_b=\frac1n\sum_i\sum_{|B|=b}\beta_B\chi_B(z_i),
+    \qquad A(s)=\sum_{b=0}^p a_b s^b .
+\]
+The informed welfare contrast is $\sum_b m_b a_b=n^{-1}\sum_i A(r_i)$. Different labelings of the same reports could produce different polynomials.
+
+\begin{theorem}[One additional mean]\label{thm:pilot}
+After successful completion, one additional real number per contrast suffices almost surely to give the informed posterior contrast for \emph{every} list of rates. Draw a common $s$ independently from a continuous distribution on $(0,1)$. For every voter take the expected forecast under hypothetical independent refreshment of each proxy coordinate, retaining it with probability $s$ and otherwise drawing a new fair sign. Supply the rule only the mean of these expected forecasts across voters, along with $s$.
+\end{theorem}
+\begin{proof}
+Under the true labeling this number is $A(s)$, since each product of $b$ signs has multiplier $s^b$. Enumerate every bijective labeling of the completed contrasts, computing the candidate polynomial for each. For fixed original data there are only finitely many candidates. Distinct polynomials coincide at finitely many arguments. Thus the reported value selects exactly one polynomial almost surely. Average that polynomial over the rate list.
+\end{proof}
+
+The additional input is an exact conditional expectation. A single noisy re-evaluation per voter does not in general supply it. The same $s$ works for finitely many contrasts, and the argument allows different sets of relevant traits on each contrast. The rule can select the rate list after learning the polynomial as long as its assignment remains hidden under the stated experiment.
+
+\newpage
+\subsection{When are ordinary reports sufficient?}
+Suppose the interaction family $\calA$ is known. Write $V$ for its space of functions on the cube and let $\Gamma$ be the permutations of the cube preserving $V$. Each induces an orthogonal map $U_g f=f\circ g^{-1}$ for the uniform inner product. On the success event in Theorem~\ref{thm:complete}, choose any labeling that gives the recovered function space $V$. Every other such labeling differs by some $g\in\Gamma$. Write $T_m$ for the operator mapping $\chi_B$ to $m_{|B|}\chi_B$ on $V$.
+
+\begin{theorem}[Weights for an unlabeled table]\label{thm:orientation}
+If $T_m$ commutes with all $U_g$ on $V$, every compatible labeling gives the same calibrated score on every row. Conversely, agreement for all functions in $V$ and all rows implies commutation.
+
+Suppose instead we want the optimal decision from the incomplete information and the law of $f$ is invariant under $\Gamma$. For known $p,q$ and successful completion, the conditional expected welfare contrast from the reports alone equals the mean over sampled rows of
+\begin{equation}\label{eq:average}
+               T_m^\circ f=\frac1{|\Gamma|}\sum_{g\in\Gamma}
+                                 U_g^{-1} T_m U_g f
+\end{equation}
+in any compatible labeling.
+\end{theorem}
+\begin{proof}
+A change of labeling applies the indicated conjugation to the operator in the original coordinates. This proves the first claims. Under the invariant law, relabeling the row function and all proxies together preserves their joint distribution and fixes the reports. The calibrated contrast inside the conditional expectation may therefore be replaced by its average over these relabelings. This average is computable from the reports when the sampled space has dimension $q$ and \eqref{eq:eval} gives $2^p$ distinct values. Indeed, by Proposition~\ref{prop:valid} these reported tests certify full recovery, almost surely. They depend only on the reports. Conditional expectation on this event therefore gives the asserted contrast.
+\end{proof}
+
+For a menu of several contrasts, apply the symmetry argument to all the data jointly. Formula \eqref{eq:average} works on a common cube and space when the full law is invariant under simultaneous relabeling and a common labeling is recovered. A single generic contrast then identifies the sampled rows, and full rank extends the other contrasts uniquely. Independent relabelings of contrasts sharing information need not be valid.
+
+\newpage
+\subsection{An exact distinction between odd and even degrees}
+Take every product of at most $k$ of $p$ traits, with $1\le k\le p-2$. A coefficient law invariant under the required group is, for example, a joint standard Gaussian on the character coordinates. The following calculation also characterizes the conclusions that do not require a distributional symmetry of coefficients.
+
+\begin{theorem}[Unlabeled order weights]\label{thm:parity}
+If $k$ is odd, all interaction orders are identified by completion and the function space alone. The correct tally for any moment list can be used without additional observations.
+
+If $k$ is even, every pair of orders $2j-1,2j\le k$ forms one class. The informed operator is invariant under all compatible labelings exactly when its two multipliers agree in every pair. Under the invariant law of Theorem~\ref{thm:orientation}, the optimal operator on the recovered table uses the common weight
+\[
+           \frac{2j}{p+1}m_{2j-1}
+                   +\left(1-\frac{2j}{p+1}\right)m_{2j}
+\]
+on both. The constant retains weight one.
+\end{theorem}
+\begin{proof}
+A permutation preserving $V$ preserves the projection kernel
+\[
+                    \sum_{|B|\le k}\chi_B(z)\chi_B(w).
+\]
+For two distinct rows at Hamming distance $d$, its value is the coefficient of $t^k$ in $(1-t)^{d-1}(1+t)^{p-d}$, by summing the coefficients of $(1-t)^d(1+t)^{p-d}$ through degree $k$. At $d=1$ it equals $\binom{p-1}k$, and at $d=p$ it is $(-1)^k\binom{p-1}k$. At an intermediate distance the absolute value is strictly smaller. Among the $p-1$ factors there are both signs, and swapping them in a $k$-subset gives opposite contributions.
+
+Thus for odd $k$ the permutation preserves adjacency in the ordinary cube. Compose with a translation to fix the origin. The images of its neighbors prescribe a coordinate permutation. Distances to the origin and its neighbors determine every vertex. This gives just sign changes and coordinate permutations, preserving each order.
+
+\newpage
+For even $k$, the maximal off-diagonal value identifies adjacency at distance one or $p$. View this graph as subsets of $p+1$ coordinates modulo identifying each set with its complement, with edges for changing one coordinate. Use the representative with the last coordinate absent to identify vertices with the original cube. Changing the last coordinate complements the other $p$.
+
+Here $p+1\ge5$. The automorphisms are translations followed by arbitrary permutations of the $p+1$ coordinates, as in the folded cube calculation of \cite{mirafzal}. To see this directly, fix the empty set and its neighbors pointwise. At distance two a vertex is determined by its two neighbors in the preceding layer. Inductively a representative of size $r<(p+1)/2$ is the union of its $(r-1)$-subsets in that layer. If $2r=p+1$, its preceding neighbors are the $(r-1)$-subsets of the two complementary halves. Here $r\ge3$. Two elements are in the same half exactly when some preceding neighbor contains both. Thus the vertex is determined in the last layer too.
+
+The characters on the quotient correspond to even subsets of the $p+1$ coordinates. An even subset of size $2j$ gives a product of order $2j$ or $2j-1$ according as it excludes or includes the last coordinate. Permutations act transitively on subsets of each size and translations change only signs. These operations preserve $V$ when $k$ is even. They are therefore exactly its permutation group. The conjugates in \eqref{eq:average} are diagonal, and a random subset of size $2j$ includes the last coordinate with probability $2j/(p+1)$. This proves both assertions.
+\end{proof}
+
+\lab{Example.} With four traits and all interactions through degree two, there are four main effects and six two-trait effects. If every retention rate is $1/2$, the two informed multipliers are $1/2$ and $1/4$. The invariant prior gives the single multiplier $7/20$ on their union. The order ambiguity holds even if every possible row has been sampled. When $k=p$ every row permutation preserves the space, giving the full exchangeable calculation instead. The group for $k=p-1$ can be handled directly by \eqref{eq:average}, since it must preserve the omitted parity character up to sign.
+
+\newpage
+\subsection{The two highest degrees and a result without completion}
+For $k=p-1$ and $p\ge2$, the permutation group preserving $V$ consists of all permutations within the two parity classes and all exchanges of the classes. Indeed the orthogonal complement of $V$ is the one-dimensional span of the full parity character. The subspace orthogonal to constants in $V$ consists of functions with sum zero in each class. After averaging, the matrix of the operator extended by zero on the omitted character is constant on diagonal entries, off-diagonal entries within a class, and entries between classes. On the subspace with zero sums it is therefore scalar. Taking traces gives the common nonconstant multiplier
+\[
+            a_{p-1}=\frac{1}{2^p-2}
+                      \sum_{b=1}^{p-1}\binom pb m_b.
+\]
+For $k=p$ the same argument uses all permutations and gives $a_p=(2^p-1)^{-1}\sum_{b=1}^p\binom pb m_b$. In both cases the original operator is invariant exactly when the active nonconstant weights are equal.
+
+In fact the group average argument precedes any reconstruction. Let $Y$ be any observation of the forecasts, including rankings or partial reports, with a common invariant law for the utility table. For $k=p-1,p$ or for $k=1,2$ in the range of Theorem~\ref{thm:parity}, the averaged operator has just one nonconstant multiplier $a_k$. For all sample sizes,
+\[
+       \E[W\mid Y]=a_k \E[\bar P\mid Y]+
+                                (1-a_k)\E[\bar F\mid Y],
+       \qquad
+       a_k=\frac{\sum_{b=1}^k\binom pb m_b}
+                       {\sum_{b=1}^k\binom pb}.
+\]
+Here $\bar P$ is the mean proxy forecast and $\bar F$ the population average over all $2^p$ rows. To prove the identity, replace the posterior operator by its group average inside the conditional expectation, as in Theorem~\ref{thm:orientation}. On the constants it is the identity and on the remaining space it is $a_k$ times the identity. The result follows by linearity.
+
+For example a common centered Gaussian coefficient law with independent coordinates of equal variance on all active terms gives the stated symmetry, including for degree two. This explains why a single population correction can be exactly optimal even when the informed score has separate weights on main effects and interactions. With exact observations $\bar P$ is available and only the conditional population mean remains to be calculated.
+
+\newpage
+\section{The exact posterior for an incomplete sample}\label{sec:posterior}
+There is a finite sum of integrals when the prior is specified, including for a graph that is itself hidden. The calculation can be large. We give it for numerical reports and then discuss coarsenings.
+
+Let a finite latent state $s$ include the graph and all proxy assignments, with probability $\pi_s>0$. Given $s$, a vector $\theta_s$ has finite first absolute moment and a Lebesgue density $\rho_s$. The model gives observations $y=A_s\theta_s$ and conditional welfare contrasts $B_s\theta_s$. The matrices may differ in size across states, with a common observed dimension and a common output dimension. For instance $\theta_s$ can collect all independent uniforms in split NK. The entries of $A_s$ take the required array differences, while $B_s$ averages the same array differences over true traits conditional on the proxies. Distinct assignments may lead to exactly the same observation space.
+
+Write $L_s=\operatorname{im} A_s$ and $A_s^+$ for the Moore--Penrose inverse. Let $d_s$ be the product of the positive singular values of $A_s$, with empty product one. For $y\in L_s$ put
+\begin{align*}
+   l_s(y)&=d_s^{-1}\int_{\ker A_s}
+              \rho_s(A_s^+y+v)\,dv,\\
+   b_s(y)&=d_s^{-1}\int_{\ker A_s}
+              B_s(A_s^+y+v)\rho_s(A_s^+y+v)\,dv .
+\end{align*}
+Integrate using Euclidean volume on the indicated subspace, with mass one on a zero-dimensional space.
+
+\begin{theorem}[Optimal scores on all observation spaces]\label{thm:fiber}
+Almost surely there is a unique smallest space among the $L_s$ containing $y$. Denote it by $L(y)$. An optimal score over every randomized function of $y$ is
+\[
+       \frac{\sum_{s:L_s=L(y)}\pi_s b_s(y)}
+            {\sum_{s:L_s=L(y)}\pi_s l_s(y)} .
+\]
+This formula holds at any $n$, with arbitrary dependencies between the entries covered by the density assumption.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Use orthonormal singular coordinates. Integration in the null directions followed by the diagonal change of variables in the other directions gives density $l_s$ relative to volume on $L_s$ and first moment density $b_s$. Within a generating space the observation almost surely avoids all intersections with spaces not containing it. There are finitely many such proper subspaces. Consequently $L(y)$ equals the generating space almost surely. Conditional on that space the likelihoods share a reference measure and Bayes' formula gives the score. Larger spaces containing $y$ supply no mass to this event.
+\end{proof}
+
+\lab{Gaussian coefficients.} With independent standard normals as entries of $\theta_s$, integration gives
+\[
+ l_s(y)=(2\pi)^{-\dim L_s/2}\,d_s^{-1}
+             \exp(-\|A_s^+y\|^2/2),\qquad
+ b_s(y)=l_s(y)B_s A_s^+y .
+\]
+The omitted directions have mean zero. An arbitrary Gaussian mean and covariance can be handled by an affine change of variables and the corresponding affine observation spaces.
+
+\lab{Cardinal reports on a common tensor.} Let $Y=XC$ be a matrix of reports with voters as rows and alternatives as columns. Given the proxies, take independent standard normal coefficient vectors as columns of $C$. Then the score for a possible $X$ is
+\[
+          \frac1n\one^\top X\,\operatorname{diag}(m_{|B|})X^+Y .
+\]
+Average these row weights with the posterior probabilities of the candidate matrices. The same vector of weights applies to every alternative, though the weights can depend on the whole profile. The order multipliers can be replaced by individual coefficients by first constructing $B_s$ row by row. When the channel leaves the law of reports invariant, the posterior weights of the candidate matrices are independent of the accuracy list.
+
+\lab{Rankings and rounding.} If the rule observes only a cell containing $y$, integrate $l_s,b_s$ over the cell in each separate $L_s$ and use all states in the sums. This follows directly by conditioning on the cell. A whole cell may have positive probability in several different dimensions. In the split model with uniform entries and linear comparisons these are volumes and first moments of sliced boxes. For rational inputs they can in principle be obtained by finite polytope triangulation in the original entry coordinates.
+
+\newpage
+\section{A numerical check of table completion}\label{sec:experiment}
+Consider the two alternatives $x=\pm1$ and utility $x(H+f(t))$. Here $H$ is uniform on $[-1,1]$ and $f$ has zero population mean with nonconstant coefficients of total absolute value at most one. Voters report $H+f(z_i)$, half the difference in their forecasts. Half have accurate proxies and half have independent uniform proxies, with the assignment hidden. Every nonconstant multiplier is $1/2$. The optimal sign given the landscape and proxies maximizes $x(H+\bar f/2)$, where $\bar f$ is the ordinary sample mean of $f$.
+
+The decoder uses the short equalities on all observed pair sums, including repeated indices. It uses the mean of all values in its completion for the population estimate, reverting to the mean over distinct observed reports if the null space has dimension above 16. Both estimates commute with adding $H$. If the population estimate is $H+e$, the corrected sign uses $H+(\bar f+e)/2$. Integrating the wrong-sign loss over $H$ gives $e^2/8$ exactly, since the error interval has length $|e|/2$ and the loss rises linearly from zero with slope two. Ordinary Score corresponds to $e=\bar f$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr rrr rr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Coverage} & \multicolumn{2}{c}{Loss $\times10^6$}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Design & $q$ & $n$ & Seen & Returned & All$^\dagger$ & Distinct & Completed\\
+\midrule
+8 linear &9&48&.171&1.000&1.000&107.39&0.00\\
+10 linear &11&96&.090&1.000&1.000&38.29&0.00\\
+4 pairs &13&48&.171&.289&.000&67.60&75.63\\
+4 pairs &13&96&.313&.987&.820&28.03&1.33\\
+6 on a path &12&96&.781&.986&.798&19.01&1.66\\
+One triple &12&96&.531&.992&.880&29.21&2.03\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Each row uses 400 trials. Seen and Returned give mean fractions of types. $^\dagger$All gives the fraction of trials returning every possible type. Both loss columns apply the half correction. Distinct uses only the distinct reports observed. \href{\repo/blob/main/results/completion.csv}{Full results with paired standard errors}.\par}
+
+\newpage
+\subsection{Design and limitations}
+The two linear cases have eight and ten traits respectively. The other designs contain all singletons and respectively four disjoint pairs on eight traits, all consecutive pairs on six traits, or one triple and its subsets on seven traits. The dimension $q$ includes the constant. In every experiment we draw the $n$ independent uniform proxy rows with replacement. The population contains $2^p$ possible forecast values.
+
+The \href{\repo/blob/main/checks/completion.py}{experiment} uses a uniform integer grid from $-2^{38}$ to $2^{38}$ for each nonconstant coefficient, divided by $(q-1)2^{38}$. This permits exact integer comparisons of pair sums. Linear algebra for the null spaces and extensions uses floating point. The program checks that every reconstructed value belongs to the generating population, that all observed values are retained, and that the population has the predicted number of distinct values. The grid is a numerical approximation to a continuous law. These checks do not assume genericity of the finite grid. The solver sees only the scalar observations. The simulation omits the common shift by translation invariance and integrates its effect on welfare.
+
+With four pairs at $n=48$ the estimated loss increased by $8.03\times10^{-6}$ with paired standard error $3.33\times10^{-6}$. Only a subset of the missing types was recovered, and the fallback was used in about 69 percent of trials. Recovering genuine rows does not guarantee an unbiased mean over the resulting subset. At $n=96$ on this design the paired improvement was $26.69\times10^{-6}$ with standard error $2.25\times10^{-6}$. The optimal finite posterior in Theorem~\ref{thm:fiber} does not use this heuristic when completion is partial.
+
+\lab{Which conclusion needs which observations?} A numerical score on a single contrast can identify a full type space because its real value can obey many exact linear relations. Coarsened reports generally suppress those relations. The exact counts in Section~\ref{sec:categorical} instead use a specified prior and do not require a large sample. The additional mean in Theorem~\ref{thm:pilot} extends the observation experiment. The odd-degree result needs no such extension. All comparisons concern mean utility under the specified sincere forecast model.
+
+\newpage
+\section*{Relation to earlier work}
+Expected utility scoring conditional on ordinal reports is a basic principle of utilitarian social choice \cite{boutilier}. Here the prior on a common table induces dependence between voters whose proxy rows can coincide. The split generator is from \cite{nunley}. The moment representation and the role of the population mean are developed in \cite{tensor,shared}. The exact robust calculation is a specialization of decision-theoretic minimax duality \cite{dawid}.
+
+The recovery problem is related to finite-alphabet blind source separation, including identification from a single mixture \cite{behr}. For independent linear signs a closely related random-span result of Odlyzko \cite{odlyzko} gives much sharper estimates of spurious sign vectors near full dimension. To relate an intercept column to that problem, multiply each sampled row by an independent random sign. This gives independent sign columns and preserves signed membership in the span up to the same row flips. Theorem~\ref{thm:complete} allows dependent columns consisting of overlapping sign products. It recovers the space of unlabeled types by evaluating all sign-valued elements of that space.
+
+The symmetry question concerns spaces familiar from hierarchical models \cite{sei}. The calculation with the folded cube uses its known automorphisms \cite{mirafzal}. Here those symmetries determine which powers of voter accuracy can be separated from an unlabeled utility table.
+
+\begingroup\small
+\begin{thebibliography}{10}\setlength{\itemsep}{3pt}
+\bibitem{boutilier} C. Boutilier et al. (2015).
+\href{https://procaccia.info/wp-content/uploads/2020/03/optvoting.pdf}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
+\bibitem{nunley} J. Nunley (2026). \href{https://arxiv.org/abs/2606.02813}{Democracy on rugged landscapes: Phase transitions in optimal voting rules}.
+\bibitem{tensor} Voting Optimality Theory (2026).
+\href{\repo/blob/main/output/pdf/tensor.pdf}{Optimal voting with interacting issues and unequal perception}. Research draft.
+\bibitem{shared} Voting Optimality Theory (2026).
+\href{\repo/blob/main/output/pdf/shared.pdf}{Optimal voting on a shared utility landscape}. Research draft.
+\bibitem{dawid} P. D. Gr\"unwald and A. P. Dawid (2004).
+\href{https://arxiv.org/abs/math/0410076}{Game theory, maximum entropy, minimum discrepancy and robust Bayesian decision theory}.
+\bibitem{behr} M. Behr and A. Munk (2017).
+\href{https://arxiv.org/abs/1505.05272}{Identifiability for blind source separation of multiple finite alphabet linear mixtures}.
+\bibitem{odlyzko} A. M. Odlyzko (1988).
+\href{https://www-users.cse.umn.edu/~odlyzko/doc/arch/random.vectors.pdf}{On subspaces spanned by random selections of $\pm1$ vectors}. \emph{J. Combinatorial Theory A} 47, 124--133.
+\bibitem{sei} T. Sei, S. Aoki and A. Takemura (2009).
+\href{https://arxiv.org/abs/0808.2725}{Perturbation method for determining the group of invariance of hierarchical models}.
+\bibitem{mirafzal} S. M. Mirafzal (2011).
+\href{https://arxiv.org/abs/1103.4351}{Some other algebraic properties of folded hypercubes}.
+\end{thebibliography}
+\endgroup
+\end{document}
