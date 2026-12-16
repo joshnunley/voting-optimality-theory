@@ -4,6 +4,27 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## Which comparison fits the question?
+
+The papers differ in what the ballots reveal about other voters and in what a rule must learn. In each experiment a procedure may randomize. Expected welfare means expected utility averaged across voters. Regret is the difference in welfare from a specified informed procedure.
+
+| Question | Information available to the voting rule | Where to start |
+|---|---|---|
+| When is any assignment of points exactly optimal? | Each group's ballot distribution is given up to a common relabeling of the candidates. | [All sizes and all point systems](output/pdf/scoring.pdf), §§3–5 and 8 |
+| What if each voter can have a completely different distribution? | Reports are independent. The rule knows an accuracy floor and the utility scale of a report. | [Binary choices](output/pdf/majority.pdf), [finite menus](output/pdf/menus.pdf), [growing menus](output/pdf/slates.pdf) and [sharp finite bounds](output/pdf/unanimity.pdf) |
+| When can adding scores handle interactions? | A package is evaluated using products of issue signs. A shared favorite can make one report informative about other interests. | [Perception moments](output/pdf/tensor.pdf) and [a test of all additive rules](output/pdf/feasible.pdf), §§2 and 5–8 |
+| How much information do rounded ballots preserve? | A common table maps hidden voter traits to personal forecasts. The accuracy of each reported number is limited. | [Learning from elections](output/pdf/learning.pdf) and [precision and reconstruction](output/pdf/rounded.pdf) |
+| What should survive between rounds? | A record carries information to a single final choice, or an intermediate decision changes the next ballot. | [Exact tally memory](output/pdf/scoring.pdf), §9, [compressed records](output/pdf/records.pdf), [public incumbents](output/pdf/memory.pdf) and [overlapping agendas](output/pdf/agendas.pdf) |
+
+For example, with a shared relabeling and an appropriate law, counting approvals can use everything relevant in the ballots. With independent unrestricted laws, even two voters can require looking at which approvals came from the same ballot. The difference is already visible when the totals of all three candidates are tied.
+
+### Open questions
+
+* For independent unrestricted voters, can one describe an exact minimax rule for every finite number of voters and candidates on approval sets, rankings or a score cube? The finite-ballot algorithm gives certified approximations. The large-menu equalities and limits cover particular sizes or growth regimes.
+* In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
+* For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
+* Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
 ## [How much of an earlier vote should be remembered?](output/pdf/records.pdf)
 
 [Proofs](paper/records.tex) · [Simulations and integration](checks/records.py) · [One bit](results/one-bit.csv) · [Several rounds](results/record-limit.csv)
