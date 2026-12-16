@@ -14,7 +14,7 @@
 \newcommand{\loss}{\rho}
 \newcommand{\lab}[1]{\par\smallskip\noindent\textbf{#1}}
 \newcommand{\repo}{https://github.com/joshnunley/voting-optimality-theory}
-\newcommand{\code}{\repo/blob/main/checks/additive.py}
+\newcommand{\code}{\repo/blob/dc1bdd71e44e04676be4f9ba68a68dd8b738233c/checks/additive.py}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -37,7 +37,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The same ranking can reflect a slight preference or an overwhelming one. How much social welfare can be lost when voters report only rankings? Suppose each voter's nonnegative utilities sum to at most one. Kahng and Kehne bounded the optimal worst-case loss in mean utility between $5/18$ and $11/27$. We determine the sharp bound and give a polynomial-time voting rule that attains it using only each voter's first four ranks. Our rule extends their full-ranking algorithm, \textsc{AddOpt}. A single linear program computes a lottery with expected loss at most $0.2783015936\ldots$ for any number of voters and candidates. No randomized rule can guarantee a smaller uniform bound even with complete rankings. Every rule using only the first three ranks incurs loss at least $2/7$ on some election. Three-candidate elections approach the sharp bound arbitrarily closely. We characterize the ballot frequencies near equality and show that four ranks preserve the exact worst-case loss at every electorate size from 35 voters onward.
+The same ranking can reflect a slight preference or an overwhelming one. How much social welfare can be lost when voters report only rankings? Suppose each voter's nonnegative utilities sum to at most one. Kahng and Kehne bounded the optimal worst-case loss in mean utility between $5/18$ and $11/27$. We determine the sharp bound and give a polynomial-time voting rule that attains it using only each voter's first four ranks. Our rule extends their full-ranking algorithm, \textsc{AddOpt}. A single linear program computes a lottery with expected loss at most $0.2783015936\ldots$ for any number of voters and candidates. No randomized rule can guarantee a smaller uniform bound even with complete rankings. Every rule using only the first three ranks incurs loss at least $2/7$ on some election. Three-candidate elections approach the sharp bound arbitrarily closely. We characterize the ballot frequencies near equality. For any fixed numbers of voters and candidates, four ranks preserve the exact worst-case loss over profiles whenever there are at least 35 voters.
 
 \smallskip
 \noindent OpenAI Codex developed the proofs and drafted the manuscript. Section~\ref{sec:tools} describes its role and the computational checks.
@@ -184,7 +184,7 @@ $\frac1n\sum_i L_{ia}(p)\le t$ for each candidate $a$.
  -\frac{p_a}{5}+\frac1n\sum_{i:\,a\in T_i}
        \left(L_{ia}(p)-\beta_i+\frac{p_a}{5}\right)\le t-\bar\beta .
 \]
-Use $z=t-\bar\beta$ as the free variable and minimize $z+\bar\beta$. Each ballot adds terms to at most four rows. Each added term involves at most four listed names. The objective and the simplex constraint use at most $m$ probabilities. The coefficients are rational with polynomial encoding length, so a linear programming algorithm computes an optimal lottery in polynomial time. The \href{\repo/blob/main/examples/four_ranks.py}{reference implementation} uses this sparse form.
+Use $z=t-\bar\beta$ as the free variable and minimize $z+\bar\beta$. Each ballot adds terms to at most four rows. Each added term involves at most four listed names. The objective and the simplex constraint use at most $m$ probabilities. The coefficients are rational with polynomial encoding length, so a linear programming algorithm computes an optimal lottery in polynomial time. The \href{\repo/blob/dc1bdd71e44e04676be4f9ba68a68dd8b738233c/examples/four_ranks.py}{reference implementation} uses this sparse form.
 
 \subsection{Two examples}
 \lab{A full profile close to the bound.} Consider 100 voters. Of these, 43 report $ACB$, 37 report $BCA$ and 20 report $CBA$, writing the favorite first. The regret matrix and optimal lotteries are
@@ -499,7 +499,7 @@ Voters & Worst loss & Decimal & One maximizing count vector\\
 100 & $1161/4172$ & $.278284$ & $(0,43,0,37,0,20)$\\
 \bottomrule
 \end{tabular}
-\caption{Worst full-ranking profiles with any $m\ge3$. The counts refer to $ABC$, $ACB$, $BAC$, $BCA$, $CAB$ and $CBA$ in that order. The \href{\repo/blob/main/checks/additive_counts.cpp}{enumeration} sorts first-choice counts by relabeling the candidates. The \href{\repo/blob/main/results/additive.csv}{complete table} gives exact fractions through 100 voters.}
+\caption{Worst full-ranking profiles with any $m\ge3$. The counts refer to $ABC$, $ACB$, $BAC$, $BCA$, $CAB$ and $CBA$ in that order. The \href{\repo/blob/dc1bdd71e44e04676be4f9ba68a68dd8b738233c/checks/additive_counts.cpp}{enumeration} sorts first-choice counts by relabeling the candidates. The \href{\repo/blob/dc1bdd71e44e04676be4f9ba68a68dd8b738233c/results/additive.csv}{complete table} gives exact fractions through 100 voters.}
 \end{table}
 
 \subsection{Full rankings with one, two or four voters}
@@ -563,7 +563,7 @@ Take a maximizing four-place profile with $n\ge35$ and $m\ge3$. Its value is at 
 \end{proof}
 
 \section{Shorter ballots}\label{sec:short}
-Recall that $C_s$ takes the supremum over both electorate and candidate counts. We may assume $m$ arbitrarily large. Indeed, when extending the candidate set we can keep all old reports, filling any unused prefix positions with new names. Against any rival lottery on the original names, each new column costs at least as much as every original column.
+In computing $C_s$ we may take $m$ arbitrarily large. Append new names to fill unused places on each ballot. On the original rows every new column dominates every old one.
 
 \begin{theorem}[Length of the ballot]\label{thm:short}
 The universal guarantees are
@@ -575,14 +575,14 @@ The universal guarantees are
 The supremum $C_3$ is unchanged if the election has exactly 46 candidates, and an optimization over just 23 rival weights determines it.
 \end{theorem}
 
-\lab{A general lower bound and the first-choice case.} For every $s$ take all ordered prefixes equally often. Against uniform rival weights a fixed column pays at least $(1-s/m)(m-s-1)/(m(s+1))$ from unlisted pairs alone, tending to $1/(s+1)$. For $s=1$ use $p=q$ in the single-ballot game of Section~\ref{sec:one}. If the reported name has rival weight $x$, the payoff is bounded by $x(1-x)+(1-x)^2/2\le1/2$. This recovers the favorite-only bound in \cite{kk}.
+\lab{A general lower bound and the first-choice case.} For every $s$ take all ordered prefixes equally often. Against uniform rival weights a fixed column pays at least $(1-s/m)(m-s-1)/(m(s+1))$ from unlisted pairs alone, tending to $1/(s+1)$. For $s=1$ use $p=q$ in the single-ballot game. Each unordered pair $i,j$ contributes $q_iq_j$, whether or not it includes the favorite. Thus the payoff is $(1-\sum_i q_i^2)/2\le(1-1/m)/2$. Uniform favorites and uniform rival weights give equality against every column, recovering the fixed-$m$ bound of Kahng and Kehne~\cite[Theorem~3.7 and Claim~3.8]{kk}.
 
 \subsection{A response for two places}
-An explicit response in the single-ballot game gives the matching upper bound even for two places. Choose $a$ so the following coordinates sum to one.
+For the matching upper bound choose $a$ so the following response probabilities sum to one.
 \begin{equation}\label{eq:two}
              p_i=\max\{q_i/2,\ 2q_i-a\}.
 \end{equation}
-The sum decreases continuously from two to one half as $a$ increases from zero to two and is strictly decreasing while above one half. Write $H$ for the indices using the second expression, $k=|H|$ and $r=\sum_{i\in H}q_i$. Normalization gives $ka=(3r-1)/2$ with $k\ge1$.
+As $a$ runs from zero to two, the sum falls continuously from two to $1/2$, strictly until it reaches $1/2$. Write $H$ for the indices using the second expression, $k=|H|$ and $r=\sum_{i\in H}q_i$. Normalization gives $ka=(3r-1)/2$ with $k\ge1$.
 
 The response satisfies
 \[
@@ -640,7 +640,7 @@ The auxiliary game has fixed dimension, independent of both voter and candidate 
 \section{Scope and computation}\label{sec:tools}
 The unit budget is substantive. A voter equally pleased by five candidates can assign at most one fifth of a unit to each. A bound of one on each utility separately would allow all five to receive one. The reciprocal-rank argument depends on the total budget. The model also assumes that reported orders agree with utilities. The guarantees describe expected loss under the winner lottery in the worst compatible election. A claim about typical welfare would require additional information about preferences.
 
-\lab{Reproducibility.} The finite calculations in the proofs use rational arithmetic. The ancillary files include the code and the table of finite profiles. The \href{\code}{Python checker} implements the coefficient and quadratic tests, the bounds for finite electorates, and the four-voter enumeration. It requires only the standard library. The optional numerical implementation of Algorithm~1 uses SciPy. The separate \href{\repo/blob/main/checks/additive_counts.cpp}{C++ enumeration} computes \href{\repo/blob/main/results/additive.csv}{maximizing profiles through 100 voters}. The stated inequalities use exact values or enclosing rational endpoints. Numerical approximations are included for interpretation.
+\lab{Reproducibility.} The finite calculations in the proofs use rational arithmetic. The ancillary files include the code and the table of finite profiles. The \href{\code}{Python checker} implements the coefficient and quadratic tests, the bounds for finite electorates, and the four-voter enumeration. It requires only the standard library. The optional numerical implementation of Algorithm~1 uses SciPy. The separate \href{\repo/blob/dc1bdd71e44e04676be4f9ba68a68dd8b738233c/checks/additive_counts.cpp}{C++ enumeration} computes \href{\repo/blob/dc1bdd71e44e04676be4f9ba68a68dd8b738233c/results/additive.csv}{maximizing profiles through 100 voters}. The stated inequalities use exact values or enclosing rational endpoints. Numerical approximations are included for interpretation.
 
 \lab{AI contribution and verification.} Joshua Nunley posed the broader question of optimizing over classes of voting methods and directed the research. OpenAI Codex identified the additive-distortion problem in the literature, developed the mathematical arguments, wrote and ran the verification programs, and generated the text of this manuscript. The calculations check specified algebraic identities and finite cases. They do not constitute a formal verification of the proofs. A separate Codex session reviewed the draft without the preceding research discussion. Independent human verification of the proofs remains outstanding.
 
@@ -790,11 +790,9 @@ For example, there are $2\cdot3^3$ words in the first row and $2^4+4\cdot2^3$ in
 \clearpage
 \section{The full-ranking bound with four voters}\label{sec:four}
 
-For $n=4$ the count vector $(1,0,1,0,1,1)$ gives $3/11$ with rival weights $(4,4,3)/11$ and election probabilities $(3,3,5)/11$. We show that four voters cannot force more with any number of candidates. The only enumeration of profiles needed in this step has $2600$ entries.
+Section~\ref{sec:finite} gives the lower bound $3/11$. Suppose a four-voter profile had higher value. Take an optimal rival lottery and the first response of Appendix~\ref{sec:aff}. The number $k$ of active candidates must be three or four. Indeed $\max F_d<3/11$ for $d\notin\{3,4\}$, and with a zero coordinate the maximum for $d=3,4$ is below $.27$.
 
-Suppose a profile had value greater than $3/11$. Take an optimal rival lottery and the first response of Appendix~\ref{sec:aff}. The number $k$ of active candidates must be three or four. Indeed $\max F_d<3/11$ for $d\notin\{3,4\}$, and with a zero coordinate the maximum for $d=3,4$ is below $.27$.
-
-\lab{Counting early outsiders.} The following bounds concern the first response. They follow by the same quadratic maximizations.
+\lab{Counting early outsiders.} The same quadratic maximizations bound the first response as follows.
 \begin{center}
 \begin{tabular}{rccc}
 \toprule
@@ -806,9 +804,9 @@ $k$ & Any order & Outsider in first two & Outsider first\\
 \end{tabular}
 \end{center}
 
-To check the third column, keep the first outsider at its original place $j=1$ or $2$. At $j=1$ raise $t_1$ to $\lambda$. At $j=2$ maximize at either endpoint. If $t_2=0$ and another outsider has positive weight, move that weight here and delete the other occurrence. Otherwise the zero at position two can be retained. After deleting other zero positions the cases with a positive weight at $j$ use $F_d$ with $p_j=0$ and $d\ge k+1$. For $d=4$, the maxima with a zero at $1$ or $2$ are $2019/9250$ and $10833/40700$ respectively. For $d\ge5$ the unrestricted bounds suffice. The one retained zero with $t_2=0$ uses $d=k+1$, omitting its $\lambda$ in both numerator and denominator. The maxima are $489/1870$ and $1311/5180$ for $k=3,4$ respectively.
+To check the third column, keep the first outsider at its original place $j=1$ or $2$. At $j=1$ raise $t_1$ to $\lambda$ since its payoff coefficient is one. At $j=2$ maximize at either endpoint. If $t_2=0$ and another outsider has positive weight, move that weight here and delete the other occurrence. This increases its coefficient and advances the names that followed it. If no other outsider has weight, retain the zero in second place. After deleting other zero positions the cases with a positive weight at $j$ use $F_d$ with $p_j=0$ and $d\ge k+1$. For $d=4$, the maxima with a zero at $1$ or $2$ are $2019/9250$ and $10833/40700$ respectively. For $d\ge5$ the unrestricted bounds suffice. The one retained zero with $t_2=0$ uses $d=k+1$, omitting its $\lambda$ in both numerator and denominator. The maxima are $489/1870$ and $1311/5180$ for $k=3,4$ respectively.
 
-For the last column with $k=3$ discard outsiders in position four and later when testing the bound $1/4$. If one or two positive outsiders remain, the first coordinate of $F_4$ or $F_5$ is zero, giving a maximum below $.22$. In the only remaining case the first three positions are outsiders. Each active term is then at most $2/5$ of its contribution with the outsiders removed. Even using $1661/5950$ for that order, the payoff is at most
+For the last column with $k=3$ discard outsiders in position four and later when testing the bound $1/4$. If one or two positive outsiders remain, the first coordinate of $F_4$ or $F_5$ is zero, giving a maximum below $.22$. In the only remaining case the first three positions are outsiders. Only the first two active names can contribute. Their terms are $1/4$ and $2/5$ of the corresponding terms with the outsiders removed. Even using $1661/5950$ for that order, the payoff is at most
 \[
              \frac{(2/5)(1661/5950)+(3/34)(1+1/2+1/3)}
                   {1+3(3/34)}<1/4.
@@ -821,7 +819,7 @@ Averaging the table over four ballots, for $k=3$ no outsider can be first and at
 \]
 Fix the first ballot by relabeling and enumerate the remaining three as a multiset of permutations. There are $\binom{26}{3}=2600$ cases. In each, all five bounds are at most $3/11$ for some lottery with denominator at most 24. Here is the complete finite test, implemented in \href{\code}{\texttt{check\_four}}.
 \begin{enumerate}
-\item For each case form $M$ by multiplying the four projected rows and the displayed fifth row by 24. Every entry is integral.
+\item Multiply the four projected rows and the fifth row above by 24 to obtain an integer matrix $M$.
 \item For $d=1,\ldots,24$ and nonnegative integer vectors $w$ of length four summing to $d$, accept the case if $11Mw\le72d\one$.
 \end{enumerate}
 All cases are accepted, contradicting a value greater than $3/11$.
