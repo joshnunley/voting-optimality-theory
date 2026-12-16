@@ -4,6 +4,7 @@ LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/additive.py
+	$(PYTHON) -B checks/additive_runoff.py
 	$(PYTHON) -B checks/finite_ranks.py
 	$(PYTHON) -B checks/grade_moments.py
 	$(PYTHON) -B checks/grade_certificates.py

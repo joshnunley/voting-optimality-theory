@@ -116,6 +116,8 @@ Each voter has at most one unit of nonnegative utility to distribute among candi
 
 The standalone draft describes the role of OpenAI Codex in developing the proofs, code and manuscript. The finite checks are reproducible. A separate Codex session reviewed the manuscript. Independent human verification remains outstanding. Run `make additive-arxiv` to build the paper, check the calculations and package the source with ancillary files.
 
+A [separate research note](notes/additive-runoff.md) studies a runoff with persistent preferences and a fixed utility budget across the original field. When the first round asks for favorites, the two finalists' combined counts across both rounds determine the optimal lottery. The note gives sharp bounds on the cost of forgetting the first-round counts and includes [exact checks](checks/additive_runoff.py).
+
 ## [What does voting by similarity select?](output/pdf/representatives.pdf)
 
 [Proofs](paper/representatives.tex) · [Exact checks](checks/identity.py) · [Simulation](checks/representatives.py) · [Estimates](results/representatives.csv)
@@ -355,6 +357,7 @@ These manuscripts are research drafts. AI tools assisted with derivations, writi
 | Which accuracy distributions determine rule comparisons? | [Accuracy tests](notes/accuracy-tests.md) | Product traits, finite population tests and a 100-voter simulation |
 | Which features distinguish models of repeated elections? | [Model criteria](notes/voting-model.md) | Interests, feedback, conflict and welfare |
 | When is greedy Score globally optimal? | [General results](notes/general-optimality.md) | Complete edits on arbitrary blocks, distinct welfare levels |
+| What does the first round tell us about a runoff? | [Additive distortion in a runoff](notes/additive-runoff.md) | Persistent rankings, fixed finalists or plurality advancement |
 | What can a ranking of four packages reveal? | [Ordinal rules](notes/ordinal-optimality.md) | Four packages on two additive issues, current ballots or linked history |
 | How does forecast accuracy matter? | [Voter alignment](notes/voter-alignment.md) | Persistent mistaken forecasts and issue expertise |
 | Can individual ballots improve on policy means? | [Two elections](notes/voting-axioms.md) | Gaussian fields and a test in the split NK model |
@@ -369,6 +372,7 @@ Run commands from the repository root with Python 3.10 or later. The thirty-two 
 ~~~sh
 python3 -B checks/foundations.py
 python3 -B checks/additive.py
+python3 -B checks/additive_runoff.py
 python3 -B checks/finite_ranks.py
 python3 -B checks/grade_moments.py
 python3 -B checks/grade_certificates.py
