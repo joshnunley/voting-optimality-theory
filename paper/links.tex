@@ -1,0 +1,334 @@
+\def\ManuscriptTitle{How much of an election should be remembered?}
+\def\RunningTitle{Memory for linked decisions}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\signs}{\{-1,1\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ent}{\operatorname{H}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\clip}{\operatorname{clip}}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}How much of an election should be remembered?\par}
+{\sffamily\large\color{slate}Optimal use of a limited record on linked decisions\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Early comparisons reveal which issues interact. Later ballots reveal what voters want on those issues. We calculate the optimal expected welfare for every asymptotic memory budget in a model with a hidden matching between the two sets of decisions. With $m$ equally valuable links, retaining a fraction of $m\log_2 m$ bits captures the same fraction of the available gain to leading order. With unequal values an optimal procedure retains the links with the largest expected gains from adapting to later reports. The upper bound allows every randomized rule using the public incumbent to transmit information. With binary comparisons we also solve the tradeoff between the number of informative rounds and the size of the record, and derive a threshold for noisy early reports.
+
+\section{Three votes on each of many related decisions}
+Consider $m$ issues of each of three kinds, $x_i,z_j,y_j$, all binary. Each $x_i$ interacts with one $z_j$, and each $z_j$ interacts with its corresponding $y_j$. The first association is unknown. For a uniformly random permutation $\pi$ take mean utility
+\begin{equation}\label{eq:model}
+ W=\lambda\sum_{i=1}^m x_i z_{\pi(i)}
+      +\sum_{j=1}^m(\mu z_j y_j + G_j y_j),
+                    \qquad \mu>\lambda>0.
+\end{equation}
+Only terminal mean utility matters. A voter can know which of two current choices is preferable without reporting the identity of the issue that makes it preferable.
+
+Early votes vary the $z$ signs. On each $x_i$ ballot, the preferred sign identifies the current sign of its partner. For example, setting $z_j$ to the successive bits of the label $j$ lets the rule read the partner's entire label on repeated visits to $x_i$. Later, the electorate votes on all the $y$ issues, then all the $x$ issues, and finally all the $z$ issues. The rule can always end with $z=y$. To make $x_i$ agree with the correct $y$ after the latter votes, it helps to remember what the earlier comparisons revealed.
+
+\newpage
+\section{A general model of linked issues}\label{sec:general}
+Let $x_i$ take values in a common finite set $\mathcal X$ with at least two elements and let $z_j,y_j$ take values in another such set $\mathcal Y$. The mean utility, with one term per link, is
+\begin{equation}\label{eq:general}
+ \sum_{j=1}^m\left[G_j(y_j)+\kappa\one_{\{z_j=y_j\}}
+                    +F(x_{\pi^{-1}(j)},z_j)\right].
+\end{equation}
+Here $F$ is known, $|F|\le L$ for constant $L$ and $\kappa$ exceeds $\max_{x,y,y'}|F(x,y)-F(x,y')|$. Thus $z_j=y_j$ is optimal given any fixed $(x,y)$. The model \eqref{eq:model} is obtained up to a constant by taking $\kappa=2\mu$ and $F(x,z)=\lambda xz$. The random tables $G_j$ are integrable. All logarithms below are to base two.
+
+\lab{Agenda and signals.} The starting state is fixed. Every ballot opens one coordinate and permits any of its values. Each of $R$ early rounds first visits every $z$ once, then every $x$ once. The final three passes visit all $y$, all $x$ and all $z$, in that order. The within-pass order is fixed. The rule can choose outcomes adaptively, even when the current outcome lowers utility.
+\begin{itemize}
+\item An $x_i$ ballot gives a known function of $z_{\pi(i)}$. Two designated settings of $z$ give distinguishable reports. For instance one may report the ranking induced by $F(\cdot,z_{\pi(i)})$.
+\item Early $z$ ballots may give additional information about the matching but no information about the later utility draws. In \eqref{eq:model} a current ranking on $z_j$ always favors $y_j$.
+\item At $y_j$ the rule receives a signal $S_j$. The pairs $(G_j,S_j)$ are independent over $j$ and independent of the matching, initial state and early observations. The signal can be a profile of reports from any number of voters. Contrasts can subtract the known contribution of the current $z_j$. No additional information about $G$ arrives before $x$ is committed.
+\end{itemize}
+These assumptions concern the information about the links and the fields. The whole public incumbent and date are always available. The only private record is one of at most $2^B$ states. The rule may use independent randomization.
+
+\newpage
+\section{The welfare value of a link}
+Let $H_j(y)=\E[G_j(y)\mid S_j]$ and put
+\[
+       L_j(x)=\max_y\{H_j(y)+F(x,y)\},\qquad
+       \eta_j=\E\max_x L_j(x)-\max_x \E L_j(x).
+\]
+The expectation over signals matters. A high-stakes issue can have a small $\eta_j$ if the same $x$ is nearly always appropriate. The quantity $\eta_j$ is the value of adapting $x$ to the report, given the correct partner. It lies in $[0,2L]$.
+
+For each $j$ fix $x^0_j\in\arg\max_x\E L_j(x)$. With known partners one could set these defaults before learning any $S_j$. On observing $S_j$ take an optimizing $y_j$ for $L_j(x^0_j)$. The resulting baseline value and the maximum with known partners and all signals are
+\[
+       V_0=m\kappa+\sum_j\max_x \E L_j(x),\qquad
+       V_*=V_0+\sum_j\eta_j .
+\]
+Here $V_0$ denotes this baseline, not the best rule at zero private bits. The public incumbent lets a rule achieve the baseline with zero private bits by transmitting the defaults during the early rounds.
+
+\begin{theorem}[Optimal memory allocation]\label{thm:memory}
+Let the action sets be fixed and let
+\[
+ R\ \ge\ 1+\lceil\log m\rceil+\lceil\log|\mathcal X|\rceil,\qquad
+ k=\min\{m,\lfloor B/\log m\rfloor\},\quad m\ge2 .
+\]
+Sort the link values $\eta_{(1)}\ge\cdots\ge\eta_{(m)}$. The largest expected welfare over all $B$-bit procedures is
+\begin{equation}\label{eq:value}
+           V(B)= V_0+\sum_{j=1}^{k}\eta_{(j)}+o(m).
+\end{equation}
+The error is uniform in the budget and signal laws for fixed action sets and bound $L$. With $B\ge m\lceil\log m\rceil$ the exact value is $V_*$.
+\end{theorem}
+
+For equal $\eta_j=\eta>0$ fixed, the improvement over the best rule using only the incumbent is $(\min\{1,B/(m\log m)\}+o(1))m\eta$. Thus a record linear in the number of issues gives a vanishing fraction of the full benefit in this family.
+
+\newpage
+\subsection{An encoder that fits the budget throughout the election}
+Use $l=\lceil\log m\rceil$ and select the $k'=\min\{m,\lfloor B/l\rfloor\}$ most valuable target labels $j$. The selected set, the indexing order and the code are fixed in advance. The following procedure does not need to store all partners in order to select the ones it will keep.
+
+\begin{enumerate}
+\item Display membership in the selected set by setting each $z_j$ to one of the two distinguishable settings. Each $x_i$ ballot reveals a membership flag. Install that flag as the public value of $x_i$ using two designated actions. Thus the selected source indices can always be read from the incumbent.
+\item For $l$ rounds display one binary digit of every target label. At the $x$ ballots leave the flags in place and accumulate digits for flagged sources only, in increasing source order. This uses at most $k'l$ bits. After the final observation convert the private record to the list of source indices in increasing order of selected target label. This representation also uses $k'l$ bits.
+\item Display the defaults $x_j^0$ by their binary digits on the $z$ issues. At each $x_i$ store the current prefix as the new public value. The date gives its length. At any length there are at most $|\mathcal X|$ possible prefixes, so this is feasible. End with $x_i=x^0_{\pi(i)}$.
+\item On each selected $y_j$ ballot choose an action maximizing $H_j(y)+\max_x F(x,y)$. On all others maximize $H_j(y)+F(x_j^0,y)$. In the final $x$ pass the private record gives each selected source its target. Choose a best reply to that target's public $y_j$. Keep every unselected default. Finally set $z=y$.
+\end{enumerate}
+
+The result is $V_0+\sum_{j\le k'}\eta_{(j)}$. Rounding costs $O_L(1+m/\log m)$, uniformly in $B$. The procedure can ignore any extra early rounds by leaving the incumbent unchanged. Private state counts refer to information passed between ballots. A transition may compute an arbitrary function of its inputs.
+
+\lab{Why the public state matters.} The defaults and flags use the elected signs themselves. Charging a bit for every public coordinate would change the finite budget. In the upper bound we give the procedure additional public information, so a gain from another way of using the incumbent is also covered.
+
+\newpage
+\subsection{A bound on the number of well-identified links}
+Fix the independent seeds of the procedure. Just before the $y$ ballots, give a decoder the private record, the entire public incumbent and the vector of all $z_{\pi(i)}$. Denote this information by $Q$. During the following $x$ pass the $z$ coordinates have not changed. Thus the decoder given $Q$ and all $S_j$ can reconstruct every final $x$ decision. The last $z$ pass can do no better than match $y$. The information $Q$ is independent of the later signals and fields, and has entropy at most $B+c m$ bits for a constant $c$ depending only on the action sets.
+
+Let $p_{ij}=\Pr(\pi(i)=j\mid Q)$. This random matrix has row and column sums one. For $0<\tau<1$, separate the entries at least $\tau$ in each row, writing
+\[
+             A_i=\{j:p_{ij}\ge\tau\},\qquad
+             a_i=\sum_{j\in A_i}p_{ij}.
+\]
+
+\begin{proposition}[Concentration of the posterior]\label{prop:entropy}
+For $m\tau>1$,
+\[
+    \E\sum_i a_i\le
+       \frac{B+cm+m+m\log m-\log(m!)}{\log(m\tau)} .
+\]
+With $\tau=(\log m)^{-2}$ and $m$ large, this is at most $k+o(m)$ after taking the minimum with $m$.
+\end{proposition}
+\begin{proof}
+Given $Q$, one bit suffices to indicate membership in $A_i$. Inside it there are at most $1/\tau$ possibilities and outside at most $m$. Hence the row entropy is at most $1+a_i\log(1/\tau)+(1-a_i)\log m$. The sum of the expected row entropies bounds the conditional entropy of the permutation from above by subadditivity. From below,
+\[
+              \ent(\pi\mid Q)\ge\log(m!)-B-cm .
+\]
+Combine the bounds. Since $m\log m-\log(m!)=O(m)$, the second assertion follows uniformly for $0\le B\le m\log m$ and is immediate beyond this interval.
+\end{proof}
+
+The estimate allows each row to have a short list of promising targets. The next step bounds everything that can be gained from the remaining diffuse probabilities.
+
+\newpage
+\subsection{From uncertainty about links to a welfare bound}
+\begin{proof}[Upper bound in Theorem~\ref{thm:memory}]
+Fix $Q$. Giving the decoder every signal and allowing it to optimize each $y_j$ after the choice of the corresponding $x_i$ gives an upper bound
+\[
+              m\kappa+\sum_i\E_S\max_x\sum_j p_{ij}L_j(x).
+\]
+In this expression we may subtract $L_j(x_*)$ from every $L_j(x)$ for a fixed reference action $x_*$. It changes both this bound and the baseline by the same amount. The centered quantities have absolute value at most $2L$, regardless of the scale of the fields $G_j$.
+
+On indices outside $A_i$ replace the centered random terms by their expectations. For each fixed $x$, conditional independence gives variance of the discarded fluctuation at most
+\[
+             4L^2\sum_{j\notin A_i}p_{ij}^2\le4L^2\tau .
+\]
+Taking the expected maximum absolute fluctuation costs at most $2L|\mathcal X|\sqrt\tau$ per row by summing the bounds for individual actions. In the remaining expression upper bound the maximum of the sum by the sum of the maxima. The terms outside $A_i$ now contribute at most their weighted baseline. Those inside contribute at most their weighted full-information values. Therefore
+\begin{equation}\label{eq:heavy}
+           V(B)-V_0\le\sum_j w_j\eta_j+2mL|\mathcal X|\sqrt\tau,
+ \qquad w_j=\E\sum_i p_{ij}\one_{\{j\in A_i\}} .
+\end{equation}
+Every $w_j$ lies in $[0,1]$ by the column sums. Proposition~\ref{prop:entropy} bounds their sum by $k+o(m)$ at its stated threshold. The largest possible weighted sum is bounded by taking the largest $k$ values plus $o(m)$, since each $\eta_j\le2L$. The bounds are uniform in the seeds. This completes the proof.
+\end{proof}
+
+\lab{Dependence among signals.} The same conclusion holds if $\E[G_j(y)\mid S_1,\ldots,S_m]=H_j(y)$ and the covariance matrix across $j$ of $L_j(x)-L_j(x_*)$ has uniformly bounded operator norm for each $x$. Keep independence from the entire early experiment. The displayed variance calculation then holds with that norm in place of $4L^2$. The construction uses only each target's own signal.
+
+\newpage
+\section{Voter accuracy and the value of the record}
+In the binary model \eqref{eq:model}, let $H_j=\E[G_j\mid S_j]$ be the posterior field and put
+\[
+ D_j=\clip(H_j,-\lambda,\lambda)
+     =\max\{-\lambda,\min\{H_j,\lambda\}\}.
+\]
+Given $x$, optimizing $y,z$ gives $\mu+|H_j+\lambda x|$. The half-difference of the two values of $|H_j+\lambda x|$ is $D_j$. Thus
+\begin{equation}\label{eq:clip}
+            \eta_j=\E|D_j|-|\E D_j| .
+\end{equation}
+At an unrecorded link take $x^0_j$ with the sign of $\E D_j$ and choose $y_j$ by the sign of $H_j+\lambda x^0_j$. At a recorded one take $y_j$ with the sign of $H_j$ and then copy it to its partner. Indifference can be resolved either way. Once the posterior field exceeds the interaction magnitude, a further increase in its magnitude does not raise the gain from matching this link.
+
+\subsection{A formula for any number of voters}
+Suppose voter $l$ has field $g_{lj}$ and reports a signal $s_{lj}$, independently across voters. Use their mean field for $G_j$. Then
+\[
+                  H_j=\frac1n\sum_l \E[g_{lj}\mid s_{lj}] .
+\]
+In particular suppose the individual field is a fair sign of magnitude $c_{lj}$, and the sign report is accurate with probability $(1+r_{lj})/2$. Symmetric independent mistakes give $H_j=n^{-1}\sum_l c_{lj}r_{lj}s_{lj}$. For fair report directions the value in \eqref{eq:clip} becomes
+\[
+                  \eta_j=\E\min\left\{\lambda,\,
+                        \frac1n\left|\sum_l c_{lj}r_{lj}\epsilon_l\right|\right\}
+\]
+with independent fair signs $\epsilon_l$. This permits genuine disagreement among the voters.
+
+A different experiment has a shared unknown field $G_j=c\theta_j$ with a fair sign $\theta_j$. If the reports are independent given this sign with accuracies $(1+r_{lj})/2$, then Bayes' rule gives $H_j=c\tanh(\sum_l s_{lj}\operatorname{arctanh}r_{lj})$ for $r_{lj}<1$. This is the usual log-odds aggregation for a common binary state \cite{nitzan}. The clipped posterior still determines how many welfare units a recorded link is worth.
+
+\newpage
+\section{How much can a short sequence of comparisons teach?}\label{sec:short}
+Now use the binary model. All $z$ start positive. On the early and final $x_i$ ballots the report is the current sign $z_{\pi(i)}$. On the $z_j$ ballots it is the current $y_j$, since $\mu>\lambda$. These are the actual ordinal preferences induced by \eqref{eq:model} on those ballots. At the $y$ pass assume the posterior signs $\epsilon_j=\operatorname{sign}H_j$ are independent and fair with $|H_j|\ge\lambda$. For example take $G_j$ independently equal to $\pm c$ with $c>\mu$ and truthful rankings.
+
+It is optimal to set $y_j=\epsilon_j$ even if $x$ were already fixed, because the field is at least as large as the interaction. Every $x_i$ aims to predict $\epsilon_{\pi(i)}$. A default $x_i=+1$ gives the baseline $V_0$, and $V_*-V_0=\lambda m$. Define
+\[
+        f(s)=\E\left|\sum_{j=1}^s\epsilon_j\right|,\qquad f(0)=0,
+       \qquad C=\min\{2^R,m\}.
+\]
+
+\begin{theorem}[Optimal groups at full recall]\label{thm:finite}
+The exact improvement over $V_0$, in units of $\lambda$, is
+\begin{equation}\label{eq:groups}
+                \max_{s_1+\cdots+s_C=m,\ s_l\ge1}\sum_{l=1}^C f(s_l).
+\end{equation}
+Start with $C$ groups of size one. Repeatedly add two labels to a smallest group until fewer than two remain. Put a final leftover label in any group. Display a distinct $R$-bit word for each group in the early $z$ passes. Every $x_i$ later copies the majority sign of the $y$ issues in the group it observed.
+\end{theorem}
+
+For example with eight links and two rounds the optimal sizes can be $1,1,3,3$, giving a gain of $5\lambda$. Equal sizes $2,2,2,2$ give $4\lambda$. The discreteness of majority decisions matters even when the hidden matching is completely uniform.
+
+\newpage
+\begin{proof}
+Fix the random seeds and the full early transcript of any adaptive rule. Each target has displayed an $R$-bit word, and each source has seen exactly its partner's word. The permutations consistent with the transcript are precisely the bijections respecting these words. In fact such a permutation reproduces every report along the transcript, so the next decision always agrees by induction. The final $x$ reports merely repeat the last sign, or a common constant if $R=0$.
+
+Conditional on the transcript the matching within each group is uniform. Hence every source in a group of size $s$ has the same posterior expected desired sign $s^{-1}\sum_{j\text{ in group}}\epsilon_j$ after the $y$ pass. The group's total expected improvement in units of $\lambda$ is at most $f(s)$, attained by the majority choice. Splitting groups cannot hurt by the triangle inequality. Fixed words realize any partition into up to $C$ groups. Thus adaptive decisions cannot exceed \eqref{eq:groups}.
+
+A single extra sign increases expected absolute sum by the probability of a current tie. Consequently
+\[
+      f(2h+1)-f(2h)=\binom{2h}{h}2^{-2h},\qquad
+      f(2h+2)=f(2h+1).
+\]
+Starting from an odd size, adding a pair gives decreasing positive increments as the size increases. Any two even groups can transfer one label between them so both become odd, strictly improving the sum. Thus at most one group needs the zero-gain final label. Allocating successive pairs to the smallest odd group takes the largest available increment each time. This proves the asserted maximum.
+\end{proof}
+
+\lab{A continuous form.} Write $\bar f$ for the polygonal line joining the points $(0,0),(1,1),(3,f(3)),(5,f(5)),\ldots$. The decreasing pair increments make it concave and nondecreasing. It majorizes $f$ on all integers, with slopes at most one. For $k$ labels and up to $C$ groups define $P(k,C)=C\bar f(k/C)$ when $C>0$ and $P(k,0)=0$. The maximum in \eqref{eq:groups} with $k$ in place of $m$ and empty groups allowed is between $P(k,C)-1$ and $P(k,C)$. Indeed the odd groups just constructed occupy adjacent interpolation points, except for a possible leftover label. For $k\le C$ use singletons. Also $P(k,C)\le\sqrt{kC}$ by the second moment bound on $f$ and concavity of the square root.
+
+\newpage
+\section{The joint limit for rounds and memory}
+Keep the binary setting of Section~\ref{sec:short}. Both the number of rounds $R$ and the record budget $B$ can vary arbitrarily with $m$.
+
+\begin{theorem}[Joint limit]\label{thm:joint}
+With $k=\min\{m,\lfloor B/\log m\rfloor\}$ and $C=\min\{2^R,m\}$, the maximal welfare satisfies
+\[
+               \frac{V(B,R)-V_0}{\lambda}=P(k,C)+o(m).
+\]
+If $k/m\to\rho$ and $C/m\to\gamma>0$, the fraction of the full gain tends to $\gamma\bar f(\rho/\gamma)$. If $\gamma=0$ it tends to zero.
+\end{theorem}
+\begin{proof}[Construction]
+Use $k'=\min\{m,\lfloor B/\lceil\log m\rceil\rfloor\}$ fixed target labels. Give the remaining labels the all-zero word. Allocate the selected labels optimally among at most $C-1$ groups with different nonzero words. If $C=1$ use defaults throughout. Extra rounds beyond $\lceil\log m\rceil$ may be ignored.
+
+At each $x$ ballot use its incumbent as a flag indicating whether any one has been observed in its word so far, initializing flags at the first pass. A newly flagged row has an all-zero previous prefix. Store the partial words of flagged rows in source order. As a new flag appears, insert the row at the position given by the public flags. Updating an existing word uses the date to recover its length. At most $k'$ sources ever become flagged. Thus the storage budget holds throughout. After the $y$ pass, each flagged source chooses the majority of its group's signs. As each final $x$ action replaces its flag, delete any used word. Remaining flags on unvisited coordinates suffice to index the list.
+
+The loss from rounding $k$ to $k'$ is $o(m)$ by the slope bound on $\bar f$. Reserving a group costs at most $\sqrt m$ in expected gain by dropping one group from an optimal partition. The integer correction costs at most one. These losses are $o(m)$.
+\end{proof}
+
+\newpage
+\begin{proof}[Converse]
+Use the information $Q$, posterior matrix and large-entry sets $A_i$ of Proposition~\ref{prop:entropy}. The expected gain in units of $\lambda$ is at most
+\[
+                     \E\sum_i\left|\sum_j p_{ij}\epsilon_j\right|.
+\]
+Deleting entries outside $A_i$ loses at most $m\sqrt\tau$ by independence. Now give the decoder the entire early transcript \emph{after} the sets $A_i$ have been fixed from $Q$. This additional information cannot decrease the upper bound for the retained entries, by conditional Jensen. The full transcript determines $Q$, including the final clues.
+
+Let $J_i$ be the group of target labels with the word observed by source $i$, and $n_i=|J_i|$. The full posterior in this row is uniform on $J_i$. Integrating over the signs therefore bounds the retained part by
+\[
+                    \E\sum_i\frac{f(|J_i\cap A_i|)}{n_i}.
+\]
+Each group has as many sources as targets. The weights $1/n_i$ thus sum to at most $C$. Their expected weighted sum of argument sizes is
+\[
+               \E\sum_i\frac{|J_i\cap A_i|}{n_i}
+                    =\E\sum_i a_i\le k+o(m).
+\]
+Here the equality is iterated conditional expectation, and the bound uses $\tau=(\log m)^{-2}$ and Proposition~\ref{prop:entropy}. Pad with zero arguments to total weight $C$. Jensen's inequality for $\bar f$ bounds the gain by $C\bar f(k/C)+o(m)$, since its slopes are at most one. The removed part costs $o(m)$ as well.
+\end{proof}
+
+\lab{Interpretation.} If $2^R\ge m$, the fraction is simply the stored proportion to leading order. With fewer rounds the shape of the majority function enters. For example when $C/m\to1/2$, storing half the matching already captures half the full benefit. Increasing the record to the size of the entire matching raises this to $5/8$. The loss remaining at that point comes from the number of distinct words the ballots can display.
+
+\newpage
+\section{Imperfect comparisons on the early ballots}\label{sec:noise}
+Keep the binary model and strong, independent later directions. Replace the early $x$ comparison by a fresh noisy observation $Y$ with finite output alphabet and law $P_s$ given the partner sign $s$. Conditional on the inputs the noise draws are fresh across sources and dates. The output can be a vector of votes from a whole electorate. Suppose a permutation of the output symbols interchanges $P_+$ and $P_-$. The early $z$ rankings reveal only $y$ as before. Allow the final $x$ pass to see the accurate current partner sign.
+
+Put $P=(P_++P_-)/2$ and, for a draw under $P_s$, define
+\[
+       I_s(Y)=\log\frac{P_s(Y)}{P(Y)},\qquad
+               c=\E I_s(Y)>0,\qquad v=\Var I_s(Y).
+\]
+The distribution is the same for both input signs. The mean $c$ is the information in bits per comparison for a fair input. For one report flipped with probability $p<1/2$ it is $1+p\log p+(1-p)\log(1-p)$. Independent binary voters with different accuracies give a product channel satisfying the symmetry by reversing all their reported signs.
+
+\begin{theorem}[Information threshold]\label{thm:capacity}
+Let $m$ grow with the channel fixed. Write $g=(V-V_0)/(\lambda m)$ at the optimal procedure.
+\begin{enumerate}
+\item If $\limsup Rc/\log m<1$, then $g\to0$ even with full recall and adaptive early choices.
+\item If $\liminf Rc/\log m>1$, the optimum with $B$ bits satisfies $g=\min\{1,B/(m\log m)\}+o(1)$.
+\item With full recall, $v>0$ and $(Rc-\log m)/\sqrt{Rv}\to t$ finite, $g\to\Phi(t)$, where $\Phi$ is the standard normal distribution function.
+\end{enumerate}
+\end{theorem}
+
+The distinction between a noisy report on each visit and a persistent mistaken perception is essential. A repeated query in this section has new conditional information. Theorem~\ref{thm:capacity} concerns average welfare. A vanishing proportion of incorrect predictions is sufficient for full normalized gain.
+
+\newpage
+\subsection{Why adaptation cannot beat the information threshold}
+\begin{proof}[Converse in Theorem~\ref{thm:capacity}]
+Fix the seeds and give a decoder the entire early transcript and all $m$ true final partner signs. Define $p_{ij}$ from this information and let $A_i$ contain the entries at least $(\log m)^{-2}$. As in the joint converse, the normalized gain is at most the expected proportion with $\pi(i)\in A_i$ plus $1/\log m$. Each list has at most $(\log m)^2$ entries.
+
+For row $i$ let $Z_i$ be the sum of the $R$ information densities at the actual input signs. Under the true experiment each new increment has the same conditional distribution even when the signs are chosen adaptively. Thus each $Z_i$ has the law of a sum of $R$ independent copies of $I_s$. Put $a_m=(\log m)^{1/4}$. We claim that only an expected $o(m)$ rows can satisfy both
+\[
+                 \pi(i)\in A_i,\qquad Z_i\le\log m-a_m .
+\]
+Fix $h=\lceil\epsilon m\rceil$ proposed rows for any $0<\epsilon<1$. Replace their observation laws by $P$ throughout the early experiment. Expose the true matching on the other rows. Under this modified law the remaining $h!$ permutations are uniform conditional on the early transcript. Indeed every altered report is independent of its input, and all other report probabilities along a fixed path depend only on the exposed part. This is where the restriction on the early $z$ reports is used.
+
+The decoder may also see the $m$ final signs. Over their at most $2^m$ possible patterns at most $2^m(\log m)^{2h}$ remaining permutations can meet all the list requirements. Returning to the true law multiplies the probability on the stated event by at most $2^{h(\log m-a_m)}$, the product likelihood ratio for the altered observations. A union bound over all possible row subsets gives an upper probability bound
+\[
+           \binom mh\, 2^m(\log m)^{2h}\,
+                         2^{h(\log m-a_m)}/h! =o(1).
+\]
+Indeed the base-two log is at most $O_\epsilon(m)+2h\log\log m-ha_m$. This proves the claim by letting $\epsilon$ decrease. The normalized upper bound is now $\Pr(Z_i>\log m-a_m)+o(1)$. Concentration proves the first assertion and the central limit theorem the upper bound in the third. For the second assertion apply Proposition~\ref{prop:entropy} to the actual private record, incumbent and final clues instead.
+\end{proof}
+
+\newpage
+\subsection{Codes and the cost of retaining incomplete messages}
+\begin{proof}[Achievability in Theorem~\ref{thm:capacity}]
+Assign each target an independent uniform binary word of length $R$. Display it in the early $z$ passes. For each source accept a unique target word whose sum of information densities exceeds $\log m+a_m$. Other words are independent of that source's observations. For an independent uniform word and fixed observations, the expected likelihood ratio relative to $P$ is one. By Markov's inequality the chance that any false word passes is at most $2^{-a_m}$. At an accepted source copy the sign of the decoded target's $y$ choice, and otherwise take a constant default. The signs are independent of the entire decoding experiment. A correct target gives normalized contribution one and an incorrect target gives zero in expectation. Thus the gain is at least $\Pr(Z_i>\log m+a_m)-2^{-a_m}$. This proves the full-recall claims, since some fixed code does at least as well as the random average.
+
+For the second assertion the rule must respect the bit budget \emph{during} the observations. Take a fixed rate $r<c$ such that $R\ge(1+\delta)(\log m)/r$ eventually for some $\delta>0$. Split the $\lceil\log m\rceil$ label bits into blocks of lengths between $h$ and $2h$, with $h=\lfloor\sqrt{\log m}\rfloor$. Encode a block of length $b$ in $\lceil b/r\rceil$ visits by independent random words indexed by its $2^b$ possible contents. For a threshold between $b$ and $c\lceil b/r\rceil$ separated from each by a fixed fraction of $b$, the preceding false-word bound and exponential concentration of the bounded true information densities give error $O(2^{-\gamma b})$ for some $\gamma>0$. The number of blocks is $O(\sqrt{\log m})$, so a label fails with probability $o(1)$. The lengths fit within $R$ rounds.
+
+Choose a fixed subset of sources. Per selected source store decoded bits and the current block of raw finite-alphabet observations. This takes at most $\lceil\log m\rceil+O(\sqrt{\log m})$ bits. Thus the proportion of sources selected is $\min\{1,B/(m\log m)\}+o(1)$. Decode each selected source independently, and use defaults on others. The average error over the random codes is $o(1)$ among selected sources, so fixed codes suffice. This proves the memory-constrained lower bound.
+\end{proof}
+
+At the critical scale the normal limit here is for full recall. Obtaining the entire joint limit for a finite bit rate in that narrower window would require an additional argument.
+
+\newpage
+\section*{Finite checks and related work}
+The \href{\repo/blob/main/checks/links.py}{exact verification program} maximizes the group sum by dynamic programming over all positive compositions for every pair of link and group counts through 100 links. It compares all 5,050 values to the construction of Theorem~\ref{thm:finite} and checks the interpolation error. For two through six links and zero through three rounds, it also enumerates every hidden permutation and later sign vector, computes the posterior decision on each transcript, and verifies the bit storage and decoding procedure for every number of selected links.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Rounds & Available groups & Gain in units of $\lambda$ & Fraction of maximum\\
+\midrule
+0 & 1 & 4.030 & .161\\
+1 & 2 & 5.640 & .226\\
+2 & 4 & 8.125 & .325\\
+3 & 8 & 12 & .480\\
+4 & 16 & 18 & .720\\
+5 & 25 & 25 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Optimal expected improvement over the default with 25 links, accurate early rankings and full recall. One round contains 25 votes on $z$ and 25 votes on $x$. \href{\repo/blob/main/results/link-groups.csv}{Group sizes and exact gains}.\par}
+
+Wang, Mazumdar and Wornell \cite{wang} study lossy compression of permutations. The noisy word experiment is related to the bee-identification problem of Tandon, Tan and Varshney \cite{bee}. The information-density threshold and normal scale come from channel coding \cite{ppv}. Here the objective is welfare when the decoder must respond to future preferences. The posterior bounds allow the encoder to choose its early actions adaptively and to use the public state. The exact and asymptotic optimality statements depend on the stated sequence of votes and signals.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{nitzan} S. Nitzan and J. Paroush (1982). \href{https://doi.org/10.2307/2526438}{Optimal decision rules in uncertain dichotomous choice situations}. \emph{International Economic Review} 23, 289--297.
+\bibitem{wang} D. Wang, A. Mazumdar and G. Wornell.
+\href{https://arxiv.org/abs/1406.7435}{Compression in the space of permutations}. arXiv:1406.7435.
+\bibitem{bee} A. Tandon, V. Y. F. Tan and L. R. Varshney.
+\href{https://arxiv.org/abs/1905.07868}{Error exponent bounds for the bee-identification problem}. arXiv:1905.07868.
+\bibitem{ppv} Y. Polyanskiy, H. V. Poor and S. Verd\'u (2010).
+\href{https://doi.org/10.1109/TIT.2010.2043769}{Channel coding rate in the finite blocklength regime}. \emph{IEEE Transactions on Information Theory} 56, 2307--2359.
+\end{thebibliography}
+\endgroup
+\end{document}

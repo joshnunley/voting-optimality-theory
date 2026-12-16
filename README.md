@@ -29,6 +29,14 @@ For fixed $K$ on typical split dependency graphs, order $d\log d$ independent ra
 
 With **99 random votes** a rule that waits for evidence of interactions and then learns a partial graph reduced the mean shortfall at $\alpha=.5$ from 0.437 for Score to 0.341 in 1,000 paired runs. It did worse on 206 of those runs. This exploratory comparison uses a fixed horizon and accurate local reports. The proof of exact recovery at vote 91 uses the designed agenda. None of the 5,000 random agendas completed the more conservative certification and implementation procedure by vote 99.
 
+## [How much of an election should be remembered?](output/pdf/links.pdf)
+
+[Proofs](paper/links.tex) · [Exact checks](checks/links.py) · [Optimal group sizes](results/link-groups.csv)
+
+Early ballots reveal the matching between $m$ pairs of linked decisions. Later ballots reveal what voters want. With equally valuable links and enough accurate comparisons, a rule storing a fraction of $m\log_2 m$ bits captures the same fraction of the gain from full recall to leading order. The upper bound covers every randomized procedure using the public incumbent. For unequal links, record the ones with the largest expected welfare benefit from adapting to the later reports.
+
+For binary signals with sufficiently strong independent later directions, the paper solves the joint limit for rounds of accurate comparisons and record size. With fresh noisy early reports the number of rounds needed for a positive fraction of the full gain has a threshold governed by the information in the voter profile. This model has a specific sequence of revisits. The finite-record paper below allows arbitrary agendas.
+
 ## [What should a voting rule remember?](output/pdf/memory.pdf)
 
 [LaTeX source](paper/memory.tex) · [Repeated revision theorem](paper/reopening.tex) · [Exact record comparisons](results/memory.csv) · [Backward induction](checks/reopening.py)
@@ -112,7 +120,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twelve core checks need only the standard library. Run all twelve with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The thirteen core checks need only the standard library. Run all thirteen with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -121,6 +129,7 @@ python3 -B checks/ordinal_information.py
 python3 -B checks/memory.py
 python3 -B checks/learning.py
 python3 -B checks/tensor.py
+python3 -B checks/links.py
 python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
@@ -133,7 +142,7 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All seven PDFs are included. The tensor paper builds with `make tensor`. The landscape learning paper builds with `make learning`. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all seven papers.
+All eight PDFs are included. The linked decisions paper builds with `make links`. The tensor paper builds with `make tensor`. The landscape learning paper builds with `make learning`. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all eight papers.
 
 ~~~sh
 python3 -m venv .venv
