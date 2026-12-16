@@ -2,6 +2,14 @@
 
 When does a familiar voting method maximize expected mean utility among all rules with access to the same ballots? How does the answer change when the same electorate votes repeatedly on overlapping sets of issues?
 
+## [What should a voting rule remember?](output/pdf/memory.pdf)
+
+[LaTeX source](paper/memory.tex) · [Repeated revision theorem](paper/reopening.tex) · [Exact record comparisons](results/memory.csv) · [Backward induction](checks/reopening.py)
+
+When one central issue returns between decisions on new issues, the current Score winner and a single stored cutoff attain the full-recall optimum under exchangeable, independent columns and the stated monotonicity conditions. This is an interacting model with a known law. A rule can act on a negative current score because the central issue will reopen. For binary reports, sometimes a single bit suffices and every rule without a private record does strictly worse.
+
+For general finite elections the paper constructs an optimal procedure for each record size, allowing the public incumbent to transmit information. It bounds the loss of storing $M$ private states by order $M^{-2/d}$ for fixed horizon under a bounded $d$-dimensional representation of continuation values. A family of elections on interacting pairs attains that exponent. In one model the exact loss relative to full recall is $1/[24(2M+1)^2]$. The strongest procedure with no private record corresponds to $M=1$.
+
 ## [Optimal voting with unknown preference intensity](output/pdf/robust-rankings.pdf)
 
 [LaTeX source](paper/rankings.tex) · [Exact solver](checks/robust_rankings.py) · [Finite certificates and tie lotteries](results/robust-rankings.csv)
@@ -77,12 +85,14 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The eight core checks need only the standard library. Run all eight with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The ten core checks need only the standard library. Run all ten with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
+python3 -B checks/memory.py
+python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
 python3 -B checks/accuracy.py
@@ -94,7 +104,7 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All four PDFs are included. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all four papers.
+All five PDFs are included. The interactions paper builds with `make hidden`. The main paper builds with `make main` using latexmk and pdfLaTeX. The rankings and priorities papers use ReportLab for their figures. The priorities paper includes [the simulation section](paper/interactions.tex). The following commands build all five papers.
 
 ~~~sh
 python3 -m venv .venv

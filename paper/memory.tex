@@ -1,0 +1,259 @@
+\def\ManuscriptTitle{What should a voting rule remember?}
+\def\RunningTitle{Memory in repeated elections}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}What should a voting rule remember?\par}
+{\sffamily\large\color{slate}The welfare value of earlier ballots on interacting issues\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A decision can affect both the next ballot and the information available to later voters. We compare the best procedures with a bounded record to the best procedure with full recall, giving both access to the public incumbent. When one issue repeatedly reopens between votes on interacting issues with independent columns and monotone signals, a current Score winner and a single stored cutoff suffice for full optimality. For finite elections we give an exact construction and a test for whether a specified record size suffices. If conditional plan values have an affine representation in $d$ bounded coordinates, a constructive approximation loses at most order $M^{-2/d}$ with $M$ private states. Repeated votes on binary pairs attain this exponent. For one pair we solve for every memory budget and identify the thresholds used to record and act on a previous ballot.
+
+\section{A small election with a genuine memory decision}
+Two binary issues $x,y$ are put to a vote in the order $x,y,x$. At each date the electorate reports its utilities for the two available choices, holding the other issue fixed. Assume terminal welfare is the objective. The first decision on $x$ can be reversed. It determines what voters will be able to compare on the second ballot. It can also transmit information, even if there is no private record of the first vote.
+
+In the example of Section~\ref{sec:pair} the best procedure with $M$ private states has expected welfare $1/3-1/[24(2M+1)^2]$. One state means that the same private symbol must always be passed on. The incumbent, the date and the current profile remain available.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Available record & States & Expected welfare & Share of recall gain\\
+\midrule
+Incumbent alone & 1 & .328704 & 0.0\%\\
+One extra bit & 2 & .331667 & 64.0\%\\
+Two extra bits & 4 & .332819 & 88.9\%\\
+Three extra bits & 8 & .333189 & 96.9\%\\
+Full recall & & .333333 & 100.0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} The last column measures the fraction of the improvement over the optimal procedure with no private record. Current Score on every ballot gives $7/24=.291667$. Comparing full recall only to Score would attribute much of the value of a better decision rule to memory.\par}
+
+\input{paper/reopening}
+\newpage
+\section{The information available to a rule}\label{sec:finite}
+We now allow general interaction patterns. Take finite sets, a finite horizon $T$ and a known probability law. A world $\theta$ specifies all persistent utilities and the outcomes of any external draws at all potential histories. At each date the public state $c$ includes the incumbent. Let $o$ be the new information, including the current ballot and any newly announced agenda item. The rule selects a feasible action $a$. The new public state $c'=f_t(c,o,a)$ is known when the rule stores its next symbol. Later public announcements can be included in the next observation. A world may generate different ballots after different decisions.
+
+Assume that for a fixed date the observation is $O_t(\theta,c)$ and terminal mean welfare is $W(\theta,c)$, and that the feasible actions depend only on $(t,c,o)$. This includes fixed or random sequences of editable blocks and ballots consisting of utilities, rankings, or imperfect forecasts. One can include additional hidden state by using the history formulation below.
+
+\lab{Record size.} At date $t$ an $M$-state procedure receives $(c,o,j)$, with private symbol $j\in\{1,\ldots,M\}$. The initial symbol is fixed. The procedure selects $(a,j')$ and retains only $j'$ privately. It can use a different map on every date. Write $V_M$ for the largest expected welfare of such a rule and $V_\infty$ for the full-recall value. With one private state we have the strongest current-ballot rule under the specified public observations.
+
+We optimize an expectation under a known law. An optimal deterministic procedure exists. Sample all independent random choices for the decision tables in advance. The resulting lottery over deterministic procedures cannot beat its best member. The date distinguishes the uses of a table, so fresh randomization at each encounter is covered. This argument concerns an expectation under one law. Worst-case regret against a fixed but unknown landscape has a different order of optimization.
+
+\lab{A common benchmark.} Terminal welfare is always measured on the trajectory actually induced by the procedure. A memoryless rule can change its early decisions to make later ballots more informative. Conversely, the procedure with memory may spend a vote to collect information that it will act on only much later. Both effects enter the comparison.
+
+\newpage
+\section{Constructing an optimum at any record size}\label{sec:construction}
+For each remaining date construct a set of arrays with entries indexed by $(\theta,c,j)$. Begin at $T+1$ with the single array $U(\theta,c,j)=W(\theta,c)$. In reverse date order, choose one array $U$ from the next set and a whole decision table $D$ for the current date. Include the array
+\begin{equation}\label{eq:arrays}
+ B(\theta,c,j)=U(\theta,f_t(c,o,a),j'),\qquad
+ o=O_t(\theta,c),\quad (a,j')=D(c,o,j).
+\end{equation}
+Keep a pointer to $(U,D)$. Remove duplicates and arrays dominated entrywise by another. At the start, maximize the prior average in the initial public state and symbol.
+
+\begin{proposition}[Simultaneous continuation tables]\label{prop:exact}
+The procedure obtained by following the pointers attains $V_M$. For full recall, one may use a separate symbol for each past history. The construction allows the choice of what to remember to depend on the new ballot.
+\end{proposition}
+\begin{proof}
+Before removing arrays, the set is exactly the collection of payoff arrays of admissible suffix procedures, by induction. Each table must use the same next array for all its entries. Choosing a different next array at each entry would transmit its identity for free. Replacing an array by a dominating one cannot decrease any entry of an earlier array. Thus pruning preserves the optimal initial average.
+\end{proof}
+
+\lab{A lossless memory test.} Solve the full-recall problem by backward induction on histories. At each post-report history $h$, mark the actions attaining the best conditional continuation value. Assign a common initial symbol. For each reached history choose a marked action and a next symbol. Histories with the same $(t,c,o,j)$ must have identical choices of both. Carry the new symbol to every child of positive conditional probability and repeat. The test succeeds if there is a consistent assignment with $M$ symbols.
+
+Indeed, these assignments define a controller that takes only optimal actions along every reached path. Conversely any optimal deterministic controller supplies an assignment. A strictly inferior action at a positive-probability history would permit a profitable full-recall replacement. Testing the finitely many assignments, or solving the equivalent constraint problem, finds the least sufficient record. Only histories reached under the proposed choices matter. This test and the array construction can be exponential.
+
+\newpage
+\section{Approximating full recall with a small record}\label{sec:approx}
+At a boundary just before a new report, fix the public state and consider all possible past histories $h$ leading to it. A continuation plan $P$ specifies decisions contingent on the new and later reports, with no direct access to $h$. Its expected payoff given $h$ can depend on the earlier evidence. Assume a representation
+\begin{equation}\label{eq:affine}
+       U_P(h)=b(h)+c_P+\langle g_P,z_h\rangle,
+       \qquad z_h,g_P\in\mathbb R^d,\quad
+       \norm{z_h}\le R,\quad \norm{g_P}\le L .
+\end{equation}
+The same $b$ applies to all plans. Histories have conditional laws computed under the actions already taken, without treating those actions as additional evidence. A posterior over $d+1$ possible worlds gives this form by eliminating its final probability. Smaller dimensions suffice when future payoff differences depend on fewer features.
+
+\begin{proposition}[Selecting plans]\label{prop:packing}
+From any finite collection of plans at such a boundary one can retain at most $M$ with loss in the maximum conditional value at most
+\[
+    \epsilon(M)=\min\left\{2RL,\,
+                     \frac{4RL}{(M^{1/d}-1)^2}\right\}.
+\]
+Use $2RL$ for $M=1$, and zero if $d=0$ or $RL=0$.
+\end{proposition}
+\begin{proof}
+Keeping the plan of largest intercept costs at most $2RL$. For the second bound, start empty and add a maximizing plan at a history whenever the current maximum there falls short by more than $\epsilon$, using any first history. For two selected pairs $(z_i,g_i),(z_j,g_j)$ with $i$ chosen later, the new plan beats the old at $i$ by more than $\epsilon$ and the old weakly beats the new at $j$. Add the comparisons to obtain
+$\langle z_i-z_j,g_i-g_j\rangle>\epsilon$.
+
+The points $z_i/R+g_i/L$ lie in a radius-two ball. Their pairwise distances exceed $2\sqrt{\epsilon/(RL)}$ because $\norm{u+v}^2\ge4\langle u,v\rangle$. Balls of radius $\sqrt{\epsilon/(RL)}$ around them are disjoint. Comparing volumes bounds their number by $(1+2\sqrt{RL/\epsilon})^d$. The stated choice of $\epsilon$ makes this $M$.
+\end{proof}
+
+\newpage
+\section{A welfare guarantee over a whole agenda}\label{sec:rate}
+At each boundary $t=2,\ldots,T$ use \eqref{eq:affine} for every current public state, with common bounds $d_t,R_t,L_t$ at that date. For a plan with no possible effect on the payoff, the relevant dimension can be zero. Use the corresponding error $\epsilon_t$ from Proposition~\ref{prop:packing}.
+
+\begin{theorem}[Compiling a voting rule]\label{thm:rate}
+For finite elections an explicit $M$-state rule satisfies
+\[
+       0\le V_\infty-V_M\le\sum_{t=2}^T \epsilon_t(M).
+\]
+If a single plan from the available collection attains the maximum at every past history of a given public state, retain it with zero error there. In particular, a last vote with truthful utilities over the whole remaining menu always admits this simplification.
+\end{theorem}
+\begin{proof}
+Work backwards. At each public state form all maps from the new observation to a feasible action and an index into the already retained list at the resulting public state. At the last date there is no next index. Use Proposition~\ref{prop:packing} to select at most $M$ of the maps for each public state. The initial state needs just one plan, chosen for the prior.
+
+Suppose the retained lists for the next date approximate the full-recall conditional optimum at every possible history within $e$. Fix an earlier history. For each possible observation use an optimal action for that history and choose the best available next index for the resulting history. All these choices together constitute one map in the collection before pruning. Its loss is at most $e$ by conditional expectation. Pruning adds at most $\epsilon_t$. Induction proves the result. During voting, the private symbol is simply the retained index. The public state identifies the list to which it belongs.
+\end{proof}
+
+\lab{What controls the rate?} If there are at most $d$ coordinates and $R_tL_t$ is bounded, the loss is $O(T M^{-2/d})$ for fixed $d$. With $b$ bits this becomes $O(T 2^{-2b/d})$. It is the dimension of the plan comparisons in \eqref{eq:affine} that enters. The planning cost of constructing the lists can still be high. At a boundary with no continuation choice based on history, no symbol is needed beyond the public state.
+
+\newpage
+\section{An exact comparison on two interacting issues}\label{sec:pair}
+Return to $x,y,x$ with $y$ initially zero. Draw independent $A$ on $[0,1]$, $T'$ on $[-1,1]$ with density $f$ and nonnegative mean, and $B$ a fair sign. Write their realizations as $a,t,b$. Mean terminal welfare is given by
+\begin{equation}\label{eq:table}
+\begin{array}{c|rr}
+        & y=0& y=1\\ \hline
+   x=0  & 0 & t\\
+   x=1  & -a& b-a
+\end{array}
+\qquad
+ W(x,y)=-ax+ty+(b-t)xy .
+\end{equation}
+All votes report accurate utility differences. These may be the reports of a single voter, or of voters with individual additions $d_i x+e_i y$ of zero population mean, with fixed known coefficients. Two voters with additions $\pm(4x+2y)$ strictly disagree on both choices on every ballot. Either outcome is then undominated on each ballot. The mean differences still give all the evidence about $a,t,b$.
+
+\lab{Which comparison does the first choice reveal?} The first ballot reveals $a$. If $x=0$, the next ballot reveals $t$. If $x=1$, it reveals $b$. After either choice the last ballot can attain the better value in the chosen column. Column zero returns zero. Column one returns $\max(t,b-a)$.
+
+If $x=1$, column one is always weakly optimal at the second vote. Its conditional expectation is at least $\E T'\ge0$, since $T'$ is independent of the earlier record and $B$. Any private message sent along this branch is redundant.
+
+If $x=0$, column one is optimal whenever $t\ge0$. For $t<0$ its expected advantage given $a,t$ is
+\[
+          \tfrac12\max(t,1-a)+\tfrac12\max(t,-1-a)
+                   =\tfrac12(1+t-a).
+\]
+With full recall, choose $x=0$ initially and set $y=1$ exactly when $t\ge a-1$, allowing either action at equality. This weakly improves on always using column one, the value of the other first choice. With limited recall the same comparison uses the conditional mean of $A$ in place of $a$ because $T'$ is independent of the message.
+
+\newpage
+\section{What to store from the first ballot}
+Define
+\[
+ F(a)=\frac12\int_0^a(a-u)f(u-1)\,du,\qquad
+ D_F(a,c)=F(a)-F(c)-F'(c)(a-c).
+\]
+The function $F$ is convex, with the corresponding one-sided derivatives at the endpoints. $D_F$ is its Bregman divergence, the vertical distance from the graph to the tangent at $c$.
+
+\begin{theorem}[Optimal record]\label{thm:quantize}
+Under \eqref{eq:table}, the exact loss relative to full recall is
+\begin{equation}\label{eq:code}
+  V_\infty-V_M=
+       \min_{c_1,\ldots,c_M\in[0,1]}
+       \E\min_{0\le j\le M} D_F(A,c_j),\qquad c_0=0 .
+\end{equation}
+Choose a minimizing center at the first ballot. For $j=0$ implement $x=1$ and next choose $y=1$. Otherwise implement $x=0$, store $j$ and next choose $y=1$ if $t\ge c_j-1$. End with Score. There is an optimal partition into intervals of $a$.
+\end{theorem}
+\begin{proof}
+Relative to always choosing column one, the full-recall improvement conditional on $a$ is $F(a)$ by integrating the negative part of the second-ballot margin. A cutoff $c-1$ gives improvement
+\[
+           \tfrac12\int_0^c(a-u)f(u-1)\,du=F(c)+F'(c)(a-c).
+\]
+For a fixed first decision table and record, the best cutoff for $x=0$ is obtained at the mean $a$ in each message cell by Section~\ref{sec:pair}. The other incumbent already implements the tangent at zero. Randomized procedures cannot improve on deterministic ones by fixing the random seed.
+
+Thus any optimal decoder can be replaced by at most $M$ adjustable tangents and one fixed tangent. Given these tangents the first decision chooses the highest one pointwise, which proves \eqref{eq:code}. Continuity and compactness give attainment. The upper envelope of lines has interval cells, with ties resolved consistently.
+\end{proof}
+For finite support, sort the $a$ values and tabulate the losses of all intervals at their conditional means. Starting with the option to use the fixed center on an initial segment, append one interval at a time and minimize over its left endpoint. This gives an exact dynamic program.
+
+\newpage
+\section{A closed formula for every memory budget}\label{sec:uniform}
+Let $A$ and $T'$ be uniform on their intervals. Then $F(a)=a^2/8$ and $D_F(a,c)=(a-c)^2/8$.
+
+\begin{corollary}[Uniform inputs]\label{cor:uniform}
+The optimal adjustable centers are $c_j=2j/(2M+1)$, $1\le j\le M$. The first rule selects the nearest of these points and zero. The resulting value is
+\[
+            \boxed{ V_M=\frac13-\frac{1}{24(2M+1)^2} .}
+\]
+Every additional private state has positive value.
+\end{corollary}
+\begin{proof}
+The mean value from always choosing column one at fixed $a$ is
+\[
+ \tfrac12\E\max(T',1-a)+\tfrac12\E\max(T',-1-a)
+            =\tfrac12-\tfrac a2+\tfrac{a^2}{8}.
+\]
+With the additional $F(a)$ this integrates to $1/3$. Let $l_0$ be the length of the initial interval assigned to zero and $l_j$ those of the remaining intervals. A length $l$ costs $l^3/24$ at the fixed endpoint and $l^3/96$ at its midpoint. The total is strictly convex in the lengths with sum one. Equalizing the derivatives gives $l_j=2l_0=2/(2M+1)$ for $j>0$. The midpoints are exactly the displayed centers, with nearest-center cells realizing those lengths. Substitution gives the loss.
+\end{proof}
+
+\lab{No private memory.} When $M=1$ the first choice is $x=1$ for $a<1/3$, making the next decision unconditional. For $a>1/3$ choose $x=0$ and use the fixed cutoff $t=-1/3$. The public outcome carries the distinction. A procedure required to choose the first-round score winner would select $x=0$ almost surely and lose this extra option. With that restriction the optimal uniform loss becomes $1/(96M^2)$, using $M$ equal intervals with no fixed center.
+
+\lab{Current Score.} Score on each ballot chooses $x=0$ first and uses $t=0$ as the next cutoff. This is $c=1$, with loss $\E(1-A)^2/8=1/24$. Thus even with no private memory the optimal procedure recovers most of the difference between Score and full recall.
+
+\newpage
+\section{The memory exponent is sharp}\label{sec:sharp}
+Take $d$ independent copies of \eqref{eq:table} with uniform inputs and sum their utilities. Vote on the $d$ coordinates of $x$ together, then the $d$ coordinates of $y$, then $x$ again. Report package differences, with no absolute baseline. The first ballot reveals the vector $a$. The next ballot reveals $t_i$ where $x_i=0$ and $b_i$ elsewhere. The public incumbent is the whole vector $x$, so it has $2^d$ possible values.
+
+\begin{theorem}[Independent interacting pairs]\label{thm:sharp}
+For fixed $d$ the loss is of order $M^{-2/d}$. More precisely, for $K=2^d M$ and $l=\lfloor M^{1/d}\rfloor$,
+\[
+        \frac{(2K)^{-2/d}}{64}\le V_\infty-V_M
+                 \le \frac{d}{24(2l+1)^2}.
+\]
+\end{theorem}
+\begin{proof}
+Given the incumbent and private message, the newly observed variables supply no additional evidence on $a$. Each coordinate has the same conditional decision as in Section~\ref{sec:pair}. Thus each of the at most $K$ public and private pairs induces a center $c$, with a zero coordinate wherever $x_i=1$. Its loss conditional on $a$ is $\norm{a-c}^2/8$. This permits arbitrary dependence in the partition of $a$ induced by the rule.
+
+A radius-$u$ ball occupies at most $(2u)^d$ of the unit cube. Taking $u=(2K)^{-1/d}/2$, at least half of the cube is at distance at least $u$ from every center. The loss is at least $u^2/16$. For the upper bound run the scalar construction with $l$ private symbols per coordinate. The public bits indicate which coordinates use their fixed center, so $l^d\le M$ private labels suffice.
+\end{proof}
+
+\lab{Why dimension $d$ suffices.} After the first vote we may restrict attention to final Score, choosing $y_i=1$ whenever $x_i=1$ or $t_i\ge0$ on the other branch. These replacements weakly improve any procedure without extra storage. For every remaining plan, its improvement over always setting $y_i=1$ is affine in $a$, with bounded slopes in $d$ dimensions. Thus the comparisons have exactly the form in \eqref{eq:affine}. The last vote needs no private record.
+
+\newpage
+\section{Finite examples at the same rate}\label{sec:grid}
+The construction also gives a family of finite elections witnessing the exponent in Theorem~\ref{thm:rate}. Use $N$ equally spaced midpoints on $[0,1]$ for each $A$ and $2N$ on $[-1,1]$ for each $T'$, with equal probabilities. Keep all coordinates independent.
+
+For $a=(i+1/2)/N$ and a cutoff rejecting the first $k$ negative reports, put $c=k/N$. Relative to always choosing column one the improvement is
+\[
+ \frac{1}{4N}\sum_{j=0}^{k-1}\left(a-\frac{j+1/2}{N}\right)
+       =\frac{2ac-c^2}{8}.
+\]
+A full-recall decision uses a closest point on the grid of $c$ values. Thus the exact loss conditional on $a$ is $(a-c)^2/8-1/(32N^2)$. In $d$ dimensions add the coordinate losses. The cutoff remains optimal for the posterior mean in each cell, including when the coordinates in that cell are dependent.
+
+Couple the midpoint vector with a continuous uniform vector by rounding the latter to cell centers. Using the same selected center throughout each cell increases expected squared distance by $d/(12N^2)$. The volume argument of Theorem~\ref{thm:sharp} applies to every such assignment. Consequently
+\[
+       V_\infty-V_M\ge
+         \frac{(2^{d+1}M)^{-2/d}}{64}-\frac{d}{24N^2}.
+\]
+For each $M$ one can take $N$ large enough to retain half the first term. This is a worst-case rate over finite problems. For any one finite problem a sufficiently large finite record eventually achieves full recall.
+
+\subsection{Independent enumeration}
+For Section~\ref{sec:threshold}, \href{\repo/blob/main/checks/reopening.py}{exact backward induction} compares every central action and every available option on 5,364 states in 24 settings. The tests include noisy reports, common shocks and up to four cycles. They also optimize the one-bit example over all decoders.
+
+The \href{\repo/blob/main/checks/memory.py}{verification program} enumerates every map from the first gap to the pair of an incumbent and a private label. It groups worlds by that pair and the actual second report, then optimizes the second vote by summing final payoffs within each group. This computation does not assume interval cells or threshold decisions. Its answers agree with the interval algorithm over 32,944 encoders on 34 finite instances. The program separately integrates the uniform cells and writes the \href{\repo/blob/main/results/memory.csv}{welfare and losses} as rational numbers.
+
+\newpage
+\section*{Relation to earlier work}
+A voting procedure with a private record is a finite controller for a partially observed process. Finite policy search \cite{meuleau} and influence diagrams with restricted memory \cite{lauritzen} supply general frameworks. The array recursion in Section~\ref{sec:construction} is a direct finite-horizon construction in this tradition. Work on the value of recall in games studies the consequences of altering information sets \cite{berker}. Here the decision maker is a single voting rule and the public action is itself available at the next vote.
+
+The approximation exponent in Section~\ref{sec:approx} is familiar from approximation of convex functions by maxima of affine functions \cite{balazs,gaubert}. The selection proof retains actual feasible continuation plans and controls their cumulative loss under endogenous ballots. The interaction model in Sections~\ref{sec:pair}--\ref{sec:grid} gives a corresponding lower bound even though the incumbent can transmit information.
+
+Scalar quantization with a Bregman loss has an established interval algorithm \cite{nielsen}. Here the electoral decision produces the particular divergence, a choice between two future signals and a fixed additional center. These three features determine the exact value of every memory budget.
+
+\subsection{Comparison with a different welfare criterion}
+This paper optimizes the expectation under a known law. In \href{\repo/blob/main/output/pdf/hidden-interactions.pdf}{Voting with hidden interactions}, each early comparison can change within a given bound. For disjoint blocks with these bounds, a rule using only the present profile attains the exact minimax guarantee against all rules with memory. The two comparisons answer different questions. In particular, an exact minimax guarantee need not describe the expected payoff of a rule in the three-election model.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{meuleau} N. Meuleau, K.-E. Kim, L. P. Kaelbling and A. R. Cassandra (1999).
+\href{https://www.cassandra.org/arc/papers/uai99.pdf}{Solving POMDPs by searching the space of finite policies}. UAI.
+\bibitem{lauritzen} S. L. Lauritzen and D. Nilsson (2001).
+\href{https://web.math.ku.dk/~lauritzen/papers/limids.pdf}{Representing and solving decision problems with limited information}. \emph{Management Science} 47, 1235--1251.
+\bibitem{berker} R. E. Berker, E. Tewolde, I. Anagnostides, T. Sandholm and V. Conitzer (2025).
+\href{https://doi.org/10.1609/aaai.v39i13.33489}{The value of recall in extensive-form games}. AAAI.
+\bibitem{balazs} G. Bal\'azs, A. Gy\"orgy and Cs. Szepesv\'ari (2015).
+\href{https://proceedings.mlr.press/v38/balazs15.pdf}{Near-optimal max-affine estimators for convex regression}. AISTATS.
+\bibitem{gaubert} S. Gaubert, W. McEneaney and Z. Qu (2011).
+\href{https://arxiv.org/abs/1109.5241}{Curse of dimensionality reduction in max-plus based approximation methods}. arXiv:1109.5241.
+\bibitem{nielsen} F. Nielsen and R. Nock (2014).
+\href{https://arxiv.org/abs/1403.2485}{Optimal interval clustering: Application to Bregman clustering and statistical mixture learning}. arXiv:1403.2485.
+\end{thebibliography}
+\endgroup
+\end{document}

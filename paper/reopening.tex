@@ -1,0 +1,111 @@
+
+\newpage
+\section{One issue that keeps returning}\label{sec:hub}
+Consider a recurrent choice $x\in\{1,\ldots,m\}$ and a succession of other issues $y_1,\ldots,y_L$, each with a default $0$ and $s_t\ge1$ new options. The agenda is
+\[
+                   x,\ y_1,\ x,\ y_2,\ x,\ \ldots,\ y_L,\ x .
+\]
+Each $y_t$ is decided once. The $x$ ballots can revise the previous choice completely. For terminal mean welfare take
+\begin{equation}\label{eq:hub}
+       W(i,y)=P_i+\sum_{t=1}^L Z^t_{i,y_t},\qquad Z^t_{i,0}=0 .
+\end{equation}
+For binary choices this is a quadratic model with a star interaction graph. For general menus it permits an arbitrary table on each pair $(x,y_t)$. The preferred value of $x$ can change repeatedly.
+
+A ballot on $x$ reveals the current vector $p_i=P_i+\sum_{j<t}Z^j_{i,y_j}$ up to an additive constant. At the following vote on $y_t$, with incumbent $x=i$, the rule observes signals $S^t_{i,l}$ for the new options $l=1,\ldots,s_t$. The next $x$ ballot then reveals the updated vector. The only observations are the stated ballots, the public outcomes and the date. If individual reports are available, the same results hold when their remaining detail is conditionally uninformative given these observations and the previous record.
+
+At each date the new columns $(Z_l,S_l)$ are independent copies, independent of $P$ and of other dates. Their joint law, which can vary with the date, is invariant to permuting the $m$ rows. All payoffs are integrable and laws are known. Suppress the date and column labels for the following two assumptions.
+
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item For each $i$, the conditional law of $Z$ given $S_i=u$ increases with $u$ in the coordinatewise stochastic order. Thus the conditional mean of any integrable increasing function of $Z$ is nondecreasing in $u$.
+\item Given $Z$, if $Z_i\ge Z_j$ then $S_i$ stochastically dominates $S_j$. Equal values give identical conditional marginal laws.
+\end{enumerate}
+
+For instance take independent identically distributed row effects. A report equals its true effect with probability $\lambda$ and an independent draw from the same law otherwise. Conditional on the report the true effect has the same mixture in reverse. Both assumptions hold for every $\lambda\in[0,1]$, including truthful reports. A column common to all rows with the same marginal law can also be mixed into this example, with a fresh column type for each option.
+
+\newpage
+\section{An optimal rule with a single stored cutoff}\label{sec:threshold}
+Set $F_{L+1}(p)=\max_i p_i$. At date $t$, write $F=F_{t+1}$ and let $U$ be the largest of $s_t$ independent signals with the row marginal law. Define
+\[
+             g_i(p,u)=\E[F(p+Z)\mid S_i=u].
+\]
+Conditional laws and comparisons can be defined up to signal-null sets. Atoms are allowed.
+
+\begin{theorem}[Repeated revision]\label{thm:hub}
+An optimal rule among all history-dependent randomized procedures is the following.
+\begin{enumerate}
+\item On each $x$ ballot choose a current Score winner $i$. Store the upper interval of signals on which $g_i(p,u)\ge F(p)$.
+\item At the $y_t$ vote take an option with the largest reported signal if it lies in that interval. Otherwise retain the default.
+\end{enumerate}
+Use Score for the final $x$ vote. The optimal continuation value just before the current $x$ decision, given $p$, satisfies
+\begin{equation}\label{eq:recurrence}
+               F_t(p)=\E\max\{F(p),g_i(p,U)\},
+                     \qquad i\in\arg\max_j p_j .
+\end{equation}
+Each $F_t$ is symmetric, convex, coordinatewise increasing and satisfies $F_t(p+c\one)=F_t(p)+c$.
+\end{theorem}
+
+The record in this result is a scalar cutoff, with a boundary convention if the signal has atoms. An empty or full interval can be recorded separately. The cutoff can depend on the entire vector $p$ and the remaining agenda. At the next central ballot it can be discarded. Translation of $p$ has no effect on either decision.
+
+\begin{proof}[Proof, the decision after a report]
+Suppose the asserted properties hold for $F$, as they do at the last vote. If the rule has chosen $i$, taking a new option with signal $u$ gives conditional expected value $g_i(p,u)$. The other columns are independent and cannot affect this comparison. Holding the default gives $F(p)$. Assumption (i) makes $g_i$ nondecreasing. The best action for a given $i$ is therefore the stated cutoff rule, including when the cutoff is trivial. Earlier history supplies no further evidence about the fresh columns. The right side of \eqref{eq:recurrence} gives the value for this particular $i$.
+\end{proof}
+
+\newpage
+\section{Why the current Score winner is the best probe}
+\begin{proof}[Proof of Theorem~\ref{thm:hub}, the central decision]
+Fix $p_i\ge p_j$. Take any upper interval and use it in either row. Resolve ties among the largest eligible signals uniformly. Let $w(u)$ be the probability a particular new option is taken given its signal $u$, averaging over the other columns. It is nondecreasing and the same function for both rows. Define
+\[
+                       q_i(Z)=\E[w(S_i)\mid Z].
+\]
+The probability of retaining the default is identical for both rows. By summing over new options, the expected advantage of probing $i$ over $j$ is
+\[
+             s_t\,\E\big[(q_i(Z)-q_j(Z))F(p+Z)\big].
+\]
+Let $\sigma$ swap coordinates $i,j$. By exchangeability this equals
+\begin{equation}\label{eq:swap}
+ \frac{s_t}{2}\E\left[(q_i(Z)-q_j(Z))
+                        \{F(p+Z)-F(p+\sigma Z)\}\right].
+\end{equation}
+When $Z_i\ge Z_j$ the first factor is nonnegative by (ii). The two affected coordinates have the same sum in both arguments of $F$. Their absolute difference is greater or equal in $p+Z$. Thus $p+\sigma Z$ is a convex combination of $p+Z$ and its swap. Symmetry and convexity give a nonnegative second factor. When $Z_i< Z_j$ both signs reverse. Hence \eqref{eq:swap} is nonnegative.
+
+Use the optimal interval for $j$ in row $i$ and then optimize it there. This proves that a largest $p_i$ is optimal. The value is the maximum over all rows of their expressions in \eqref{eq:recurrence}. Each expression is convex, increasing and translation equivariant by the induction hypothesis. Maximization over rows preserves these properties and gives symmetry. This completes the induction.
+\end{proof}
+
+\lab{The role of interaction.} The rule can retain the current central winner and nevertheless adopt a new option with a negative reported effect on it. Reopening $x$ makes the other entries of that option's column relevant. Score on $x$ and Score on $y_t$ need not have the same optimality properties.
+
+\lab{A single binary report.} If a $y_t$ ballot reports only a sign, an upper interval is one of three choices. When the positive report gives a nonnegative conditional mean in every coordinate, convexity and monotonicity make acceptance on that report optimal. One bit then suffices to record whether to accept a negative report as well.
+
+\newpage
+\section{From a real cutoff to a finite record}\label{sec:rounded}
+Suppose the new effects in each column are independent across rows with truthful signals supported on $[-H_t,H_t]$. Suppose the maximum of the new signals has density bounded by $B_t$. At every return to $x$, round the optimal cutoff to the nearest of $M\ge2$ equally spaced levels including the endpoints. Use extreme levels for the two constant decisions. There is zero probability of a tie at these levels.
+
+\begin{corollary}[A small record over many votes]\label{cor:round}
+The expected loss of the rounded procedure relative to full recall is at most
+\[
+                    \sum_{t=1}^L\frac{B_t H_t^2}{2(M-1)^2}.
+\]
+\end{corollary}
+\begin{proof}
+Monotonicity and translation equivariance give $|F(v)-F(w)|\le\norm{v-w}_\infty$. Under the stated independence the signal fixes one coordinate of $Z$ and leaves the others unchanged in law. Hence $g_i(p,\cdot)$ has Lipschitz constant at most one, using this version on the entire interval. At a nontrivial cutoff the two action values coincide. Rounding by $\delta$ costs at most $\int_0^{|\delta|} B_t u\,du$ conditionally on $p$, and $|\delta|\le H_t/(M-1)$. Sum the conditional losses by telescoping the optimal continuation values along the actual trajectory.
+\end{proof}
+
+\subsection{An exact one-bit comparison}
+Take two central choices, one new binary issue and independent uniform effects on $[-1,1]$. The issue ballot reports only the sign of the effect at the selected row. With probability $1/2$ both initial central scores are zero. Otherwise one is zero and one is $-1$, with equally likely labels. The central ballots reveal the scores up to a constant.
+
+When tied initially, adopting the new option gives expected final utility $1/3$. Even conditional on a negative sign the expected gain is $1/12$. When one choice leads, probing that favorite gives conditional gains $1/2$ on positive and $-5/12$ on negative. Probing the other choice gives at most $1/24$ on average. These numbers follow by integrating the maximum of the two updated scores. Thus full recall gives $(1/3+1/4)/2=7/24$, attained with one bit indicating an initial tie.
+
+\newpage
+\section{Strict gains beyond the public incumbent}\label{sec:strict}
+\lab{Completing the one-bit comparison.} Without a private record, a second-round decision to accept negative signs in either row costs at least $(1/4)(1/4-1/24)=5/96$ relative to full recall. Indeed in the event that this row is the unique first favorite, probing either row now yields at most $1/24$ in expectation. Rejecting negative signs in both rows costs at least $(1/2)(1/2)(1/12)=1/48$ on initial ties. That smaller loss is attained by probing the favorite and accepting positive signs only. The optimum is therefore $13/48$. Randomization cannot improve the known-law expectation, since a random seed selects a deterministic strategy. This comparison allows the initial vote to use the identity of its public winner as a signal.
+
+\subsection{When no finite record is exact}
+Keep the independent uniform effects and use truthful numerical reports. Let the first score gap $A$ be uniform on $[0,1]$ with a uniformly random favorite. Normalize its score to zero. If the favorite is probed and its reported effect is $t$, adopting the option gives
+\[
+         g_a(t)=\E\max(t,Z-a)=t+(1-a-t)_+^2/4,
+         \qquad \tau(a)=-(1-\sqrt a)^2 ,
+\]
+where $Z$ is uniform on $[-1,1]$, $u_+=\max(u,0)$, and $\tau$ is the zero of $g_a$. The full-recall rule switches above $\tau(a)$.
+
+For any incumbent and stored symbol the best decoder is a threshold, since the new effect is independent of the gap, and each conditional advantage increases with the report. Fix the identity of the favorite. Probing it allows at most $M$ cutoffs. Probing the other row cannot beat always adopting, since the unobserved favorite then has mean zero. That value can already be obtained by the cutoff $-1$ on the favorite. Thus $M+1$ freely chosen cutoffs on the favorite give an upper bound on performance even when the first decision can transmit information.
+
+For $1/4\le a\le9/16$, $g_a'$ is at least $1/8$ throughout $[-1,1]$. Using a cutoff $c$ in that interval of signals loses at least $(c-\tau(a))^2/32$. As $a$ ranges over the gap interval, $\tau$ covers length $3/16$ with derivative at most one. The integral of squared distance to $M+1$ centers on an interval of length $l$ is at least $l^3/[12(M+1)^2]$ by splitting into nearest-center intervals. Consequently the optimal loss is at least $(3/16)^3/[384(M+1)^2]$. Together with Corollary~\ref{cor:round} this proves a sharp order of $M^{-2}$ in an independent, label-symmetric model.
