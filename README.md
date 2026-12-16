@@ -4,6 +4,16 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [Voting with many alternatives](output/pdf/slates.pdf)
+
+[Proofs](paper/slates.tex) · [Design checks](checks/slates.py) · [Borda curves](results/slates.csv) · [Continuous scores](checks/slate_scores.py) · [Perturbation tests](results/slate-scores.csv)
+
+Each voter reports an approval set, a vector of scores in $[0,1]$ or a ranking with specified rank utilities. The conditional mean after a ballot weights that ballot by a personal rate and the voter's prior means by the remaining weight. Voters are independent. All ballot laws and all rates above a common floor $r$ are allowed separately for each voter.
+
+* **Exact values.** For any $n$ voters and integer $d\ge 2n+5$, take $M=1+[n(d-1)-1]d^n$ alternatives. Ordinary Approval is minimax on approval sets. A lottery giving positive probabilities linear in total scores above a common cutoff is minimax on the entire score cube. Both have worst regret $(1-r)(1-(n+1)/(nd))$ against the informed rule. The proof also bounds the value between these menu sizes.
+* **Growing menus.** A two-variable optimization gives a finite upper bound and the sharp leading answer for Approval, Score, normalized Borda and fixed-fraction approvals under the stated growth conditions. It depends on $(\log M)/n$ and the average number of points per option. The rule uses a lottery between the score leader and uniform choice.
+* **Complete rankings.** With normalized Borda utilities and $r=0$, the probability of using the leader falls to zero when $M$ reaches $2^n$ in this construction. The paper compares the limiting regret with always choosing a Borda leader.
+
 ## [Optimal voting on finite menus](output/pdf/menus.pdf)
 
 [Proofs](paper/menus.tex) · [Integer verification](checks/two_approvals.py) · [Ordered-profile LPs](checks/menu_games.py) · [Comparisons](results/menu-games.csv)
@@ -218,10 +228,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All fourteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All fifteen PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Voting with many alternatives](output/pdf/slates.pdf) | `make slates` |
 | [Optimal voting on finite menus](output/pdf/menus.pdf) | `make menus` |
 | [Majority with unequal perception](output/pdf/majority.pdf) | `make majority` |
 | [Overlapping agendas](output/pdf/agendas.pdf) | `make agendas` |
@@ -260,6 +271,7 @@ python -B checks/stable.py
 python -B checks/completion.py
 python -B checks/majority.py
 python -B checks/menu_games.py
+python -B checks/slate_scores.py
 python -B checks/agendas.py
 python -B checks/agenda_tree.py
 python -B checks/branch_bounds.py

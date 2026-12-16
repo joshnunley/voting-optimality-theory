@@ -1,0 +1,435 @@
+\def\ManuscriptTitle{Voting with many alternatives}
+\def\RunningTitle{Voting with many alternatives}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{kl}}
+\newcommand{\pos}[1]{[#1]_+}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Voting with many alternatives\par}
+{\sffamily\large\color{slate}Approval, scores and complete rankings\par}
+\vspace{6pt}
+\textbf{Abstract.}
+For each electorate size we exhibit infinitely many finite menus on which ordinary Approval minimizes worst regret over all randomized procedures. For the same menus an explicit lottery on continuous scores attains exactly the same value. Voters are independent and can have different ballot distributions and levels of perception. Within a ballot the scores may be arbitrarily dependent. For general growing menus we give sharp asymptotic guarantees. A two-variable optimization determines the answer for Approval, Score, Borda and approval of a fixed fraction of the alternatives. In the ranking model an optimal procedure to leading order sometimes mixes the score leader with a uniform draw from the menu. The comparison depends on the ratio of the logarithm of the number of alternatives to the number of voters.
+
+\section{How much does unanimous approval tell us?}
+An election has two voters and 1,216 options. Each voter approves 136 of them. Sixteen have unanimous approval. One of those sixteen always receives both approvals. For each of the fifteen others, the probability that either particular voter approves is only $1/9$. Can the pattern of overlapping approvals identify the favorite?
+
+One way to arrange the ballots makes the sixteen indistinguishable. Take fifteen copies of a nine-by-nine square and one additional option. One voter draws a row uniformly and approves that row in every square. The other does the same for a column. Both approve the additional option. Hide the arrangement by uniformly permuting the names. This construction will give the exact worst regret of the best rule even when the number of approvals on each ballot is unrestricted.
+
+\newpage
+\section{The comparison}\label{sec:model}
+There are $n$ voters and $M\ge2$ alternatives. Voter $i$ reports $Y_i\in[0,1]^M$, has a personal mean score vector $\mu_i=\E Y_i$ and a rate $r_i\in[r,1]$. Given the type and ballot, that person's expected true utilities are
+\[
+                         r_iY_i+(1-r_i)\mu_i .
+\]
+One interpretation is that the perceived table is correct with probability $r_i$ and otherwise the true table is an independent draw from that voter's law. Only the conditional means are required. All laws on the specified ballot set are allowed separately per person. The pairs of reports and utilities are independent across people given these types.
+
+We consider three ballot sets.
+\begin{itemize}
+\item Unrestricted approval sets, with indicator vectors in $\{0,1\}^M$.
+\item Arbitrary score vectors in $[0,1]^M$.
+\item Permutations of fixed points $1\ge v_1\ge\cdots\ge v_M\ge0$. A ranking gives these points in order. A binary vector with $k$ ones gives approval of exactly $k$ options. Normalized Borda points are $(M-j)/(M-1)$ at position $j$.
+\end{itemize}
+In the third case the rank points specify the perceived welfare scale. For all three sets the welfare objective is the mean of individual utilities. An informed procedure knows the types and observes the ballots. We seek a possibly randomized procedure observing only the ballots whose largest expected welfare loss relative to this comparison is smallest. The supremum covers arbitrary fixed lists of types.
+
+\newpage
+\subsection{Measuring the loss}
+At $r=1$ maximizing the total reported score is exact. Otherwise write
+\[
+  T=\frac1n\sum_iY_i,\quad \mu=\frac1n\sum_i\mu_i,\quad
+           \lambda=\frac{r}{1-r}.
+\]
+Write $m_j$ for coordinate $j$ of the average vector $\mu$ and $\mu_{ij}$ for an individual coordinate. For a lottery $\pi$ on alternatives as a function of the full profile, define
+\begin{equation}\label{eq:loss}
+ R(\pi)=\sup\E\left[\max_j(m_j+\lambda T_j)
+                   -\pi\cdot(\mu+\lambda T)\right].
+\end{equation}
+The supremum in~\eqref{eq:loss} is just over the laws of the ballots. Write $V=\inf_\pi R(\pi)$. Thus $V$ is in units of $1-r$.
+
+Indeed, for fixed laws the regret of a fixed rule is convex in the vector of rates by the maximum of affine functions. Some choice of rates in $\{r,1\}$ does at least as badly. Condition on the ballots of the rate-one voters and replace their laws by point masses at the realized ballots. For these people the posterior scores stay the same on changing their rates to $r$. The original regret is an average of common-rate regrets by independence. This proves the normalization for each rule. The same minimax value holds with a uniformly hidden assignment and an informed rule told just the list. Symmetrize the voters, perform the conditioning before the permutation and observe that at the common rate the informed decision needs only the average and the reports \cite{menus}.
+
+\lab{Notation.} $V_{\rm app}$ and $V_{\rm cube}$ refer to the first two ballot sets. Restriction to binary scores gives $V_{\rm app}\le V_{\rm cube}$. The two problems can nevertheless require different procedures.
+
+\newpage
+\section{An exact family for every number of voters}\label{sec:exact}
+Put $J=M-1$. Define $p\in(0,n/(n+1))$ by
+\begin{equation}\label{eq:p}
+        Jp^{n+1}+(n+1)p=n,\qquad U=1-\frac{n+1}{n}p.
+\end{equation}
+The equation has a unique solution by monotonicity. The following rules depend only on reported totals.
+\begin{itemize}
+\item For approval, choose uniformly among the alternatives with the most approvals.
+\item For arbitrary scores put
+\begin{equation}\label{eq:lottery}
+   \beta=\frac{\lambda+(n+2)p}{1-p},\qquad
+   \pi_j=\pos{\beta T_j-z},\qquad \sum_j\pi_j=1.
+\end{equation}
+The equation fixes $z$ uniquely. It can be solved by sorting the totals and retaining the terms above the common cutoff.
+\end{itemize}
+
+\begin{theorem}[A finite equality]\label{thm:exact}
+For any integers $n\ge1$ and $d\ge 2n+5$, take
+\[
+             k=n(d-1)-1,\qquad M=1+k d^n .
+\]
+The two displayed rules are minimax on their respective ballot sets, and
+\[
+                  V_{\rm app}=V_{\rm cube}
+                      =1-\frac{n+1}{nd}.
+\]
+For approval alone the conclusion holds already for integers $d$ with $nd\ge(n+1)^2$.
+\end{theorem}
+The ordinary welfare loss is this number times $1-r$. In this family $p=1/d$. For example, with three voters and $d=6$ we have $k=14$ and $M=3,025$. The normalized approval value is $7/9$.
+
+\newpage
+\subsection{A hidden arrangement of alternatives}
+Use one designated alternative $t$. Each other alternative has a label in
+\[
+                   \{1,\ldots,k\}\times\{1,\ldots,d\}^n .
+\]
+Voter $i$ draws one uniform digit in $\{1,\ldots,d\}$, independently of the others. This voter approves $t$ and all labels matching that digit in coordinate $i$ of the vector. Every other option has prior mean $1/d$, and exactly $k$ of them have full approval in every realization.
+
+Uniformly permute the names of all alternatives before drawing the ballots. Given the whole profile the $k+1$ unanimously approved options are interchangeable. The designated one must be among them and the rest all have the same prior mean. The best choice for this mixture is therefore any unanimously approved option. The informed rule can always take $t$. The normalized loss is
+\[
+                 (1-1/d)\frac{k}{k+1}=U.
+\]
+This proves a lower bound for all procedures, including procedures using the complete pattern of overlapping approvals. It applies to both ballot sets.
+
+\begin{theorem}[Bounds between the equality cases]\label{thm:bounds}
+For every $n,M$, a lower bound on both values is
+\begin{equation}\label{eq:lower}
+       B=(1-p)\left[1-\frac{1-(1-p^n)^M}{M p^n}\right].
+\end{equation}
+Ordinary Approval has $R\le U$ if $p\le n/(n+1)^2$. The lottery~\eqref{eq:lottery} has $R\le U$ on the cube if $p\le 1/(2n+5)$. These conclusions are uniform over $0\le r<1$.
+\end{theorem}
+For the lower bound retain the designated alternative and let every other approval be independent Bernoulli of mean $p$, independently across voters too. The number of full rivals is now $K\sim\operatorname{Bin}(J,p^n)$. Average $1/(1+K)$ by integrating the probability generating function from zero to one. The same symmetry argument gives~\eqref{eq:lower}.
+
+\newpage
+\section{Why simple Approval attains the bound}\label{sec:app}
+Fix any laws. Let $t$ maximize the prior mean, $m_t=1-\delta$. Approval maximizes the reported total, so the normalized loss is at most $1-\delta-\E m_W$ where $W$ is the selected option. We need a lower bound on the prior support of the winner.
+
+Let $G$ be the event that all voters approve $t$, with $g=\Prob(G)\ge1-n\delta$ by a union bound. Let $L$ be the number of fully approved options. On $G$ the rule chooses uniformly among them. Suppose $g>0$ and put $z=\E[1/L\mid G]$. For each rival $j$ write
+\[
+     P_j=\Prob(G,\ T_j=1),\qquad
+     q_j=\E[\one_G\one_{\{T_j=1\}}/L],
+\]
+setting the summand to zero off $G$. By independence across voters and the arithmetic-geometric mean inequality, $P_j\le\prod_i\mu_{ij}\le m_j^n$. Consequently
+\begin{align*}
+ \E m_W
+ &\ge (1-\delta)g z+\sum_{j\ne t}q_j P_j^{1/n},\\
+ \sum_{j\ne t}q_j P_j^{1/n}
+ &\ge J^{-1/n}\left(\sum_{j\ne t} q_j^{n/(n+1)} P_j^{1/(n+1)}\right)^{1+1/n}\\
+ &\ge J^{-1/n}\left(g\E[(L-1)/L^{n/(n+1)}\mid G]\right)^{1+1/n}.
+\end{align*}
+The first inequality on the sum is the power mean inequality. For the second apply concavity to $L^{-n/(n+1)}=(1/L)^{n/(n+1)}$ conditional on $G$ and full approval of $j$, and add over $j$.
+
+\newpage
+\subsection{The number of full rivals}
+The function $v^{-1/(n+1)}-v^{n/(n+1)}$ is convex for $v>0$. Apply Jensen's inequality to $v=1/L$ to get
+\[
+ \E m_W\ge (1-\delta)g z+
+    g^{1+1/n}\frac{(1-z)^{1+1/n}}{(Jz)^{1/n}} .
+\]
+Both factors $(1-\delta)g$ and $g^{1+1/n}$ are at least $1-(n+1)\delta$. If $\delta\ge1/(n+1)$, including $g=0$, the deficit $\delta$ already gives $\delta+\E m_W\ge (n+1)p/n$ under the claimed condition on $p$. Otherwise minimize
+\begin{equation}\label{eq:func}
+   z+\frac{(1-z)^{1+1/n}}{(Jz)^{1/n}}
+       =\frac{1+k(k/J)^{1/n}}{1+k},\qquad k=\frac{1-z}{z}.
+\end{equation}
+The derivative in $k$ has the sign of $(k/J)^{1/n}(n+1+k)-n$. Thus the minimum occurs at $k=Jp^n$, where it equals $(n+1)p/n$. We conclude that
+\[
+       \delta+\E m_W\ \ge\
+       \delta+(1-(n+1)\delta)\frac{n+1}{n}p
+                \ \ge\ \frac{n+1}{n}p .
+\]
+This proves the approval bound. The hidden arrangement gives equality throughout. In particular the number of full rivals is constant, and every rival has the same probability of approval from each voter.
+
+\lab{Where dependence enters.} Replacing a whole ballot by independent marks could lower the worst loss. Controlling $L$ through its conditional inverse is what allows the bound to include both dependent marks and fixed-size sets.
+
+\newpage
+\section{A lottery for continuous scores}\label{sec:cube}
+A score just below one can lose to many exact ones. We use the lottery in~\eqref{eq:lottery} to keep some probability on close contenders. For fixed laws, let $t$ now be a possibly random informed winner maximizing $m_j+\lambda T_j$. Break informed ties by the larger $T_j$. If $j_0$ maximizes $m_j$, then $T_t\ge T_{j_0}$. Write
+\[
+ A=1-p,\qquad a=\frac{p}{nA}=\frac1{1+Jp^n},\qquad
+ c=\frac{n+2}{n}p=p+2Aa,\qquad s=nc .
+\]
+Then $\beta=(\lambda+s)/A$. The probability assignment satisfies
+\[
+       \beta(T_t-\pi\cdot T)\le\pi_t-\sum_j\pi_j^2 .
+\]
+Indeed $\beta T_j-z=\pi_j$ for each positive-probability option and is nonpositive elsewhere. Subtracting the conditional loss from one gives
+\begin{align}
+ D&=1-m_t+\pi\cdot\mu-\lambda(T_t-\pi\cdot T)\notag\\
+ &\ge (1-m_t)(1-\pi_t)+p\pi_t+A\pi_t^2-s(1-T_t)\notag\\
+ &\hspace{8mm}+\sum_{j\ne t}\left[A\pi_j^2+(m_j+s(1-T_j))\pi_j\right].\label{eq:cost}
+\end{align}
+We dropped $s\pi_t(1-T_t)\ge0$. The quadratic terms make it possible to charge a separate cost for each rival using only the distribution of its own scores.
+
+\newpage
+\subsection{A bound for each rival}
+Let $G_j=\prod_iY_{ij}$. For any $x\ge0$,
+\begin{align*}
+    Ax^2+(m_j+s(1-T_j))x
+    &\ge cx-\frac{\pos{c-m_j-s(1-T_j)}^2}{4A}\\
+    &\ge cx-\frac{\pos{c-m_j}^2}{4A}G_j .
+\end{align*}
+For the second step $G_j\ge[1-n(1-T_j)]_+$ by the product bound on $[0,1]$, and $s=nc$. Thus the positive part on the first line is at most $[c-m_j]_+G_j$. Independence again gives $\E G_j\le m_j^n$. The largest expected deduction permitted by this inequality is
+\[
+       K_*=\max_{0\le m\le1}\frac{(c-m)_+^2m^n}{4A}
+              = Aa^2p^n .
+\]
+Differentiation gives the maximum at $m=p$.
+
+Even with random $t$ the total expected deduction in~\eqref{eq:cost} is at most $JK_*$ if $m_{j_0}\ge c$, since the $j_0$ term then vanishes. In all cases it is at most $(J+1)K_*$. Write $\delta=1-m_{j_0}$, $u=\E\pi_t$. Using $\E(1-T_t)\le\delta$ and
+\[
+ p\pi_t+A\pi_t^2+c(1-\pi_t)=c-Aa^2+A(\pi_t-a)^2,
+ \qquad c-Aa^2-JK_*=\frac{n+1}{n}p ,
+\]
+we get
+\[
+ \E D\ \ge\ \frac{n+1}{n}p+
+     \delta(1-s-u)+A(u-a)^2-K_*\one_{\{1-\delta<c\}} .
+\]
+
+\newpage
+\subsection{Completing the bound}
+Completing the square shows that
+\[
+       \delta(1-s-u)+A(u-a)^2
+          \ge\delta\left(1-s-a-\frac1{4A}\right).
+\]
+For $p\le1/(2n+5)$ we have $A\ge6/7$, $a\le1/6$, $s\le1/2$ and $c\le1/2$. The right side is at least $\delta/24$. The possible extra deduction requires $\delta>1/2$, and then $K_*\le 1/252<\delta/24$. Therefore $\E D\ge(n+1)p/n$, giving the upper bound on the cube. Together with the two lower bounds this proves Theorems~\ref{thm:exact} and~\ref{thm:bounds}. \hfill$\square$
+
+\begin{corollary}[The first correction at fixed electorate size]\label{cor:fixed}
+For $n$ fixed, either value satisfies
+\[
+        V=1-\frac{n+1}{n}
+                  \left(\frac nM\right)^{1/(n+1)}
+                       +O_n(M^{-2/(n+1)})
+\]
+as $M$ increases, uniformly over $0\le r<1$. The same expansion holds for the worst regret of the two displayed rules in the same units.
+\end{corollary}
+\begin{proof}
+Since $U=(1-p)(1-a)$,~\eqref{eq:lower} gives $U-B\le(1-p)a^2/(1-a)$ using $1/(Mp^n)\le a/(1-a)$. Also $p=(n/M)^{1/(n+1)}+O_n(M^{-2/(n+1)})$ by~\eqref{eq:p}. The two bounds apply eventually.
+\end{proof}
+For one voter and perfect squares the approval formula agrees with the direct single-set analysis in \cite{majority}. For several independent voters, taking the intersection of their approvals changes the exponent.
+
+\newpage
+\section{A bound for all menus and electorate sizes}\label{sec:entropy}
+We turn to a different comparison that stays informative as both the menu and the electorate grow. Return to the same units $1-r$. For approval and the cube set $b=0$. For permutations of a fixed score vector set $b=M^{-1}\sum_j v_j$. Thus uniform choice of an alternative guarantees at least $(1+\lambda)b$ in the normalized score $\mu+\lambda T$.
+
+Write
+\[
+   \KL(t,q)=t\log(t/q)+(1-t)\log((1-t)/(1-q))
+\]
+for binary relative entropy, with natural logarithms and the usual limiting conventions. For $h>0$ define
+\begin{align}
+ \mathcal C_h&=\{(t,q):0\le q\le t\le1,\ \KL(t,q)\le h\},\notag\\
+ F_b(h)&=\max_{(t,q)\in\mathcal C_h}
+            \min\{t-q,\ (1+\lambda)(t-b)\} .\label{eq:limit}
+\end{align}
+Dependence on $\lambda$ is understood. The two coordinates have a direct interpretation. Choose a reported leader $W$ by any fixed treatment of ties, and put $t=\E T_W$, $q=\E m_W$. They are the expected reported score of the leader and the expected score it would receive in an independent repeat of the election with the same voter laws.
+
+\begin{theorem}[A lottery between two voting methods]\label{thm:entropy}
+At every $n,M$, $V\le F_b((\log M)/n)$. With $h=(\log M)/n$, choose $w\in[0,1]$ minimizing
+\begin{equation}\label{eq:mix}
+      \max_{(t,q)\in\mathcal C_h}
+       \{w(t-q)+(1-w)(1+\lambda)(t-b)\}.
+\end{equation}
+With probability $w$ choose a reported leader and otherwise choose uniformly on the menu. This rule attains the upper bound as a guarantee. With $b=0$ take $w=1$.
+\end{theorem}
+
+\newpage
+\subsection{Selection and an independent repeat}
+\begin{proof}
+For any $u>0$ use convexity of the exponential on $[0,1]$, independence across voters and the arithmetic-geometric mean inequality to get
+\[
+          \E\exp(nuT_j)\le\prod_i(1+\mu_{ij}(e^u-1))
+                    \le (1+m_j(e^u-1))^n .
+\]
+The ratio of the random exponential to the final bound, evaluated at $W$, is at most the sum of all $M$ such ratios. Taking expectations and applying Jensen's inequality to the logarithm twice gives
+\[
+         ut-\log(1+q(e^u-1))\le\frac{\log M}{n}.
+\]
+Indeed $t\ge\max_j m_j\ge q$. Taking the supremum over $u>0$ gives $\KL(t,q)$, by differentiation or limits. This proves $(t,q)\in\mathcal C_h$ for every choice of laws.
+
+The informed score is at most $\max_j m_j+\lambda\max_j T_j$, of expectation at most $(1+\lambda)t$. The leader obtains $q+\lambda t$ in expectation. Comparing also to the uniform guarantee proves the bound~\eqref{eq:mix} for every $w$. The set $\mathcal C_h$ is compact and convex by joint convexity of relative entropy, which follows from the log-sum inequality. Interchanging the minimum and maximum by bilinear minimax gives~\eqref{eq:limit}. For $b=0$ the first loss is always the smaller one.
+\end{proof}
+
+This calculation is related to information bounds for selection bias \cite{russo,xu}. The direction of the binary divergence matters. The first argument is the expected score after selection. The second is its mean on a fresh sample.
+
+\newpage
+\section{Sharpness for rankings, approvals and scores}\label{sec:growth}
+For a sequence of permutation scores assume $b=b_M\to b_\infty\in(0,1)$. Assume also that there exist $H=H_M$ such that
+\begin{equation}\label{eq:slots}
+ \frac HM\to0,\qquad \frac{\log H}{\log M}\to1,\qquad
+             v_H\to1,\qquad v_{M-H+1}\to0 .
+\end{equation}
+Thus we have many positions near each extreme. Normalized Borda points and approving a fixed fraction in $(0,1)$ both qualify, for example with $H$ near $M/\log M$.
+
+\begin{theorem}[The limiting value]\label{thm:joint}
+Fix $0\le r<1$ and let $M\to\infty$. In each of the following settings,
+\[
+               \frac{V}{F_b((\log M)/n)}\longrightarrow1.
+\]
+\begin{enumerate}
+\item Arbitrary approval sets or the score cube, with any $n\ge1$ varying freely with $M$.
+\item A permutation score satisfying~\eqref{eq:slots} with $n\to\infty$.
+\item Normalized Borda points for any $n\ge2$ varying freely with $M$.
+\end{enumerate}
+Thus the rule of Theorem~\ref{thm:entropy} is asymptotically minimax. The lower bounds allow all randomized procedures observing the full ballots.
+\end{theorem}
+
+The following limits describe the scale, with $b_\infty=0$ for the cube and unrestricted approval. Put $q_0=\max(1/2,b_\infty)$. For $h=(\log M)/n$,
+\[
+\begin{array}{ll}
+ h\to0: & F_b(h)\sim\sqrt{2q_0(1-q_0)h},\\
+ h\to h_0\in(0,\infty):& F_b(h)\to F_{b_\infty}(h_0),\\
+ h\to\infty:& F_b(h)\to\min\{1,(1+\lambda)(1-b_\infty)\}.
+\end{array}
+\]
+
+\newpage
+\subsection{The three regimes}
+For positive finite $h_0$ the assertion on $F_b$ follows by compactness for the upper bound and approximation by strictly feasible points for the lower bound. One can move $q$ toward $t$ to decrease the divergence. At infinity take $t=1$ and $q=e^{-h}$. At zero, use
+\[
+     \KL(t,q)=\int_q^t\frac{t-u}{u(1-u)}\,du
+       \ \ge\ \frac{(t-q)^2}{2\max_{[q,t]}u(1-u)} ,
+\]
+with the bound extended to the endpoints. A maximizing pair has $t\ge b$, and $t-q\to0$. This gives the upper bound. Take $q=\max(1/2,b)$ and solve $\KL(t,q)=h$ above $q$. Taylor expansion gives the matching lower bound.
+
+\lab{How the lower bound works.} Hide an exceptional alternative among many rivals. A voter independently marks each rival with probability $q$, and the exceptional alternative with a larger probability $p_1$. The symbol $p_1$ here is independent of~\eqref{eq:p}. Even with all the individual marks, a procedure can have very little chance of identifying the exceptional alternative. Yet a rule knowing the list of laws can always take it. We first explain how to express these marks by a complete ranking.
+
+For the cube and approval use $H=M$ active alternatives and report exactly the binary marks. There are no other alternatives. For a permutation score use the $H$ active alternatives of~\eqref{eq:slots}, leaving $J'=M-H$ others. Independently for each voter assign the $H$ high slots to active names by a uniform random bijection, and similarly the $H$ low slots. Each active name takes its high slot when marked and its low slot otherwise. Complete the ballot with the unused slots by the procedure below. Conditional on the entire array of marks, all additional randomization has a law independent of the exceptional identity.
+
+\newpage
+\subsection{Filling a complete ranking}
+Let $l,u$ be the averages of the low and high slots. Write $\phi(x)=l+(u-l)x$, taking $\phi(x)=x$ for binary reports. An active option of marking probability $z$ has prior mean $\phi(z)$. Conditional on the marks its expected empirical score is $\phi$ applied to its marking frequency. The expected maximum absolute difference from these conditional means is at most
+\[
+        e_M\min\{1,\sqrt{2\log(2H)/n}\},\qquad
+                e_M=\max\{1-v_H,v_{M-H+1}\}=o(1),
+\]
+by independence across voters and the bounded exponential moment bound.
+
+For $n$ growing, sort the remaining slots by decreasing score. Number the other names by $j=0,\ldots,J'-1$ and voters by $i=0,\ldots,n-1$. Give name $j$ remaining position
+\[
+             1+\big(j+\lfloor iJ'/n\rfloor\big)\bmod J'
+\]
+where the remainder is taken before adding one. For each name these positions approximate the uniform distribution on the remaining slots, with error at most $2/n$ on any initial segment by counting equally spaced points on a circle. Thus every monotone vector with entries in $[0,1]$ is averaged with error at most $2/n$.
+
+For a fixed exceptional identity the expected remaining scores form just such a monotone vector, identical for every voter. Their average over positions is
+\begin{equation}\label{eq:filler}
+ b+\frac{H}{J'}(b-\phi(q))-\frac{\phi(p_1)-\phi(q)}{J'}.
+\end{equation}
+The individual score of remaining position $j$ lies in $[v_{j+H},v_j]$ with one-based indices. The widths sum to at most $H$. By applying the discrepancy bound to both endpoints, the average squared range for each name is at most $H/J'+4/n$.
+
+\newpage
+\subsection{Controlling all the remaining alternatives}
+It follows that when $h$ is bounded the expected maximum upward fluctuation of empirical scores among the remaining names is at most
+\[
+              \sqrt{(H/J'+4/n)\log J'/(2n)}=o(\sqrt h)
+\]
+by the exponential moment bound for sums of independent bounded variables. Their prior means are at most~\eqref{eq:filler} plus $2/n$. If $h\to\infty$ and $n\to\infty$, the deterministic upper endpoints of the slots instead give the bound $b+O(H/J'+1/n)$ on every empirical score and prior mean.
+
+\lab{Borda with finitely many voters.} Choose $H$ so $J'=2a+1$ is odd, changing $H$ by at most one. For a pair of voters fill the remaining positions in opposite order. For three voters take, in zero-based indexing, the positions
+\[
+             j,\qquad j'=(j+a)\bmod J',\qquad 3a-j-j'.
+\]
+The last coordinate enumerates the even positions first and then the odd positions. Thus all three assignments are permutations and their average position is exactly $a$. Use pairs and at most one triple for every $n\ge2$. The normalized Borda score of position $j$ among the remaining names differs from $1-j/(J'-1)$ by $O(H/M)$ uniformly over marks and allocations. Each remaining alternative therefore has empirical score and prior mean $1/2+O(H/M)$ deterministically. This deals with any bounded subsequence of $n\ge2$ as $M$ grows.
+
+\newpage
+\subsection{Hiding the identity}
+Let $I$ be uniform on the active alternatives. Given $I$, use probability $p_1$ for its marks and $q$ for all other marks, independently. Against the comparison experiment marking every option with probability $q$, the likelihood ratio $L_j$ when $I=j$ uses only the marks of $j$. For any procedure choosing $W$ and any $d>0$,
+\begin{equation}\label{eq:test}
+     \Prob(W=I)\le \Prob(\log L_I>\log H-d)+e^{-d}.
+\end{equation}
+Indeed on the event where $L_j\le H e^{-d}$, the probability of choosing $j$ is bounded after the change of measure by $H e^{-d}$ times its probability under the comparison experiment. Sum over $j$ and divide by $H$. This argument even gives the procedure access to all marks and to the identity-independent randomness used for the rankings.
+
+The posterior score of an active choice has prior component $\phi(q)$ except on the event of a correct identification. Its expected excess from this source is at most $(p_1-q)\Prob(W=I)$. The informed rule can obtain $(1+\lambda)\phi(p_1)$ in expectation by always taking $I$. We now bound the uninformed gain separately in the three regimes.
+
+\lab{Positive finite $h_0$.} Take $t>b_\infty$ and $0<q<t$ giving the maximum in~\eqref{eq:limit} at $h_0$, with $\KL(t,q)=h_0$. This is possible since the value is positive and decreasing $q$ to the boundary never worsens the objective. Fix $p_1=t-\eta>q$ with $\eta>0$ small. Then $\E\log L_I=n\KL(p_1,q)$ is below $\log H$ by order $n$ and the variance is $O(n)$. Take $d$ half the difference in~\eqref{eq:test}. The probability of correct identification tends to zero.
+
+\newpage
+\subsection{A matching lower bound}
+For every fixed $z>t$ up to one, the probability of any ordinary active frequency above $z$ is at most $H\exp(-n\KL(z,q))$, tending to zero. This is the exponential bound of Section~\ref{sec:entropy} applied to each binary frequency. The exceptional one converges to $p_1$. With the slot bounds, all active empirical scores are at most $t$ up to an error whose positive part tends to zero in mean. The other names have both means and scores bounded above by $b_\infty$ to the same accuracy.
+
+Consequently a procedure's average gain is at most
+\[
+                 \max\{q+\lambda t,(1+\lambda)b_\infty\}+o(1).
+\]
+Subtract from the informed lower bound and let $\eta$ decrease to zero to get precisely the minimum in~\eqref{eq:limit}. This proves sharpness for finite positive $h_0$.
+
+\lab{Unbounded $h$.} Take $p_1=1$, $q=H^{-1/(2n)}\to0$. Conditional on the exceptional identity its log likelihood ratio is $(\log H)/2$ almost surely, so~\eqref{eq:test} again makes the correct choice rare. Active empirical scores are at most one. The remaining names have scores and means at most $b_\infty+o(1)$ by the deterministic bounds. The gap is at least
+\[
+         1+\lambda-\max\{\lambda,(1+\lambda)b_\infty\}-o(1).
+\]
+This includes fixed $n$ for approval and the cube, and fixed $n\ge2$ for Borda.
+
+\newpage
+\subsection{Many voters relative to the logarithm of menu size}
+Finally let $h\to0$. Take $q$ with $\phi(q)=\max(1/2,b)$, so $q\to q_0\in(0,1)$. This is feasible eventually. Put
+\[
+     \sigma=\sqrt{2q_0(1-q_0)h},\qquad
+     p_1=q+(1-\eta)\sigma,\qquad 0<\eta<1 .
+\]
+Now $\E\log L_I=((1-\eta)^2+o(1))\log M$ by Taylor expansion. The variance is $O(n\sigma^2)=O(\log M)$ because the two single-mark log likelihoods are $O(\sigma)$. Thus~\eqref{eq:test} again gives $o(1)$ for the chance of a correct identification. By~\eqref{eq:filler} and the fluctuation bound the remaining alternatives have means and empirical scores at most $\phi(q)+o(\sigma)$, with the empirical excess controlled in mean.
+
+For fixed $\gamma>0$, set $z=q+(1+\gamma)\sigma$. The expected excess of the largest ordinary active marking frequency above $z$, taking the positive part, is bounded by
+\[
+       \int_z^1 H e^{-n\KL(v,q)}\,dv
+       \le \frac{H e^{-n\KL(z,q)}}{n\,\partial_1\KL(z,q)}
+                =o(\sigma).
+\]
+The inequality uses the supporting tangent at $z$. The numerator tends to zero and $n\,\partial_1\KL(z,q)$ has order $n\sigma$. The exceptional frequency has expected absolute deviation $O(n^{-1/2})=o(\sigma)$. Applying the slot bounds, the uninformed gain is at most
+\[
+        (1+\lambda)\phi(q)+\lambda(1+\gamma)\sigma+o(\sigma).
+\]
+The informed comparison gives at least $(1+\lambda)\phi(p_1)$. Subtraction, followed by $\eta,\gamma\downarrow0$, proves the matching bound to first order. Every sequence has subsequences in these regimes. This proves Theorem~\ref{thm:joint}. \hfill$\square$
+
+\newpage
+\section{An explicit comparison for Borda}\label{sec:borda}
+At $r=0$ take $b=1/2$, as for normalized Borda or approving exactly half the menu. Write $h=(\log M)/n$.
+
+\begin{corollary}[A mixing probability]\label{cor:borda}
+If $h<\log 2$, let $t>1/2$ solve $\KL(t,1/2)=h$. The optimal bound in Theorem~\ref{thm:entropy} and a probability of choosing the score leader are
+\[
+            F_{1/2}(h)=t-1/2,\qquad
+             w=\frac{4(t-1/2)}{\log(t/(1-t))}.
+\]
+For $h\ge\log 2$ they are $1/2$ and zero. For normalized Borda with $M\to\infty$ and $n\ge2$ the worst regret of this rule is asymptotic to that bound. The worst regret of always choosing a Borda leader is asymptotic to $F_0(h)$.
+\end{corollary}
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/large-curves.pdf}
+\end{center}
+{\small The curves show the limiting values at fixed $(\log_2 M)/n$. At $1/2$ on the horizontal scale, using Borda with probability $.7462$ gives limiting loss $.3900$, compared with $.4081$ for Borda alone. The vertical dashed lines mark the point where the stated mixture stops using the leader.}
+
+\newpage
+\subsection{Why the two curves differ}
+\begin{proof}
+For $h<\log 2$ the upper boundary of $\mathcal C_h$ giving the largest $t$ at each $q$ is concave and differentiable at $q=1/2$. Implicit differentiation there gives slope $w$ as displayed. It lies in $(0,1)$ since the derivative of the log odds is at least four and strictly greater away from $1/2$. Thus the tangent bounds~\eqref{eq:mix} above by $t-1/2$, with equality at $q=1/2$. For $h\ge\log 2$ use $(1,1/2)$ and the uniform rule. Theorem~\ref{thm:joint} proves sharpness for the mixture.
+
+For the ordinary Borda leader the entropy proof gives upper bound $F_0(h)$. When $h\to0$ the optimal bound already has this leading term. For a positive finite limit $h_0$, a maximizer of $t-q$ subject to $\KL(t,q)\le h_0$ can be taken with $t>1/2$. Indeed if $t\le1/2$ and $t>q$, shifting both coordinates slightly upward strictly decreases the divergence, by its integral representation. This is true even at $t=1/2$ by differentiation under the integral after translating its domain. One could then increase the gap.
+
+Use the same hidden-identity construction at that pair with $p_1=t-\eta>1/2$. The exceptional alternative beats all the remaining, inactive names with probability tending to one by concentration. The Borda leader must then be active. The chance of choosing the exceptional name tends to zero, so expected prior support of the selected option is at most $q+o(1)$. The informed comparison gives $p_1+o(1)$. Send $\eta$ to zero. When $h\to\infty$ take the construction with $p_1=1$, which again forces an active leader and gives loss tending to one.
+\end{proof}
+
+\newpage
+\section{Interpretation and checks}
+The large-menu limits take the worst case over voter distributions at each size. A distribution in the lower bound can concentrate the possibility of nearly unanimous agreement on a small part of a ranking. On other distributions the ranking leader can be much more reliable. The assumption $r=0$ in Corollary~\ref{cor:borda} allows a voter whose ranking is an independent draw from that person's own marginal law of rankings. A positive lower bound changes the tradeoff in~\eqref{eq:limit}.
+
+The finite equality for Approval and the cube uses a different feature of the experiment. With many options the identities of all unanimously approved rivals can vary from election to election while their number is fixed. The continuous-score lottery spreads choice probabilities precisely enough to match this construction even on arbitrary real reports in the cube. The unstructured ballot sets allow every possible table of scores. A family of tables generated by a fixed sparse interaction pattern may have a smaller worst regret.
+
+The \href{\repo/blob/main/checks/slates.py}{calculation script} checks the rational equalities and sufficient inequalities on 180 designs and the balancing of three complete rankings for 199 odd sizes. It evaluates the \href{\repo/blob/main/results/slates.csv}{two Borda curves} and checks their supporting bounds numerically on a grid. A separate \href{\repo/blob/main/checks/slate_scores.py}{score calculation} sums over every ballot profile on four designs with one or two voters and five perception floors per design. All twenty expected losses agreed with the exact formula to within $10^{-10}$. In \href{\repo/blob/main/results/slate-scores.csv}{640 perturbations} of the voter probabilities, score entries and rates, none exceeded the bound to within $10^{-9}$.
+
+\begin{thebibliography}{9}\small
+\bibitem{menus} \href{\repo/blob/main/output/pdf/menus.pdf}{Optimal voting on finite menus}. Voting optimality theory, research draft, 2026.
+\bibitem{majority} \href{\repo/blob/main/output/pdf/majority.pdf}{Majority with unequal perception}. Voting optimality theory, research draft, 2026.
+\bibitem{russo} D. Russo and J. Zou. \href{https://proceedings.mlr.press/v51/russo16.html}{Controlling bias in adaptive data analysis using information theory}. \emph{AISTATS}, 2016.
+\bibitem{xu} A. Xu and M. Raginsky. \href{https://proceedings.neurips.cc/paper/2017/hash/ad71c82b22f4f65b9398f76d8be4c615-Abstract.html}{Information-theoretic analysis of generalization capability of learning algorithms}. \emph{NeurIPS}, 2017.
+\end{thebibliography}
+\end{document}

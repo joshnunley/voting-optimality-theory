@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
@@ -13,6 +13,7 @@ check:
 	$(PYTHON) -B checks/hidden_types.py
 	$(PYTHON) -B checks/approval_certificate.py
 	$(PYTHON) -B checks/two_approvals.py
+	$(PYTHON) -B checks/slates.py
 	$(PYTHON) -B checks/flags.py
 	$(PYTHON) -B checks/flag_moments.py
 	$(PYTHON) -B checks/reopening.py
@@ -22,7 +23,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -96,3 +97,9 @@ menus: paper/menus.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/menus.tex
 	cp tmp/pdfs/menus.pdf output/pdf/menus.pdf
+
+slates: paper/slates.tex paper/style.tex results/slates.csv paper/large_figure.py
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/large_figure.py
+	$(LATEX) paper/slates.tex
+	cp tmp/pdfs/slates.pdf output/pdf/slates.pdf
