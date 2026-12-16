@@ -3,6 +3,7 @@ LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
 .PHONY: check paper main companion
 check:
 	$(PYTHON) -B checks/foundations.py
+	$(PYTHON) -B checks/ordinal_information.py
 	$(PYTHON) -B checks/priorities.py
 	$(PYTHON) -B checks/accuracy.py
 	$(PYTHON) -B checks/verify_structure.py
@@ -10,7 +11,7 @@ check:
 
 paper: main companion
 
-main: paper/main.tex paper/style.tex
+main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/main.tex
 	cp tmp/pdfs/main.pdf output/pdf/voting-optimality.pdf

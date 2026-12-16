@@ -4,18 +4,30 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 ## [When are Score and Borda optimal?](output/pdf/voting-optimality.pdf)
 
-[LaTeX source](paper/main.tex) · [Exact checks](checks/foundations.py)
+[LaTeX source](paper/main.tex) · [Ballot information](paper/information.tex) · [Exact checks](checks/foundations.py)
 
-The paper studies four questions. The first concerns a fixed welfare function and every possible agenda. The remaining three concern expected welfare under an explicit model of the information in the ballots.
+Score is first compared with the best outcome reachable on each agenda. For partial information, the benchmark is the highest expected welfare attainable using the same observations.
 
 | Question | Result |
 |---|---|
 | When does Score attain the best reachable outcome on every agenda? | For accurate utilities, distinct welfare values and complete edits of each block, exactly when the block updates commute. A sharp bound on the loss counts interactions across distinct final voting dates. |
 | When does Borda maximize expected welfare from rankings? | For independent candidate signals with increasing nonconstant calibration, Borda is optimal across all electorate and candidate counts exactly when expected utility is affine in signal percentile. For combinations of two additive issues a separate formula depends on the dispersion of stakes. |
+| When does unweighted Approval remain optimal with different voter cutoffs? | For independent signals, the same affine calibration characterizes optimality over all exogenous cutoff lists. If voters instead report only their top $k$ as a set, the highest count is optimal for any fixed common $k$ and any increasing calibration. |
+| What fraction of the full-ranking gain survives a coarser ballot? | Under neutrality, independence across voters and finite second moments, the large-electorate ratio is the ratio of the root mean squared lengths of the two centered posterior utility vectors. |
 | Which features of voter accuracy determine the ranking of procedures? | Under the hidden-assignment product model, interaction order bounds the number of accuracy moments that enter every procedure’s value, including procedures with memory. |
 | What is the value of knowing the environment? | For affine rule values and a compact convex set of attainable coefficients, minimax regret equals the largest gap between the average optimal value and the optimal value at the average parameter. |
 
 The tensor expansion separates interactions among issues from interactions between issues and voter traits. The former govern the loss from revising issues at different dates. The latter determine how forecast errors enter expected welfare.
+
+### A common characterization
+
+Let $q$ be the percentile of a voter’s signal for a candidate and $h(q)$ the expected utility given that percentile. With signal–utility pairs drawn independently from a common law across voters and candidates, continuous signal distributions and nondecreasing, nonconstant $h$, the following are equivalent.
+
+1. Borda is welfare-optimal from full rankings for every number of voters and candidates.
+2. Approval is welfare-optimal from threshold reports for every electorate and every fixed list of cutoffs, even when competing rules observe those cutoffs.
+3. $h(q)=a+bq$ almost everywhere, with $b>0$.
+
+For independent uniform utilities, a top-$k$ ballot retains a limiting fraction $\sqrt{3k(m-k)/(m^2-1)}$ of the full-ranking gain over random choice for $m$ alternatives. [Exact finite-electorate comparisons](results/ordinal-information.csv) give the corresponding ratios for three and four alternatives.
 
 ## [Welfare-optimal aggregation of issue priorities](output/pdf/priority-ballots.pdf)
 
@@ -43,7 +55,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The five core checks need only the standard library. Run all five with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The six core checks need only the standard library. Run all six with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py

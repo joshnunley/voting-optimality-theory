@@ -16,7 +16,7 @@
 {\sffamily\large\color{slate}Welfare, information and interactions in repeated elections\par}
 \vspace{6pt}
 \textbf{Abstract.}
-We study voting rules that maximize mean utility given the information in the ballots. When each election reassigns a block of coordinates, accurate Score voting attains the best reachable outcome on every agenda exactly when the block updates commute, assuming distinct welfare values. A tensor expansion bounds the loss on an arbitrary agenda by interactions between coordinates last updated at different dates. For independent candidate signals we characterize Borda optimality at every electorate and candidate count by an affine relationship between expected utility and signal percentile. A separate calculation gives the optimal positional rule when alternatives are the four assignments of two issues. Finally, under a product model of forecast errors, interaction order determines which moments of voter accuracy affect rule values. An exact minimax formula describes the cost of uncertainty about those moments.
+We study voting rules that maximize mean utility given the information in the ballots. When each election reassigns a block of coordinates, accurate Score voting attains the best reachable outcome on every agenda exactly when the block updates commute, assuming distinct welfare values. A tensor expansion bounds the loss on an arbitrary agenda by interactions between coordinates last updated at different dates. For independent candidate signals we characterize Borda optimality at every electorate and candidate count by an affine relationship between expected utility and signal percentile. Under the same calibration, Approval is optimal even with heterogeneous exogenous cutoffs. For neutral ballots, a projection formula gives the limiting fraction of expected welfare gain retained by plurality and fixed-size approval relative to full rankings. A separate calculation treats combinations of two issues. Finally, under a product model of forecast errors, interaction order determines which moments of voter accuracy affect rule values. An exact minimax formula describes the cost of uncertainty about those moments.
 
 \section{Voting rules and welfare}
 A voter ranks $A$ above $B$ above $C$. The same ranking is consistent with a large gap between $A$ and $B$ or between $B$ and $C$. Borda assigns equal increments to the two steps. When does that assignment maximize expected welfare? A related question arises when voters report the utility gaps themselves. Score then selects the current welfare maximum, but the next election may reopen only part of the outcome. When is the sequence of current maxima optimal?
@@ -178,6 +178,8 @@ Set $g(q)=h(q)-\mu-12C(q-1/2)$. Its integral against every order-statistic densi
 
 \lab{Other calibrations.} If $h(q)=q^2$, the beta integral gives $s_{mj}=j(j+1)/[(m+1)(m+2)]$. The optimal scores for three alternatives are proportional after translation to $(0,2,5)$. For two alternatives every strictly increasing pair of scores gives majority rule.
 
+\input{paper/information}
+
 \newpage
 \section{Rankings of combinations of issues}\label{sec:pair}
 The four assignments of two binary issues have a structure absent from independent draws of candidate utilities. A ranking identifies the preferred sign on each issue and which of the two stakes is greater. The outcomes share the same two underlying effects.
@@ -292,7 +294,7 @@ Convexity makes the endpoint regrets decisive. Theorem~\ref{thm:minimax} on thes
 
 \newpage
 \section*{Relation to earlier work}
-The optimal scoring calculation in Section~\ref{sec:ranks} builds on expected utilitarian welfare conditional on rankings \cite{boutilier}. The distinction between expected welfare and expected distortion is important for distributional comparisons \cite{binomial}. The rank characterization uses order-statistic expectations \cite{huang} to connect a common signal law to the optimal scores across different numbers of alternatives.
+The optimal scoring calculation in Section~\ref{sec:ranks} builds on expected utilitarian welfare conditional on rankings \cite{boutilier}. The distinction between expected welfare and expected distortion is important for distributional comparisons \cite{binomial}. The comparison of gains over uniform random choice in Section~\ref{sec:information} follows the effectiveness criterion studied by Weber \cite{weber}. The rank characterization uses order-statistic expectations \cite{huang} to connect a common signal law to the optimal scores across different numbers of alternatives.
 
 Multiple-issue voting is studied by Lang and Xia \cite{lang}. In Sections~\ref{sec:score}--\ref{sec:bound}, issues can recur and the benchmark is defined by the reachable set of an entire agenda. The interaction expansion of NK landscapes \cite{buzas,nunley} and the product noise operator \cite{odonnell} yield separate reductions for sequential updates and imperfect signals. The minimax formula uses the convex minimax theorem \cite{minimax} and is related to regret under uncertain rewards \cite{regan}.
 
@@ -300,11 +302,11 @@ Multiple-issue voting is studied by Lang and Xia \cite{lang}. In Sections~\ref{s
 The \href{\repo}{accompanying repository} contains exact checks and simulation code.
 \href{\repo/blob/main/checks/foundations.py}{The algebraic checks} evaluate the hybrid-state bound on 1,920 paths, enumerate the agenda probabilities in \eqref{eq:prob} through four issues and four dates, and check the rank formulas on 30,304 profiles counting the two signal laws separately.
 \href{\repo/blob/main/checks/verify_structure.py}{The structural checks} compare commutation with direct enumeration and evaluate the moment formula by summation over hidden traits.
-\href{\repo/blob/main/checks/verify_optimality.py}{The ordinal checks} sum losses over all 10,201 signed margin pairs for 100 voters. The proofs establish the general statements independently of these finite calculations.
+\href{\repo/blob/main/checks/verify_optimality.py}{The ordinal checks} sum losses over all 10,201 signed margin pairs for 100 voters. \href{\repo/blob/main/checks/ordinal_information.py}{The partial-ranking checks} compare the top-set computations with direct evaluation on 44,064 profile and ballot-size combinations.
 
 \begingroup
 \small
-\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\begin{thebibliography}{10}\setlength{\itemsep}{3pt}
 \bibitem{boutilier} C. Boutilier, I. Caragiannis, S. Haber, T. Lu, A. D. Procaccia and O. Sheffet (2015).
 \href{https://procaccia.info/wp-content/uploads/2020/03/optvoting.pdf}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
 \bibitem{huang} J. S. Huang (1975).
@@ -323,6 +325,8 @@ The \href{\repo}{accompanying repository} contains exact checks and simulation c
 \href{https://doi.org/10.2140/pjm.1958.8.171}{On general minimax theorems}. \emph{Pacific Journal of Mathematics} 8, 171--176.
 \bibitem{regan} K. Regan and C. Boutilier (2009).
 \href{https://proceedings.mlr.press/r7/regan09a.html}{Regret-based reward elicitation for Markov decision processes}. \emph{UAI}, 452--459.
+\bibitem{weber} R. J. Weber (1978).
+\href{https://cowles.yale.edu/node/146233}{Comparison of public choice systems}. Cowles Foundation Discussion Paper 498.
 \end{thebibliography}
 \endgroup
 \end{document}

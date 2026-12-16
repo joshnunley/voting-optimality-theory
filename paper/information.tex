@@ -1,0 +1,97 @@
+\newpage
+\section{The welfare value of ballot information}\label{sec:information}
+
+How much of the expected welfare gain from full rankings survives if voters report only a set of favorites? A general comparison follows from the geometry of candidate scores. The same calculation applies to candidate ratings, incomplete rankings and other signals.
+
+For one voter let $Y\in\mathbb R^m$ be the realized utility vector, $H$ the ballot and $V=Y-\bar Y\mathbf1$ the vector centered across alternatives. Voters are independent copies, $m\ge2$ is fixed, and second moments are finite. Assume the law is neutral under simultaneous relabeling of alternatives in $Y$ and $H$. Define
+\[
+ Z=\E[V\mid H],\qquad
+ \langle R,S\rangle=\E[R^\top S],\qquad \|R\|^2=\langle R,R\rangle .
+\]
+For a candidate score vector $S(H)$ we subtract its within-ballot mean and require equivariance under relabeling. Let $G_n(S)$ be the expected mean welfare of an alternative maximizing the summed scores minus that of a uniformly random alternative. Denote by $G_n^*(H)$ the maximum gain using the full profile of $H$ ballots. Conditional expectation gives $G_n^*(H)=G_n(Z)$ for every $n$.
+
+\begin{theorem}[Projection formula]\label{thm:projection}
+Let $\kappa_m$ be the expected maximum of $m$ independent standard normal variables. If $0<\|S\|<\infty$, then
+\[
+ \lim_{n\to\infty}\sqrt n\,G_n(S)
+   =\frac{\kappa_m}{\sqrt{m-1}}\,
+      \frac{\langle Z,S\rangle}{\|S\|}.
+\]
+If $\|Z\|>0$, the limiting fraction of optimal gain is the cosine
+$\langle Z,S\rangle/(\|Z\|\|S\|)$. If $\|Z\|>0$ and a neutral ballot $H'$ is obtained by coarsening $H$, the limiting ratio of the two optimal gains is
+\[
+ \lim_{n\to\infty}\frac{G_n^*(H')}{G_n^*(H)}
+ = \frac{\|\E[Z\mid H']\|}{\|Z\|}.
+\]
+\end{theorem}
+\begin{proof}
+Let $P=I-\mathbf1\mathbf1^\top/m$. The normalized sums of $Z$ and $S$, divided by $\sqrt n$, converge jointly to centered Gaussian vectors $(Z_\infty,S_\infty)$. For either pair $R,S$ the cross-covariance is $\langle R,S\rangle P/(m-1)$. Indeed, the diagonal entries are equal, the off-diagonal entries are equal, each row sums to zero and the trace fixes the scale.
+
+Consequently $S_\infty$ has law $\|S\|P g/\sqrt{m-1}$ for a standard Gaussian vector $g$. Its maximum is unique almost surely. The residual $Z_\infty-\langle Z,S\rangle S_\infty/\|S\|^2$ is independent of $S_\infty$ by zero covariance. At the maximizing coordinate the residual therefore has expectation zero. Centering $g$ does not change the expected maximum. This gives the formula, since bounded second moments of the normalized sums imply uniform integrability, and the limit has no ties. Substituting $S=Z$ and applying iterated expectation proves both ratios. A vanishing coarser posterior gives zero gain for every $n$.
+\end{proof}
+
+\newpage
+\section{Plurality, fixed-size approval and Borda}\label{sec:approval}
+Return to the neutral rank model of Section~\ref{sec:ranks}. A voter reports the unordered set of the $k$ highest-ranked alternatives, $1\le k<m$. Every member of the set has the same posterior utility, the average of the highest $k$ rank scores. Every nonmember has the average of the remaining scores. The former exceeds the latter. Summing over voters now gives an exact result at every electorate size.
+
+\begin{corollary}[Optimality with partial rankings]
+Among all rules observing only these sets, electing an alternative with the highest approval count maximizes expected mean welfare. The cases $k=1$ and $k=m-1$ are plurality and veto. The result assumes a common fixed $k$ and sincere top-$k$ reports.
+\end{corollary}
+
+\subsection{How much information does the count retain?}
+With independent uniform $[0,1]$ utilities, Borda is optimal for the full ranking. Centered rank scores are $j/(m+1)-1/2$. Given only the top set, the corresponding posterior scores are $(m-k)/[2(m+1)]$ for a member and $-k/[2(m+1)]$ otherwise. Thus if $N_a$ counts approvals for alternative $a$, the exact expected gain is
+\[
+ G_n^*(\text{top }k)=\frac{m}{2n(m+1)}
+              \left(\E\max_a N_a-\frac{nk}{m}\right).
+\]
+The squared norms of the two centered score vectors are $m(m^2-1)/[12(m+1)^2]$ for the full ranking and $mk(m-k)/[4(m+1)^2]$ for the set. Theorem~\ref{thm:projection} gives
+\[
+ \boxed{\displaystyle
+  \lim_{n\to\infty}\frac{G_n^*(\text{top }k)}{G_n^*(\text{full ranking})}
+       =\sqrt{\frac{3k(m-k)}{m^2-1}} .}
+\]
+The limit is largest for $k$ nearest $m/2$. For plurality it equals $\sqrt{3/(m+1)}$. Each ratio concerns the gain over uniform random choice, with the number of alternatives held fixed as the electorate grows.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Four alternatives & $n=1$ & $n=3$ & $n=6$ & $n=12$ & Limit\\
+\midrule
+Plurality & 1.000 & 0.805 & 0.807 & 0.808 & 0.775\\
+Top two  & 0.667 & 0.835 & 0.882 & 0.887 & 0.894\\
+Veto     & 0.333 & 0.644 & 0.685 & 0.724 & 0.775\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Fraction of the full-ranking gain.} Finite columns are rounded from \href{\repo/blob/main/results/ordinal-information.csv}{exact convolutions} of the centered posterior scores. For a single voter the favorite alone determines the optimum. With three voters the top-two set already captures more of the gain than the favorite alone.\par}
+
+\newpage
+\section{Approval with heterogeneous cutoffs}\label{sec:cutoff}
+The number of approvals can itself be random. Under the independent signal model of Section~\ref{sec:ranks}, voter $i$ approves alternative $a$ exactly when its percentile $Q_{ia}$ exceeds $u_i\in(0,1)$. The cutoff is common to that voter's alternatives. At first the cutoffs are fixed and known to all competing rules. The conditional mean utility difference between approval and disapproval is
+\[
+       \Delta(u)=\frac{\int_u^1 h(q)\,dq}{1-u}
+                     -\frac{\int_0^u h(q)\,dq}{u}.
+\]
+Given the ballot, the posterior utility of each alternative for voter $i$ is a common baseline plus $\Delta(u_i)$ times its approval indicator. Thus weighted Approval with weights $\Delta(u_i)$ is optimal for every fixed list of cutoffs. If all cutoffs coincide, ordinary Approval is optimal for every admissible $h$.
+
+\begin{theorem}[Equal weights across cutoffs]\label{thm:cutoff}
+Under the assumptions of Section~\ref{sec:ranks}, the following are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Unweighted Approval maximizes expected welfare for every electorate and every fixed list of cutoffs, even against rules observing those cutoffs, for all $m\ge2$.
+\item The preceding assertion holds for two alternatives.
+\item Expected utility is positive affine in signal percentile, $h(q)=a+bq$ with $b>0$, almost everywhere.
+\end{enumerate}
+Under (iii) the conclusion also holds when cutoffs are hidden, possibly correlated across voters and independent of the entire array of signals and utilities.
+\end{theorem}
+\begin{proof}
+Clearly (i) implies (ii). If two cutoffs have gaps $0<D_1<D_2$, take $k+1$ voters of the first type approving only $A$ and $k$ of the second type approving only $B$. This profile has positive probability. For sufficiently large $k$, $(k+1)D_1<kD_2$. The approval majority then selects the lower posterior welfare. Thus (ii) forces a constant gap $D>0$.
+
+Writing $\mu=\int_0^1h(q)\,dq$, the gap equation becomes
+\[
+             \int_0^u h(q)\,dq=u\mu-Du(1-u).
+\]
+Differentiation almost everywhere yields $h(u)=\mu+D(2u-1)$, proving (iii). Conversely an affine calibration gives $\Delta(u)=b/2$ at every cutoff. Integrating over hidden exogenous cutoffs changes only the common baseline. Hence approval counts still determine the optimum.
+\end{proof}
+
+\lab{Connection with Borda.} Theorems~\ref{thm:borda} and~\ref{thm:cutoff} identify the same class of signal laws by two different invariances. Under that calibration, Borda is optimal on complete rankings for every slate size, and Approval is optimal on threshold reports for every list of cutoffs. In the separate top-set model, a voter's expected gap is $bm/[2(m+1)]$ regardless of $k$. Consequently unweighted counts remain optimal even when the prescribed set sizes differ across voters.
