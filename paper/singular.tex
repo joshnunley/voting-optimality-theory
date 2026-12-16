@@ -1,0 +1,73 @@
+\newpage
+\section{Types that never use some ballots}\label{sec:zeros}
+A reporting law might assign probability zero to an entire category. This includes voters who always use the same confidence flag. We now allow the compact type family to include arbitrary zero probabilities, with a uniform bound on $\norm{g_u(y)}$ at all possible symbols. At impossible symbols set the conditional score to zero. Compactness of the set of tuples suffices. Continue to assume that each type has zero prior mean in the centered units.
+
+For a positive semidefinite matrix $V$ write $V^{+1/2}$ for the positive square root of its Moore--Penrose inverse. Interpret $S^{-1/2}$ and $K^{-1/2}$ in the value formulas as $S^{+1/2}$ and $K^{+1/2}$, respectively. Remove globally impossible symbols.
+
+\begin{theorem}[Arbitrary supports]\label{thm:zeros}
+With these conventions the informed limits \eqref{eq:oracle} hold uniformly over all lists. The exact limiting minimax formulas \eqref{eq:limit}--\eqref{eq:fiber} hold for both comparisons, including a fixed nonnegative multiple of the benchmark. The fraction formula holds when $\min H>0$. A vanishing pilot fraction followed by a mixture of affine point systems suffices. The quantitative rates asserted earlier use the positive-probability assumptions.
+\end{theorem}
+
+\subsection{Controlling singular regressions}
+First consider finitely many fixed row vectors $v_j^\top$, nonnegative weights $a_j$ and scalar responses $b_j$ bounded by $C$. The least-norm weighted least-squares coefficient vector is bounded by a constant depending only on the row vectors and $C$, even when positive weights approach zero. Restrict to the span of the positive-weight rows. In coordinates on that space, the solution is a convex combination of the solutions interpolating independent full bases of rows, with weights proportional to
+\[
+                    (\det V_I)^2\prod_{j\in I}a_j .
+\]
+Indeed apply Cramer's rule to the normal equations and expand each determinant by Cauchy--Binet. The denominator gives the displayed weights. For coordinate $l$, one copy of the design matrix in the numerator has column $l$ replaced by the response, yielding its interpolated value as the ratio of determinants for each basis. Only finitely many row spans and bases occur. The zero-dimensional case has solution zero.
+
+\newpage
+For $D S^+$, use the row vectors $y-y'$ for unordered pairs of symbols. The covariance $S$ is the sum of their outer products with weights $\overline{p_u(y)p_u(y')}$. The cross covariance $D$ has the same expansion with one factor replaced by the corresponding weighted mean of $g_u(y)-g_u(y')$. This is the independent-copy formula for covariance. For $D Q K^+$ use rows $Q^\top(y-p_0)$, weights given by the average symbol law and responses given by conditional averages of the scores at each symbol. Thus both regression matrices are uniformly bounded.
+
+Moreover $D S^{+1/2}$ and $D Q K^{+1/2}$ are continuous on $\Theta$. To see this for the first, let $(D_j,S_j)$ converge and take a converging subsequence of $B_j=D_j S_j^+$ with limit $B$. The normal equations give $B S=D$ at the limit, so
+\[
+           B_j S_j^{1/2}\ \longrightarrow\ B S^{1/2}=D S^{+1/2}.
+\]
+The right side is independent of the subsequence. The same proof works for the second, hence $H_{\rm list}$, $H_0$ and $Z$ are continuous. The identified formula already allows singular covariance.
+
+\subsection{The list optimum along an arbitrary sequence}
+Pass to a subsequence on which $\theta_n$ converges to $\theta$. A lower bound uses the joint central limit theorem for normalized centered counts and $L_n$. The variables are uniformly bounded before normalization, so the characteristic-function expansion or the triangular array central limit theorem gives a possibly singular Gaussian limit with blocks $S,D,A$. The conditional mean of the limit payoff given the centered counts $z$ is $D S^+ z$. A smooth lottery proportional to $\exp((D S^+ z)_x/\tau)$ achieves its expected maximum to within $\tau\log a$. Apply this same bounded continuous lottery to the actual centered counts. Joint convergence and uniform integrability of the payoffs give convergence of the expected gain in scaled units. For the latter step a uniform bound on the second moments suffices by truncating first moments. Let $\tau$ decrease to zero.
+
+A matching upper bound must address the possible extra information in rare symbols and congruences in the counts. We do so by revealing a small part of the assignment.
+
+\newpage
+\subsection{A partition of the ballot symbols}
+Take a further subsequence on which all averages $w_{yy'}=\overline{p_u(y)p_u(y')}$ converge. Join two symbols when the limiting weight is positive. The resulting connected components are fixed along this subsequence. For each voter reveal which component contains their report, together with the multiset of types in each component. Do not reveal the matching between reports and types within a component.
+
+Equivalently, start with the list in type order. First generate the component $J_i$ of each ballot. Conditional on those choices generate symbols independently within their components and distribute them anonymously within each component. To justify the upper bound one may disclose the component at each original type position, retaining a uniform independent permutation within each to the observed positions. Given this disclosure, report names convey no further information for the aggregate beyond the counts.
+
+Let $\eta_i(J_i)=\E[g_{u_i}(Y_i)\mid u_i,J_i]$. With $p_i(J)$ the probability of the component and $C_0$ a bound on score norms,
+\[
+ \E\norm{\eta_i(J_i)}^2\le
+          2C_0^2\left(1-\sum_J p_i(J)^2\right).
+\]
+Use the independent-copy variance formula and the mean-zero assumption. The right side averages to zero in the limit by the absence of edges between distinct components. Thus the scaled sum of these conditional means tends to zero in mean square by independence. We may subtract them when bounding the optimal value.
+
+For conditional ballots and conditional centered scores the average covariance and cross covariance, still in the old coordinates, converge in probability to $S,D$. For covariance, conditioning removes the covariance of the conditional means of the symbol vectors. Its trace is bounded by a constant times the chance that two independent symbols of that type fall in different components, by the same argument. For cross covariance use Cauchy--Schwarz. Finally the conditional matrices evaluated at the random $J_i$ concentrate about their expectations by independence and boundedness.
+
+Drop one symbol per component to encode the remaining random counts. The component totals are disclosed, so the centered full counts are a fixed injective linear function of the reduced centered counts. The limiting reduced covariance is positive definite if there is at least one coordinate. Indeed the positive limiting edges connect each component, and the corresponding within-component differences span these reduced coordinates.
+
+\newpage
+\subsection{Conditional lattice smoothing}
+It remains to verify the signed approximation on the reduced coordinates. With probability tending to one, the average conditional pair weights on the edges of a fixed spanning tree in each component are bounded below by a positive constant. For an edge within component $J$, the expectation of its conditional weight for type $i$ is $p_i(y)p_i(y')/p_i(J)$, at least the original pair weight, interpreting a zero-probability component as zero. Use concentration on the finitely many edges.
+
+On this event the product of characteristic functions in the proof of Proposition~\ref{prop:local}, even omitting one factor, satisfies
+\[
+          \left|\prod_{j\ne i} f_j(t)\right|
+                    \le \exp(-c n\norm t^2),\qquad t\in[-\pi,\pi]^{d'}
+\]
+for all sufficiently large $n$, with $d'$ the reduced dimension. Indeed summing $1-|f_j(t)|^2$ controls $n$ times the sum of $1-\cos(t_y-t_{y'})$ on the tree edges, setting the omitted phases to zero. This sum vanishes in the box only at the origin, with positive definite quadratic part there. The remaining local expansion and tail argument in that proof use only boundedness, uniform aggregate covariance bounds and this product estimate.
+
+Consequently the scaled conditional value after the subtraction tends in probability to the limit $F(D S^{+1/2})$. This expression is invariant under the recoding because the linear spaces of centered Gaussian predictors are the same. When the reduced dimension is zero there is no remaining random symbol and the conclusion holds directly. Conditional centered values are uniformly bounded by their second moment bound, so integration proves the upper bound. Since every sequence admits the subsequences used above and the target is continuous, the assertion is uniform.
+
+\subsection{Limiting guarantees with unknown types}
+For the minimax lower bound of Section~\ref{sec:lower}, use a perturbation distribution with positive probability for every globally possible symbol in addition to the full-dimensional simplex of shifts. This can be done by mixing a fixed positive fraction into the auxiliary distribution $\xi(t)$ from finitely many types covering the alphabet. The shift matrix still has full column rank. For fixed $\epsilon>0$ the resulting iid law is bounded away from zero. Apply the same integration by parts, sending $n$ to infinity first and then $\epsilon$ to zero. Continuity of the informed values and of $Z$ just proved gives the same lower bound. For $T=0$ all globally possible symbols already have positive probability in the common law.
+
+\newpage
+\subsection{Building a rule at the boundary}
+For the upper bound it suffices to approximate the target within any fixed $\gamma>0$. Fix $h\in\calP$. Consider the centered statistic $Q^\top(C-np_0)/\sqrt n$ with covariance $K(h)$ in the Gaussian experiment. Use standard normal coordinates on its range. The game \eqref{eq:support} on these coordinates has value \eqref{eq:fiber} at $h$ by the same minimax argument. Indeed $Z(\theta)$ vanishes on the null space of $K(h)$ whenever $p=h$. Thus for this fiber a finite lottery over linear tallies on the statistic suffices to within $\gamma$.
+
+Choose fixed tie orders, and discard identical comparisons on the range by choosing the first representative of each group of identical rows. Extend the rows as linear functions on the full space by zero on its orthogonal complement. In the Gaussian experiment at $h$ all remaining comparison ties have probability zero. One may therefore replace the tallies by continuous lotteries proportional to the exponentials of their scores divided by a small positive temperature, to within a further $\gamma$ uniformly on the fiber. Uniformity follows because the input law is fixed and the second moments of the payoffs are uniformly bounded. Such a lottery is also a mixture of affine point systems. Add independent shocks $-\tau\log E_x$ to the scores with $E_x$ independent unit exponentials, then maximize. Comparing scaled exponentials gives the stated probabilities. An alternative-specific constant can be split equally among the ballots.
+
+The gain of this fixed continuous rule in the joint Gaussian experiment varies continuously with $\theta$, even if covariance rank changes, by a common standard normal representation and bounded first moments obtained from second moments. Compactness implies its regret is at most $\max_p\mathcal R(p)+3\gamma$ throughout some neighborhood of $h$ in mean ballot law. Otherwise take a contradicting sequence converging to the fiber.
+
+Take a finite subcover using balls of half these radii. Use an independent random pilot selection with $s\to\infty$, $s/n\to0$ to select a ball containing the estimated mean. With probability tending uniformly to one the remaining list is in the corresponding larger ball. For the finite family of fixed continuous rules the joint central limit calculation is uniform by subsequences. The pilot's own contribution vanishes as before. Take $\gamma$ to zero along a sufficiently slow sequence. This proves Theorem~\ref{thm:zeros}.

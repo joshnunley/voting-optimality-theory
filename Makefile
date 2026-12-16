@@ -1,6 +1,6 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/hidden_interactions.py
@@ -11,6 +11,8 @@ check:
 	$(PYTHON) -B checks/links.py
 	$(PYTHON) -B checks/shared.py
 	$(PYTHON) -B checks/hidden_types.py
+	$(PYTHON) -B checks/flags.py
+	$(PYTHON) -B checks/flag_moments.py
 	$(PYTHON) -B checks/reopening.py
 	$(PYTHON) -B checks/robust_rankings.py
 	$(PYTHON) -B checks/priorities.py
@@ -18,7 +20,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion
+paper: main companion hidden rankings memory learning tensor links shared completion perception
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -72,3 +74,8 @@ completion: paper/completion.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
 	$(LATEX) paper/completion.tex
 	cp tmp/pdfs/completion.pdf output/pdf/completion.pdf
+
+perception: paper/perception.tex paper/singular.tex paper/strata.tex paper/flag_expansion.tex paper/style.tex
+	mkdir -p tmp/pdfs output/pdf
+	$(LATEX) paper/perception.tex
+	cp tmp/pdfs/perception.pdf output/pdf/perception.pdf

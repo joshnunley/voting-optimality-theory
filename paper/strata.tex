@@ -1,0 +1,97 @@
+\newpage
+\section{A finite guarantee for interaction tallies}\label{sec:strata}
+A useful family admits a simpler argument, including continuous scores. A ballot has a category $b\in\{1,\ldots,L\}$ followed by a report $y$. The category has probability $p_{ub}$ at type $u$. Given $b$, the report has a law $P_b$ common to all types. Write $v_{ub}(y)$ for the vector of conditional mean utilities, centered across alternatives. Assume
+\[
+     \int v_{ub}\,dP_b=0,\qquad
+     \|v_{ub}\|_b^2:=\int\norm{v_{ub}(y)}^2\,dP_b(y)\le R^2 .
+\]
+Within each category the residual report is equally distributed across types. Its relation to true utility can depend arbitrarily on the type. The confidence example has two categories and a common fair sign in each.
+
+For a fixed list put $\rho_b=n^{-1}\sum_i p_{u_i b}$. When $\rho_b>0$ form the score
+\[
+              v_b^*(y)=\frac{\sum_i p_{u_i b}v_{u_i b}(y)}
+                                          {n\rho_b}.
+\]
+Use zero for a category that cannot occur. This is the posterior score from just one ballot, using the list proportions as a prior. A rule told the list can also use how many other voters submitted each category.
+
+\begin{theorem}[Pooling within categories]\label{thm:pool}
+For any $n$, maximizing $\sum_i v_{b_i}^*(y_i)$ has regret at most
+\[
+                         \frac{R\sqrt{20L}}{n}
+\]
+against every rule that knows the list with hidden assignment. This bound requires neither an accuracy floor nor a lower bound on category probabilities.
+\end{theorem}
+
+The same bound applies to any finite family of possible election outcomes for which these score vectors describe conditional welfare. A second ballot from a voter can be part of $y$ if the combined conditional law has the required type independence and the observations are fixed before choosing the winner.
+
+\newpage
+\begin{proof}
+Let $M_b$ count the observed ballots in category $b$. Conditional on the category sequence, the assignment has its corresponding posterior, and $y_i$ are independent with the designated $P_{b_i}$, carrying no further information about that assignment. By symmetry the full list rule uses the same function $\widetilde v_b$ at each position in category $b$. It is the conditional mean of the average of the assigned functions there. This mean depends only on the counts.
+
+Because the difference functions have zero mean under $P_b$, the expected squared norm of the difference of the two total scores is
+\[
+                 \sum_b \E[M_b\|\widetilde v_b-v_b^*\|_b^2].
+\]
+In type order let $I_i$ be the indicator of category $b$ at position $i$ and
+$T_b=\sum_i I_i(v_{u_i b}-v_b^*)$. Conditional Jensen bounds the summand by $\E[\|T_b\|_b^2/M_b]$, setting the quotient to zero at zero. The indicators are independent, $\E T_b=0$ and
+\[
+       \E\|T_b\|_b^2\le \sum_i p_{u_i b}\|v_{u_i b}-v_b^*\|_b^2
+                            \le n\rho_b R^2 .
+\]
+On $M_b\ge n\rho_b/2$ the quotient contributes at most $2R^2$ in expectation. On $0<M_b<n\rho_b/2$ it is at most $4M_b R^2\le2n\rho_b R^2$, and the event has probability at most $4/(n\rho_b)$ by the variance of the count. Thus each summand is at most $10R^2$.
+
+At the two potential winners the difference of the two score errors is bounded by $\sqrt2$ times the Euclidean norm of the error vector. By optimality of the proposed score at its own winner this controls the loss in full posterior score. Divide by $n$ and use Cauchy--Schwarz.
+\end{proof}
+
+In particular, for the flags of Section~\ref{sec:flag}, the weights in \eqref{eq:flagweights} use exactly two moments. They already have an absolute $O(1/n)$ guarantee at every electorate size. The relative result of Theorem~\ref{thm:flags} covers regimes where the attainable welfare itself is smaller than this order.
+
+\newpage
+\subsection{Learning the weights with no list}
+Suppose there are known centered functions $A_{jb}$ of the report in category $b$ with $\|A_{jb}\|_b\le B$ and
+\begin{equation}\label{eq:estimable}
+                     p_{ub}v_{ub}=\sum_{j=1}^L p_{uj}A_{jb}
+                     \quad\text{for every type and category}.
+\end{equation}
+For finitely many types this holds whenever their vectors of category probabilities are linearly independent. Solve the linear equations for each $b$ using a right inverse. More generally the condition asks whether the observable category frequencies determine the needed weighted posterior functions linearly.
+
+For each $b$ with $M_b>0$ use
+\[
+                 \widehat v_b=\operatorname{proj}_{R,b}
+                    \left(\frac{\sum_j M_j A_{jb}}{M_b}\right),
+\]
+where the projection is onto the centered radius-$R$ ball for $\|\cdot\|_b$. A linear combination here is already centered, so the projection only shortens a vector exceeding the radius.
+
+\begin{corollary}[Self-calibration from category counts]\label{cor:learn}
+Under \eqref{eq:estimable} the unassisted tally maximizing $\sum_i\widehat v_{b_i}(y_i)$ has regret against the list optimum of order
+\[
+   O\big((R+B)\sqrt L\, n^{-3/4}\big)
+\]
+uniformly over all lists. If every possible category has average probability at least a fixed $\rho>0$, the bound improves to $O_\rho((R+B)\sqrt L/n)$.
+\end{corollary}
+\begin{proof}
+The same Jensen argument applies with $\widehat v_b$. The projection cannot increase the distance to the average of the true assigned functions in a category. Replace the numerator $T_b$ in the previous proof by
+\[
+               T'_b=\sum_i\big(I_i v_{u_i b}-A_{b_i b}\big).
+\]
+The summands in type order are independent and mean zero by \eqref{eq:estimable}. Thus $\E\|T'_b\|_b^2\le 2n(\rho_b R^2+B^2)$. On the high-count event the contribution is at most $4(R^2+B^2/\rho_b)$. On the low-count event the projected estimate gives the same bound $8R^2$ as before.
+
+\newpage
+Alternatively the entire contribution is at most $4n\rho_b R^2$ by boundedness after projection. Apply the latter for $\rho_b\le n^{-1/2}$ and the former otherwise, discarding impossible categories. Summing and taking the same square root proves both claims.
+\end{proof}
+
+\subsection{Errors on interacting issues}
+For an explicit specialization, let the true utility of voter $i$ be a function of signs $x_1,\ldots,x_d$. Suppose the posterior given a type, category and ballot has centered expansion
+\[
+        v_{ub}(y,x)=\sum_{S\ne\emptyset}
+                      q_{ub,S}\,z_{b,S}(y)\prod_{j\in S}x_j .
+\]
+Here $z_{b,S}$ is the perceived effect, or its conditional mean given a ranking or other report, centered over the report law. For errors that reverse the orientation of a subset of issues independently of the perceived table given $(u,b)$, take $q_{ub,S}=\E[\prod_{j\in S} e_j\mid u,b]$ where $e_j$ is the sign of the orientation. The signs may be correlated across issues. With conditionally independent signs of common mean $r_{ub}$ this is $r_{ub}^{|S|}$.
+
+By Theorem~\ref{thm:pool} the list rule can use the weights
+\[
+                   \frac{\sum_i p_{u_i b} q_{u_i b,S}}
+                                    {\sum_i p_{u_i b}}
+\]
+on each reported effect in category $b$, with the stated loss against the best randomized rule using all ballots. With one category this is exact by the count formula. With several categories and linearly independent type frequencies, Corollary~\ref{cor:learn} learns the weights for all interaction orders simultaneously. The errors of a type need only specify the indicated conditional products. The proof does not require Gaussian coefficients, independent orders or an additive utility landscape.
+
+The constant $R$ concerns the vector over the alternatives being optimized. It can grow with the number of packages. This is a guarantee for arbitrary $n$ on a specified menu. The large-electorate minimax formulas allow a different question, including cases where the observed categories fail to identify the full set of weights.

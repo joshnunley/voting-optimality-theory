@@ -1,0 +1,117 @@
+\newpage
+\section{How many moments matter to a specified precision?}\label{sec:expansion}
+The exact count formula can require every moment. There is nevertheless a hierarchy of moment approximations uniform over \emph{all} rules. In this section retain the fixed alphabet and uniform positive lower probability. We allow unequal prior means across alternatives except where indicated.
+
+Let $Y_i$ be the categorical ballot in the $d$ coordinates above. Work in list order, using the centered utility vectors $g_i(Y_i)=g_{u_i}(Y_i)$ with the across-alternative mean removed. Let
+\[
+  f_i(t)=\E e^{i t^\top Y_i},\qquad
+  h_i(t)=\E[g_i(Y_i)e^{i t^\top Y_i}],\qquad
+  B_n(c)=\E\left[\frac1n\sum_i g_i(Y_i)\one_{\{C=c\}}\right],
+\]
+where the imaginary unit in the exponent is distinguished from the index by context. The array $B_n$ is the score of Theorem~\ref{thm:finite}. The bar below denotes an average over voters. Take homogeneous Taylor terms near zero,
+\begin{align*}
+     \overline{\log f_i(t)}
+           &=i p^\top t-t^\top S t/2+\sum_{j\ge3} L_j(t),\\
+     \overline{h_i(t)/f_i(t)}&=\sum_{j\ge0} R_j(t).
+\end{align*}
+For each $l$ form a polynomial by extracting the coefficient of $w^l$,
+\[
+       P_l(v)=[w^l]\left(\sum_{j\ge0}w^j R_j(v)\right)
+                     \exp\left(\sum_{j\ge3}w^{j-2} L_j(v)\right).
+\]
+Only finitely many terms are needed. Write $b_l$ for the inverse Fourier transform of $P_l(v)\exp(-v^\top S v/2)$, with kernel $e^{-i v^\top z}$ and factor $(2\pi)^{-d}$. These are Gaussian densities times vector polynomials. For instance if $\E g_i=0$, then $R_0=0$ and $b_1(z)=D S^{-1}z\phi_S(z)$.
+
+\newpage
+\begin{theorem}[Uniform expansion of rule values]\label{thm:expansion}
+For every fixed integer $J\ge0$, uniformly over lists,
+\[
+ \sum_{c\in\mathbb Z^d}\left\|
+        B_n(c)-n^{-d/2}\sum_{l=0}^J n^{-l/2}
+                b_l\left(\frac{c-np}{\sqrt n}\right)\right\|
+             =O_J(n^{-(J+1)/2}).
+\]
+Consequently the approximation has the same error order for every rule's expected gain, and maximizing the approximating scores at each count has regret of this order. Only the averages $p,S,L_3,\ldots,L_{J+2}$ and $R_0,\ldots,R_J$ are required. If the mean vectors vanish, $L_{J+2}$ is unnecessary.
+\end{theorem}
+\begin{proof}
+Near zero the Fourier transform of the signed scores at the normalized counts is exactly
+\[
+  \overline{h_i(v/\sqrt n)/f_i(v/\sqrt n)}\
+    \exp\left(n\overline{\log f_i(v/\sqrt n)}
+                                  -i\sqrt n\,p^\top v\right).
+\]
+The symbol vectors and conditional scores are bounded. The functions $f_i$ are uniformly separated from zero on a common complex neighborhood of zero and the analytic logarithms there have common Taylor remainder bounds.
+
+Expand through $J+1$ on $\norm v\le n^{1/10}$. To detail the bound, put $w=n^{-1/2}$. The remainder in the exponent after degree $J+3$ in the input is at most $C_J w^{J+2}\norm v^{J+4}$. The nonquadratic part has size $O(w\norm v^3)=o(1)$ on the indicated ball. Expanding its exponential through ordinary power $J+1$ and collecting terms through $w^{J+1}$ leaves an error at most $C_J w^{J+2}$ times a fixed polynomial in $\norm v$. The same bound applies to the ratio expansion and the product, before multiplying by the Gaussian factor. The integrated remainder is $O_J(w^{J+2})$.
+
+On the rest of the inversion box use the product bound of Proposition~\ref{prop:local} directly on the sum with one factor omitted, avoiding division by small characteristic functions. Gaussian polynomial tails outside the ball are negligible.
+
+\newpage
+Lattice inversion therefore gives pointwise error $O_J(n^{-d/2}w^{J+2})$ with the extra term included. On the central ball of radius $C_J'\sqrt{\log(2n)}$ in normalized coordinates this sums to $O_J(w^{J+2}\log^{d/2}(2n))$. Choose $C_J'$ large enough for Hoeffding and Gaussian tails outside. Dropping the extra term costs $O_J(w^{J+1})$ since its Gaussian polynomial has uniformly bounded absolute lattice sum after the volume factor. This proves the result. A lottery's coordinates are nonnegative and sum to one. Comparing its approximate and exact gains uses at most the displayed sum, and optimization uses at most twice that error.
+\end{proof}
+
+\subsection{Sharp orders for confidence ballots}
+For two lists $r,r'$ of the same size let
+\[
+                 \Delta_n=\sup_\pi |J_n(\pi;r)-J_n(\pi;r')|.
+\]
+The same rule must be evaluated on both lists. For binary payoffs $\pm T$ this equals the sum over counts of the absolute differences between the signed scores for the positive sign alone. Choose each sign to agree with that difference.
+
+\begin{theorem}[Moment hierarchy]\label{thm:hierarchy}
+In the confidence experiment \eqref{eq:tag}, let $k\ge3$ be fixed. Whenever $m_j=m'_j$ for $1\le j<k$, write $m=m_1$ and $q=m_2$. Uniformly over the lists,
+\begin{equation}\label{eq:hierarchy}
+ \Delta_n=n^{-(k-1)/2}|m_k-m'_k|\, C_k(m,q,\lambda)
+                                     +O_k(n^{-k/2}).
+\end{equation}
+For fixed $0<\lambda<1$, $C_k$ is continuous and strictly positive. The exponent is attained for infinitely many electorate sizes. In particular, using any compatible list when the first $k-1$ moments are known costs at most $O_k(n^{-(k-1)/2})$ in expected gain against the list optimum.
+\end{theorem}
+
+The final assertion follows by comparing the two optimal procedures using the definition of $\Delta_n$ twice. The sharpness statement is about the values of all fixed procedures. A particular procedure's regret can be smaller.
+
+\newpage
+\subsection{Proof and constant}
+\begin{proof}
+Write $\E_0$ for uniform averaging over the four $(X,B)$ pairs, and define
+\[
+  a(v),b(v),c(v),h(v)=
+       \E_0\left[(1,\lambda B,X,\lambda XB)\, e^{i v^\top Y}\right],
+\]
+where the left side denotes the four entries in order. For a type of rate $r$, its ballot transform is $a+r b$ and its signed positive-action transform is $r c+r^2 h$. Only $a$ has a nonzero constant term, equal to one. Use subscript one to indicate the linear terms.
+
+The homogeneous degree $j$ term of $\log(a+r b)$ has degree at most $j$ in $r$, with leading power coefficient $(-1)^{j+1}b_1^j/j$. The corresponding term of $(r c+r^2 h)/(a+r b)$ for $j\ge1$ has degree at most $j+1$ in $r$, with top coefficient $h_1(-b_1)^{j-1}$. Thus the common $p,S$ and all $P_l$ through $k-2$ coincide. For $P_{k-1}$ the difference equals $m_k-m'_k$ times
+\begin{equation}\label{eq:polyk}
+      h_1(-b_1)^{k-2}+
+        \frac{(-1)^{k+1}}{k} b_1^k (m c_1+q h_1).
+\end{equation}
+Indeed the term from $L_k$ couples to $R_1$ and $R_0$ vanishes. All other possible differences at this order vanish by moment matching.
+
+Define $C_k$ as the integral of the absolute inverse transform of \eqref{eq:polyk} times the Gaussian factor $\exp(-v^\top S v/2)$, with the factor inside the transform. The two homogeneous parts have different degrees and the first is nonzero. Thus the integral is strictly positive. The uniform covariance bounds give continuity. Replacing the lattice sum of the absolute transform by this integral costs $O(n^{-1/2})$ before scaling, by the cell estimate on a polynomial times a Gaussian. Apply Theorem~\ref{thm:expansion} at $J=k-1$.
+
+\newpage
+For sharp examples take respectively even and odd indices $j$ in $0,\ldots,k$, giving rate $j/k$ multiplicity $\binom kj$. Each list has $2^{k-1}$ entries. The $k$th finite difference kills all lower powers and gives absolute $k$th moment difference $k!/(2^{k-1}k^k)$. Repeat each list equally often.
+\end{proof}
+
+For numerical evaluation write $\sigma=\sqrt{1-\lambda^2m^2}$, $b_*=\lambda/\sqrt{1-\lambda^2 q}$ and $u=\lambda(q-m^2)/\sigma$. Let $\operatorname{He}_j$ be the probabilists' Hermite polynomials and $G$ a standard scalar Gaussian. With
+\[
+    L=\frac{\lambda}{\sigma}(-b_*)^{k-2}\operatorname{He}_{k-2}(G),
+ \qquad
+    J=\frac{(-1)^{k+1}}k b_*^k\operatorname{He}_k(G)
+\]
+one has
+\[
+             C_k=\sqrt{2/\pi}\,\E\sqrt{m^2 J^2+(L+u J)^2}.
+\]
+Indeed transform counts to the two uncorrelated sign directions of Section~\ref{sec:flag} and the flag count scaled by its within-type standard deviation $\sqrt{1-\lambda^2q}$. In these three coordinates the centered Gaussian has identity covariance. The forms $h_1,b_1,m c_1+q h_1$ become $i\lambda v_2/\sigma$, $i b_*v_3$ and $i(m v_1+u v_2)$, respectively. Differentiating the Gaussian density gives the displayed Hermite factors. Integrate the absolute linear combination of the first two independent normals conditional on the third.
+
+\begin{center}\small
+\begin{tabular}{@{}r rrrr@{}}
+\toprule
+First differing moment & $n=32$ & $128$ & $512$ & Limit\\
+\midrule
+3 & .031694 & .030491 & .030124 & .030023\\
+4 & .007829 & .007160 & .007005 & .006954\\
+5 & .002406 & .002054 & .001990 & .001967\\
+6 & .000856 & .000691 & .000657 & .000646\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} $n^{(k-1)/2}\Delta_n$ for the sharp examples at $\lambda=.8$. The \href{\repo/blob/main/checks/flag_moments.py}{program} sums signed count differences and evaluates the limiting integral separately by quadrature. \href{\repo/blob/main/results/flag-moments.csv}{Complete table}.\par}

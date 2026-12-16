@@ -1,0 +1,564 @@
+\def\ManuscriptTitle{Optimal voting when ballots reveal voter accuracy}
+\def\RunningTitle{When ballots reveal accuracy}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Optimal voting when ballots\\reveal voter accuracy\par}
+\vspace{6pt}
+\textbf{Abstract.}
+The number of high-confidence ballots can reveal the mix of abilities in an electorate. How much can a voting method learn about that mix while using the ballots to choose a winner? We study independent voters with arbitrary finite reports, heterogeneous laws and a fixed list of types assigned in random order. We give exact formulas for finite electorates. When alternatives have equal prior means within each type, we derive sharp large-electorate guarantees against two benchmarks, one told the list of types and one told each voter's type. A small random sample followed by a lottery over additive tallies attains the minimax value to first order. The lower bound allows arbitrary randomized procedures. We characterize when ignorance of the list costs nothing to first order and give explicit optimal weights for votes accompanied by confidence flags.
+
+\section{A ballot can answer two questions}
+Consider a binary decision. Each voter reports a preferred sign and a high or low confidence flag. The sign is more likely to match the voter's true interest at higher accuracy. Accurate voters are also more likely to report high confidence. If everyone has the same accuracy, both flags deserve equal weight. If a minority knows its interests perfectly and the remainder guess independently, the high-confidence vote deserves additional weight.
+
+These two electorates can have exactly the same expected frequencies of the four ballot types. The proportions of high and low flags still give information about overall accuracy. We derive how much weight to place on confidence using these proportions alone.
+
+The general model permits rankings, approvals and discrete reports about bundles of interacting issues. It permits a voter's law of reports to change with accuracy. This changes both the optimal score and the welfare one can guarantee without knowing the electorate.
+
+\newpage
+\section{A fixed list of different voter types}\label{sec:setting}
+There are $n$ voters, $a$ alternatives and $d+1$ ballot symbols. Type $u$ specifies the joint law of a true integrable utility vector and a ballot $Y$. Subtract the across-option average from each utility vector and call the result $U$. Gains are measured in expected mean utility relative to choosing uniformly. Code the symbols by $0,e_1,\ldots,e_d\in\mathbb R^d$. Put
+\[
+        p_u(y)=\Prob_u(Y=y),\qquad
+        g_u(y)=\E_u[U\mid Y=y].
+\]
+A fixed list $u_1,\ldots,u_n$ is assigned to people by a hidden uniform permutation. Conditional on the assignment the pairs $(U_i,Y_i)$ are independent with the indicated laws. Voters need not be drawn independently from a common distribution of abilities. Each list can be chosen separately at each population size.
+
+A procedure maps reported ballots to a lottery over alternatives. Its gain is $J_n(\pi)$ for the given list. We compare procedures at three information levels.
+\begin{itemize}
+\item An \emph{identified} rule is told the assigned type of each person, in addition to all reports. Its optimal gain is $V_n^{\rm id}$.
+\item A \emph{list} rule knows the multiset of types and sees the reports, with optimal gain $V_n^{\rm list}$.
+\item An \emph{unassisted} rule knows the type family and population size and sees only the reports. We seek the strongest guarantees it can offer on all lists.
+\end{itemize}
+
+Averaging over the hidden permutation makes the joint law of aggregate utility and the reports invariant under voter relabeling. At the last two information levels we may therefore use only the counts for each symbol. This loses no gain on any list simultaneously, since symmetrizing an arbitrary rule preserves its gain separately on every list. Write $C=\sum_i Y_i$. The number of omitted symbols is $n-\one^\top C$.
+
+For a single comparison, two environments with the same laws $p_u$ and conditional means $g_u$ are equivalent for expected utility. We allow arbitrary perception errors within a ballot. For example, the same misunderstanding may affect all the interactions involving a particular issue.
+
+\newpage
+\section{What is needed at finite electorate sizes?}\label{sec:finite}
+For an indeterminate per symbol, write $z_y$ for the indeterminate at $y$. Define a scalar polynomial and a vector polynomial
+\[
+       P_u(z)=\sum_y p_u(y) z_y,\qquad
+       B_u(z)=\sum_y p_u(y)g_u(y)z_y .
+\]
+A term with zero probability contributes zero. For a count vector $c$ including the omitted symbol, let $[z^c]$ extract its coefficient.
+
+\begin{theorem}[Exact count tally]\label{thm:finite}
+At every electorate size the following vector gives optimal scores for a rule told the list,
+\[
+         b(c)=[z^c]\frac1n\sum_i B_{u_i}(z)\prod_{j\ne i}P_{u_j}(z).
+\]
+The optimal gain is $\sum_c\max_x b_x(c)$. A fixed lottery $\pi(c)$ has gain $\sum_c \pi(c)\cdot b(c)$. Two lists give the same gain to every unassisted rule if and only if these entire arrays are equal.
+\end{theorem}
+\begin{proof}
+Expanding the product sums over all assignments of ballots to type positions. The coefficient is the expectation of centered mean utility times the indicator of the count profile. The probability of the count is the corresponding coefficient of $\prod_i P_{u_i}$. Dividing by a positive probability gives the conditional mean and leaves the maximizers unchanged. Finally, change only the chosen action at one count vector. Equality of values identifies all pairwise differences of the score vector there. The coordinates sum to zero.
+\end{proof}
+
+The two polynomials can be computed together by starting with $(1,0)$ and updating $(P,B)$ to $(P P_u,B P_u+P B_u)$ at each type, with division of the final vector by $n$. For fixed alphabet size this uses polynomially many arithmetic operations in $n$. The identified rule simply maximizes the sum of its individual posterior vectors $g_{u_i}(Y_i)$ with the known assignment. When all $P_u$ coincide the count rule also reduces to adding individual scores, using the mean of the $g_{u_i}$ at each symbol.
+
+\newpage
+\subsection{A confidence flag can make every moment matter}
+Let a voter's true utility at decision $x=\pm1$ be $xT$ for a fair sign $T$. Conditional on type $r\in[0,1]$, the reported sign $X$ is fair with $\E[T\mid X,r]=r X$. There is a second sign $B$ giving confidence, independent of $(T,X)$ given $r$, with
+\begin{equation}\label{eq:tag}
+                \Prob(B=+1\mid r)=\frac{1+\lambda r}{2},
+                \qquad 0<\lambda<1 .
+\end{equation}
+The channel parameter $\lambda$ is known. Let $m_j=n^{-1}\sum_i r_i^j$ and $\mu=m_1$.
+
+\begin{proposition}[Identification by rule values]\label{prop:all}
+Two lists give the same expected gains to every procedure observing $(X_i,B_i)$ if and only if they are the same multiset. Thus knowledge of the first $n$ power moments suffices, and in general the first $n-1$ do not.
+\end{proposition}
+\begin{proof}
+For each $h$, if exactly $h$ flags are high, use the sign of a uniformly sampled voter. Otherwise choose uniformly between the decisions. The gain is $\mu\Prob(\#\text{ high}=h)/n$. Indeed only the selected voter's own term has nonzero conditional expectation after averaging over signs. The sum of these gains identifies $\mu/n$. A zero mean identifies the all-zero list. Otherwise we know the polynomial
+\[
+               \prod_i(1-b_i+b_i z),\qquad b_i=(1+\lambda r_i)/2,
+\]
+and hence its roots, recovering all $b_i$. Newton's identities give the assertion about $n$ moments. Starting with $n$ distinct rates in $(0,1)$, perturb only the constant coefficient of the monic polynomial with those roots. Small perturbations preserve distinct real interior roots and the first $n-1$ power sums.
+\end{proof}
+
+For a known list the weight of a high vote given $h>0$ high flags is
+\[
+ \frac{\sum_i r_i b_i\Prob(H_{-i}=h-1)}
+                  {h\Prob(H=h)} ,
+\]
+where $H$ counts high flags and $H_{-i}$ excludes position $i$. For low votes replace $b_i$ by $1-b_i$, $h-1$ by $h$ and the denominator's factor $h$ by $n-h$. This follows by exchangeability within each flag category. Section~\ref{sec:flag} gives an explicit rule when the list is unknown.
+
+\newpage
+\section{Four moment arrays for the leading comparison}\label{sec:moments}
+Assume now that the family of $(p_u,g_u)$ is compact, every ballot has positive probability for every type and $\E_u U=0$ for each type. Thus the alternatives have equal prior mean within each type. This permits different strengths of opinion and different errors of perception. Report probabilities are uniformly bounded away from zero, and conditional score vectors are uniformly bounded. We keep the alternatives and the ballot alphabet fixed as $n$ grows. For welfare calculations replace $U$ by $g_u(Y)$ since even the identified rule sees only types and reports.
+
+Use $p_u$ also for the vector of the $d$ nonzero symbol probabilities, with the omitted coordinate understood. Set
+\[
+ \Sigma(p)=\diag(p)-pp^\top,\quad S_u=\Sigma(p_u),\quad
+ D_u=\E_u[g_u(Y)Y^\top],\qquad A_u=\E_u[g_u(Y)g_u(Y)^\top].
+\]
+Write $\theta=(p,S,D,A)$ for their averages over the list, including the average probability vector $p$. Let $\Theta$ be the compact convex hull of the individual tuples, containing every list average. A generic $\theta$ may use nonintegral proportions. Write $\calP$ for its projection onto $p$. Every $S$ and $\Sigma(p)$ is uniformly positive definite, since all $d+1$ symbols have positive probability.
+
+For a matrix $L$ with $a$ rows let
+\[
+                     F(L)=\E\max_{1\le x\le a}(LG)_x
+\]
+with $G$ a standard Gaussian vector of the required dimension. Positive semidefinite square roots are symmetric. Define
+\begin{equation}\label{eq:oracle}
+ H_{\rm id}(\theta)=F(A^{1/2}),\qquad
+ H_{\rm list}(\theta)=F(D S^{-1/2}).
+\end{equation}
+
+\begin{theorem}[The two informed values]\label{thm:oracle}
+Uniformly over all lists at each size,
+\begin{align*}
+ \sqrt n\, V_n^{\rm id}&=H_{\rm id}(\theta)+O(n^{-1/6}),\\
+ \sqrt n\, V_n^{\rm list}&=H_{\rm list}(\theta)
+                           +O(n^{-1/2}\log^{d/2}(2n)).
+\end{align*}
+The additive tally $D S^{-1}(C-np)$ attains the second value to the stated precision, with arbitrary fixed tie resolution.
+\end{theorem}
+
+\newpage
+\subsection{Why variation in the ballot law matters}
+The matrix $S$ measures the average variation of ballots \emph{within} each type. It differs from the covariance for independent draws from the average law,
+\[
+                 \Sigma(p)-S=\frac1n\sum_i(p_{u_i}-p)(p_{u_i}-p)^\top .
+\]
+A fixed list removes this component of sampling variation. A rule told the list can center its counts at the exact $np$. If $p$ is unknown, an error of order $n^{-1/2}$ in estimating $p$ is on the same scale as the information in the election.
+
+Fix $p_0\in\calP$ and define
+\[
+         T=\operatorname{span}\{p_u-p_0:u\in\calT\}.
+\]
+Here $\calT$ denotes the allowed type family. Let the columns of $Q$ be an orthonormal basis of $T^\perp$ and let $\ell$ be their number. Then $Q^\top p_u=Q^\top p_0$ for every type. The centered counts in these directions can be formed without knowing the list. Set
+\begin{equation}\label{eq:stable}
+ K(p)=Q^\top\Sigma(p)Q=Q^\top S Q,\quad
+ Z(\theta)=D Q K(p)^{-1/2},\qquad H_0(\theta)=F(Z(\theta)).
+\end{equation}
+With $\ell=0$ the matrix $Z$ is empty and $H_0=0$. The same convention applies to empty products of linear maps below.
+
+\lab{Three projections.} Draw one type with proportions realizing $\theta$, then its ballot. The vector $g_u(Y)$ has covariance $A$. Its least-squares prediction from $Y-p_u$ is $D S^{-1}(Y-p_u)$. Its prediction from $Q^\top(Y-p_0)$ is $D Q K(p)^{-1} Q^\top(Y-p_0)$. These are nested linear spaces of predictors. Their covariances are respectively $D S^{-1}D^\top$ and $Z Z^\top$. The differences in covariance are positive semidefinite. Adding independent centered Gaussian increments and using convexity of the maximum therefore gives
+\[
+                  H_{\rm id}(\theta)\ge H_{\rm list}(\theta)
+                                    \ge H_0(\theta).
+\]
+Even if $p$ can be estimated consistently, the second inequality can be strict. The next result identifies the exact remaining uncertainty.
+
+\newpage
+\section{The optimal guarantee without the list}\label{sec:robust}
+Take either informed benchmark $V_n$ and its corresponding limit $H$ in \eqref{eq:oracle}. Let $\Pi_n$ contain all procedures using only the ballots and independent randomization. The adversary chooses an arbitrary type list before the votes. For $p\in\calP$ write $\Theta_p=\{\theta\in\Theta:\theta\text{ has mean ballot law }p\}$.
+
+\begin{theorem}[Optimal regret from a sample of ballots]\label{thm:main}
+The sharp limiting regret is
+\begin{align}
+ \lim_{n\to\infty}\sqrt n\inf_{\pi\in\Pi_n}
+                  \sup_{u_1,\ldots,u_n}(V_n-J_n(\pi))
+   &= \max_{p\in\calP}\mathcal R(p),\label{eq:limit}\\
+ \mathcal R(p)
+   &=\max_{\nu\ {\rm on}\ \Theta_p}
+       \left\{\int H(\theta)\,d\nu-
+                     F\left(\int Z(\theta)\,d\nu\right)\right\}.
+                   \label{eq:fiber}
+\end{align}
+At most $a\ell+1$ points of $\Theta_p$ are required in each maximizing distribution. A random sample of $o(n)$ ballots followed by a lottery over additive point systems on the rest attains the limit. The same result holds with $V_n$ and $H$ multiplied by any fixed nonnegative constant.
+
+For a finite type family the difference between the scaled minimax regret and its limit is $O(n^{-1/4})$ for the list comparison and $O(n^{-1/6})$ for the identified comparison.
+\end{theorem}
+
+There are two kinds of uncertainty in \eqref{eq:fiber}. Even a single $\theta$ can give a gap $H(\theta)-H_0(\theta)$. Several different $\theta$ can have identical average ballot frequencies yet favor different tallies. The extra cost for a given mixture is the nonnegative gap
+\[
+           \int F(Z(\theta))\,d\nu-F\left(\int Z(\theta)\,d\nu\right).
+\]
+Both costs must be evaluated on the same mixture.
+
+A known fixed accuracy distribution is a different experiment. It supplies the exact center and the covariance of counts. In the unassisted experiment the supremum ranges over all lists. Excluding mixtures of available types can invalidate the lower bound.
+
+\newpage
+\subsection{Fractions of attainable welfare}
+Suppose $\min_\Theta H>0$. Then the best limiting worst fraction of the informed gain is
+\begin{equation}\label{eq:ratio}
+   \lim_n \sup_{\pi\in\Pi_n}\inf_{u_1,\ldots,u_n}\frac{J_n(\pi)}{V_n}
+       =\min_{p,\ \nu\ {\rm on}\ \Theta_p}
+                    \frac{F(\int Z\,d\nu)}{\int H\,d\nu}.
+\end{equation}
+Indeed test the regret in \eqref{eq:limit} after replacing $V_n$ by $\lambda V_n$ and use the uniform positive lower bound on its unscaled multiplier $\sqrt n V_n$. The right side changes the sign of the minimax comparison at the displayed ratio.
+
+\subsection{When can the list be learned without losing welfare?}
+\begin{corollary}[Zero leading regret]\label{cor:zero}
+The limit \eqref{eq:limit} is zero precisely when both conditions hold.
+\begin{enumerate}[label=(\roman*)]
+\item $H=H_0$ throughout $\Theta$. For the list benchmark this is equivalent to $D S^{-1}t=0$ for every $t\in T$ at every $\theta$.
+\item For each $p$, all matrices $Z(\theta)$ with $\theta\in\Theta_p$ have a common maximizing alternative at almost every standard Gaussian input.
+\end{enumerate}
+For the identified benchmark the limit is zero precisely when $g_u(y)$ is identical across types at every ballot. In that case an ordinary additive tally already attains the identified optimum for every $n$.
+\end{corollary}
+\begin{proof}
+In the Gaussian projection comparison, adding any nonzero independent increment with across-option sum zero strictly improves the expected maximum. At every finite starting vector some pairwise difference has positive increment variance and a positive chance to beat a chosen current maximizer. Zero covariance difference is therefore necessary and sufficient. The list projection is in the smaller space exactly when its matrix annihilates $T$, by full rank of $S$. For the identified projection choose a distribution of types with full support on the compact family of $(p_u,g_u)$. Its moment vector lies in $\Theta$. Equality requires $g_u(y)$ to be a common linear function of $Q^\top(y-p_0)$ almost surely, hence for all types and symbols by continuity and positivity. Conversely a common $g$ can be summed directly.
+
+\newpage
+For the remaining condition, equality of the maximum of an average with the average of the maxima requires a shared maximizing alternative for every component of positive mass. Apply this to every finite subset of a countable dense subset of $\Theta_p$ and take the common event of probability one. The alternative set is finite, so finite intersection gives an alternative for the entire dense subset at each such input. Continuity gives the full assertion. The converse follows by using the same maximizer in the average.
+\end{proof}
+
+\lab{Reading the test.} If the average ballot law identifies $\theta$, condition (ii) is automatic. If every type has the same ballot frequencies, $T=0$ and condition (i) for the list is automatic. In that second case the only possible leading loss relative to the list comes from incompatible scores. If $a=2$, nonzero contrast vectors in a given fiber must be positive multiples of one another, which also suffices. Two nonparallel contrast vectors disagree on a set of positive Gaussian measure.
+
+\subsection{A signed normal approximation}\label{sec:signed}
+For the proofs we need a bound uniform over decision rules. Weak convergence of counts alone need not control a function that makes different decisions at adjacent lattice points. Let
+\[
+        L_n=\frac1{\sqrt n}\sum_i g_{u_i}(Y_i),\qquad
+        z_c=(c-np)/\sqrt n
+\]
+with the assignment fixed in the sums. Counts $c$ now omit the zero symbol. Let $\phi_S$ be the density of $N(0,S)$.
+
+\begin{proposition}[First moments at each count]\label{prop:local}
+Uniformly over lists,
+\begin{equation}\label{eq:signed}
+ \sum_{c\in\mathbb Z^d}\left\|\E[L_n\one_{\{C=c\}}]-
+     n^{-d/2}D S^{-1}z_c\,\phi_S(z_c)\right\|
+           =O(n^{-1/2}\log^{d/2}(2n)).
+\end{equation}
+One may replace the density term by its integral over the cell of side $1/\sqrt n$ centered at $z_c$, using $D S^{-1}z$ inside the integral.
+\end{proposition}
+
+\newpage
+\begin{proof}
+Use centered characteristic functions
+\[
+ f_j(t)=\E\exp(i t^\top(Y_j-p_{u_j})),\qquad
+ h_j(t)=\E[g_{u_j}(Y_j)\exp(i t^\top(Y_j-p_{u_j}))].
+\]
+For $\norm t$ small, uniformly in the type,
+\[
+ \log f_j(t)=-t^\top S_{u_j}t/2+O(\norm t^3),\qquad
+ h_j(t)=iD_{u_j}t+O(\norm t^2).
+\]
+On $[-\pi,\pi]^d$ we have $|f_j(t)|\le\exp(-c_0\norm t^2)$ for a common $c_0>0$. In $1-|f_j|^2$ keep just the terms comparing $0$ with each coordinate symbol and use $1-\cos t_l\ge2t_l^2/\pi^2$.
+
+The Fourier transform with the first moment inserted at frequency $v$ of the normalized counts is
+\[
+      \frac1{\sqrt n}\sum_j h_j(v/\sqrt n)
+                                    \prod_{l\ne j} f_l(v/\sqrt n).
+\]
+Its difference from $iDv\exp(-v^\top Sv/2)$ has integral of absolute value $O(n^{-1/2})$ over the inversion box $[-\pi\sqrt n,\pi\sqrt n]^d$. Indeed for $\norm v\le n^{1/10}$ sum the logarithms, omitting one factor at cost $O(\norm v^2/n)$. The difference is bounded by $C n^{-1/2}(1+\norm v^4)e^{-c_1\norm v^2}$ there. On the rest of the box the product bound times $C\sqrt n$ gives an exponentially small integral in $n^{1/5}$. The Gaussian tail outside the box satisfies the same bound.
+
+Fourier inversion gives error $O(n^{-(d+1)/2})$ at each point, since the inverse transform of the Gaussian expression is $D S^{-1}z\phi_S(z)$. Sum on $\norm{z_c}\le C_0\sqrt{\log(2n)}$. Outside this ball Hoeffding's inequality on the counts and $\norm{L_n}\le C\sqrt n$ give a negligible sum for large fixed $C_0$. Gaussian lattice tails follow by the uniform eigenvalue bounds. Finally, the cell replacement costs $O(n^{-1/2})$ in total by integrating a polynomial times a Gaussian bound on the first derivatives.
+\end{proof}
+
+\newpage
+\subsection{Consequences for all scoring matrices}
+For a finite list the centered signed first moment is unchanged by a permutation of the type positions. By Theorem~\ref{thm:finite}, the list optimum on the $\sqrt n$ scale is the sum over counts of the maximum entry of the signed first moment. Since the maximum is Lipschitz, Proposition~\ref{prop:local} gives \eqref{eq:oracle} for the list. To see the same conclusion for the specified tally, compare each cell center with its interior. The change in the linear score is uniformly $O(n^{-1/2})$. This also bounds the cost of breaking ties at the center.
+
+A useful stronger fact is that the expected gain of \emph{any} rule maximizing a matrix times $z_c$, with a fixed tie order, differs by $O(n^{-1/2}\log^{d/2}(2n))$ on this scale from its Gaussian evaluation. In the Gaussian evaluation use the same decision on $Z'\sim N(0,S)$ and pay $D S^{-1}Z'$ at the chosen alternative. A winner change between a cell center and a point of its cell requires distance at most $\sqrt d/\sqrt n$ from one of at most $\binom a2$ hyperplanes, ignoring identical rows. The integral of $\norm{Z'}$ over each such slab is $O(n^{-1/2})$, uniformly in the orientation by the bounded covariance and a Gaussian density bound. This conclusion is uniform even for matrices depending on $n$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:oracle}]
+It remains to check the identified value. It is $\E\max_x (L_n)_x$ in the scaled units. Smooth the maximum by $\tau\log\sum_x \exp(v_x/\tau)$ at cost at most $\tau\log a$. Third derivatives are bounded by $C_a/\tau^2$. Replace each summand in $L_n$ by an independent Gaussian with the same covariance. In each replacement the terms through second order in Taylor's formula agree in expectation. The total cost is at most $C/(\sqrt n\,\tau^2)$ by bounded third moments. Taking $\tau=n^{-1/6}$ proves the claimed rate, including for singular covariances.
+\end{proof}
+
+The two approximations serve different purposes. With identities one evaluates a single maximum. With a hidden assignment one needs to control every possible use of the counts.
+
+\newpage
+\section{Constructing the unassisted rule}\label{sec:construction}
+For $G\sim N(0,I_\ell)$ consider all procedures choosing $x$ by maximizing $(L G)_x$ for some matrix $L$, with fixed tie order. Such a procedure has matrix of contributions
+\[
+            M_L=\E[e_x G^\top]\in\mathbb R^{a\times\ell}.
+\]
+Here $e_x$ is an alternative indicator. Let $\calC$ be the closed convex hull of these matrices. It is compact since all are bounded. For the matrix inner product,
+\begin{equation}\label{eq:support}
+                    \max_{M\in\calC}\langle M,Z\rangle=F(Z).
+\end{equation}
+Pointwise maximization gives the bound and the reverse inequality follows by choosing $L=Z$. In particular no larger decision class can improve this support function. Every $M\in\calC$ can be approximated arbitrarily closely by a lottery over at most $a\ell+1$ such tallies.
+
+For a tentative mean ballot vector $h\in\calP$ use a penalty $L_0\norm{p-h}^\beta$, with constants specified below. Choose a matrix $M$ solving
+\begin{equation}\label{eq:game}
+       \min_{M\in\calC}\max_{\theta\in\Theta}
+        \big\{H(\theta)-\langle M,Z(\theta)\rangle
+                         - L_0\norm{p-h}^\beta\big\}.
+\end{equation}
+The penalty reduces the influence of lists with means far from the tentative one. Write $r(h)$ for the value. Taking the convex hull of the pairs of matrix and penalized benchmark, finite-dimensional minimax and \eqref{eq:support} give
+\begin{equation}\label{eq:penalty}
+ r(h)=\max_\nu
+     \left\{\int (H-L_0\norm{p-h}^\beta)\,d\nu-F\left(\int Z\,d\nu\right)\right\}.
+\end{equation}
+Here $\nu$ ranges over all of $\Theta$. At each fixed average matrix the highest average penalized benchmark is on an upper supporting face of dimension at most $a\ell$, or the entire hull has dimension at most $a\ell$. Carath\'eodory's theorem gives the support bound. The same proof gives the finite support assertion of Theorem~\ref{thm:main}. All maxima there exist by compactness, using these finite representations.
+
+\newpage
+\subsection{From the Gaussian game to a voting rule}
+Sample $s$ voters uniformly without replacement, independently of their ballots. Project their empirical frequency vector onto the closed convex set $\calP$ to obtain $h$. Approximate a minimizing matrix of \eqref{eq:game} by a lottery over point systems to within $n^{-1}$ in norm. On the remaining $N=n-s$ ballots apply the selected point system to
+\begin{equation}\label{eq:live}
+                 K(h)^{-1/2}Q^\top(C_{\rm rem}-Np_0)/\sqrt N .
+\end{equation}
+This is a sum of individual ballot points. No knowledge of the exact list mean is required. For each finite $n$ there are only finitely many possible pilot frequency vectors.
+
+Let $\theta'$ and $p'$ denote the tuple and mean for the remaining list. Conditional on the sampled positions, their types and reports, the other reports still follow their own independent laws given their type positions. By Proposition~\ref{prop:local} and the uniform slab argument the remaining voters' aggregate scaled payoff is given to first order by the corresponding Gaussian calculation.
+
+Specifically, at $h=p'$ the input \eqref{eq:live} in the Gaussian calculation is standard normal. Its cross covariance with the Gaussian conditional score is $Z(\theta')$, so the resulting expected gain is $\langle M,Z(\theta')\rangle$ up to lottery approximation error. Replacing $p'$ by $h$ in the whitening matrix costs at most $C\norm{h-p'}$ uniformly over the lottery. Indeed its input now has covariance
+\[
+                K(h)^{-1/2}K(p')K(h)^{-1/2}
+\]
+and cross covariance $D' Q K(h)^{-1/2}$. Integrate the linear conditional score times the new Gaussian density at each input. Both its linear coefficients and its density change by $O(\norm{h-p'})$, the latter with an integrable polynomial times Gaussian envelope. This holds by uniform positive definiteness on the compact parameter set. The estimate does not depend on the chosen regions of the input space.
+
+Consequently the expected gain of the selected procedure on the remaining list, in its own scaled units, is at least
+\[
+ H(\theta')-r(h)-L_0\norm{h-p'}^\beta-C\norm{h-p'}
+              -O(N^{-1/2}\log^{d/2}(2N)+n^{-1}).
+\]
+
+\newpage
+\subsection{Controlling the price of the sample}
+We use $\beta=1$ for the list benchmark and $\beta=1/2$ for the identified benchmark. The map $Z$ is Lipschitz, and $H$ is H\"older of exponent $\beta$. For positive definite matrices with eigenvalues bounded away from zero the inverse square root is smooth. For the possibly singular $A$, add $\delta I$ to both matrices at cost $O(\sqrt\delta)$ in their square roots, then compare their square roots at cost $O(\norm{A-A'}/\sqrt\delta)$. The latter estimate follows by diagonalizing the two square roots on opposite sides of the identity $A-A'=R(R-R')+(R-R')R'$ for the regularized square roots $R,R'$. Take $\delta=\norm{A-A'}$. The function $F$ is Lipschitz by integrability of $\norm G$.
+
+Bounded sampling without replacement and independent report noise give
+\[
+   \E\norm{h-p'}^2=O(1/s),\qquad
+   \norm{\theta'-\theta}=O(s/n)
+\]
+for $1\le s\le n/2$. For the first estimate subtract the mean of the sampled type probabilities from their ballot frequencies. The two sources of variation each have coordinate variance $O(1/s)$, using the finite-population variance formula for the types. The unsampled mean differs from the full mean by $s/N$ times the opposite deviation of the sampled mean. Projection cannot increase distance to $\calP$'s point $p'$.
+
+The pilot voters still have utility. Their contribution in absolute expected value on the full $\sqrt n$ scale is at most $C\sqrt{s/n}$ by centering and independence of the conditional score vectors, regardless of the selected action. The remaining-list value is multiplied by $\sqrt{N/n}$. Combining with Theorem~\ref{thm:oracle}, the worst scaled regret is bounded by
+\begin{equation}\label{eq:error}
+ \sup_{h\in\calP} r(h)+O\left(
+  (1+L_0)s^{-\beta/2}+\sqrt{s/n}+
+           n^{-1/6}+ n^{-1/2}\log^{d/2}(2n)\right).
+\end{equation}
+The $n^{-1/6}$ term can be omitted for the list comparison. Here $(s/n)^\beta\le\sqrt{s/n}$ for both exponents.
+
+\newpage
+\subsection{Relating the penalized game to the answer}
+For general compact types let $L_0$ tend slowly to infinity, for example with $s=\lfloor n^{1/2}\rfloor$ and $L_0=\log(2n)$. Then
+\[
+               \limsup_{L_0\to\infty}\sup_h r(h)
+                               \le\max_p\mathcal R(p).
+\]
+Indeed take a subsequence approaching the upper limit in \eqref{eq:penalty}. Extract convergent subsequences of $h$, the finitely many supporting points and their masses. The penalty expectation must stay bounded since measures on $\Theta_h$ are feasible with zero penalty. All positive limiting masses consequently have mean ballot law equal to the same limiting $h$. Drop the nonnegative penalty and apply continuity. This proves the upper bound in \eqref{eq:limit}.
+
+For a finite type family a fixed $L_0$ suffices. To see this, write $\theta$ as a probability vector $w$ on those types mapped to its averages. For every $h\in\calP$ there is $w'$ with average ballot law $h$ and
+\[
+               \|w-w'\|_1\le C\norm{p-h}.
+\]
+Choose a closest $w'$ in $\ell^1$. If $w'\ne w$, the convex hulls of the type probabilities where $w'-w$ is positive and where it is negative are disjoint. Otherwise one could move some positive mass back to negative coordinates, preserving the average and decreasing the distance. Among the finitely many pairs of disjoint nonempty hulls the minimum distance is positive. The difference $h-p$ is the distance vector of two such combinations multiplied by $\|w-w'\|_1/2$, proving the estimate.
+
+Move every supporting point in \eqref{eq:penalty} to the corresponding tuple at $h$. By the continuity bounds the objective before penalties changes by at most $C\int\norm{p-h}^\beta\,d\nu$. With $L_0$ large enough, $r(h)=\mathcal R(h)$. Taking $s$ of order $n^{1/(1+\beta)}$ in \eqref{eq:error} gives the two upper rates of Theorem~\ref{thm:main}.
+
+\newpage
+\section{Why an arbitrary rule cannot improve the guarantee}\label{sec:lower}
+We prove the lower bound by averaging over actual lists. Fix a common ballot law $p$ and a finite mixture in \eqref{eq:fiber} with points $\theta_j$ and weights $w_j$. Represent each tuple by a probability distribution $\xi_j$ on finitely many types. Let $\bar D=\sum_j w_j D_j$.
+
+If types were drawn independently from $\xi_j$, all $j$ would produce precisely the same iid ballot law $p$. That experiment alone can still convey a consequential fluctuation in the empirical ballot mean along $T$. To remove this source of information in a worst-case comparison, we add a small continuous random perturbation to the distribution from which the list is drawn.
+
+Let $r=\dim T$. Choose $r+1$ types whose ballot probabilities are affinely independent and span the affine hull of $\calP$. Write $\xi(t)$ for mixtures of these types indexed by the last $r$ simplex coordinates $t$, and $p_*+Bt$ for their mean ballot probabilities. Thus the columns of $B$ form a basis of $T$. Take a continuously differentiable probability density $w(t)$ supported in the interior of a compact subregion of the open simplex. Independently draw $j$ with weights $w_j$. For $0<\epsilon<1$ draw the $n$ type positions independently from
+\[
+               (1-\epsilon)\xi_j+\epsilon\xi(t).
+\]
+Then assign positions to voters uniformly. This is an averaging device over the allowed deterministic lists, including when $p$ is on the boundary. When $r=0$, use simply $\xi_j$ and omit the perturbation and all tangent terms.
+
+Write $p_t=(1-\epsilon)p+\epsilon(p_*+Bt)$ and
+$D_t=(1-\epsilon)\bar D+\epsilon D(\xi(t))$ for the first cross moment averaged over $j$. Conditional on $t$, all $j$ give exactly the same iid ballot law $p_t$. The expected centered utility vector in scaled units conditional on the full ballot sequence and $t$, averaging over $j$, is
+\begin{equation}\label{eq:conditional}
+               D_t\Sigma(p_t)^{-1}\frac{C-np_t}{\sqrt n}.
+\end{equation}
+For each $j$ this follows because the centered functions of a single categorical ballot are spanned by the entries of $Y-p_t$. The regression coefficient is its cross moment times the inverse covariance. Average over $j$.
+
+\newpage
+\subsection{Integrating the unknown shifts}
+Split the cross moment as
+\[
+  D_t=D_t Q K(p_t)^{-1}Q^\top\Sigma(p_t)+R_t,
+                          \qquad R_t Q=0 .
+\]
+Each row of $R_t$ lies in $T$. For the first term of \eqref{eq:conditional}, even a rule told $t$ cannot earn more than the expectation of the pointwise maximum. By the normal approximation this is at most
+\[
+ F\left(D_t Q K(p_t)^{-1/2}\right)+O(n^{-1/2}\log^{d/2}(2n))
+     =F\left(\sum_jw_j Z(\theta_j)\right)
+                +O(\epsilon+n^{-1/2}\log^{d/2}(2n)).
+\]
+For example apply Proposition~\ref{prop:local} to the bounded linear vector of the centered categorical symbols in that term, now all with the same law $p_t$.
+
+For alternative $x$, express the transpose of its row of $R_t$ as $B b_x(t)$. Both $b_x$ and its first derivatives are uniformly bounded since the basis is fixed and all probabilities stay bounded away from zero. Let $P_t(y)$ denote the probability of a particular ordered ballot sequence. Direct differentiation gives
+\[
+         \nabla_t P_t(y)=\epsilon B^\top\Sigma(p_t)^{-1}
+                                     (C(y)-np_t)P_t(y).
+\]
+In fact the inverse in categorical coordinates is $\diag(1/p_{t,j})+\one\one^\top/p_t(0)$. Let $\pi_x(y)$ be any unassisted winning probability. Its total contribution from the residual term, averaged over $t$, is
+\begin{align*}
+ &\frac{1}{\epsilon\sqrt n}
+       \sum_{x,y}\pi_x(y)\int w(t)b_x(t)^\top\nabla_t P_t(y)\,dt\\
+ &\hspace{10pt}=-\frac{1}{\epsilon\sqrt n}
+       \sum_{x,y}\pi_x(y)\int P_t(y)\operatorname{div}(w(t)b_x(t))\,dt .
+\end{align*}
+There is no boundary term. Since $\sum_y P_t(y)=1$, the absolute value is at most $C/(\epsilon\sqrt n)$, uniformly over all randomized rules, including rules that depend on $n$. This bound uses that the choice probabilities do not depend directly on the hidden perturbation.
+
+\newpage
+\subsection{Returning to deterministic lists}
+For the informed comparator, conditional on $j,t$ the empirical tuple of the sampled list is within expected distance $O(n^{-1/2}+\epsilon)$ of $\theta_j$, by boundedness and independence. Theorem~\ref{thm:oracle} and the H\"older bound therefore give its expected scaled value
+\[
+              \sum_j w_j H(\theta_j)
+                      +O(n^{-\beta/2}+\epsilon^\beta+\delta_n),
+\]
+where $\delta_n$ is the corresponding error in Theorem~\ref{thm:oracle}. The gain of any procedure from the preceding calculation is bounded above by $F(\sum_jw_jZ(\theta_j))$ up to the two errors. The supremum of regret over deterministic lists dominates the average over the random lists. With $\epsilon=n^{-1/(2+2\beta)}$ the scaled lower bound differs from the objective in \eqref{eq:fiber} by at most $O(n^{-\beta/(2+2\beta)})$.
+
+Take a maximizing mixture to obtain the lower bound in Theorem~\ref{thm:main}. The proof is unchanged by multiplying the benchmark by a fixed nonnegative constant. Together with the construction in Section~\ref{sec:construction} this completes the proof.
+
+\lab{What the argument uses.} Randomizing types independently in the lower bound permits an exact likelihood calculation even though the original comparison is on fixed lists. The optimization over lists includes all those that can arise under the randomization. For a smaller class of allowed lists, including a known exact mean, the perturbation step requires separate justification.
+
+\lab{When type variation is observable.} If a type's report frequencies separate it completely, some symbols have probability zero under the other types. The finite count formula still holds. The lower bound on probabilities in the asymptotic theorem keeps the normal approximation uniform and places the derivative in the calculation above in a common finite-dimensional space. A recorded group label with disjoint supports can instead be handled conditionally on the numbers in the groups. A claim uniform over vanishing group sizes would require more estimates.
+
+\newpage
+\section{A sharp rule for confidence flags}\label{sec:flag}
+Return to \eqref{eq:tag}. Put $m=m_1>0$, $q=m_2$, and
+\[
+     b=\lambda m,\qquad
+     Z_0=\frac1{\sqrt n}\sum_i X_i,\quad
+     Z_1=\frac1{\sqrt n}\sum_i \frac{X_i(B_i-b)}{\sqrt{1-b^2}} .
+\]
+The two statistics are uncorrelated, have unit variance, and have zero expectation at every type. The flag count is the remaining count direction and has zero covariance with both statistics and the centered payoff. The two covariances of the scaled payoff for $x=1$ with $(Z_0,Z_1)$ are
+\[
+       v(m,q)=\left(m,\frac{\lambda(q-m^2)}
+                                       {\sqrt{1-\lambda^2m^2}}\right).
+\]
+For a known list, Theorem~\ref{thm:oracle} gives leading optimal gain
+$\sqrt{2/(\pi n)}\norm{v(m,q)}$. A tally attaining it chooses the sign of $v_1 Z_0+v_2 Z_1$, indexing the vector at one. Equivalently use the following weights for the two flags,
+\begin{equation}\label{eq:flagweights}
+          w_+=\frac{m+\lambda q}{1+\lambda m},\qquad
+          w_-=\frac{m-\lambda q}{1-\lambda m}.
+\end{equation}
+The identified leading gain is $\sqrt{2q/(\pi n)}$. At every $m>0$ the homogeneous population gives equal weights, while a population consisting of rates zero and one has $q=m$ and favors the high flag unless $m=1$.
+
+An unassisted procedure can estimate $m$ consistently from the flag frequency. The expectation of that frequency does not identify $q$. The possible directions of $v(m,q)$ range between angle zero and
+\[
+                \psi(m)=\arctan\frac{\lambda(1-m)}
+                                                {\sqrt{1-\lambda^2m^2}},
+\]
+since $m^2\le q\le m$. In the Gaussian limit the fraction earned by a unit direction is the cosine of the angle between it and $v(m,q)$. This suggests using the bisector.
+
+\newpage
+\begin{theorem}[A uniform fraction with arbitrarily little information]\label{thm:flags}
+Over all lists with $\mu>0$, for each fixed $0<\lambda<1$,
+\[
+       \lim_n\ \sup_{\pi}\inf_{r_1,\ldots,r_n:\,\mu>0}
+                 \frac{J_n(\pi)}{V_n^{\rm list}}
+                   =\cos\left(\tfrac12\arctan\lambda\right).
+\]
+Sample $s=\lfloor\sqrt n\rfloor$ voters for their flags only and clip their mean flag divided by $\lambda$ to $[0,1]$, giving $\widehat m$. Use the remaining votes with positive weights
+\begin{equation}\label{eq:bisection}
+ w(B)=\cos\frac{\psi(\widehat m)}2+
+          \sin\frac{\psi(\widehat m)}2
+                     \frac{B-\lambda\widehat m}{\sqrt{1-\lambda^2\widehat m^2}} .
+\end{equation}
+Choose the sign of the weighted sum. This attains the limit. Ignoring confidence and using ordinary majority gives sharp limiting worst fraction $1/\sqrt{1+\lambda^2}$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound fix $m\in(0,1)$. Compare a homogeneous list at $m$ with a random list of independent zero-one rates of mean $m$. The two experiments have identical iid ballot laws. At their respective endpoints the two vectors are $v(m,m^2)$ and $v(m,m)$. Conditional on reports the two expected scaled payoffs for the positive sign are exactly their scalar products with $(Z_0,Z_1)$. This follows by independence of the types in the second experiment and Bayes' formula, which gives \eqref{eq:flagweights}.
+
+Average the two experiments with probabilities inversely proportional to their vector lengths. The expected informed values on the scaled units converge to $\sqrt{2/\pi}$ times those lengths by Theorem~\ref{thm:oracle} and concentration of empirical moments. Even the best decision for the mixture can get only the limit $\sqrt{2/\pi}$ times the length of the average vector, by the ordinary central limit theorem. The ratio is $\cos(\psi(m)/2)$. The all-zero list has zero gain for every rule and adds zero to both averages. A guaranteed fraction must survive the mixture. Let $m$ decrease to zero.
+
+\newpage
+For the matching guarantee the error estimate must be relative to $m$ even if only one rate is positive. The proof of Proposition~\ref{prop:local} gives exactly this improvement. Each $h_j$ and its expansion remainder are bounded with an extra factor $r_j$ since the conditional utility is $r_j X_j$. The summed bound therefore gains the factor $m$. In the tail use $\norm{L_n}\le C\sqrt n\,m$ and $\norm D\le C m$. The slab estimate gains the same factor. In particular
+\[
+            \sqrt n V_n^{\rm list}
+              =\sqrt{2/\pi}\norm{v(m,q)}
+                           +O(m n^{-1/2}\log^{3/2}(2n)).
+\]
+A normalized linear direction on $(Z_0,Z_1)$ gets its scalar product with $v$ times $\sqrt{2/\pi}$, with the same order of error uniformly over directions.
+
+Conditional on the pilot positions and flags, write $m',q'$ for the two remaining moments. The pilot sign payoffs have zero mean since their signs are unused. When $m'>0$, replacing $m'$ by $\widehat m$ in the bisector weights changes the normalized scoring direction by at most $C_\lambda|\widehat m-m'|$. This follows from smoothness on $[0,1]$ and the nonvanishing norm of the two weights. In fact the resulting weights stay positive since the angle lies between the two endpoint directions in \eqref{eq:flagweights}. Thus the loss in scaled payoff due to estimation is at most $C_\lambda m'|\widehat m-m'|$ up to the preceding approximation error. When $m'=0$ the gain is zero under every rule.
+
+Here $m'\le nm/(n-s)$ and $\E|\widehat m-m'|=O_\lambda(s^{-1/2})$. Also
+\[
+             \E(|m'-m|+|q'-q|)\le 4ms/(n-s)
+\]
+by bounding the expected removed sums using $q\le m$. Since $v$ is Lipschitz and has norm at least $m$, these errors and the factor $\sqrt{(n-s)/n}$ vanish uniformly relative to the target. The bisector gives at least $\cos(\psi(m')/2)$ in its own Gaussian experiment. The angle decreases with $m'$ by differentiation, proving the lower bound. Majority uses direction zero and gets at least $\cos(\psi(0))$ to the same precision. Lists with one rate one and the rest zero attain this last limit.
+\end{proof}
+
+\newpage
+\subsection{One pass over all ballots}
+The same guarantee holds if the rule estimates $m$ from all the flags and applies \eqref{eq:bisection} to all votes. This saves a separate sample in the example.
+
+To prove this, use the cell version of Proposition~\ref{prop:local} with the extra factor $m$ in the error as above. The Gaussian vector of normalized counts has uniformly bounded moments. On any ball of fixed radius, at each cell center the estimate differs from $m$ by $O_\lambda(n^{-1/2})$, including with clipping. Hence the score difference on the ball differs by $O_\lambda(n^{-1/2})$, with constant depending on the radius, from the true-$m$ bisector evaluated at the Gaussian input. The latter has unit variance. The probability of changing its sign on the ball tends uniformly to zero, and the integrated linear payoff there is bounded by a constant times $m$. Outside the ball the Gaussian first moment is arbitrarily small uniformly as the radius increases, again with the factor $m$. The scaled error is consequently $o(m)$ uniformly over the lists.
+
+\begin{center}\small
+\begin{tabular}{@{}r rr rr rr@{}}
+\toprule
+ &\multicolumn{2}{c}{Equal}&\multicolumn{2}{c}{Mixed}&\multicolumn{2}{c}{One informed}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+ $n$ & Majority & Flags & Majority & Flags & Majority & Flags\\
+\midrule
+5&1.000&.959&.821&.920&.821&.920\\
+25&1.000&.949&.837&.958&.787&.947\\
+101&1.000&.958&.838&.957&.782&.943\\
+401&1.000&.959&.839&.958&.781&.943\\
+Limit&1.000&.959&.839&.959&.781&.944\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Fraction of the list optimum at $\lambda=.8$. Equal means every $r_i=.2$. Mixed has $\lfloor n/5\rfloor$ rates one and the rest zero. One informed has one rate one and the rest zero. Flags uses the all-ballot rule. \href{\repo/blob/main/results/flags.csv}{Full values}.\par}
+
+The \href{\repo/blob/main/checks/flags.py}{calculation} sums over the high count and the independent binomial sign counts in both flag categories. It checks the high and low conditional weights against direct assignment probabilities through six voters. Values are floating-point sums with negligible tails omitted, with no simulation. The finite rule optimizes a limiting worst fraction. It need not win each finite comparison, as the equal-rate column illustrates.
+
+
+\input{paper/strata}
+\input{paper/singular}
+\input{paper/flag_expansion}
+
+\newpage
+\section{When types favor different alternatives}\label{sec:prior}
+A different scale can be relevant if a type has unequal prior means. Retain the compact bounded family and arbitrary ballot supports of Theorem~\ref{thm:zeros}. Set $v_u=\E_u U$ after centering across alternatives. Let $\mathcal V_p$ be the set of $v$ with $(p,v)$ in the convex hull of $(p_u,v_u)$.
+
+\begin{proposition}[The unscaled comparison]\label{prop:orderone}
+For either benchmark,
+\[
+ \lim_n\inf_{\pi\in\Pi_n}\sup_{u_1,\ldots,u_n}
+       (V_n-J_n(\pi))=
+       \max_{p\in\calP}\max_{\nu\ {\rm on}\ \mathcal V_p}
+              \left\{\int\max_x v_x\,d\nu-\max_x\int v_x\,d\nu\right\}.
+\]
+The limit vanishes precisely when all $v$ in each $\mathcal V_p$ have a common maximizing option.
+\end{proposition}
+\begin{proof}
+For a list with average $v$, the expected norm of the difference between its mean posterior vector given types and reports and $v$ is $O(n^{-1/2})$ by independence. Thus any rule's gain differs by this much from its expected payoff at $v$. Both benchmarks can attain $\max_x v_x$ by a constant choice.
+
+For the lower bound, mix over finitely many $v$ at fixed $p$ and draw an iid type list representing each pair $(p,v)$. Every resulting report experiment has identical iid law $p$. The rule's choice probabilities are therefore common, while the list averages converge to the specified $v$. This gives the lower bound, with finite mixtures sufficient by convexity in the finite-dimensional graph as in Section~\ref{sec:construction}.
+
+For the upper bound, at each $p$ use a lottery minimizing worst regret over $\mathcal V_p$. Finite-dimensional minimax gives the displayed value at $p$. Compactness extends the guarantee to a neighborhood with arbitrarily small slack. Take a finite subcover by balls of half these radii and use the projected empirical frequencies to choose one, as in Theorem~\ref{thm:zeros}. The common maximizer test follows by the equality criterion for the maximum of a mixture.
+\end{proof}
+
+\newpage
+\section*{Scope and connections}
+The scale in Theorem~\ref{thm:main} concerns elections in which each type gives the options equal prior means. Proposition~\ref{prop:orderone} identifies the constant-order cost of more general prior means. When that cost vanishes at a boundary where the best option changes, a local comparison may still be needed. Theorem~\ref{thm:expansion} approximates all procedures to any fixed order under positive ballot probabilities. A closed limiting solution at every such boundary is a further question.
+
+Expected utility conditional on a ballot underlies the optimal scoring principle of Boutilier et al.~\cite{boutilier}. Mandal and Parkes \cite{mandal} study correlations between rankings. Here dependence arises through a hidden assignment of different type laws. Our confidence model uses one person's utility sign per voter. In the common-state problem of weighted juries, all voters give evidence about a single true sign and likelihood ratios lead to a different tally \cite{nitzan}. The tensor treatment of invariant reports in \cite{tensor} is the special case in which aggregate ballot frequencies have no unknown shift. A common random landscape shared across voters can induce further dependence beyond the list. That model requires different conditioning \cite{types}.
+
+The proof combines classical statistical decision ideas with a local calculation for the distribution of categorical counts. For asymptotic statistical decision rules see Hirano and Porter \cite{hp}. For Gaussian approximations of Poisson multinomial distributions see Daskalakis et al.~\cite{pmd}. For local expansions with bounded integer summands and possible arithmetic effects see Dolgopyat and Hafouta \cite{edgeworth}. The signed first moments here track the welfare contribution available at each count, and the lower bound compares every rule under the same hidden-list sampling experiment.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{boutilier} C. Boutilier et al. (2015).
+\href{https://procaccia.info/wp-content/uploads/2020/03/optvoting.pdf}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
+\bibitem{mandal} D. Mandal and D. C. Parkes (2016).
+\href{https://ijcai.org/proceedings/2016/59}{Correlated voting}. \emph{IJCAI}, 366--371.
+\bibitem{nitzan} S. Nitzan and J. Paroush (1982).
+\href{https://doi.org/10.2307/2526438}{Optimal decision rules in uncertain dichotomous choice situations}. \emph{International Economic Review}.
+\bibitem{tensor} Voting Optimality Theory (2026).
+\href{\repo/blob/main/output/pdf/tensor.pdf}{Optimal voting with interacting issues and unequal perception}. Research draft.
+\bibitem{types} Voting Optimality Theory (2026).
+\href{\repo/blob/main/output/pdf/completion.pdf}{Voting with unobserved types}. Research draft.
+\bibitem{hp} K. Hirano and J. R. Porter (2009).
+\href{https://doi.org/10.3982/ECTA6630}{Asymptotics for statistical treatment rules}. \emph{Econometrica} 77, 1683--1701.
+\bibitem{pmd} C. Daskalakis, A. De, G. Kamath and C. Tzamos (2016).
+\href{https://arxiv.org/abs/1511.03641}{A size-free CLT for Poisson multinomials and its applications}.
+\bibitem{edgeworth} D. Dolgopyat and Y. Hafouta (2020).
+\href{https://arxiv.org/abs/2011.14852}{Edgeworth expansions for independent bounded integer valued random variables}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,17 @@ When does a familiar voting method maximize expected mean utility among all rule
 
 These are research drafts. The [tensor paper](output/pdf/tensor.pdf) develops the general model. The [shared landscape paper](output/pdf/shared.pdf) specializes it to the split NK generator. The [main paper](output/pdf/voting-optimality.pdf) starts with familiar voting methods. Each comparison specifies both the ballots a procedure receives and the information available to its benchmark.
 
+## [Optimal voting when ballots reveal voter accuracy](output/pdf/perception.pdf)
+
+[Proofs](paper/perception.tex) · [Tensor weights](paper/strata.tex) · [Zero probabilities](paper/singular.tex) · [Higher moments](paper/flag_expansion.tex) · [Confidence calculations](results/flags.csv) · [Moment tests](results/flag-moments.csv)
+
+A finite ballot can indicate how well a voter understands their own utility. Each voter has an arbitrary joint law of utility and report from a specified family. Voters are independent given the types, with a uniformly hidden assignment of an arbitrary list. The paper gives an exact count calculation at every electorate size. In large elections with equally good alternatives in prior expectation within each type, it gives the sharp minimax loss against a rule told the list or the identity of each type. The formula remains valid when some types never cast some ballots.
+
+* **An optimal construction.** Use a small random sample to estimate expected ballot frequencies. On the rest, apply a lottery over additive point systems to combinations of counts whose means do not change with the type. The lower bound covers all randomized rules.
+* **Confidence flags.** A preferred sign and a binary confidence report give an explicit rule. At channel strength 0.8 the best limiting worst fraction of the gain with a known list is 94.36%, compared with 78.09% for ordinary majority. With equal abilities majority is optimal.
+* **How many moments matter?** Exact gains for every method can determine the entire ability list. In the confidence model, if the first differing moment is $k\ge3$, the largest possible gap in the value of the same rule on two lists has leading term proportional to $|m_k-m'_k|n^{-(k-1)/2}$. The paper computes its coefficient.
+* **A finite bound.** With a common distribution of residual reports within each of a fixed number of categories, a tally using category-specific mean interaction weights is within $O(1/n)$ of the known-list optimum under the stated centering and second-moment conditions. The proof allows continuous reports and correlated errors on issues.
+
 ## [Optimal voting on a shared utility landscape](output/pdf/shared.pdf)
 
 [Proofs](paper/shared.tex) · [Exact checks](checks/shared.py) · [Close elections](results/near-ties.csv) · [Unknown accuracy](results/near-endpoints.csv) · [Repeated votes](results/observed-types.csv)
@@ -146,7 +157,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The fifteen core checks need only the standard library. Run all fifteen with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The seventeen core checks need only the standard library. Run all seventeen with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -158,6 +169,8 @@ python3 -B checks/tensor.py
 python3 -B checks/links.py
 python3 -B checks/shared.py
 python3 -B checks/hidden_types.py
+python3 -B checks/flags.py
+python3 -B checks/flag_moments.py
 python3 -B checks/reopening.py
 python3 -B checks/robust_rankings.py
 python3 -B checks/priorities.py
@@ -170,10 +183,11 @@ These check the analytic formulas and rebuild the companion’s ballot calculati
 
 ### Building the papers
 
-All ten PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All eleven PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [Informative reports](output/pdf/perception.pdf) | `make perception` |
 | [Unobserved types](output/pdf/completion.pdf) | `make completion` |
 | [Shared utility landscape](output/pdf/shared.pdf) | `make shared` |
 | [Interacting issues and unequal perception](output/pdf/tensor.pdf) | `make tensor` |
