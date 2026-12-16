@@ -388,6 +388,47 @@ Its sign agrees with Score. Thus Score is Bayes optimal on this two-point experi
 \lab{Relation to binary ballots.} With $w_i=1/n$ this extends the fixed-rate limit to every distribution of a bounded intensity score under the affine posterior assumption. Finite optimality in Theorem~\ref{thm:majority} uses the two-point alphabet. A different finite problem arises when the electorate shares information and the effective number of independent ballots can be small.
 
 \newpage
+\section{From continuous scores to finite ballots}\label{sec:mesh}
+Return to independent voters and the posterior formula \eqref{eq:general}. Each ballot is a score vector in a compact polytope $P$ on $M$ feasible alternatives. Allow every law on $P$ separately for each voter. Write $V(P)$ for minimax regret with mean welfare and either informed comparison, with the assignment convention of Theorem~\ref{thm:floor}. The notation $V(G)$ restricts both the laws and the observations to a finite subset $G$. For instance, the vertices of the score cube $[0,1]^M$ are precisely all approval ballots.
+
+\begin{theorem}[Finite ballots for arbitrary menus]\label{thm:mesh}
+Cover $P$ by finitely many subpolytopes with vertices in $G\subset P$ and diameter at most $h$ in maximum norm. Then
+\[
+          V(G)\le V(P)\le V(G)+rh\min\{1,\sqrt{(\log M)/(2n)}\}.
+\]
+Independently round each ballot to vertices of a containing cell, preserving its conditional mean, and apply a minimax rule for $G$. This attains the upper bound. When $r=0$, the vertices of $P$ alone suffice exactly for every $n$.
+\end{theorem}
+\begin{proof}
+Restriction gives the lower bound. By Theorem~\ref{thm:floor} check only the common rate $r$. Given scores $Y_i$, draw $Z_i$ using convex coefficients in the cell, breaking cell and simplex choices in a fixed order. These are independent across voters for fixed types and retain all prior means. Write $A_Y=r\bar Y+(1-r)\E\bar Y$ for the benchmark score vector, and similarly $A_Z$. Then $\E[A_Z\mid Y]=A_Y$, so $\E\max A_Z\ge\E\max A_Y$. For any lottery $\pi(Z)$ the increase in regret from using the rounded decision on the original scores is at most
+\[
+          \E\langle\pi(Z),A_Z-A_Y\rangle
+                \le r\E\max_x(\bar Z_x-\bar Y_x).
+\]
+The maximum is at most $h$. Conditional on $Y$, each centered average has exponential moment at $t>0$ at most $\exp(t^2h^2/(8n))$ by Hoeffding's lemma. Bounding the exponential of the maximum by the sum and minimizing $(\log M)/t+th^2/(8n)$ proves the result, with degenerate cases immediate.
+\end{proof}
+
+\lab{How many reports can one type need?} For each fixed measurable rule the supremum on either domain is unchanged if each law has at most $d+1$ atoms, where $d$ is the affine dimension of the reported differences from one reference option. Work at the common floor. Holding these mean differences fixed makes expected regret linear in each law separately, even after permutation. For one voter take the vector of $d$ coordinates and the conditional loss averaged over everything else. Its expectation lies in the convex hull of its range. Indeed it lies in the closed hull by separation. On a relative boundary, a supporting hyperplane contains the vector almost surely, reducing dimension until the expectation is in the relative interior and hence in the hull. Take a finite representation and maximize loss on this support at fixed means. An extreme solution has at most $d+1$ positive masses by linear dependence. Repeat for every voter.
+
+\newpage
+\subsection{An exact use of majority on intensity scores}
+For two alternatives let the reported difference be $y_i\in[-1,1]$ and take the posterior difference of Section~\ref{sec:cardinal}. With equal weights and $r=0$ the following is minimax for every $n$.
+\begin{enumerate}
+\item Independently give voter $i$ a vote for one with probability $(1+y_i)/2$ and for zero otherwise.
+\item Take majority with fair ties.
+\end{enumerate}
+Indeed use the segment of scores $((1-y)/2,(1+y)/2)$ in Theorem~\ref{thm:mesh}. Its endpoints are exactly the binary model, so the value is $\reg_n(0)$. Only the lower bound on the rates is zero. Individual rates can still vary all the way to one. The rule's probability of choosing one is the sum of the coefficients above degree $n/2$ in
+\[
+                 \prod_i \left(\frac{1-y_i}{2}+\frac{1+y_i}{2}z\right),
+\]
+plus half the middle coefficient when $n$ is even. With three scores $(1,-1,y)$ this probability is $(1+y)/2$.
+
+An independent linear program on scores $-1,0,1$ allowed a separate lottery on each ordered profile. We used all marginal laws in quarters at rates zero and one and added the extremal binary laws and their reflections. With one, two and three voters the reported optima were $.125$, $.125$ and $.087019$, respectively, matching both the rounded rule and the binary formula. The three tests covered 30,547 lists.
+
+\lab{Interaction tensors.} Suppose the score vector is the restriction of a Walsh expansion to any feasible packages and its coefficient vector ranges over a box. The image is a polytope. At $r=0$ it suffices to solve the problem on the images of the corners, even if some features cannot be chosen independently. For general $r$ subdivide the coefficient box so the sum of side lengths in a cell is at most $h$. Every product of issue signs has absolute value one, giving the required diameter on packages. Here the same rate applies to the whole score vector of a person.
+
+\lab{Computing the finite rule.} On $G$ take a simplex of choice probabilities at each profile. For a given list of marginal laws the common-rate regret is a finite sum over profiles with probabilities given by products of ballot probabilities, averaging over permutations when required. The benchmark takes a finite maximum at each profile. A uniform regret threshold therefore gives a real polynomial formula with existential rule variables and universal marginal probabilities. Compactness and continuity give attainment. With algebraic data, real quantifier elimination determines the optimum and an attaining rule. This construction can grow rapidly with the number of ballots.
+
+\newpage
 \section{Shared uncertainty in cardinal reports}\label{sec:shared}
 Drop independence. The rule sees any finite profile of scores in $[-1,1]$, and $Y$ is their weighted mean with fixed nonnegative weights summing to one. Allow every joint law and put $\mu=\E Y$. Assume the conditional mean of the aggregate true welfare difference given the entire profile and environment is
 \[

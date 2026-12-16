@@ -77,6 +77,41 @@ def check_named(n,r,a,q,target):
     return len(voters),max(0,opt.fun)
 
 
+def check_scores(n):
+    """Minimize regret directly on ternary reports, including nonbinary laws."""
+    target, a, q = optimize(n, 0)
+    # All ternary laws in quarters, rate 0 or 1, plus the extremal binary laws.
+    laws = {(i/4, j/4, (4-i-j)/4) for i in range(5) for j in range(5-i)}
+    laws.update([(1-q, 0., q), (q, 0., 1-q)])
+    types = [(law, rate) for law in sorted(laws) for rate in (0., 1.)
+             if not rate or max(law) < 1.]
+    assignments = np.array(list(product(range(len(types)), repeat=n)))
+    profiles = np.array(list(product(range(3), repeat=n)))
+    probability = np.ones((len(assignments), len(profiles)))
+    advantage = np.zeros_like(probability)
+    for i in range(n):
+        law = np.array([x for x, _ in types])[assignments[:, i]]
+        rate = np.array([r for _, r in types])[assignments[:, i], None]
+        probability *= law[:, profiles[:, i]]
+        advantage += (rate * (profiles[:, i]-1)
+                      + (1-rate) * (law[:, 2:3] - law[:, 0:1])) / n
+    difference = probability * advantage
+    oracle = np.maximum(0., difference).sum(axis=1)
+    # Zeros become fair votes. Other observations are already endpoints.
+    certain = (profiles == 2).sum(axis=1)
+    coins = (profiles == 1).sum(axis=1)
+    policy = binom.sf(n//2-certain, coins, .5)
+    if n % 2 == 0:
+        policy += .5*binom.pmf(n//2-certain, coins, .5)
+    worst = np.max(oracle - difference @ policy)
+    lp = linprog(np.r_[np.zeros(len(profiles)), 1.],
+                 np.column_stack((-difference, -np.ones(len(assignments)))),
+                 -oracle, bounds=(0, 1), method="highs")
+    assert lp.success and abs(lp.fun-target) < 1.e-8
+    assert abs(worst-target) < 1.e-8
+    print('Intensity ballots', n, 'voters,', len(assignments), 'lists, regret', worst)
+
+
 def density(z):
     return exp(-z*z/2)/sqrt(2*pi)
 
@@ -111,6 +146,8 @@ def direct_sum(n,r,z):
 
 
 def run():
+    for n in (1, 2, 3):
+        check_scores(n)
     output=Path(__file__).resolve().parents[1]/"results"
     total=0
     with (output/'majority.csv').open('w',newline='') as f:
