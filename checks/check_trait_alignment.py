@@ -14,7 +14,7 @@ OPTIONS = np.array([[0,0],[0,1],[1,0],[1,1]])
 RULES = ('total_score','borda')
 
 
-def experiment(nk, pop, public, private, agenda, rng, model_type, check):
+def experiment(nk, pop, public, private, agenda, rng, model_type, check, *, curve=None):
     # Start from uniform proxy traits. By symmetry the posterior for actual
     # traits is the same product channel as the forward proxy generator.
     weights = np.zeros((50,50),dtype=int)
@@ -57,6 +57,8 @@ def experiment(nk, pop, public, private, agenda, rng, model_type, check):
             tab[ix] += .5*(1-r)*(tab[ix[:,None],cols ^ w[ix,None]]-tab[ix])
         return gains(tab,base)
 
+    if curve is not None:
+        curve(conditional)
     uniform = conditional(.5)
     low, high = conditional(.2),conditional(.8)
     mixture = .5*(low+high)
