@@ -1,0 +1,277 @@
+\def\ManuscriptTitle{What ties reveal about the strength of a preference}
+\def\RunningTitle{Rating gaps from tied ranks}
+\def\ManuscriptSeries{Voting optimality theory}
+\input{paper/style}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sh}{\mathcal N}
+\linespread{1.06}
+\begin{document}
+{\sffamily\color{sea}\bfseries\small VOTING OPTIMALITY THEORY\quad / \quad DECEMBER 2026\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}What ties reveal about the strength\\of a preference\par}
+\vspace{6pt}
+\textbf{Abstract.} How often one group of respondents ties two adjacent ranks predicts how far apart another group rates them \emph{when it distinguishes them}. We test this relationship on 50 held-out election surveys from 41 polities, with 65,195 respondents rating political parties. A transformation of tie frequencies reduces squared error in relative positive gaps by 75\% against equal gaps and 60\% against historical estimates by rank and menu size. Applying the predicted steps only at strict comparisons cuts error in relative party means by 52\% against average-rank Borda. The two rules select the highest-rated party about equally often. We derive a connection between ties and mean ratings under changes of scale resolution and test the limits of transferring the rule to separately elicited ballots.
+
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/ties-positive.pdf}
+\end{center}
+{\small\lab{Figure 1.} One dot per adjacent pair of ranks in each survey. The horizontal coordinate uses only ties in one half of that survey. The vertical coordinate uses only positive rating gaps in the other half. Each vector is divided by its own within-survey mean. The diagonal shows exact agreement. The plot uses the first split in one direction. The bars average losses across all splits and compare with predicting one everywhere.\par}
+
+\newpage
+\section{A comparison hidden by a ranking}
+A respondent gives five parties $9,6,6,4,3$. The weak ranking records the order and the tie. It discards the sizes of the three strict differences. How much can one recover about those missing numbers by seeing which ranks \emph{other people} tie?
+
+Sort each respondent's $m$ ratings from high to low. Let $G_k$ be the difference between the $k$th and $(k+1)$st, and define
+\[
+ q_k=\Pr(G_k=0),\qquad \mu_k=\E G_k,\qquad
+                  v_k=\E[G_k\mid G_k>0].
+\]
+These refer to the distribution of respondents in one study. The parties occupying those positions can differ from person to person. The identity $\mu_k=(1-q_k)v_k$ guarantees a role for the frequency of ties in the unconditional mean. It gives no prediction of $v_k$.
+
+Our main test predicts the vector of $v_k$ up to scale. Write $\sh x=x/\bar x$ for division by a vector's mean over positions. We use the following transform, applied coordinate by coordinate:
+\begin{equation}\label{eq:cube}
+ f(q)=3(q^{-1/3}-1),\qquad u(q)=\frac{f(q)}{1-q},\qquad
+            \widehat{\sh v}=\sh u(\hat q).
+\end{equation}
+The factor three cancels on normalization. A strict step at a rank where ties are common is predicted to be smaller. For instance, tie frequencies of $1/8$ and $1/2$ predict positive steps in a ratio of about $2.20$ to one. The prediction for $\sh\mu$ is $\sh f(\hat q)$.
+
+\lab{What is measurable.} We use ratings on a specified scale as the quantity to be reconstructed. A weak order by itself is unchanged by every strictly increasing transformation of that scale. Equation~\eqref{eq:cube} is a testable regularity in the data. A single ranking never logically determines the size of a gap.
+
+Research on scoring from ordinal reports uses conditional expected utilities at each rank \cite{boutilier}. The CSES surveys have also been used to study pairwise majorities among parties \cite{core}. Here we quantify what survives when the numbers on a rating form are hidden but ties remain visible.
+
+\newpage
+\section{The held-out test}
+We use the February 2024 release of the Comparative Study of Electoral Systems Integrated Module Dataset \cite{cses}. Its 230 election studies include ratings of parties and leaders on a 0--10 scale. We distinguish a study from a polity, which can occur several times.
+
+\lab{Selection.} Within each study we keep each party slot A through I with a valid rating from at least 65\% of respondents. We require at least three such slots and at least 500 respondents with complete ratings on the retained set. Each included respondent gets equal weight. This selects 160 studies with 200,575 complete records in the exploratory block. Of the studies flagged for Module 5, 50 qualify. They have 81,773 respondents in total and 65,195 complete records. The number of included parties ranges from three to nine. The survey slots describe a set of rated parties, which can differ from the ballot in the official election.
+
+\lab{Model selection.} We examined how gap sizes covaried with ties in the earlier modules. We compared powers of the fraction of strict breaks, a logarithmic transform and functions proportional to $q^{-\alpha}-1$. In the last family, values around $.25$ to $.35$ gave similar results. We selected $\alpha=1/3$ and recorded the \href{\repo/blob/c0fb1ba/notes/tie-validation.md}{test plan} before evaluating Module 5. This is a held-out analysis of one public release. Forty-six of the fifty validation studies share a polity with the exploration set.
+
+\lab{Separate respondents for prediction and measurement.} For each study we split the complete records at random into halves differing in size by at most one. In the first half we keep orders and ties, discard all cardinal differences, and use $\hat q_k=(z_k+1/2)/(n+1)$ for $z_k$ ties out of $n$ respondents. In the other half we calculate $\sh v$ and $\sh\mu$ from the actual ratings. No respondent contributes to both sides of one prediction. We exchange halves and repeat for 20 splits. Every direction has a defined target.
+
+The historical comparison uses the mean normalized vector from the exploratory studies with the same number of parties. It knows the position and the menu size without seeing any orders from the new study. A second comparison uses $-\log q$ in place of $f(q)$. A third uses only the frequency of a strict difference, equivalent to predicting a constant for the positive gaps.
+
+\newpage
+\subsection{Results across surveys}
+For each target, sum squared prediction errors over its positions. Average those sums over the 40 directions in each survey and add them across surveys. A study with more ranks thus contributes more comparisons. Write $E_P$ for this total for predictor $P$. We report $1-E_P/E_{\rm flat}$, where the flat prediction is one in every position.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Predictor & All gaps & Strictly positive gaps\\
+\midrule
+Historical mean by position and menu size & 52.3\% & 36.4\%\\
+Fraction of strict breaks & 72.3\% & 0.0\%\\
+Negative logarithm of tie frequency & 90.1\% & 67.9\%\\
+Inverse cube root rule & 92.0\% & 74.7\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 1.} Reduction in squared error on 290 positions across the 50 held-out party surveys. The targets are normalized separately. The second column of results excludes every zero from the target mean at each rank.}
+
+For positive gaps, the inverse cube root rule has root mean squared error $.099$ in units of a study's mean positive step, compared with $.156$ for the historical estimate. The reduction in squared error relative to that historical comparison is $60.2\%$. The rule beats the flat prediction in 41 of 50 studies and the historical one in 38.
+
+We resampled the 41 polities with replacement 10,000 times, retaining all studies in each selected polity and pairing the prediction errors. Central 95\% ranges for the reduction in positive-gap loss are $64.5$--$81.9\%$ against the flat prediction and $46.4$--$69.0\%$ against the historical one. These summarize sensitivity to the mix of studies. They leave the exploratory fit fixed and do not model how survey samples were drawn within each polity.
+
+\lab{How much is the first gap doing?} In an additional check we dropped the first gap and recomputed both normalizations using only the remaining ranks. Among the 49 studies with at least four parties, the reduction relative to a constant falls to $53.9\%$ for positive gaps. For unconditional gaps the reduction is $85.1\%$. Leaving out any one polity in the original analysis gives a positive-gap reduction between $73.3\%$ and $77.2\%$.
+
+\newpage
+\subsection{Where prediction succeeds and fails}
+\begin{center}
+\includegraphics[width=\linewidth]{tmp/pdfs/ties-profiles.pdf}
+\end{center}
+{\small\lab{Figure 2.} Positive gaps relative to their within-study mean, from the same complete records for both curves. These two illustrations were selected after examining the results. The quantitative test in Table 1 uses disjoint records.}
+
+For Peru in 2021, among 824 complete respondents on nine parties, the positive gap at the first rank averaged $2.70$ points, compared with $1.45$ at rank four. The proportions tying those ranks were $37\%$ and $68\%$. The rule recovers the decline but understates the first step.
+
+For Germany in 2021, among 2,914 complete respondents on seven parties, the proportions tied at each position were all between $37\%$ and $42\%$. The fitted positive gaps are almost flat. In fact the final positive step averaged $2.71$ points against $1.86$ at the first. Near equality of tie frequencies can conceal substantial differences in intensity.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Validation sample & Studies & Records & All gaps & Positive gaps\\
+\midrule
+Parties, main &50&65,195&92.0\%&74.7\%\\
+Parties, sample weights &50&65,195&91.9\%&74.8\%\\
+Parties, first four slots &50&66,938&90.7\%&78.1\%\\
+Leaders, main &53&76,912&92.0\%&74.5\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 2.} Alternative samples and weighting. The entries are reductions relative to the corresponding flat prediction. Party and leader samples overlap. The samples restricted to slots A--D include studies with at least 500 complete responses on those slots.}
+
+\newpage
+\section{From the size of a gap to the score of a party}
+Knowing the average size of a gap does not tell us whose ballots supply the large differences. The distinction matters when assigning points to parties. At each strict break $k$, let $A_{ak}$ indicate that party $a$ lies above the break. Set it to zero if the break is a tie. With $Y_a$ the rating of party $a$,
+\begin{equation}\label{eq:decomp}
+       Y_a-\min_jY_j=\sum_k G_k A_{ak}.
+\end{equation}
+Give a ballot $u(\hat q_k)$ points for each strict break below a party. A tie contributes zero. On the example $9,6,6,4,3$, give the top party the sum of steps one, three and four. The two parties tied for second receive the sum of steps three and four. The final two receive step four and zero respectively.
+
+\begin{proposition}[What the rule estimates]\label{prop:steps}
+Let $p_k=1-q_k$, and let $h_{ak}=\Pr(A_{ak}=1\mid G_k>0)$. Drop ranks with $p_k=0$ and assume total expected range $R=\sum_k p_k v_k>0$. For a positive vector of steps $d$, the mean scores divided by their mean within-person range are
+\[
+                  S_a(d)=\sum_k \pi_k(d)h_{ak},\qquad
+           \pi_k(d)=\frac{p_k d_k}{\sum_j p_jd_j}.
+\]
+Let $T_a=\E[Y_a-\min_jY_j]/R$ and define
+\[
+     b_a=\sum_k \frac{p_k}{R}\operatorname{Cov}(G_k,A_{ak}\mid G_k>0).
+\]
+Then $T_a=S_a(v)+b_a$. A highest-scoring choice $c$ under $d$ satisfies
+\begin{equation}\label{eq:loss}
+      \max_a T_a-T_c\le\|\pi(d)-\pi(v)\|_1+\max_a b_a-\min_a b_a .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take expectations in~\eqref{eq:decomp} conditional on a positive gap at each position. Factoring each conditional product gives the covariance identity. Comparing $a$ and $c$, the change of weights multiplies $h_{ak}-h_{ck}$, which lies in $[-1,1]$. Finally $S_a(d)-S_c(d)\le0$.
+\end{proof}
+
+Consequently the rule maximizes mean ratings when the positive sizes have the predicted shape and, at each strict break, the size is uncorrelated with which parties lie above it. The identities require no independence among the different gaps.
+
+\newpage
+\subsection{Relative means and first place}
+In each held-out study we keep all weak rankings. We compare the centered means of the ratings and of each scoring rule. We scale the ratings by the mean personal range. For the strict-step rules we use the normalization in Proposition~\ref{prop:steps}. For average-rank Borda and the two common rank curves, points run from one at the first position to zero at the last, with each tie receiving the average of the positions it covers. The first-place comparison splits one point among the tied leaders.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scoring rule & Error & In points & Best of 50 & Loss\\
+\midrule
+Fractional first place & .0756 & .504 & 33 & .1384\\
+Average-rank Borda & .0302 & .190 & 46 & .0060\\
+Common predicted rank curve & .0267 & .169 & 43 & .0135\\
+Equal steps at strict breaks & .0198 & .126 & 44 & .0251\\
+Equal steps, unit span per ballot & .0156 & .099 & 47 & .0060\\
+Strict breaks, logarithmic rule & .0154 & .098 & 46 & .0060\\
+Strict breaks, inverse cube root & .0144 & .091 & 45 & .0066\\
+\midrule
+Observed mean rank curve & .0251 & .158 & 46 & .0060\\
+Observed mean positive steps & .0124 & .078 & 46 & .0060\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 3.} Means of study-level root mean squared errors across parties, normalized and converted back into rating units. The last two columns count selections of a highest-rated party and give the mean shortfall in original 0--10 units, splitting ties evenly. The last two rows use numerical information hidden from the other rules.}
+
+The common predicted curve uses $f(\hat q_k)$ as its steps, normalized to sum to one. Its error is substantially higher than when we count only strict breaks. Giving each ballot with at least one break a span of one already improves on Borda. We divide the resulting means by the share of such ballots. The inverse cube root rule reduces mean normalized error by $52.4\%$ against Borda but only $7.9\%$ against this latter method. The respective polity resampling ranges are $44.6$--$59.3\%$ and $-0.8$--$15.7\%$.
+
+The Borda and inverse cube root rules missed the highest mean in four of the same studies. Canada in 2019 accounts for the extra miss. On that profile the latter rule reduces normalized error from $.0313$ to $.0191$ but chooses a party with a mean rating $.026$ below the best. Better estimates across the field need not improve first place.
+
+\newpage
+\section{Why a function of tie frequencies?}
+The transform in~\eqref{eq:cube} has a useful mathematical interpretation. Consider an integer rating scale. Mark each boundary between consecutive numbers independently with probability $t$. Merge adjacent levels whenever their boundary is unmarked. Use the same marks for all parties rated by a given respondent. A gap of size $j$ survives with probability $1-(1-t)^j$. This is binomial thinning of a count \cite{puig}.
+
+Suppose we have access to the weak orders generated at resolution $t$, averaging over the random marks. Write
+\[
+ q_k(t)=\E(1-t)^{G_k},\qquad
+ H_{ak}(t)=\E\big[(1-(1-t)^{G_k}) A_{ak}\big].
+\]
+Both can be read from these orders. The first is the share tied. The second is the share with a strict break at $k$ and party $a$ above it. At $t=1$ the original weak orders are observed.
+
+\begin{theorem}[Change of resolution]\label{thm:thin}
+Suppose the mean range is finite and positive. Take $f(q)>0$ on $(0,1)$ with $f(q)/(1-q)\to1$ as $q\uparrow1$. For $0<t<1$, let
+\[
+  S_a(t)=\frac{\sum_k H_{ak}(t)f(q_k(t))/(1-q_k(t))}
+                     {\sum_k f(q_k(t))}.
+\]
+Ignore positions that are always ties. As $t\downarrow0$,
+\[
+   \sh f(q(t))\longrightarrow \sh\mu,\qquad
+   \sh u(q(t))\longrightarrow \one,\qquad
+   S_a(t)\longrightarrow T_a ,
+\]
+where $u(q)=f(q)/(1-q)$. Thus if the relative gap estimates and the scores remain invariant over resolutions, they recover the actual relative mean gaps and normalized party means. For the scores, invariance of differences suffices for recovery of differences.
+\end{theorem}
+\begin{proof}
+For every nonnegative integer $j$, $(1-(1-t)^j)/t$ is bounded by $j$ and tends to $j$. By dominated convergence $(1-q_k(t))/t\to\mu_k$ and $H_{ak}(t)/t\to\E[G_k A_{ak}]$. Taking limits term by term and using~\eqref{eq:decomp} proves the assertions.
+\end{proof}
+The theorem concerns averages over coarsenings. Applying it requires access to the original scale or to new measurements. Further coarsening a single weak order cannot reveal where the discarded numerical boundaries lay.
+
+\newpage
+\subsection{A model giving the inverse cube root}
+Suppose that at a given rank a gap consists of a random number of positive integer increments. Conditional on their count, increments are independent with common distribution $L$, the same across positions. Let the count have a negative binomial law with shape three and mean $\lambda_k$. Its probability generating function is $(1+\lambda_k(1-z)/3)^{-3}$. Then
+\[
+ q_k(t)=\left(1+\frac{\lambda_k}{3}
+              \big(1-\E(1-t)^L\big)\right)^{-3},\qquad
+ f(q_k(t))=\lambda_k\big(1-\E(1-t)^L\big).
+\]
+As $\mu_k=\lambda_k\E L$, the predicted relative means are exact at every resolution. At full resolution the predicted positive gaps are proportional to their true means. If the sets above the strict breaks are independent of gap size conditional on the break, Proposition~\ref{prop:steps} also recovers mean differences. The marginal calculation allows dependence among ranks. Replacing the count by a Poisson variable gives $f(q)=-\log q$.
+
+The count model has unbounded support. It illustrates one way to obtain an invariant prediction. The survey scale ends at ten, and the exponent in the empirical test was selected using the exploratory studies. The test does not establish a distribution for individual gaps.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & Relative gap fit & Range ratio & Mean error & Largest margin error\\
+\midrule
+1     & .9510 & .849 & .0144 & .0422\\
+.75   & .9719 & .872 & .0121 & .0355\\
+.50   & .9870 & .903 & .0093 & .0271\\
+.25   & .9966 & .946 & .0055 & .0159\\
+.125  & .9991 & .971 & .0030 & .0086\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 4.} Additional resolution check on the 50 party profiles, using the actual gaps to average over random boundaries. The fit is one minus relative squared error for $\sh\mu$ against a flat vector. The range ratio is $\sum_k f(q_k(t))/(tR)$. Mean error is the root mean squared error of centered scores relative to $T$. The last column averages the largest pairwise discrepancy in each study. These calculations use full records without smoothing.}
+
+At full resolution the simple range estimate is about 15\% low on average. This is one reason to distinguish estimation of the relative steps from recovery of scale in absolute units. The improvement toward the bottom of Table 4 follows from Theorem~\ref{thm:thin}.
+
+\newpage
+\section{Changing the form as well as the resolution}
+We examined two further datasets after the main test. The online \emph{Voter Autrement} experiments in France \cite{va17,va22} include ratings on 0--100 sliders for the eleven candidates in 2017 and twelve in 2022. Among participants with every slider filled, the same half-sample calculation gives the following results.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Year & Complete records & All gaps & Positive gaps\\
+\midrule
+2017 &17,433&79.9\%&44.2\%\\
+2022 &2,284&95.7\%&82.7\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 5.} Relative reduction in squared error against a constant prediction on the same slider format in each half. These are two additional profiles.}
+
+\lab{A different observation.} The participants also completed experimental ballots with few numerical grades. In each year, the same people graded candidates on two three-level scales or two four-level scales, starting at $-1$ or at zero. We used the paired subsets of \cite{gradedraft} and kept only the weak orders on those grade forms. We then tried to recover the \emph{separately elicited} mean slider differences. Here both the reporting task and the scale differ.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&&&\multicolumn{2}{c}{From $-1$}&\multicolumn{2}{c}{From $0$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Year & Grades & Records & Borda & Tie rule & Borda & Tie rule\\
+\midrule
+2017&3&3,424&.0297&.0344&.0493&.0563\\
+2017&4&3,448&.0211&.0379&.0422&.0599\\
+2022&3&468&.0217&.0244&.0349&.0493\\
+2022&4&441&.0117&.0284&.0263&.0504\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\lab{Table 6.} Centered root mean squared error across candidates. Each vector, including Borda, is normalized by its own mean individual range on the matched records. The tie rule uses~\eqref{eq:cube}. Separate grades left blank are treated as the lowest grade following the experiment.}
+
+The inverse cube root rule has larger errors in all eight comparisons. A tie when only three grades are available for eleven candidates imposes a markedly different restriction from a tie on a fine slider. With three occupied levels every positive gap in the printed grades must be one, regardless of tie frequencies. Inferring the strengths of preferences on another form adds a second difficulty.
+
+\newpage
+\section{Scope and reproducibility}
+The main finding concerns a relative pattern across rank positions in a survey. It is possible to predict more than which differences are zero, even when the sizes of the nonzero differences are measured on different people. Estimating a candidate's mean requires the additional covariance information in Proposition~\ref{prop:steps}. An independently submitted ballot can change both the order and the ties. Table 6 demonstrates why those changes matter.
+
+\lab{Replication.} The \href{\repo/blob/c0fb1ba/notes/tie-validation.md}{analysis plan}, \href{\repo/blob/main/checks/ties.py}{primary analysis}, \href{\repo/blob/main/checks/tie_transfer.py}{additional tests} and \href{\repo/tree/main/results}{aggregate results} are public. The \href{https://cses.org/data-download/cses-integrated-module-dataset-imd/}{CSES archive} is checked by SHA-256. We use IMD1004 for study, IMD1006 for polity, IMD1008\_MOD\_5 for the held-out block, IMD3008\_A--I and IMD3009\_A--I for party and leader ratings. Only integers 0--10 count as valid. The weight sensitivity uses IMD1010\_1, normalized to mean one among complete records in a study. The bootstrap resamples polities within the block being summarized. The top-gap exclusion, omission of one polity at a time, resolution calculations and French comparisons are additional analyses.
+
+The French data are from the \href{https://theo.delemazure.fr/datasets/}{Voting Experiments Library}. The databases are under \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, their contents under \href{https://opendatacommons.org/licenses/dbcl/1-0/}{DbCL 1.0}. The original authors describe the experiments and data in the companion articles \cite{va17,va22}.
+
+\begin{thebibliography}{9}\small
+\bibitem{cses} The Comparative Study of Electoral Systems (\href{https://cses.org/}{www.cses.org}).
+\href{https://doi.org/10.7804/cses.imd.2024-02-27}{CSES Integrated Module Dataset (IMD)} [dataset and documentation]. February 27, 2024 version.
+\bibitem{boutilier} C. Boutilier et al. (2015).
+\href{https://www.sciencedirect.com/science/article/pii/S0004370215000892}{Optimal social choice functions: A utilitarian view}. \emph{Artificial Intelligence}.
+\bibitem{core} Z. Desai and T. Kalandrakis (2022).
+\href{https://rochester.edu/college/faculty/kalandrakis/download/Core.pdf}{The core of the party system}. Manuscript, June 28.
+\bibitem{puig} P. Puig and J. Valero (2007).
+\href{https://doi.org/10.3150/07-BEJ6021}{Characterization of count data distributions involving additivity and binomial subsampling}. \emph{Bernoulli} 13, 544--555.
+\bibitem{va17} S. Bouveret, R. Blanch, A. Baujard, F. Durand, H. Igersheim, J. Lang, A. Laruelle, J.-F. Laslier, I. Lebon and V. Merlin (July 2018).
+\href{https://doi.org/10.5281/zenodo.1199545}{Voter Autrement 2017 -- Online Experiment}. Dataset and companion article, Zenodo.
+\bibitem{va22} T. Delemazure and S. Bouveret (January 2024).
+\href{https://doi.org/10.5281/zenodo.10568799}{Voter Autrement 2022 -- The Online Experiment (Un Autre Vote)}. Dataset and companion article, Zenodo. \href{https://doi.org/10.5281/zenodo.10998451}{Updated release}.
+\bibitem{gradedraft} \href{\repo/blob/main/output/pdf/grades.pdf}{How group size changes the accuracy of a voting scale}. \emph{Voting optimality theory}, research draft, 2026.
+\end{thebibliography}
+\end{document}

@@ -10,6 +10,7 @@ The papers differ in what the ballots reveal about other voters and in what a ru
 
 | Question | Information available to the voting rule | Where to start |
 |---|---|---|
+| Can ties reveal how far apart voters rate their choices? | Tied rankings obtained by hiding numerical ratings. | [Rating gaps from tied ranks](output/pdf/ties.pdf), §§2–5 |
 | Can changing the count undo a change in grade labels? | Matched experimental ballots and a separate rating for each candidate. | [Grade scales and group size](output/pdf/grades.pdf), §§2–4 |
 | What can we guarantee without a distribution of rankings? | Only rank orders, group shares and bounds on utility gaps. | [Rank calibration](output/pdf/calibration.pdf), §§2–6 and 10 |
 | How many ranks suffice with a fixed utility budget? | Arbitrary rankings and at most one unit of utility per voter. | [Sharp additive distortion](output/pdf/additive.pdf), §§2, 7 and 8 |
@@ -28,6 +29,23 @@ For example, with a shared relabeling and an appropriate law, counting approvals
 * In the shared-favorite model with a common unknown calibration, does using its lower bound remain minimax at every intermediate signal strength? The two extreme regimes are settled for a fixed family of sign products.
 * For a single rounded forecast, can the logarithmic gap between required and sufficient reporting precision be removed? Can a polynomial-time method reach the recovery bounds?
 * Which estimates for compressed records extend to rounds with persistent latent preferences, where the current observation also changes the interpretation of earlier ballots?
+
+## [What ties reveal about the strength of a preference](output/pdf/ties.pdf)
+
+[Paper source](paper/ties.tex) · [Validation plan recorded before Module 5](https://github.com/joshnunley/voting-optimality-theory/blob/c0fb1ba/notes/tie-validation.md) · [Study summaries](results/ties-summary.csv) · [Held-out predictions](results/ties-example.csv) · [Aggregate checks](checks/tie_summary.py)
+
+One half of a survey reveals only which adjacent ranks are tied. Can that predict how far apart **different respondents** rate those ranks when they distinguish them? We explored the earlier survey modules and tested a transformation of tie frequencies on Module 5 of the [CSES Integrated Module Dataset](https://doi.org/10.7804/cses.imd.2024-02-27), February 27, 2024 version.
+
+* **Relative positive gaps.** In 50 held-out party surveys with 65,195 complete records the formula reduces squared error by 74.7% against constant steps and 60.2% against a historical estimate by rank and menu size. Excluding the first gap entirely leaves a 53.9% improvement over constant steps.
+* **Mean ratings and winners.** Using the estimated steps only at strict breaks reduces mean normalized error by 52.4% against average-rank Borda. A rule giving equal steps to each distinct tier and a span of one per nonconstant ballot gets close. The new rule identifies the highest-rated party in 45 surveys and Borda in 46. On separately elicited three- or four-grade ballots in the French experiments the same formula predicts relative slider means less accurately than Borda in all eight comparisons.
+
+The [primary analysis](checks/ties.py) uses the original [CSV archive](https://cses.org/wp-content/uploads/2024/02/cses_imd_csv.zip) from the Comparative Study of Electoral Systems. The [additional checks](checks/tie_transfer.py) also use the two online archives described in the French study below.
+
+~~~sh
+python -B checks/ties.py tmp/cses/cses_imd_csv.zip
+python -B checks/tie_transfer.py tmp/cses/cses_imd_csv.zip tmp/fra
+~~~
+
 
 ## [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf)
 
@@ -315,7 +333,7 @@ The notes use different information sets. In particular, the 100-voter scores (1
 
 ## Reproduction
 
-Run commands from the repository root with Python 3.10 or later. The twenty-nine core checks need only the standard library. Run all twenty-nine with `make check`, or run these commands individually.
+Run commands from the repository root with Python 3.10 or later. The thirty core checks need only the standard library. Run all thirty with `make check`, or run these commands individually.
 
 ~~~sh
 python3 -B checks/foundations.py
@@ -323,6 +341,7 @@ python3 -B checks/additive.py
 python3 -B checks/finite_ranks.py
 python3 -B checks/grade_moments.py
 python3 -B checks/grade_certificates.py
+python3 -B checks/tie_summary.py
 python3 -B checks/identity.py
 python3 -B checks/hidden_interactions.py
 python3 -B checks/ordinal_information.py
@@ -361,10 +380,11 @@ tmp/additive_counts > results/additive.csv
 
 ### Building the papers
 
-All twenty-four PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
+All twenty-five PDFs are included. Build any one with its make target, or use the commands below for the complete set. The build requires latexmk and pdfLaTeX. The Python dependencies include ReportLab for figures.
 
 | Paper | Build command |
 |---|---|
+| [What ties reveal about the strength of a preference](output/pdf/ties.pdf) | `make ties` |
 | [How group size changes the accuracy of a voting scale](output/pdf/grades.pdf) | `make grades` |
 | [How much must voters agree on the meaning of a rank?](output/pdf/calibration.pdf) | `make calibration` |
 | [Four ranks suffice for sharp additive distortion](output/pdf/additive.pdf) | `make additive` |

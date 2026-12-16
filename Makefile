@@ -1,12 +1,13 @@
 PYTHON ?= python3
 LATEX = latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=tmp/pdfs
-.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades
+.PHONY: check paper main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties
 check:
 	$(PYTHON) -B checks/foundations.py
 	$(PYTHON) -B checks/additive.py
 	$(PYTHON) -B checks/finite_ranks.py
 	$(PYTHON) -B checks/grade_moments.py
 	$(PYTHON) -B checks/grade_certificates.py
+	$(PYTHON) -B checks/tie_summary.py
 	$(PYTHON) -B checks/identity.py
 	$(PYTHON) -B checks/hidden_interactions.py
 	$(PYTHON) -B checks/ordinal_information.py
@@ -32,7 +33,7 @@ check:
 	$(PYTHON) -B checks/verify_structure.py
 	$(PYTHON) -B checks/verify_optimality.py
 
-paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades
+paper: main companion hidden rankings memory learning tensor links shared completion perception agendas majority menus slates feasible rounded scoring unanimity records representatives additive calibration grades ties
 
 main: paper/main.tex paper/information.tex paper/style.tex
 	mkdir -p tmp/pdfs output/pdf
@@ -160,3 +161,9 @@ grades: paper/grades.tex paper/style.tex paper/grade_figure.py paper/calibration
 	$(PYTHON) -B paper/grade_figure.py
 	$(LATEX) paper/grades.tex
 	cp tmp/pdfs/grades.pdf output/pdf/grades.pdf
+
+ties: paper/ties.tex paper/style.tex paper/tie_figure.py paper/calibration_figure.py results/ties-gaps.csv results/ties-example.csv results/ties-summary.csv
+	mkdir -p tmp/pdfs output/pdf
+	$(PYTHON) -B paper/tie_figure.py
+	$(LATEX) paper/ties.tex
+	cp tmp/pdfs/ties.pdf output/pdf/ties.pdf
