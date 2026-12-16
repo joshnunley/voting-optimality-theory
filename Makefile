@@ -16,6 +16,7 @@ check:
 	$(PYTHON) -B checks/slates.py
 	$(PYTHON) -B checks/feasible.py
 	$(PYTHON) -B checks/scoring.py
+	$(PYTHON) -B checks/tally_records.py
 	$(PYTHON) -B checks/unanimity.py
 	$(PYTHON) -B checks/flags.py
 	$(PYTHON) -B checks/flag_moments.py

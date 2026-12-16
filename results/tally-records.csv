@@ -1,0 +1,13 @@
+points,past,remaining,required_at_least,separations
+Borda,2,4,6,15
+Borda,4,8,19,171
+Borda,6,12,37,666
+Borda,8,16,61,1830
+Borda,10,20,91,4095
+Borda,12,24,127,8001
+sqrt2,2,4,6,15
+sqrt2,4,8,21,210
+sqrt2,6,12,55,1485
+sqrt2,8,16,120,7140
+sqrt2,10,20,231,26565
+sqrt2,12,24,406,82215

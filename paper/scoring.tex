@@ -19,7 +19,7 @@
 {\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Which voting problems have\\an optimal point system?\par}
 \vspace{6pt}
 \textbf{Abstract.}
-When can a fixed assignment of points to ballots maximize expected welfare at every electorate size? We give an exact test for arbitrary positive laws on finite ballots, including rankings, approvals and scores. The distribution of ballots is known up to a common permutation of the alternatives. Voters can have different laws and different levels of perception in observable groups. The test compares a point system to every randomized method, including methods that use the entire profile. A single formula identifies the only possible point system up to scale whenever the conditional welfare problem is nonconstant. With distinct prior contributions, each ballot probability must be a symmetric baseline tilted exponentially by the proposed points. When there are ties we give the larger class of possible laws. The characterization includes real points. For rational points a finite collection of elections suffices to test the result for all sizes.
+When can a fixed assignment of points to ballots maximize expected welfare at every electorate size? We give an exact test for arbitrary positive laws on finite ballots, including rankings, approvals and scores. The distribution of ballots is known up to a common permutation of the alternatives. Voters can have different laws and different levels of perception in observable groups. The test compares a point system to every randomized method, including methods that use the entire profile. A single formula identifies the only possible point system up to scale whenever the conditional welfare problem is nonconstant. With distinct prior contributions, each ballot probability must be a symmetric baseline tilted exponentially by the proposed points. When there are ties we give the larger class of possible laws. The characterization includes real points. For rational points a finite collection of elections suffices to test the result for all sizes. We also determine how the memory needed for exact optimality depends on the rational dimension of the score differences.
 
 \section{The inverse question}
 Suppose rankings have a known distribution apart from the names of the candidates. A procedure can use every ballot to infer which candidates have the greatest expected utility. When will adding Borda points do just as well? If Borda fails, could some other choice of rank points recover the entire advantage of the inference procedure?
@@ -361,6 +361,97 @@ Suppose voters in two observed groups name one of three candidates. Their probab
 If both accuracies become $1/3$, the direct test requires equal weights. The distinct prior contributions require a common tilt with those very weights, which would give identical probabilities across the two groups. Thus no fixed neutral point system attains the unrestricted optimum at every common group size. The optimum at each size is still explicitly given by~\eqref{eq:post}.
 
 \newpage
+\section{How much of the tally must be kept?}\label{sec:record}
+Suppose ballots arrive in $N$ blocks, each with one vote from every group. A procedure sees the date, the current block and a record of the previous blocks. It makes one final choice. A record can be updated in any manner, including by randomization. How small can the record be while preserving the welfare of full recall?
+
+This question is related to the compilation of partial elections \cite{clmr,xc}. Here we allow \emph{any} welfare-optimal decisions, including arbitrary choices among posterior ties. Fix the groups, alphabets and points and allow the numbers of votes already cast and still to come to vary. The size measure is the number of possible records. It excludes the fixed description of the procedure, which may depend on $N$.
+
+Assume the tests of Theorem~\ref{thm:main} pass, the alphabets are finite, and at least one of $D,\beta$ is nonzero. Define the rational dimension of the score differences
+\[
+ q=\dim_{\mathbb Q}\Span_{\mathbb Q}
+    \{s_t(y)_i-s_t(y)_j:t,\ y\in\calB_t,\ i,j\le M\}.
+\]
+Thus $q=1$ for any nonzero rational system. Two groups using Plurality with respective weights $1$ and $\sqrt{2}$ have $q=2$. So do three-candidate rankings with points $(\sqrt{2},1,0)$.
+
+\begin{theorem}[Memory at every date]\label{thm:states}
+Let $k$ blocks be past and $u=N-k$ remain. With $M\ge3$, the number of states required to attain optimal welfare is
+\[
+                   \Theta\big((1+\min\{k,u\})^{q(M-1)}\big).
+\]
+One procedure attains all upper bounds simultaneously. Each lower bound holds even if memory is unlimited at all other dates. For $M=2$ the same estimates hold when $q=1$ or $N$ is even.
+\end{theorem}
+
+In particular the peak memory for three candidates is $2\log_2 N+O(1)$ bits with Borda, and $4\log_2 N+O(1)$ with the displayed irrational rank points. Both can occur with imperfect perception. For either set of points take a ranking law~\eqref{eq:tilt} with distinct strengths and use the points as utilities.
+
+\newpage
+\subsection{A record that shrinks with the remaining electorate}
+\begin{proof}[Proof of Theorem~\ref{thm:states}]
+First, the set of posterior maximizers equals the set of point leaders. This follows from the direct term if $a>0$, since the posterior contribution also favors all leaders weakly. If $a=0$, then $\beta\ne0$. In~\eqref{eq:pair} compare a leader to a strict nonleader. For the first $j$ with $\beta_j\ne\beta_1$, the prefix test gives $\beta_j<\beta_1$, and the tie test forces $\theta_i>\theta_j$ for every $i<j$. Thus the inner sum for this $j$ is strictly positive. All other inner sums are nonnegative. Tied leaders have equal posterior values by symmetry.
+
+Choose a rational basis of the scalar differences and clear the finitely many denominators. Every gap between two candidates' totals after $k$ blocks is described by $q$ integers of magnitude $O(k)$. Storing gaps to the last candidate gives $O((1+k)^{q(M-1)})$ states.
+
+For the bound in $u$, retain the signs, including zeros, of all comparisons
+\[
+                   T_i-T_j+z,\qquad i<j ,
+\]
+where $T$ is the current tally and $z$ ranges over the possible gaps for $i,j$ on the remaining $u$ blocks. There are $O((1+u)^q)$ hyperplanes in dimension $M-1$. Their sign vectors number $O((1+u)^{q(M-1)})$, counting faces of every dimension. Indeed adding one hyperplane increases the number of faces by at most twice the number induced on that hyperplane. Induction on dimension and summation give the bound.
+
+The sign vector updates exactly. Each comparison after the next block is already a comparison in the previous vector, with that block prepended to its possible continuation. At the end it determines every leader. Keep exact totals up to the midpoint, then convert to signs. This yields the simultaneous upper bounds. The argument counts possible records, so the sign vector is stored by its index among realizable vectors.
+
+For the lower bound it suffices to find many prefixes any two of which admit a common continuation giving disjoint winner sets. No optimal deterministic procedure can merge such a pair. A randomized optimum is optimal on every profile almost surely over its random seed, by positivity of the laws. There are only finitely many profiles at a given size, so fixing a seed preserves optimality on all of them at once.
+
+\newpage
+\subsection{Separating two partial tallies}
+Write $l=\min\{k,u\}$ and consider large $l$. Choose $d=q(M-1)$ integer count changes $f_j\in\Lambda$ with rationally independent vector totals $S^\top f_j$. Indeed take $q$ rationally independent scalar differences on ballots, each times $e_i-e_M$ for $i<M$, using the transpositions of Lemma~\ref{lem:lattice}. Choose a prefix histogram $P$ within a bounded distance of $k b_0$ by rounding within groups. Use the prefixes
+\[
+                   P+2\sum_{j=1}^{d} v_j f_j,
+           \qquad 0\le v_j\le \lfloor\epsilon l\rfloor
+\]
+with integer $v_j$ and a small fixed $\epsilon>0$. Each is feasible and can be given a fixed ordering.
+
+For two such prefixes with indices $v,w$, put $R=\sum_j(v_j-w_j)S^\top f_j$. This is nonzero and centered. Pick $i,j$ with $R_i>R_j$. For $M\ge3$ there is a full histogram $B$ within bounded distance of $Nb_0$ whose totals tie $i,j$. Indeed reserve a remainder of between two and $L+1$ ballots in each group, where $L$ is a common multiple of the alphabet sizes. Distribute the rest uniformly. Split each remainder into pairs and triples. Use a ballot and its transposition in a pair, or cycle three names including $i,j$ on a ballot in a triple.
+
+Choose $h_{ij}\in\Lambda$ with total a positive multiple of $M(e_i+e_j)-2\one$, again by transpositions. For small fixed $\eta>0$, use the same continuation for both prefixes, with counts
+\[
+             B-P+\lfloor\eta l\rfloor h_{ij}
+                      -\sum_b(v_b+w_b)f_b .
+\]
+These are nonnegative because $B-P=u b_0+O(1)$, first taking $\eta$ small and then $\epsilon$ sufficiently small. The two final totals are $S^\top B+\lfloor\eta l\rfloor S^\top h_{ij}\pm R$. The boost places $i,j$ strictly above everyone else since $\norm R_\infty=O(\epsilon l)$. The last term makes their order opposite in the two elections. This separates all $\Omega(l^d)$ prefixes.
+
+For two candidates and even $N$ use pairs alone and omit the boost. For $q=1$ and odd $N$ round $Nb_0$ directly. Its gap is bounded, so replace $f_1$ throughout by a fixed multiple large enough to dominate that gap for any two distinct indices.
+\end{proof}
+
+\newpage
+\subsection{Two candidates and several scales}
+For two candidates the exact number of states needed at any single cut, with other dates unrestricted, has a greedy formula. Sort the possible prefix margins. Also sort the thresholds, the negatives of all possible remaining margins. Start a cell at the smallest uncovered prefix margin $x$ and include all subsequent margins up to and including the first threshold \emph{strictly} greater than $x$. If there is none, include all remaining margins. Repeat until every margin is covered.
+
+A set can share a record precisely when there is no threshold strictly between its smallest and largest margins. Such a threshold would force opposite unique winners. In its absence, for each continuation there is a common optimal decision for the entire set, since a tie allows either decision. Thus each greedy cell works, and no record can cover the starting margins of two different greedy cells. This proves exactness.
+
+For simultaneous updates the previous sign-vector construction uses at most three times this single-cut minimum at each date. Within one greedy cell, distinct signatures can occur only at the two endpoints and in the open interval between them.
+
+The parity distinction in Theorem~\ref{thm:states} can matter. Take one group with four possible reported margins $\pm1,\pm\alpha$, where
+\[
+                  \alpha=1+\sum_{j\ge2}2\cdot 3^{-j!}.
+\]
+Use any positive law on these ballots, full perception and the points themselves as utilities. The base-three expansion is not eventually periodic, so $q=2$. Truncating after term $j$ gives $p_j/b_j$ with $b_j=3^{j!}$ and both integers odd. With the truncated weights every margin scaled by $b_j$ is odd. A sum of $N$ such ballots is nonzero for odd $N$.
+
+Choose odd $N=b_j^2$. The change in unscaled margin from replacing $\alpha$ by its truncation is at most $N|\alpha-p_j/b_j|<1/b_j$ for large $j$. Thus tallying the scaled integer margins selects the exact winner and needs only $O(Nb_j)=O(N^{3/2})$ states at every date. Along even sizes the peak is of order $N^2$. The example explains the role of a third candidate in the lower bound. A cycle of three names makes a pair tie exactly even when the point values have no common unit.
+
+\newpage
+\subsection{Finite bounds for three-candidate rankings}
+Here is a concrete family of prefixes where the number of necessary records can be counted. For each attainable tally $x$ of $m$ rankings, take a fixed realizing profile and repeat it twice. For any distinct $x,y$, append the two nontrivial cyclic relabelings of each original profile. The resulting $4m$-vote continuation gives totals $x-y$ or $y-x$ after centering. Their winner sets are disjoint. Thus at date $2m$ of $6m$ we need at least the number of distinct $m$-vote tallies.
+
+\lab{Borda.} For $m\ge2$ this lower bound is $3m(m+1)+1$. With points $(1,0,-1)$ every zero-sum integer triple with entries in $[-m,m]$ is attainable. Check $m=2$ by the six permutations. For $m\ge3$ subtract one point from a largest entry and add one to a smallest entry at a different position. This leaves a triple in $[-(m-1),m-1]$, since neither extreme $\pm m$ can occur twice. Induct and count by the first coordinate $j$, for which there are $2m+1-|j|$ choices of the second.
+
+\lab{Points $(\sqrt{2},1,0)$.} The tally reveals every first- and second-place count by irrationality, and hence also every last-place count. For a fixed $m$ centering is immaterial. A difference of ranking histograms preserving all position counts is a multiple of the vector with $+1$ on even permutations and $-1$ on odd ones. Indeed fixing the candidate in one position leaves one permutation of each parity. The changes on this pair must be opposite. Transpositions connect all permutations.
+
+Each class has one nonnegative histogram with minimum count zero on the three even permutations. Subtract their common minimum and add it to the odd counts. Thus the number of distinct tallies is
+\[
+                      \binom{m+5}{5}-\binom{m+2}{5}.
+\]
+At $m=6$ the two lower bounds are $127$ and $406$. A \href{\repo/blob/main/checks/tally_records.py}{calculation in integer pairs} verifies all \href{\repo/blob/main/results/tally-records.csv}{pairwise separations} through $m=6$, including $82{,}215$ comparisons for the latter system at that size.
+
+\newpage
 \section{Checks and connections}
 A \href{\repo/blob/main/checks/scoring.py}{calculation with integer likelihoods} evaluates posterior expected utilities at every listed profile, summing over all candidate permutations. It uses integer point scales and multiplies through by common denominators. A failure means that at least one reported leader has strictly less posterior utility than some candidate. The counts refer to histograms within each group.
 \begin{center}\small
@@ -384,6 +475,8 @@ The \href{\repo/blob/main/results/scoring.csv}{results} separate failures with a
 \lab{Related questions.} The statistical literature asks which voting rules admit a probabilistic interpretation \cite{cs,cx,pivato}. Bayesian voting rules and the relation between neutrality and minimaxity are studied in \cite{xia}. Here the experiment and the conditional utility scale are given. The inverse problem asks which laws permit a point system to attain the optimum for the full electorate at every size. The direct component of welfare and the information in the common permutation impose separate restrictions. The geometric argument of \cite{feasible} gives sufficient symmetries on more general feasible sets. With unrestricted independent distributions for each voter, the permutation experiment here is a subfamily, and a method optimal on it need not solve the full minimax problem \cite{menus}.
 
 \begin{thebibliography}{9}\small
+\bibitem{clmr} Y. Chevaleyre, J. Lang, N. Maudet and G. Ravilly-Abadie. \href{https://ijcai.org/proceedings/2009/0027.pdf}{Compiling the votes of a subelectorate}. IJCAI, 2009.
+\bibitem{xc} L. Xia and V. Conitzer. \href{https://www.cs.cmu.edu/~conitzer/compilationAAAI10.pdf}{Compilation complexity of common voting rules}. AAAI, 2010.
 \bibitem{cs} V. Conitzer and T. Sandholm. \href{https://scholars.duke.edu/publication/766186}{Common voting rules as maximum likelihood estimators}. UAI, 2005.
 \bibitem{cx} V. Conitzer and L. Xia. \href{https://ijcai.org/proceedings/2009/29}{Preference functions that score rankings and maximum likelihood estimation}. IJCAI, 2009.
 \bibitem{pivato} M. Pivato. \href{https://doi.org/10.1007/s00355-011-0619-1}{Voting rules as statistical estimators}. \emph{Social Choice and Welfare} 40, 2013.
